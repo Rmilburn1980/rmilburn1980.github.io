@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWI Job Instruction Builder</title>
+<meta name="description" content="Break a job into important steps, key points and reasons, teach it with the four-step Training Within Industry method, then follow up and sign off with a second person.">
+<meta property="og:title" content="TWI Job Instruction Builder">
+<meta property="og:description" content="Break a job into important steps, key points and reasons, teach it with the four-step TWI method, then follow up and sign off.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rmilburn1980.github.io/twi-job-instruction.html">
+<meta property="og:image" content="https://rmilburn1980.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Richard Milburn: Operations, Lean and EHS evidence portfolio.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:'Special Gothic';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/special-gothic-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Special Gothic';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/special-gothic-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Special Gothic';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/special-gothic-latin-600-normal.woff2') format('woff2')}
+:root{color-scheme:dark;--bg:#0d0b24;--card:#17143a;--field:#100e2d;--line:#37316f;--text:#f1efff;--muted:#bdb8e6;--accent:#a99bff;--ink:#120f30;--red:#ff9a9a;--amber:#ffd27a;--green:#8fe3b0;--cyan:#7fe0f0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 "Special Gothic",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:820px;margin:0 auto;padding:16px 14px 48px}
+h1{font-size:24px;margin:0 0 2px}
+h2{font-size:18px;margin:20px 0 8px}
+.card h2{margin-top:0}
+h3{font-size:16px;margin:0 0 4px;overflow-wrap:anywhere}
+h4{font-size:15px;margin:12px 0 4px}
+p{margin:6px 0;overflow-wrap:anywhere}
+a{color:var(--cyan)}
+.muted{color:var(--muted);font-size:14px}
+.hub{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);text-decoration:none;margin:0 0 12px}
+nav.views{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+button,input,select,textarea{font:inherit;color:var(--text);border:1px solid var(--line);border-radius:10px;background:var(--field);min-height:44px}
+input,select,textarea{width:100%;padding:9px 10px}
+input[type=checkbox]{width:22px;min-height:22px;margin:0 8px 0 0;vertical-align:middle;flex:none}
+textarea{min-height:60px;resize:vertical}
+button{background:var(--card);padding:8px 12px;cursor:pointer}
+button.small{min-height:36px;padding:4px 10px;font-size:14px}
+button.primary,nav.views button[aria-current="page"]{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:600}
+nav.views button{padding:8px 2px;font-size:14px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+label{display:block;margin:10px 0 0;font-size:14px;color:var(--muted)}
+label>input,label>select,label>textarea{margin-top:4px;color:var(--text);font-size:16px}
+label.check{display:flex;align-items:center;color:var(--text);font-size:15px;min-height:44px;margin:2px 0}
+[aria-invalid="true"]{border-color:var(--red)}
+.ferr{color:var(--red);font-size:14px;margin:4px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}
+.card.ready{border-left:5px solid var(--green)}
+.card.draft{border-left:5px solid var(--amber)}
+.card.due{border-left:5px solid var(--red)}
+.alert{border:1px solid var(--red);color:var(--red);border-radius:12px;padding:10px 12px;margin:10px 0}
+.motto{border:1px solid var(--accent);border-radius:12px;padding:10px 12px;margin:10px 0;color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:2fr 1fr 2fr;gap:10px}
+@media (max-width:560px){.two,.three{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:420px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:26px}
+.stat span{font-size:13px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.tag{font-size:12px;border:1px solid currentColor;border-radius:99px;padding:1px 9px;color:var(--muted)}
+.tag.red{color:var(--red)}.tag.amber{color:var(--amber)}.tag.green{color:var(--green)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--accent);padding:10px 0}
+.msg{color:var(--amber);font-size:14px;min-height:20px;margin:8px 0 0}
+.step{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;background:var(--field)}
+.kp{border-left:3px solid var(--line);padding:2px 0 6px 10px;margin:8px 0 0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500}
+td.n,th.n{text-align:right}
+.jbs td ul{margin:0;padding-left:18px}
+.checks{margin:0;padding-left:20px}
+.checks li{margin:0 0 6px}
+ol.passes{margin:6px 0 0;padding-left:22px}
+ol.passes li{margin:0 0 4px}
+.rm-disc{font-size:13px;color:var(--muted);text-align:center;margin:28px 0 0}
+@media print{
+ html,body{background:#fff!important;color:#000!important}
+ body.printing main>*:not(#view){display:none!important}
+ body.printing #view>*:not(.printme){display:none!important}
+ .printme{border:0!important;background:#fff!important;padding:0!important}
+ .printme .actions,.printme details,.printme .noprint{display:none!important}
+ .printme *{color:#000!important}
+ .printme th,.printme td{border-color:#999!important}
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Portfolio"><a class="hub" href="https://rmilburn1980.github.io/">&larr; Portfolio hub</a></nav>
+<h1>TWI Job Instruction Builder</h1>
+<p class="muted">Break a job into important steps, key points and reasons, teach it with the four-step Training Within Industry method, then follow up and sign off. Saved on this device only. Items tagged Demo are made up.</p>
+<nav class="views" aria-label="Builder views">
+<button type="button" data-view="jobs">Job breakdowns</button>
+<button type="button" data-view="instruct">Instruct</button>
+<button type="button" data-view="records">Training records</button>
+</nav>
+<div class="alert" id="stale" hidden>The records were changed in another tab. Your changes are still saved on top of them. <button type="button" id="latest">Show the latest</button></div>
+<p class="msg" id="msg" role="status"></p>
+<div id="view"></div>
+<p class="rm-disc" role="note">Learning and decision support only. Follow your site's own training, safe systems of work and competence rules. If you enter names, use roles or initials and follow your company's data rules.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var KEY="rm-twi-job-instruction-v1";
+var KPT={S:"Safety",Q:"Quality",K:"Knack"};
+var MAXW=8;
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id)}
+function pad(n){return String(n).padStart(2,"0")}
+function dstr(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function pd(s){var a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2],12)}
+function addDays(s,n){var d=pd(s);d.setDate(d.getDate()+n);return dstr(d)}
+function today(){return dstr(new Date())}
+function uk(s){return s?s.split("-").reverse().join("/"):"not set"}
+function plural(n,w,pl){return n+" "+(n===1?w:(pl||w+"s"))}
+function words(t){return (String(t||"").trim().match(/\S+/g)||[]).length}
+function same(a,b){return String(a).trim().toLowerCase()===String(b).trim().toLowerCase()}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function el(tag,attrs){var n=document.createElement(tag);attrs=attrs||{};Object.keys(attrs).forEach(function(k){if(k==="text")n.textContent=attrs[k];else if(k.slice(0,2)==="on")n.addEventListener(k.slice(2),attrs[k]);else n.setAttribute(k,attrs[k])});for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c)n.appendChild(typeof c==="string"?document.createTextNode(c):c)}return n}
+function field(label,control){return el("label",{},label,control)}
+function check(label,b){return el("label",{"class":"check"},b,label)}
+function input(value,type){var i=el("input",{type:type||"text"});i.value=value==null?"":value;return i}
+function area(value){var t=el("textarea");t.value=value||"";return t}
+function box(on){var b=el("input",{type:"checkbox"});b.checked=!!on;return b}
+function select(opts,value){var s=el("select");opts.forEach(function(o){s.appendChild(el("option",{value:o[0],text:o[1]}))});s.value=value==null?"":value;return s}
+function download(name,text,type){var a=el("a",{href:URL.createObjectURL(new Blob([text],{type:type})),download:name});document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)}
+function twoTap(label,armedLabel,action,cls){var armed=null,b=el("button",{type:"button",text:label});if(cls)b.className=cls;b.addEventListener("click",function(){if(!armed){b.textContent=armedLabel;armed=setTimeout(function(){armed=null;b.textContent=label},5000);return}clearTimeout(armed);armed=null;b.textContent=label;action()});return b}
+
+/* ---------- data ---------- */
+function blank(){return {v:1,jobs:[],records:[],plans:[],next:1,rev:1}}
+function demo(){
+ var s=blank(),t=today();
+ function kp(type,text,reason){return {type:type,text:text,reason:reason}}
+ s.jobs.push({id:s.next++,demo:true,name:"Fit the nearside window seal",area:"Line 1, Bay 5",tools:"Seal roll, IPA wipes, lint-free cloth, seal roller, torch",ppe:"Safety glasses, cut-resistant gloves",target:3,author:"Cell leader",checkedBy:"Quality lead",checkedOn:addDays(t,-40),
+  steps:[
+   {text:"Clean the aperture",kps:[kp("Q","Wipe the full perimeter with IPA","The seal will not bond to dust or release agent"),kp("K","Wait two minutes before the seal","The IPA must flash off first")]},
+   {text:"Start the seal at bottom centre",kps:[kp("K","Joint at bottom centre, not a corner","Water does not sit at the bottom centre joint"),kp("Q","Do not stretch the seal round corners","A stretched seal shrinks back and leaves a gap")]},
+   {text:"Roll the seal home",kps:[kp("Q","One firm pass with the roller, all the way round","Gaps start where the seal was only pressed by hand")]},
+   {text:"Lift the window into place",kps:[kp("S","Two people, gloves on","The glass is heavy and the edge can cut"),kp("Q","Locate the top edge first","It drops into the seal channel without rolling the seal")]},
+   {text:"Clamp in the drawing sequence",kps:[kp("Q","Diagonal order, to the torque on the drawing","Uneven pressure opens a gap on the nearside")]},
+   {text:"Check the seal with a torch",kps:[kp("Q","No daylight anywhere round the edge","Daylight means a leak at the water test")]}
+  ]});
+ s.jobs.push({id:s.next++,demo:true,name:"Change a router bit",area:"Line 3, router cell",tools:"Collet spanners, new bit, brush, depth gauge",ppe:"Safety glasses, gloves",target:3,author:"Cell leader",checkedBy:"",checkedOn:"",
+  steps:[
+   {text:"Isolate the router",kps:[kp("S","Follow the site lockout procedure with your own lock","Nobody else can start it while your hands are in it")]},
+   {text:"Remove the old bit",kps:[kp("S","Gloves on, hold the bit by the shank","The cutting edge is sharp even when worn"),kp("K","Spanner on the collet nut, turn towards you","It gives more control than pushing away")]},
+   {text:"Clean the collet",kps:[kp("Q","Brush out all chips","Chips in the collet make the bit run out of true")]},
+   {text:"Fit the new bit to the depth mark",kps:[kp("Q","Shank in up to the mark on the gauge","")]},
+   {text:"Remove your lock and test cut on scrap",kps:[kp("Q","Measure the test cut against the drawing","A bad cut on scrap costs nothing")]}
+  ]});
+ var j1=s.jobs[0].id;
+ function rec(trainee,daysAgo,follow,sign){var r={id:s.next++,demo:true,job:j1,trainee:trainee,trainer:"Cell leader",date:addDays(t,-daysAgo),helper:"Key operative, Bay 5",followDue:addDays(t,-daysAgo+7),follow:null,sign:null,tryouts:4};
+  if(follow)r.follow={date:addDays(t,-daysAgo+7),by:"Cell leader",ok:true,note:"Seals checked with a torch on 10 units, no gaps."};
+  if(sign)r.sign={date:addDays(t,-daysAgo+14),by:"Quality lead"};s.records.push(r)}
+ rec("Operator, Bay 5 (A.B.)",30,true,true);
+ rec("Operator, Bay 5 (C.D.)",12,false,false);
+ rec("Operator, Bay 6 (E.F.)",5,false,false);
+ s.plans.push({id:s.next++,demo:true,job:j1,trainee:"Operator, Bay 7 (I.J.)",by:addDays(t,14)});
+ s.plans.push({id:s.next++,demo:true,job:s.jobs[1].id,trainee:"Operator, Bay 6 (G.H.)",by:addDays(t,-3)});
+ return s;
+}
+function migrate(s){
+ if(!s||typeof s!=="object"||!Array.isArray(s.jobs)||!Array.isArray(s.records)||!Array.isArray(s.plans))return null;
+ var max=0,ok=true;s.jobs.concat(s.records,s.plans).forEach(function(x){if(!x||typeof x.id!=="number")ok=false;else max=Math.max(max,x.id)});
+ if(!ok)return null;s.jobs.forEach(function(j){if(!Array.isArray(j.steps))j.steps=[];j.steps.forEach(function(st){if(!Array.isArray(st.kps))st.kps=[]})});
+ if(!(s.next>max))s.next=max+1;s.rev=s.rev||1;return s;
+}
+function parse(raw){try{return migrate(JSON.parse(raw))}catch(e){return null}}
+
+/* ---------- storage layer ---------- */
+var storageOK=true,damaged=null;
+function readRaw(){try{return {ok:true,raw:localStorage.getItem(KEY)}}catch(e){return {ok:false,raw:null}}}
+function writeRaw(s){try{localStorage.setItem(KEY,JSON.stringify(s));storageOK=true}catch(e){storageOK=false}}
+function commit(op){var r=readRaw(),base=r.ok&&r.raw?parse(r.raw):null;if(!base)base=state;if(op(base)===false)return false;base.rev=(base.rev||0)+1;writeRaw(base);state=base;$("stale").hidden=true;return true}
+var state,start=readRaw();
+if(!start.ok){storageOK=false;state=demo()}
+else if(start.raw===null)state=demo();
+else{state=parse(start.raw);if(!state){damaged=start.raw;try{localStorage.setItem(KEY+"-damaged-"+Date.now(),start.raw)}catch(e){}state=blank()}}
+window.addEventListener("storage",function(e){if(e.key!==KEY||!e.newValue)return;var s=parse(e.newValue);if(s){state=s;$("stale").hidden=false}});
+
+/* ---------- rules ---------- */
+function find(arr,id){for(var i=0;i<arr.length;i++)if(arr[i].id===id)return arr[i];return null}
+function jobCheck(j){
+ var g=[],n=[];
+ if(!String(j.name||"").trim())g.push("The job has no name.");
+ var steps=j.steps.filter(function(s){return String(s.text).trim()});
+ if(steps.length<2)g.push("Break the job into at least two important steps.");
+ j.steps.forEach(function(s,i){var lab="Step "+(i+1);
+  if(!String(s.text).trim())g.push(lab+" has no wording.");
+  else if(words(s.text)>MAXW)n.push(lab+" is "+words(s.text)+" words. An important step is a short heading for what is done; put the how into key points.");
+  if(s.kps.length>3)n.push(lab+" has "+s.kps.length+" key points. More than three is hard to remember; think about splitting the step.");
+  s.kps.forEach(function(k,x){var kl=lab+", key point "+(x+1);
+   if(!String(k.text).trim())g.push(kl+" has no wording.");
+   if(!KPT[k.type])g.push(kl+" is not marked as safety, quality or knack.");
+   if(!String(k.reason).trim())g.push(kl+" has no reason. A key point the learner cannot explain is soon dropped.");})});
+ if(String(j.ppe||"").trim()&&!j.steps.some(function(s){return s.kps.some(function(k){return k.type==="S"})}))n.push("Safety equipment is listed but no key point is marked safety. Check where the hazard is in the job.");
+ if(!String(j.checkedBy||"").trim())g.push("Nobody has checked the breakdown by doing the job with it. Do that before you train from it.");
+ else if(same(j.checkedBy,j.author||""))g.push("The breakdown was checked by the person who wrote it. Ask someone else to do the job from it.");
+ return {gaps:g,notes:n,ready:!g.length};
+}
+function recStatus(r){
+ if(r.sign)return ["green","Signed off "+uk(r.sign.date)];
+ if(r.follow&&!r.follow.ok)return ["red","Retrain needed"];
+ if(r.follow)return ["amber","Followed up, waiting for sign-off"];
+ if(r.followDue<today())return ["red","Follow-up overdue since "+uk(r.followDue)];
+ return ["amber","Follow-up due "+uk(r.followDue)];
+}
+
+/* ---------- messages, errors and focus ---------- */
+function say(t){$("msg").textContent=t+(storageOK?"":" This browser is not saving, so changes will be lost on closing. Download a backup from Training records.")}
+var eid=0;
+function clearErr(root){root.querySelectorAll(".ferr").forEach(function(n){n.remove()});root.querySelectorAll("[aria-invalid]").forEach(function(n){n.removeAttribute("aria-invalid");n.removeAttribute("aria-describedby")})}
+function bad(list,root){clearErr(root);if(!list.length)return false;list.forEach(function(p){var id="ferr"+(++eid),host=p[0].closest("label")||p[0].parentNode;p[0].setAttribute("aria-invalid","true");p[0].setAttribute("aria-describedby",id);host.appendChild(el("p",{"class":"ferr",id:id,text:p[1]}))});say(list.length===1?list[0][1]:"Fix the "+list.length+" fields marked in red.");list[0][0].focus();return true}
+function need(c,text){return !String(c.value).trim()?[[c,text]]:[]}
+
+/* ---------- breakdown sheet (read and print) ---------- */
+function sheet(j){
+ var t=el("table",{"class":"jbs"}),hr=el("tr");["Important steps","Key points","Reasons"].forEach(function(h){hr.appendChild(el("th",{scope:"col",text:h}))});t.appendChild(el("thead",{},hr));
+ var tb=el("tbody");j.steps.forEach(function(s,i){var tr=el("tr"),k=el("ul"),r=el("ul");s.kps.forEach(function(x){k.appendChild(el("li",{text:"["+(KPT[x.type]||"?")+"] "+x.text}));r.appendChild(el("li",{text:x.reason||"(no reason yet)"}))});tr.appendChild(el("th",{scope:"row",text:(i+1)+". "+s.text}));tr.appendChild(el("td",{},s.kps.length?k:"None"));tr.appendChild(el("td",{},s.kps.length?r:""));tb.appendChild(tr)});t.appendChild(tb);
+ return el("div",{"class":"tw",tabindex:"0",role:"region","aria-label":"Job breakdown sheet for "+j.name},t);
+}
+function printCard(c){document.body.classList.add("printing");c.classList.add("printme");window.print();setTimeout(function(){document.body.classList.remove("printing");c.classList.remove("printme")},500)}
+
+/* ---------- Job breakdowns ---------- */
+var editing=null,draft=null,view="jobs";
+function newJob(){return {name:"",area:"",tools:"",ppe:"",target:3,author:"",checkedBy:"",checkedOn:"",steps:[{text:"",kps:[]},{text:"",kps:[]}]}}
+function editor(root){
+ var d=draft,wrap=el("section",{"class":"card"},el("h2",{text:editing==="new"?"New job breakdown":"Change the job breakdown","data-fid":"editor",tabindex:"-1"}));
+ function bind(ctrl,obj,key){ctrl.addEventListener("input",function(){obj[key]=ctrl.value});ctrl.addEventListener("change",function(){obj[key]=ctrl.value});return ctrl}
+ var name=bind(input(d.name),d,"name"),ar=bind(input(d.area),d,"area"),tools=bind(area(d.tools),d,"tools"),ppe=bind(area(d.ppe),d,"ppe"),tg=bind(input(d.target,"number"),d,"target"),au=bind(input(d.author),d,"author"),cb=bind(input(d.checkedBy),d,"checkedBy"),co=bind(input(d.checkedOn,"date"),d,"checkedOn");
+ tg.min=1;tg.max=20;co.max=today();
+ wrap.appendChild(el("div",{"class":"two"},field("Job",name),field("Line or area",ar)));
+ wrap.appendChild(el("div",{"class":"two"},field("Tools and materials",tools),field("Safety equipment",ppe)));
+ wrap.appendChild(el("p",{"class":"muted",text:"An important step says what is done, in a few words. A key point says how: anything that could injure the worker (safety), make or break the job (quality), or make it easier (knack). Every key point needs a reason."}));
+ d.steps.forEach(function(s,i){
+  var st=el("div",{"class":"step"},el("h3",{text:"Important step "+(i+1),"data-fid":"st"+i,tabindex:"-1"}));
+  var stx=bind(input(s.text),s,"text");st.appendChild(field("What is done",stx));
+  s.kps.forEach(function(k,x){
+   var kd=el("div",{"class":"kp"}),kt=bind(input(k.text),k,"text"),ty=bind(select([["","Choose"],["S","Safety"],["Q","Quality"],["K","Knack"]],k.type),k,"type"),rs=bind(input(k.reason),k,"reason");
+   kd.appendChild(el("div",{"class":"three"},field("Key point "+(x+1),kt),field("Type",ty),field("Reason",rs)));
+   kd.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"small",text:"Remove key point "+(x+1),onclick:function(){s.kps.splice(x,1);redraw("st"+i)}})));
+   st.appendChild(kd)});
+  var a=el("div",{"class":"actions"},el("button",{type:"button","class":"small",text:"Add a key point",onclick:function(){s.kps.push({type:"",text:"",reason:""});redraw("st"+i)}}));
+  if(i>0)a.appendChild(el("button",{type:"button","class":"small",text:"Move step "+(i+1)+" up",onclick:function(){var x=d.steps.splice(i,1)[0];d.steps.splice(i-1,0,x);redraw("st"+(i-1))}}));
+  if(i<d.steps.length-1)a.appendChild(el("button",{type:"button","class":"small",text:"Move step "+(i+1)+" down",onclick:function(){var x=d.steps.splice(i,1)[0];d.steps.splice(i+1,0,x);redraw("st"+(i+1))}}));
+  if(d.steps.length>1)a.appendChild(el("button",{type:"button","class":"small",text:"Remove step "+(i+1),onclick:function(){d.steps.splice(i,1);redraw("editor")}}));
+  st.appendChild(a);wrap.appendChild(st)});
+ wrap.appendChild(el("div",{"class":"actions"},el("button",{type:"button",text:"Add an important step",onclick:function(){d.steps.push({text:"",kps:[]});redraw("st"+(d.steps.length-1))}})));
+ wrap.appendChild(el("h3",{text:"Check the breakdown",style:"margin-top:14px"}));
+ wrap.appendChild(el("p",{"class":"muted",text:"Before you train from it, someone other than the writer does the job using only this breakdown. If they get stuck, the breakdown needs another key point."}));
+ wrap.appendChild(el("div",{"class":"three"},field("Written by",au),field("Target people trained",tg),field("Checked by doing the job",cb)));
+ wrap.appendChild(field("Checked on",co));
+ wrap.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:"Save breakdown",onclick:function(){
+  var p=need(name,"Name the job.");if(!(+tg.value>=1&&+tg.value<=20))p.push([tg,"Use 1 to 20 people."]);
+  if(String(cb.value).trim()&&!co.value)p.push([co,"Add the date it was checked."]);if(co.value&&co.value>today())p.push([co,"The check date cannot be in the future."]);
+  if(bad(p,wrap))return;
+  d.target=Math.round(+tg.value);d.steps=d.steps.filter(function(s){return String(s.text).trim()||s.kps.length});
+  var id;commit(function(st){if(editing==="new"){id=st.next++;d.id=id;st.jobs.push(clone(d))}else{var x=find(st.jobs,editing);if(!x)return false;id=x.id;var keep={id:x.id,demo:x.demo};Object.keys(x).forEach(function(k){delete x[k]});Object.keys(d).forEach(function(k){x[k]=clone(d[k])});x.id=keep.id;if(keep.demo)x.demo=true}});
+  var c=jobCheck(find(state.jobs,id));editing=null;draft=null;render({focus:"j"+id});say("Breakdown saved."+(c.ready?" It is ready to train from.":" It has "+plural(c.gaps.length,"gap")+" to close before you train from it."))}}),
+  el("button",{type:"button",text:"Cancel",onclick:function(){var back=editing;editing=null;draft=null;render({focus:back==="new"?"jobs":"j"+back})}})));
+ root.appendChild(wrap);
+}
+function redraw(focus){render({focus:focus,keepScroll:true})}
+function viewJobs(root){
+ if(damaged)root.appendChild(el("div",{"class":"alert",role:"alert"},el("p",{text:"The saved records could not be read, so they have not been loaded and nothing was put in their place. A copy of the unreadable data is kept on this device."}),el("div",{"class":"actions"},el("button",{type:"button",text:"Download the unreadable copy",onclick:function(){download("twi-unreadable-"+today()+".txt",damaged,"text/plain")}}),el("button",{type:"button",text:"Dismiss",onclick:function(){damaged=null;render()}}))));
+ if(editing!==null){editor(root);return}
+ root.appendChild(el("h2",{text:"Job breakdowns","data-fid":"jobs",tabindex:"-1"}));
+ root.appendChild(el("p",{"class":"motto",text:"If the worker hasn't learned, the instructor hasn't taught. Training Within Industry"}));
+ root.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:"Write a new breakdown",onclick:function(){editing="new";draft=newJob();render({focus:"editor"})}})));
+ if(!state.jobs.length)root.appendChild(el("p",{text:"No breakdowns yet."}));
+ state.jobs.forEach(function(j){
+  var c=jobCheck(j),signed=state.records.filter(function(r){return r.job===j.id&&r.sign}).length;
+  var card=el("article",{"class":"card "+(c.ready?"ready":"draft")},el("div",{"class":"tags"},el("span",{"class":"tag "+(c.ready?"green":"amber"),text:c.ready?"Ready to train":"Not ready: "+plural(c.gaps.length,"gap")}),el("span",{"class":"tag",text:plural(j.steps.length,"step")}),el("span",{"class":"tag "+(signed>=j.target?"green":"amber"),text:signed+" of "+j.target+" signed off"}),j.demo?el("span",{"class":"tag",text:"Demo"}):null),
+   el("h3",{text:j.name,"data-fid":"j"+j.id,tabindex:"-1"}),el("p",{"class":"muted",text:(j.area||"Area not set")+". Written by "+(j.author||"not recorded")+". "+(j.checkedBy?"Checked by doing the job: "+j.checkedBy+", "+uk(j.checkedOn)+".":"Not yet checked by doing the job.")}));
+  card.appendChild(el("p",{text:"Tools and materials: "+(j.tools||"not listed")}));card.appendChild(el("p",{text:"Safety equipment: "+(j.ppe||"not listed")}));
+  card.appendChild(sheet(j));
+  if(c.gaps.length||c.notes.length){var ul=el("ul",{"class":"checks"});c.gaps.forEach(function(g){ul.appendChild(el("li",{},el("strong",{text:"Gap: "}),g))});c.notes.forEach(function(g){ul.appendChild(el("li",{},el("strong",{text:"Note: "}),g))});card.appendChild(el("details",{"class":"noprint"},el("summary",{text:"Checks ("+(c.gaps.length+c.notes.length)+")"}),ul))}
+  card.appendChild(el("div",{"class":"actions"},el("button",{type:"button",text:"Change",onclick:function(){editing=j.id;draft=clone(j);render({focus:"editor"})}}),el("button",{type:"button",text:"Print the breakdown sheet",onclick:function(){printCard(card)}}),c.ready?el("button",{type:"button",text:"Instruct on this job",onclick:function(){pick={job:j.id,trainee:""};view="instruct";render({focus:"instruct"})}}):null,
+   twoTap("Remove","Tap again to remove it and its records",function(){commit(function(s){s.jobs=s.jobs.filter(function(x){return x.id!==j.id});s.records=s.records.filter(function(x){return x.job!==j.id});s.plans=s.plans.filter(function(x){return x.job!==j.id})});render({focus:"jobs"});say(j.name+" removed.")})));
+  root.appendChild(card)});
+}
+
+/* ---------- Instruct ---------- */
+var pick={job:null,trainee:""};
+var PREP=["Put the person at ease","State the job","Find out what they already know about it","Get them interested in learning it","Place them in the correct position"];
+var PRES=["Tell, show and illustrate one important step at a time","Stress each key point","Instruct clearly, completely and patiently, but no more than they can master"];
+var TRY=["They did the job while you corrected errors","They did it again, saying each important step","They did it again, saying each key point","They did it again, explaining each reason"];
+var FOL=["Put them on their own","Tell them who to go to for help","Check on them often","Encourage questions","Taper off the extra coaching"];
+function group(title,items,boxes,intro){var fs=el("fieldset",{"class":"step"},el("legend",{},el("strong",{text:title})));if(intro)fs.appendChild(intro);items.forEach(function(t,i){var b=box(false);boxes.push(b);fs.appendChild(check(t,b))});return fs}
+function viewInstruct(root){
+ root.appendChild(el("h2",{text:"Instruct with the four steps","data-fid":"instruct",tabindex:"-1"}));
+ var ready=state.jobs.filter(function(j){return jobCheck(j).ready});
+ if(!ready.length){root.appendChild(el("p",{text:"No breakdown is ready to train from yet. Close its gaps on Job breakdowns first, including a check by someone doing the job from it."}));return}
+ var js=select(ready.map(function(j){return [String(j.id),j.name]}),String(pick.job&&find(ready,pick.job)?pick.job:ready[0].id)),tr=input(pick.trainee),by=input(""),dt=input(today(),"date");dt.max=today();
+ js.addEventListener("change",function(){pick.job=+js.value;pick.trainee=tr.value;render({focus:"instruct"})});
+ var form=el("div",{});form.appendChild(el("div",{"class":"two"},field("Job",js),field("Learner (role or initials)",tr)));form.appendChild(el("div",{"class":"two"},field("Instructor",by),field("Date",dt)));
+ var j=find(state.jobs,+js.value);
+ form.appendChild(el("p",{"class":"muted",text:"Get ready first: a timetable for who learns what by when, the job broken down, everything to hand, and the workplace set out as the learner will find it."}));
+ var b1=[],b2=[],b3=[],b4=[];
+ form.appendChild(group("Step 1. Prepare the worker",PREP,b1));
+ var passes=el("ol",{"class":"passes"});
+ j.steps.forEach(function(s){passes.appendChild(el("li",{},el("strong",{text:s.text}),s.kps.length?" Key points: "+s.kps.map(function(k){return k.text+" (because "+k.reason.charAt(0).toLowerCase()+k.reason.slice(1)+")"}).join("; ")+".":""))});
+ var pres=group("Step 2. Present the operation",PRES,b2,el("details",{},el("summary",{text:"Show the breakdown to present from"}),passes));
+ var pp=[box(false),box(false),box(false)];pres.appendChild(el("p",{"class":"muted",text:"Go through the whole job three times:"}));
+ ["First pass: the important steps","Second pass: the steps and key points","Third pass: the steps, key points and reasons"].forEach(function(t,i){pres.appendChild(check(t,pp[i]))});
+ form.appendChild(pres);
+ form.appendChild(group("Step 3. Try-out performance",TRY,b3,el("p",{"class":"muted",text:"Carry on until you know they know."})));
+ var fd=input(addDays(today(),7),"date"),hp=input("");fd.min=today();
+ var f4=group("Step 4. Follow up",FOL,b4);f4.appendChild(el("div",{"class":"two"},field("Who they go to for help",hp),field("Follow-up check on",fd)));form.appendChild(f4);
+ form.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:"Save the training record",onclick:function(){
+  var p=need(tr,"Name the learner by role or initials.").concat(need(by,"Name the instructor."));
+  if(tr.value.trim()&&by.value.trim()&&same(tr.value,by.value))p.push([by,"The learner cannot instruct themselves."]);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(dt.value)||dt.value>today())p.push([dt,"Choose a date up to today."]);
+  pp.forEach(function(b,i){if(!b.checked)p.push([b,"Tick the "+["first","second","third"][i]+" pass, or go through it before saving."])});
+  b3.forEach(function(b,i){if(!b.checked)p.push([b,"Tick this try-out, or carry on until it is done."])});
+  p=p.concat(need(hp,"Say who they go to for help."));if(!fd.value||fd.value<dt.value)p.push([fd,"Set a follow-up date after the training."]);
+  if(bad(p,form))return;
+  var id,learner=tr.value.trim();commit(function(s){id=s.next++;s.records.push({id:id,job:j.id,trainee:learner,trainer:by.value.trim(),date:dt.value,helper:hp.value.trim(),followDue:fd.value,follow:null,sign:null,tryouts:4,prep:b1.filter(function(b){return b.checked}).length,followSteps:b4.filter(function(b){return b.checked}).length});
+   s.plans=s.plans.filter(function(x){return !(x.job===j.id&&same(x.trainee,learner))})});
+  pick={job:j.id,trainee:""};view="records";render({focus:"r"+id});say("Training recorded. Follow up on "+uk(fd.value)+", then sign off.")}})));
+ root.appendChild(form);
+}
+
+/* ---------- Training records ---------- */
+function backup(){download("twi-job-instruction-backup-"+today()+".json",JSON.stringify(state,null,1),"application/json")}
+function csv(){
+ function q(v){v=v==null?"":String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+ var rows=[["Job","Learner","Instructor","Trained on","Go-to person","Follow-up due","Followed up on","Followed up by","Outcome","Signed off on","Signed off by","Demo"]];
+ state.records.forEach(function(r){var j=find(state.jobs,r.job)||{};rows.push([j.name||"(removed job)",r.trainee,r.trainer,r.date,r.helper,r.followDue,r.follow?r.follow.date:"",r.follow?r.follow.by:"",r.follow?(r.follow.ok?"Doing it to standard":"Retrain needed"):"",r.sign?r.sign.date:"",r.sign?r.sign.by:"",r.demo?"yes":""])});
+ download("twi-training-records-"+today()+".csv","﻿"+rows.map(function(r){return r.map(q).join(",")}).join("\r\n"),"text/csv");
+}
+function viewRecords(root){
+ root.appendChild(el("h2",{text:"Training records","data-fid":"records",tabindex:"-1"}));
+ var t=today(),over=state.records.filter(function(r){return !r.follow&&!r.sign&&r.followDue<t}).length,wait=state.records.filter(function(r){return r.follow&&r.follow.ok&&!r.sign}).length,signed=state.records.filter(function(r){return r.sign}).length,late=state.plans.filter(function(p){return p.by<t}).length;
+ var st=el("div",{"class":"stats"});[[signed,"Signed off"],[wait,"Waiting for sign-off"],[over,"Follow-ups overdue"],[late,"Planned training late"]].forEach(function(x){st.appendChild(el("div",{"class":"stat"},el("b",{text:String(x[0])}),el("span",{text:x[1]})))});root.appendChild(st);
+ var cov=el("table"),hr=el("tr");["Job","Target","Signed off","In training","Short of target"].forEach(function(h,i){hr.appendChild(el("th",{"class":i?"n":"",scope:"col",text:h}))});cov.appendChild(el("thead",{},hr));var cb=el("tbody");
+ state.jobs.forEach(function(j){var s=state.records.filter(function(r){return r.job===j.id&&r.sign}).length,inT=state.records.filter(function(r){return r.job===j.id&&!r.sign}).length,tr=el("tr");tr.appendChild(el("th",{scope:"row",text:j.name}));[j.target,s,inT,Math.max(0,j.target-s)].forEach(function(v){tr.appendChild(el("td",{"class":"n",text:String(v)}))});cb.appendChild(tr)});cov.appendChild(cb);
+ root.appendChild(el("section",{"class":"card"},el("h2",{text:"Cover against target"}),el("p",{"class":"muted",text:"A job with fewer trained people than its target is a single point of failure waiting to happen. Record sign-offs in the "},el("a",{href:"skills-matrix-builder.html",text:"Skills Matrix Builder"}),"."),el("div",{"class":"tw",tabindex:"0",role:"region","aria-label":"Cover against target, scrolls sideways"},cov)));
+ var plans=el("section",{"class":"card"},el("h2",{text:"Training timetable"}));
+ if(!state.plans.length)plans.appendChild(el("p",{text:"Nothing planned."}));
+ state.plans.slice().sort(function(a,b){return a.by<b.by?-1:1}).forEach(function(p){var j=find(state.jobs,p.job)||{name:"(removed job)"},lateP=p.by<t;
+  plans.appendChild(el("div",{"class":"step"},el("div",{"class":"tags"},el("span",{"class":"tag "+(lateP?"red":"amber"),text:(lateP?"Late, was due ":"By ")+uk(p.by)}),p.demo?el("span",{"class":"tag",text:"Demo"}):null),el("p",{style:"margin:0"},el("strong",{text:p.trainee})," to learn "+j.name+"."),
+   el("div",{"class":"actions"},j.id&&jobCheck(j).ready?el("button",{type:"button","class":"small",text:"Instruct now",onclick:function(){pick={job:j.id,trainee:p.trainee};view="instruct";render({focus:"instruct"})}}):el("span",{"class":"muted",text:"The breakdown is not ready to train from yet."}),twoTap("Remove","Tap again to remove",function(){commit(function(s){s.plans=s.plans.filter(function(x){return x.id!==p.id})});render({focus:"records"})},"small"))))});
+ var pj=select(state.jobs.map(function(j){return [String(j.id),j.name]}),state.jobs[0]?String(state.jobs[0].id):""),pt=input(""),pb=input(addDays(t,14),"date");pb.min=t;
+ var ad=el("details",{},el("summary",{text:"Plan training"}),el("div",{"class":"three"},field("Job",pj),field("Learn by",pb),field("Learner (role or initials)",pt)));
+ ad.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:"Add to the timetable",onclick:function(){var p=need(pt,"Name the learner by role or initials.");if(!pj.value)p.push([pj,"Write a breakdown first."]);if(!pb.value||pb.value<t)p.push([pb,"Choose a date from today on."]);if(bad(p,ad))return;commit(function(s){s.plans.push({id:s.next++,job:+pj.value,trainee:pt.value.trim(),by:pb.value})});render({focus:"records"});say("Added to the timetable.")}})));
+ plans.appendChild(ad);root.appendChild(plans);
+ root.appendChild(el("h2",{text:"People trained"}));
+ if(!state.records.length)root.appendChild(el("p",{text:"No training recorded yet."}));
+ state.records.slice().sort(function(a,b){return a.date<b.date?1:-1}).forEach(function(r){
+  var j=find(state.jobs,r.job)||{name:"(removed job)"},s=recStatus(r);
+  var c=el("article",{"class":"card"+(s[0]==="red"?" due":s[0]==="green"?" ready":" draft")},el("div",{"class":"tags"},el("span",{"class":"tag "+s[0],text:s[1]}),r.demo?el("span",{"class":"tag",text:"Demo"}):null),el("h3",{text:r.trainee+": "+j.name,"data-fid":"r"+r.id,tabindex:"-1"}),
+   el("p",{"class":"muted",text:"Instructed by "+r.trainer+" on "+uk(r.date)+". Goes to "+r.helper+" for help."+(r.follow?" Followed up by "+r.follow.by+" on "+uk(r.follow.date)+": "+(r.follow.ok?"doing it to standard":"retrain needed")+(r.follow.note?". "+r.follow.note:".")+"":"")+(r.sign?" Signed off by "+r.sign.by+".":"")}));
+  if(!r.follow||(!r.follow.ok&&!r.sign)){
+   var fd=input(t,"date"),fb=input(""),ok=select([["yes","Doing it to standard"],["no","Not yet, retrain needed"]],"yes"),fn=input("");fd.max=t;
+   var fo=el("details",{},el("summary",{text:"Record the follow-up"}),el("div",{"class":"two"},field("Checked on",fd),field("Checked by",fb)),field("Result",ok),field("What you saw (optional)",fn));
+   fo.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:"Save follow-up",onclick:function(){var p=need(fb,"Say who checked.");if(!fd.value||fd.value>t||fd.value<r.date)p.push([fd,"Choose a date between the training and today."]);if(fb.value.trim()&&same(fb.value,r.trainee))p.push([fb,"The learner cannot check their own work."]);if(bad(p,fo))return;
+    commit(function(s){var x=find(s.records,r.id);if(!x)return false;x.follow={date:fd.value,by:fb.value.trim(),ok:ok.value==="yes",note:fn.value.trim()}});render({focus:"r"+r.id});say(ok.value==="yes"?"Follow-up saved. It can now be signed off.":"Follow-up saved. Plan the retraining on the timetable.")}})));
+   c.appendChild(fo)}
+  if(r.follow&&r.follow.ok&&!r.sign){
+   var sd=input(t,"date"),sb=input("");sd.max=t;
+   var so=el("details",{},el("summary",{text:"Sign off as competent"}),el("p",{"class":"muted",text:"Sign-off is by someone other than the learner, who has seen the job done to the breakdown."}),el("div",{"class":"two"},field("Signed off by",sb),field("Date",sd)));
+   so.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:"Sign off",onclick:function(){var p=need(sb,"Say who is signing off.");if(sb.value.trim()&&same(sb.value,r.trainee))p.push([sb,"The learner cannot sign themselves off."]);if(!sd.value||sd.value>t||sd.value<r.follow.date)p.push([sd,"Choose a date between the follow-up and today."]);if(bad(p,so))return;
+    commit(function(s){var x=find(s.records,r.id);if(!x)return false;x.sign={date:sd.value,by:sb.value.trim()}});render({focus:"r"+r.id});say("Signed off. Record it in the skills matrix too.")}})));
+   c.appendChild(so)}
+  c.appendChild(el("div",{"class":"actions"},twoTap("Remove record","Tap again to remove",function(){commit(function(s){s.records=s.records.filter(function(x){return x.id!==r.id})});render({focus:"records"});say("Record removed.")},"small")));
+  root.appendChild(c)});
+ var data=el("section",{"class":"card"},el("h2",{text:"Backup and data"}),el("p",{"class":"muted",text:"Saved on this device only. Download a backup regularly. Training records belong in your company's system as well."}));
+ var file=el("input",{type:"file",accept:".json,application/json"}),cbx=el("div");
+ file.addEventListener("change",function(){cbx.textContent="";clearErr(data);var f=file.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var s=parse(String(rd.result));if(!s){bad([[file,"That file is not a TWI builder backup."]],data);return}
+  cbx.appendChild(el("p",{text:"Replace everything with this file ("+plural(s.jobs.length,"breakdown")+", "+plural(s.records.length,"record")+")? A backup of the current data downloads first."}));
+  cbx.appendChild(el("button",{type:"button","class":"primary",text:"Replace",onclick:function(){backup();commit(function(cur){Object.keys(cur).forEach(function(k){delete cur[k]});Object.keys(s).forEach(function(k){cur[k]=s[k]});cur.rev=0});damaged=null;render({focus:"records"});say("Backup restored.")}}))};rd.readAsText(f)});
+ var acts=el("div",{"class":"actions"},el("button",{type:"button",text:"Download backup (JSON)",onclick:backup}),el("button",{type:"button",text:"Download records (CSV)",onclick:csv}));
+ if(state.jobs.some(function(j){return j.demo})||state.records.some(function(r){return r.demo})||state.plans.some(function(p){return p.demo}))acts.appendChild(twoTap("Remove demo data","Tap again to remove the demo data",function(){commit(function(s){var ids={};s.jobs.forEach(function(j){if(j.demo)ids[j.id]=1});s.jobs=s.jobs.filter(function(j){return !j.demo});s.records=s.records.filter(function(r){return !r.demo&&!ids[r.job]});s.plans=s.plans.filter(function(p){return !p.demo&&!ids[p.job]})});render({focus:"records"});say("Demo data removed. Your own entries are kept.")}));
+ acts.appendChild(twoTap("Reset to demo data","Tap again: back up, erase and reset",function(){backup();commit(function(s){var d=demo();Object.keys(s).forEach(function(k){delete s[k]});Object.keys(d).forEach(function(k){s[k]=d[k]});s.rev=0});render({focus:"records"});say("Demo data restored. Your previous data was downloaded as a backup.")}));
+ data.appendChild(acts);data.appendChild(field("Restore from a backup file",file));data.appendChild(cbx);root.appendChild(data);
+}
+
+/* ---------- page ---------- */
+function render(opts){
+ var root=$("view"),y=window.scrollY;root.textContent="";$("msg").textContent="";
+ document.querySelectorAll("nav.views button").forEach(function(b){if(b.dataset.view===view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ ({jobs:viewJobs,instruct:viewInstruct,records:viewRecords})[view](root);
+ if(opts&&opts.keepScroll)window.scrollTo(0,y);
+ var f=opts&&opts.focus&&root.querySelector('[data-fid="'+opts.focus+'"]');if(f)f.focus({preventScroll:!!(opts&&opts.keepScroll)});
+}
+document.querySelectorAll("nav.views button").forEach(function(b){b.addEventListener("click",function(){if(editing!==null&&b.dataset.view!=="jobs"){say("Save or cancel the breakdown you are editing first.");return}view=b.dataset.view;render();window.scrollTo(0,0)})});
+$("latest").addEventListener("click",function(){$("stale").hidden=true;render({focus:view})});
+render();
+})();
+</script>
+</body>
+</html>
