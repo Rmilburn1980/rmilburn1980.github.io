@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leader Standard Work</title>
+<meta name="description" content="A supervisor's routine: what to check each shift, week and month, the standard for each, whether it happened, why it was missed, and which one-to-ones are due.">
+<meta property="og:title" content="Leader Standard Work">
+<meta property="og:description" content="A supervisor's routine: what to check each shift, week and month, the standard for each, and whether it happened.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rmilburn1980.github.io/leader-standard-work.html">
+<meta property="og:image" content="https://rmilburn1980.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Richard Milburn: Operations, Lean and EHS evidence portfolio.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:'Special Gothic';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/special-gothic-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Special Gothic';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/special-gothic-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Special Gothic';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/special-gothic-latin-600-normal.woff2') format('woff2')}
+:root{color-scheme:dark;--bg:#0d0b24;--card:#17143a;--field:#100e2d;--line:#37316f;--text:#f1efff;--muted:#bdb8e6;--accent:#a99bff;--ink:#120f30;--red:#ff9a9a;--amber:#ffd27a;--green:#8fe3b0;--cyan:#7fe0f0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 "Special Gothic",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+h1{font-size:24px;margin:0 0 2px}
+h2{font-size:18px;margin:20px 0 8px}
+.card h2{margin-top:0}
+h3{font-size:16px;margin:0 0 4px;overflow-wrap:anywhere}
+p{margin:6px 0;overflow-wrap:anywhere}
+a{color:var(--cyan)}
+.muted{color:var(--muted);font-size:14px}
+.hub{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);text-decoration:none;margin:0 0 12px}
+nav.views{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
+button,input,select,textarea{font:inherit;color:var(--text);border:1px solid var(--line);border-radius:10px;background:var(--field);min-height:44px}
+input,select,textarea{width:100%;padding:9px 10px}
+input[type=checkbox]{width:22px;min-height:22px;margin:0 8px 0 0;vertical-align:middle;flex:none}
+textarea{min-height:72px;resize:vertical}
+button{background:var(--card);padding:8px 12px;cursor:pointer}
+button.primary,nav.views button[aria-current="page"]{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:600}
+nav.views button{padding:8px 2px;font-size:14px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+label{display:block;margin:10px 0 0;font-size:14px;color:var(--muted)}
+label>input,label>select,label>textarea{margin-top:4px;color:var(--text);font-size:16px}
+label.check{display:flex;align-items:center;color:var(--text);font-size:15px;min-height:44px}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:10px 0 0;padding:6px 10px 10px}
+legend{font-size:14px;color:var(--muted);padding:0 4px}
+.days{display:flex;flex-wrap:wrap;gap:0 14px}
+[aria-invalid="true"]{border-color:var(--red)}
+.ferr{color:var(--red);font-size:14px;margin:4px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}
+.card.done{border-left:5px solid var(--green)}
+.card.missed{border-left:5px solid var(--red)}
+.card.late{border-left:5px solid var(--amber)}
+.alert{border:1px solid var(--red);color:var(--red);border-radius:12px;padding:10px 12px;margin:10px 0}
+.note{border:1px solid var(--amber);color:var(--amber);border-radius:12px;padding:10px 12px;margin:10px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:420px){.two,.three{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:26px}
+.stat span{font-size:13px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.tag{font-size:12px;border:1px solid currentColor;border-radius:99px;padding:1px 9px;color:var(--muted)}
+.tag.red{color:var(--red)}.tag.amber{color:var(--amber)}.tag.green{color:var(--green)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--accent);padding:10px 0}
+.msg{color:var(--amber);font-size:14px;min-height:20px;margin:8px 0 0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500}
+td.n,th.n{text-align:right}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin:6px 0}
+.bar .track{height:14px;background:var(--field);border-radius:6px;overflow:hidden}
+.bar .fill{height:100%;background:var(--accent)}
+.bar span{font-size:14px;color:var(--muted)}
+.checks{margin:0;padding-left:20px}
+.checks li{margin:0 0 6px}
+.rm-disc{font-size:13px;color:var(--muted);text-align:center;margin:28px 0 0}
+@media print{
+ html,body{background:#fff!important;color:#000!important}
+ .hub,nav,.actions,details,.msg,#stale,.rm-disc,.noprint{display:none!important}
+ .card{border:1px solid #999!important;background:#fff!important;break-inside:avoid}
+ .tag,.muted,a{color:#000!important}
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Portfolio"><a class="hub" href="https://rmilburn1980.github.io/">&larr; Portfolio hub</a></nav>
+<h1>Leader Standard Work</h1>
+<p class="muted">A supervisor's routine: what to check each shift, week and month, the standard for each, and whether it happened. Saved on this device only. Items tagged Demo are made up.</p>
+<nav class="views" aria-label="Routine views">
+<button type="button" data-view="today">Today</button>
+<button type="button" data-view="routine">Routine</button>
+<button type="button" data-view="adherence">Adherence</button>
+<button type="button" data-view="team">One-to-ones</button>
+</nav>
+<div class="alert" id="stale" hidden>The routine was changed in another tab. Your changes are still saved on top of it. <button type="button" id="latest">Show the latest</button></div>
+<p class="msg" id="msg" role="status"></p>
+<div id="view"></div>
+<p class="rm-disc" role="note">Learning and decision support only. Agree your routine and its standards with your manager. If you enter names, use roles or initials and follow your company's data rules.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var KEY="rm-leader-standard-work-v1";
+var FREQ={shift:"Every shift",weekly:"Weekly",monthly:"Monthly"};
+var DAYN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var REASONS={pressure:"Production pressure",cover:"Covering absence on the line",meeting:"Meeting or call overran",breakdown:"Breakdown or incident took priority",forgot:"Forgot",other:"Other (say what)"};
+var TOOLS=[["","No linked tool"],["daily-management-board.html","Daily management board"],["handover-issue-tool.html","Shift handover issue log"],["gemba-walk-tracker.html","Gemba walk tracker"],["standard-work-sheet.html","Standard work sheet"],["corrective-action-tracker.html","Corrective action tracker"],["skills-matrix-builder.html","Skills Matrix Builder"],["7s-audit-dashboard/","7S audit review"],["oee-downtime-log.html","OEE and downtime log"],["5-whys-tool.html","5 Whys"],["kaizen-idea-log.html","Kaizen and improvement idea log"],["incident-log.html","Incident and near-miss tracker"],["risk-assessment-dashboard.html","Risk assessment register"]];
+function toolName(u){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i][0]===u)return TOOLS[i][1];return ""}
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id)}
+function pad(n){return String(n).padStart(2,"0")}
+function dstr(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function pd(s){var a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2],12)}
+function addDays(s,n){var d=pd(s);d.setDate(d.getDate()+n);return dstr(d)}
+function today(){return dstr(new Date())}
+function uk(s){return s?s.split("-").reverse().join("/"):"not set"}
+function ukLong(s){var d=pd(s);return DAYN[d.getDay()]+" "+d.getDate()+" "+["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()]}
+function mins(t){var a=String(t||"").split(":");return a.length===2?(+a[0])*60+(+a[1]):NaN}
+function hhmm(m){m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+":"+pad(m%60)}
+function clock(iso){var d=new Date(iso);return isNaN(d)?"":pad(d.getHours())+":"+pad(d.getMinutes())}
+function plural(n,w,pl){return n+" "+(n===1?w:(pl||w+"s"))}
+function pct(a,b){return b?Math.round(a/b*100)+"%":"n/a"}
+function el(tag,attrs){var n=document.createElement(tag);attrs=attrs||{};Object.keys(attrs).forEach(function(k){if(k==="text")n.textContent=attrs[k];else if(k.slice(0,2)==="on")n.addEventListener(k.slice(2),attrs[k]);else n.setAttribute(k,attrs[k])});for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c)n.appendChild(typeof c==="string"?document.createTextNode(c):c)}return n}
+function field(label,control){return el("label",{},label,control)}
+function check(label,box){return el("label",{"class":"check"},box,label)}
+function input(value,type){var i=el("input",{type:type||"text"});i.value=value==null?"":value;return i}
+function area(value){var t=el("textarea");t.value=value||"";return t}
+function box(on){var b=el("input",{type:"checkbox"});b.checked=!!on;return b}
+function select(opts,value){var s=el("select");opts.forEach(function(o){s.appendChild(el("option",{value:o[0],text:o[1]}))});s.value=value==null?"":value;return s}
+function download(name,text,type){var a=el("a",{href:URL.createObjectURL(new Blob([text],{type:type})),download:name});document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)}
+function twoTap(label,armedLabel,action){var armed=null,b=el("button",{type:"button",text:label});b.addEventListener("click",function(){if(!armed){b.textContent=armedLabel;armed=setTimeout(function(){armed=null;b.textContent=label},5000);return}clearTimeout(armed);armed=null;b.textContent=label;action()});return b}
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)%100}
+
+/* ---------- data ---------- */
+function blank(){return {v:1,settings:{days:[1,2,3,4,5],start:"06:00",mins:480,share:""},tasks:[],log:[],people:[],next:1,rev:1}}
+function demo(){
+ var s=blank(),t=today(),from=addDays(t,-70);
+ function task(name,freq,time,m,standard,tool,extra){var o={id:s.next++,name:name,freq:freq,time:time,mins:m,standard:standard,tool:tool,from:from,demo:true,day:2,dom:1};Object.keys(extra||{}).forEach(function(k){o[k]=extra[k]});s.tasks.push(o);return o}
+ task("Pre-start safety walk","shift","06:00",10,"Walk the line before the start: guards, walkways, PPE and permits. Fix or escalate anything unsafe before work starts.","");
+ task("Read and sign the handover","shift","06:10",10,"Read every open issue, safety first, and sign the handover log.","handover-issue-tool.html");
+ task("Start-of-shift SQCDP board","shift","06:20",10,"Review yesterday's safety, quality, cost, delivery and people against target. Every miss gets an action with an owner.","daily-management-board.html");
+ var g=task("Gemba walk","shift","09:30",20,"Walk one area and watch the work. Log what you see, with an owner for each point.","gemba-walk-tracker.html");
+ task("Half-way board check","shift","10:00",10,"Output, quality and safety against plan at half way. A slip gets an action before the next break.","daily-management-board.html");
+ task("Write the handover","shift","13:30",15,"Every open issue has an owner, an action and a due date, with safety first.","handover-issue-tool.html");
+ task("Standard work audit","weekly","11:00",30,"Audit one critical process against its SOP. Re-train and re-audit any gap the next day.","standard-work-sheet.html",{day:2});
+ task("One-to-ones","weekly","11:00",60,"Two one-to-ones from the overdue list on the One-to-ones view.","",{day:4});
+ task("Action review","weekly","12:00",20,"Review open corrective actions, chase overdue ones and check closed actions were checked by someone else.","corrective-action-tracker.html",{day:5});
+ task("Skills matrix review","monthly","11:30",45,"Update sign-offs and plan training wherever only one or two people can do a job.","skills-matrix-builder.html",{dom:1});
+ task("7S audit","monthly","11:30",30,"Audit the cell against the 7S standard and assign an owner to every action.","7s-audit-dashboard/",{dom:15});
+ var reasons=["pressure","cover","meeting","breakdown","forgot"],now=new Date(),issueDone=false;
+ for(var k=40;k>=0;k--){
+  var d=addDays(t,-k);
+  dueTasks(s,d).forEach(function(tk){
+   var r=hash(d+"|"+tk.id),plan=mins(tk.time),at;
+   if(d===t){if(plan+15>now.getHours()*60+now.getMinutes())return;r=99}
+   if((tk.id===g.id&&r<30)||(tk.id!==g.id&&tk.id!==1&&r<5)){s.log.push({task:tk.id,date:d,status:"missed",reason:tk.id===g.id?(r<20?"pressure":"cover"):reasons[r%5],note:"",demo:true});return}
+   var late=r>=5&&r<12&&d!==t;
+   at=pd(d);at.setHours(0,0,0,0);at.setMinutes(plan+(late?70+r:2+r%20));
+   var e={task:tk.id,date:d,status:"done",at:at.toISOString(),note:"",demo:true};
+   if(!issueDone&&tk.name==="Start-of-shift SQCDP board"&&k===6){issueDone=true;e.issue="Scrap above target on Bay 6 for the third day, sealant runs.";e.escalated="Quality lead";e.note="Logged in the handover log."}
+   s.log.push(e);
+  });
+ }
+ [["Operator, Bay 5 (A.B.)",-10],["Operator, Bay 5 (C.D.)",-35],["Operator, Bay 6 (E.F.)",-20],["Key operative, Bay 6 (G.H.)",-50],["Operator, Bay 7 (I.J.)",-3]].forEach(function(p){s.people.push({id:s.next++,name:p[0],cycle:28,last:addDays(t,p[1]),demo:true})});
+ return s;
+}
+function migrate(s){
+ if(!s||typeof s!=="object"||!Array.isArray(s.tasks)||!Array.isArray(s.log)||!Array.isArray(s.people)||!s.settings)return null;
+ if(!Array.isArray(s.settings.days))s.settings.days=[1,2,3,4,5];
+ var max=0;s.tasks.concat(s.people).forEach(function(x){if(typeof x.id!=="number")max=NaN;else max=Math.max(max,x.id)});
+ if(isNaN(max))return null;
+ if(!(s.next>max))s.next=max+1;s.rev=s.rev||1;return s;
+}
+function parse(raw){try{return migrate(JSON.parse(raw))}catch(e){return null}}
+
+/* ---------- storage layer ---------- */
+var storageOK=true,damaged=null;
+function readRaw(){try{return {ok:true,raw:localStorage.getItem(KEY)}}catch(e){return {ok:false,raw:null}}}
+function writeRaw(s){try{localStorage.setItem(KEY,JSON.stringify(s));storageOK=true}catch(e){storageOK=false}}
+/* Each change is applied to the latest saved routine, so two tabs cannot overwrite each other. */
+function commit(op){var r=readRaw(),base=r.ok&&r.raw?parse(r.raw):null;if(!base)base=state;if(op(base)===false)return false;base.rev=(base.rev||0)+1;writeRaw(base);state=base;$("stale").hidden=true;return true}
+var state,start=readRaw();
+if(!start.ok){storageOK=false;state=demo()}
+else if(start.raw===null)state=demo();
+else{state=parse(start.raw);if(!state){damaged=start.raw;try{localStorage.setItem(KEY+"-damaged-"+Date.now(),start.raw)}catch(e){}state=blank()}}
+window.addEventListener("storage",function(e){if(e.key!==KEY||!e.newValue)return;var s=parse(e.newValue);if(s){state=s;$("stale").hidden=false}});
+
+/* ---------- schedule rules ---------- */
+function workday(s,d){return s.settings.days.indexOf(pd(d).getDay())>=0}
+function monthlyDate(s,dom,d){var x=pd(d),y=x.getFullYear(),m=x.getMonth(),last=new Date(y,m+1,0).getDate();for(var day=Math.min(dom,last);day<=last;day++){var c=dstr(new Date(y,m,day,12));if(workday(s,c))return c}return null}
+function due(s,tk,d){if(tk.from&&d<tk.from)return false;if(!workday(s,d))return false;if(tk.freq==="shift")return true;if(tk.freq==="weekly")return pd(d).getDay()===+tk.day;if(tk.freq==="monthly")return monthlyDate(s,+tk.dom||1,d)===d;return false}
+function dueTasks(s,d){return s.tasks.filter(function(t){return due(s,t,d)}).sort(function(a,b){return mins(a.time)-mins(b.time)})}
+function entry(s,id,d){for(var i=0;i<s.log.length;i++)if(s.log[i].task===id&&s.log[i].date===d)return s.log[i];return null}
+function find(arr,id){for(var i=0;i<arr.length;i++)if(arr[i].id===id)return arr[i];return null}
+function lateness(tk,e){if(!e||e.status!=="done"||!e.at)return "";var a=new Date(e.at);if(dstr(a)!==e.date)return "later";var m=a.getHours()*60+a.getMinutes();return m>mins(tk.time)+60?"late":""}
+function workdaysBack(s,n){var out=[],d=addDays(today(),-1),guard=0;while(out.length<n&&guard<400){if(workday(s,d))out.push(d);d=addDays(d,-1);guard++}return out.reverse()}
+function perDay(s){var wd=s.settings.days.length||1,tot=0;s.tasks.forEach(function(t){var m=+t.mins||0;if(t.freq==="shift")tot+=m;else if(t.freq==="weekly")tot+=m/wd;else tot+=m*12/(wd*52)});return tot}
+function nextDue(p){if(!p.last)return null;return addDays(p.last,+p.cycle||28)}
+function daysBetween(a,b){return Math.round((pd(b)-pd(a))/864e5)}
+
+/* ---------- messages, errors and focus ---------- */
+function say(t){$("msg").textContent=t+(storageOK?"":" This browser is not saving, so changes will be lost on closing. Download a backup from the Routine view.")}
+var eid=0;
+function clearErr(root){root.querySelectorAll(".ferr").forEach(function(n){n.remove()});root.querySelectorAll("[aria-invalid]").forEach(function(n){n.removeAttribute("aria-invalid");n.removeAttribute("aria-describedby")})}
+function bad(list,root){clearErr(root);if(!list.length)return false;list.forEach(function(p){var id="ferr"+(++eid),host=p[0].closest("label")||p[0].closest("fieldset")||p[0].parentNode;p[0].setAttribute("aria-invalid","true");p[0].setAttribute("aria-describedby",id);host.appendChild(el("p",{"class":"ferr",id:id,text:p[1]}))});say(list.length===1?list[0][1]:"Fix the "+list.length+" fields marked in red.");list[0][0].focus();return true}
+function need(c,text){return !String(c.value).trim()?[[c,text]]:[]}
+
+/* ---------- checks ---------- */
+function analyse(s){
+ var out=[],n=20,days=workdaysBack(s,n),startM=mins(s.settings.start),endM=startM+(+s.settings.mins||0);
+ if(!s.tasks.length)out.push(["gap","No routine yet. Add the checks you do each shift, week and month on the Routine view."]);
+ var load=perDay(s);if(+s.settings.mins&&load>+s.settings.mins)out.push(["gap","The routine needs about "+Math.round(load)+" minutes a working day, more than the whole shift."]);
+ else if(+s.settings.share&&+s.settings.mins&&load/(+s.settings.mins)*100>+s.settings.share)out.push(["note","The routine takes "+pct(load,+s.settings.mins)+" of the shift, above the "+s.settings.share+"% you set."]);
+ s.tasks.forEach(function(t){var a=mins(t.time),b=a+(+t.mins||0);if(+s.settings.mins&&(a<startM||b>endM))out.push(["note",t.name+" runs outside the shift ("+s.settings.start+" to "+hhmm(endM)+")."])});
+ var seen={};for(var i=0;i<7;i++){var d=addDays(today(),i),list=dueTasks(s,d);for(var j=1;j<list.length;j++){var p=list[j-1],q=list[j],k=p.id+"-"+q.id;if(!seen[k]&&mins(q.time)<mins(p.time)+(+p.mins||0)){seen[k]=1;out.push(["note",q.name+" starts before "+p.name+" ends, on "+DAYN[pd(d).getDay()]+"s."])}}}
+ s.tasks.forEach(function(t){var planned=0,miss=0,why={};days.forEach(function(d){if(!due(s,t,d))return;planned++;var e=entry(s,t.id,d);if(!e||e.status==="missed"){miss++;var r=e?REASONS[e.reason]||"Other":"Not recorded";why[r]=(why[r]||0)+1}});
+  if(planned>=3&&miss>=3&&miss/planned>=0.15){var top=Object.keys(why).sort(function(a,b){return why[b]-why[a]})[0];out.push(["gap",t.name+" was missed or not recorded "+miss+" of "+planned+" times in the last "+n+" working days. Most often: "+top.toLowerCase()+". Move it, shorten it or protect it, and agree which with your manager."])}});
+ var od=s.people.filter(function(p){var nd=nextDue(p);return !nd||nd<today()});if(od.length)out.push(["gap",plural(od.length,"one-to-one")+" overdue or never held."]);
+ if(s.tasks.some(function(t){return t.demo})||s.people.some(function(p){return p.demo}))out.push(["note","Demo data is loaded. Remove it on the Routine view before you rely on the figures."]);
+ return out;
+}
+
+/* ---------- Today ---------- */
+var view="today",day=today();
+function lastWorkday(){var d=today(),g=0;while(!workday(state,d)&&g<14){d=addDays(d,-1);g++}return d}
+if(!workday(state,day))day=lastWorkday();
+function taskCard(t,d){
+ var e=entry(state,t.id,d),late=lateness(t,e),cls=e?(e.status==="missed"?" missed":late?" late":" done"):"";
+ var c=el("article",{"class":"card"+cls});
+ var tags=el("div",{"class":"tags"},el("span",{"class":"tag",text:t.time+", "+t.mins+" min"}),el("span",{"class":"tag",text:FREQ[t.freq]}));
+ if(e&&e.status==="done")tags.appendChild(el("span",{"class":"tag "+(late?"amber":"green"),text:late==="late"?"Done late, at "+clock(e.at):late==="later"?"Recorded later":"Done at "+clock(e.at)}));
+ if(e&&e.status==="missed")tags.appendChild(el("span",{"class":"tag red",text:"Not done"}));
+ if(!e&&d===today()&&mins(t.time)+(+t.mins||0)<new Date().getHours()*60+new Date().getMinutes())tags.appendChild(el("span",{"class":"tag amber",text:"Past its time"}));
+ if(t.demo)tags.appendChild(el("span",{"class":"tag",text:"Demo"}));
+ c.appendChild(tags);c.appendChild(el("h3",{text:t.name,"data-fid":"t"+t.id,tabindex:"-1"}));
+ c.appendChild(el("p",{"class":"muted",text:"Standard: "+t.standard}));
+ if(t.tool)c.appendChild(el("p",{"class":"noprint"},el("a",{href:t.tool,text:"Open the "+toolName(t.tool)})));
+ if(e){
+  if(e.status==="missed")c.appendChild(el("p",{text:"Reason: "+(REASONS[e.reason]||"Other")+(e.note?". "+e.note:"")}));
+  else{if(e.note)c.appendChild(el("p",{text:"Note: "+e.note}));if(e.issue)c.appendChild(el("p",{text:"Problem found: "+e.issue+" Escalated to "+e.escalated+"."}))}
+  c.appendChild(el("div",{"class":"actions"},twoTap("Undo","Tap again to undo",function(){commit(function(s){s.log=s.log.filter(function(x){return !(x.task===t.id&&x.date===d)})});render({focus:"t"+t.id});say(t.name+": record removed.")})));
+  return c;
+ }
+ var note=input(""),prob=box(false),issue=area(""),esc=input(""),pw=el("div",{hidden:""},field("What is the problem?",issue),field("Escalated to (role or initials)",esc));
+ prob.addEventListener("change",function(){pw.hidden=!prob.checked});
+ var dn=el("details",{},el("summary",{text:"Mark as done"}),field("Note (optional)",note),check("I found a problem that needs action",prob),pw);
+ dn.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:"Save as done",onclick:function(){
+  var p=prob.checked?need(issue,"Describe the problem.").concat(need(esc,"Say who it was escalated to. A problem nobody owns stays a problem.")):[];
+  if(bad(p,dn))return;
+  var rec={task:t.id,date:d,status:"done",at:new Date().toISOString(),note:note.value.trim()};if(prob.checked){rec.issue=issue.value.trim();rec.escalated=esc.value.trim()}
+  commit(function(s){if(entry(s,t.id,d))return false;s.log.push(rec)});render({focus:"t"+t.id});say(t.name+" marked done.")}})));
+ var why=select([[""," Choose a reason"]].concat(Object.keys(REASONS).map(function(k){return [k,REASONS[k]]})),""),wn=input("");
+ var mi=el("details",{},el("summary",{text:"Not done"}),field("Why was it not done?",why),field("Note (needed for Other)",wn));
+ mi.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:"Save as not done",onclick:function(){
+  var p=[];if(!why.value)p.push([why,"Choose a reason. The reasons show what gets in the way of the routine."]);if(why.value==="other")p=p.concat(need(wn,"Say what the reason was."));
+  if(bad(p,mi))return;
+  commit(function(s){if(entry(s,t.id,d))return false;s.log.push({task:t.id,date:d,status:"missed",reason:why.value,note:wn.value.trim()})});render({focus:"t"+t.id});say(t.name+" recorded as not done.")}})));
+ c.appendChild(dn);c.appendChild(mi);return c;
+}
+function viewToday(root){
+ if(damaged)root.appendChild(el("div",{"class":"alert",role:"alert"},el("p",{text:"The saved routine could not be read, so it has not been loaded and nothing was put in its place. A copy of the unreadable data is kept on this device."}),el("div",{"class":"actions"},el("button",{type:"button",text:"Download the unreadable copy",onclick:function(){download("leader-standard-work-unreadable-"+today()+".txt",damaged,"text/plain")}}),el("button",{type:"button",text:"Dismiss",onclick:function(){damaged=null;render()}}))));
+ root.appendChild(el("h2",{text:ukLong(day)+(day===today()?" (today)":""),"data-fid":"today",tabindex:"-1"}));
+ var pick=input(day,"date");pick.max=today();pick.min=addDays(today(),-14);
+ pick.addEventListener("change",function(){if(/^\d{4}-\d{2}-\d{2}$/.test(pick.value)&&pick.value<=today()&&pick.value>=pick.min){day=pick.value;render({focus:"today"})}});
+ root.appendChild(el("div",{"class":"two noprint"},field("Show the routine for",pick),el("div",{"class":"actions"},el("button",{type:"button",text:"Print this day's card",onclick:function(){window.print()}}))));
+ if(day!==today()&&!workday(state,today())&&day===lastWorkday())root.appendChild(el("p",{"class":"note",text:"Today is not a working day in your settings, so this shows the last working day."}));
+ if(!workday(state,day)){root.appendChild(el("p",{text:"This is not a working day in your settings."}));var lw=lastWorkday();if(lw!==day)root.appendChild(el("div",{"class":"actions"},el("button",{type:"button",text:"Show "+ukLong(lw),onclick:function(){day=lw;render({focus:"today"})}})));return}
+ var list=dueTasks(state,day),done=0,missed=0,load=0;
+ list.forEach(function(t){var e=entry(state,t.id,day);if(e&&e.status==="done")done++;else if(e)missed++;load+=+t.mins||0});
+ var st=el("div",{"class":"stats"});[[list.length,"Planned"],[done,"Done"],[missed,"Not done"],[list.length-done-missed,"Still to do"]].forEach(function(x){st.appendChild(el("div",{"class":"stat"},el("b",{text:String(x[0])}),el("span",{text:x[1]})))});
+ root.appendChild(st);
+ root.appendChild(el("p",{"class":"muted",text:"Planned time today: "+load+" minutes"+(+state.settings.mins?", "+pct(load,+state.settings.mins)+" of the shift.":".")+(day<today()?" Anything you record now for a past day is marked as recorded later.":"")}));
+ if(!list.length)root.appendChild(el("p",{text:"Nothing in your routine is due on this day."}));
+ list.forEach(function(t){root.appendChild(taskCard(t,day))});
+}
+
+/* ---------- Routine ---------- */
+function taskForm(t,onSave){
+ t=t||{freq:"shift",day:2,dom:1,mins:15,time:state.settings.start,tool:""};
+ var f=el("div",{});
+ var name=input(t.name),freq=select([["shift","Every shift"],["weekly","Weekly"],["monthly","Monthly"]],t.freq),dayS=select([1,2,3,4,5,6,0].map(function(i){return [String(i),DAYN[i]]}),String(t.day==null?2:t.day)),dom=input(t.dom||1,"number"),time=input(t.time,"time"),mn=input(t.mins,"number"),std=area(t.standard),tool=select(TOOLS,t.tool||"");
+ dom.min=1;dom.max=28;mn.min=1;mn.max=240;
+ var dw=field("Day of the week",dayS),mw=field("Day of the month (moves to the next working day)",dom);
+ function sync(){dw.hidden=freq.value!=="weekly";mw.hidden=freq.value!=="monthly"}freq.addEventListener("change",sync);sync();
+ f.appendChild(field("What you check",name));f.appendChild(el("div",{"class":"three"},field("How often",freq),field("Start time",time),field("Minutes",mn)));
+ f.appendChild(dw);f.appendChild(mw);f.appendChild(field("Standard: what good looks like",std));f.appendChild(field("Linked tool",tool));
+ f.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:"Save task",onclick:function(){
+  var p=need(name,"Name the check.").concat(need(std,"Write the standard, so anyone could do this check the same way."));
+  if(!/^\d{2}:\d{2}$/.test(time.value))p.push([time,"Set a start time."]);
+  if(!(+mn.value>=1&&+mn.value<=240))p.push([mn,"Minutes must be between 1 and 240."]);
+  if(freq.value==="monthly"&&!(+dom.value>=1&&+dom.value<=28))p.push([dom,"Choose a day from 1 to 28."]);
+  if(freq.value==="weekly"&&state.settings.days.indexOf(+dayS.value)<0)p.push([dayS,"That is not one of your working days."]);
+  if(bad(p,f))return;
+  onSave({name:name.value.trim(),freq:freq.value,day:+dayS.value,dom:+dom.value||1,time:time.value,mins:Math.round(+mn.value),standard:std.value.trim(),tool:tool.value})}})));
+ return f;
+}
+function backup(){download("leader-standard-work-backup-"+today()+".json",JSON.stringify(state,null,1),"application/json")}
+function csv(){
+ function q(v){v=v==null?"":String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+ var rows=[["Date","Task","Frequency","Planned time","Status","Recorded at","Reason not done","Note","Problem found","Escalated to","Demo"]];
+ state.log.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}).forEach(function(e){var t=find(state.tasks,e.task)||{};rows.push([e.date,t.name||"(removed task)",FREQ[t.freq]||"",t.time||"",e.status==="done"?(lateness(t,e)==="late"?"Done late":lateness(t,e)==="later"?"Recorded later":"Done"):"Not done",e.at?new Date(e.at).toLocaleString("en-GB"):"",e.status==="missed"?(REASONS[e.reason]||""):"",e.note||"",e.issue||"",e.escalated||"",e.demo?"yes":""])});
+ download("leader-standard-work-log-"+today()+".csv","﻿"+rows.map(function(r){return r.map(q).join(",")}).join("\r\n"),"text/csv");
+}
+function viewRoutine(root){
+ root.appendChild(el("h2",{text:"Your routine","data-fid":"routine",tabindex:"-1"}));
+ var load=perDay(state),sm=+state.settings.mins;
+ root.appendChild(el("p",{text:"About "+Math.round(load)+" minutes a working day"+(sm?", "+pct(load,sm)+" of the "+(sm/60).toFixed(sm%60?1:0)+"-hour shift.":".")+(+state.settings.share?" Your target share is "+state.settings.share+"%.":"")}));
+ root.appendChild(el("p",{"class":"muted",text:"Guides differ on how much of a leader's day should be standard work. It is usually most for a team leader and least for a site manager. Agree the share with your manager."}));
+ ["shift","weekly","monthly"].forEach(function(fq){
+  var list=state.tasks.filter(function(t){return t.freq===fq}).sort(function(a,b){return mins(a.time)-mins(b.time)});if(!list.length)return;
+  root.appendChild(el("h3",{text:FREQ[fq],style:"margin-top:16px"}));
+  list.forEach(function(t){
+   var when=fq==="weekly"?DAYN[t.day]+"s, ":fq==="monthly"?"Day "+t.dom+" of the month, ":"";
+   var c=el("article",{"class":"card"},el("div",{"class":"tags"},el("span",{"class":"tag",text:when+t.time+", "+t.mins+" min"}),t.tool?el("span",{"class":"tag",text:toolName(t.tool)}):null,t.demo?el("span",{"class":"tag",text:"Demo"}):null),el("h3",{text:t.name,"data-fid":"r"+t.id,tabindex:"-1"}),el("p",{"class":"muted",text:"Standard: "+t.standard}));
+   var ed=el("details",{},el("summary",{text:"Change"}));ed.appendChild(taskForm(t,function(v){commit(function(s){var x=find(s.tasks,t.id);if(!x)return false;Object.keys(v).forEach(function(k){x[k]=v[k]})});render({focus:"r"+t.id});say(v.name+" updated.")}));
+   c.appendChild(ed);
+   c.appendChild(el("div",{"class":"actions"},twoTap("Remove","Tap again to remove it and its record",function(){commit(function(s){s.tasks=s.tasks.filter(function(x){return x.id!==t.id});s.log=s.log.filter(function(x){return x.task!==t.id})});render({focus:"routine"});say(t.name+" removed.")})));
+   root.appendChild(c)});
+ });
+ var add=el("details",{"class":"card"},el("summary",{text:"Add a check to the routine"}));if(!state.tasks.length)add.open=true;
+ add.appendChild(taskForm(null,function(v){var id;commit(function(s){id=s.next++;v.id=id;v.from=today();s.tasks.push(v)});render({focus:"r"+id});say(v.name+" added.")}));
+ root.appendChild(add);
+ var se=el("details",{"class":"card"},el("summary",{text:"Shift settings"}));
+ var fs=el("fieldset",{},el("legend",{text:"Working days"})),boxes=[],row=el("div",{"class":"days"});
+ [1,2,3,4,5,6,0].forEach(function(i){var b=box(state.settings.days.indexOf(i)>=0);b.value=i;boxes.push(b);row.appendChild(check(DAYN[i],b))});fs.appendChild(row);
+ var ss=input(state.settings.start,"time"),sl=input(state.settings.mins,"number"),sh=input(state.settings.share,"number");sl.min=60;sl.max=900;sh.min=1;sh.max=100;
+ se.appendChild(fs);se.appendChild(el("div",{"class":"three"},field("Shift starts",ss),field("Shift length (minutes)",sl),field("Target share of the shift (%)",sh)));
+ se.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:"Save settings",onclick:function(){
+  var days=boxes.filter(function(b){return b.checked}).map(function(b){return +b.value}),p=[];
+  if(!days.length)p.push([boxes[0],"Choose at least one working day."]);if(!/^\d{2}:\d{2}$/.test(ss.value))p.push([ss,"Set the shift start."]);
+  if(!(+sl.value>=60&&+sl.value<=900))p.push([sl,"Shift length must be 60 to 900 minutes."]);if(sh.value!==""&&!(+sh.value>=1&&+sh.value<=100))p.push([sh,"Use 1 to 100, or leave it blank."]);
+  if(bad(p,se))return;
+  commit(function(s){s.settings={days:days,start:ss.value,mins:Math.round(+sl.value),share:sh.value===""?"":Math.round(+sh.value)}});render({focus:"routine"});say("Settings saved.")}})));
+ root.appendChild(se);
+ var data=el("section",{"class":"card"},el("h2",{text:"Backup and data"}),el("p",{"class":"muted",text:"Saved on this device only. Download a backup regularly, and before clearing the browser or changing device."}));
+ var file=el("input",{type:"file",accept:".json,application/json"}),cb=el("div");
+ file.addEventListener("change",function(){cb.textContent="";clearErr(data);var f=file.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var s=parse(String(rd.result));if(!s){bad([[file,"That file is not a leader standard work backup."]],data);return}
+  cb.appendChild(el("p",{text:"Replace the current routine with this file ("+plural(s.tasks.length,"check")+", "+plural(s.log.length,"record")+")? A backup of the current routine downloads first."}));
+  cb.appendChild(el("button",{type:"button","class":"primary",text:"Replace the routine",onclick:function(){backup();commit(function(cur){Object.keys(cur).forEach(function(k){delete cur[k]});Object.keys(s).forEach(function(k){cur[k]=s[k]});cur.rev=0});damaged=null;render({focus:"routine"});say("Backup restored.")}}))};rd.readAsText(f)});
+ var acts=el("div",{"class":"actions"},el("button",{type:"button",text:"Download backup (JSON)",onclick:backup}),el("button",{type:"button",text:"Download the record (CSV)",onclick:csv}));
+ if(state.tasks.some(function(t){return t.demo})||state.people.some(function(p){return p.demo}))acts.appendChild(twoTap("Remove demo data","Tap again to remove the demo data",function(){commit(function(s){var ids={};s.tasks.forEach(function(t){if(t.demo)ids[t.id]=1});s.tasks=s.tasks.filter(function(t){return !t.demo});s.log=s.log.filter(function(e){return !e.demo&&!ids[e.task]});s.people=s.people.filter(function(p){return !p.demo})});render({focus:"routine"});say("Demo data removed. Your own entries are kept.")}));
+ acts.appendChild(twoTap("Reset to demo data","Tap again: back up, erase and reset",function(){backup();commit(function(s){var d=demo();Object.keys(s).forEach(function(k){delete s[k]});Object.keys(d).forEach(function(k){s[k]=d[k]});s.rev=0});render({focus:"routine"});say("Demo data restored. Your previous routine was downloaded as a backup.")}));
+ data.appendChild(acts);data.appendChild(field("Restore from a backup file",file));data.appendChild(cb);root.appendChild(data);
+}
+
+/* ---------- Adherence ---------- */
+var span=20;
+function viewAdherence(root){
+ root.appendChild(el("h2",{text:"How the routine is going","data-fid":"adherence",tabindex:"-1"}));
+ var sp=select([["10","Last 10 working days"],["20","Last 20 working days"],["40","Last 40 working days"]],String(span));sp.addEventListener("change",function(){span=+sp.value;render()});
+ root.appendChild(field("Period (today is not counted)",sp));
+ var days=workdaysBack(state,span),tot={p:0,d:0,l:0,m:0,n:0},rows=[],why={},daily=[],issues=[];
+ days.forEach(function(d){var dp=0,dd=0;dueTasks(state,d).forEach(function(t){dp++;var e=entry(state,t.id,d);if(e&&e.status==="done")dd++});daily.push([d,dp,dd])});
+ state.tasks.forEach(function(t){var r={t:t,p:0,d:0,l:0,m:0,n:0};days.forEach(function(d){if(!due(state,t,d))return;r.p++;var e=entry(state,t.id,d);if(!e)r.n++;else if(e.status==="missed"){r.m++;var k=REASONS[e.reason]||"Other";why[k]=(why[k]||0)+1}else{r.d++;if(lateness(t,e))r.l++;if(e.issue)issues.push([d,t,e])}});
+  ["p","d","l","m","n"].forEach(function(k){tot[k]+=r[k]});if(r.p)rows.push(r)});
+ if(tot.n)why["Not recorded"]=tot.n;
+ var st=el("div",{"class":"stats"});[[pct(tot.d,tot.p),"Done"],[pct(tot.d-tot.l,tot.p),"On time"],[String(tot.m),"Not done"],[String(tot.n),"Not recorded"]].forEach(function(x){st.appendChild(el("div",{"class":"stat"},el("b",{text:x[0]}),el("span",{text:x[1]})))});
+ root.appendChild(st);
+ root.appendChild(el("p",{"class":"muted",text:plural(tot.p,"planned check")+" over "+plural(days.length,"working day")+". Late means recorded more than an hour after its start time, or on a later day."}));
+ var at=el("section",{"class":"card"},el("h2",{text:"What needs attention"})),ul=el("ul",{"class":"checks"}),A=analyse(state);
+ if(!A.length)at.appendChild(el("p",{text:"No gaps found by these checks. Review the routine with your manager anyway."}));
+ A.forEach(function(a){ul.appendChild(el("li",{},el("strong",{text:a[0]==="gap"?"Gap: ":"Note: "}),a[1]))});if(A.length)at.appendChild(ul);root.appendChild(at);
+ var tbl=el("table"),hr=el("tr");["Check","Planned","Done","Late","Not done","Not recorded","Done %"].forEach(function(h,i){hr.appendChild(el("th",{"class":i?"n":"",scope:"col",text:h}))});tbl.appendChild(el("thead",{},hr));
+ var tb=el("tbody");rows.sort(function(a,b){return a.d/a.p-b.d/b.p}).forEach(function(r){var tr=el("tr");tr.appendChild(el("th",{scope:"row",text:r.t.name}));[r.p,r.d,r.l,r.m,r.n].forEach(function(v){tr.appendChild(el("td",{"class":"n",text:String(v)}))});tr.appendChild(el("td",{"class":"n",text:pct(r.d,r.p)}));tb.appendChild(tr)});tbl.appendChild(tb);
+ root.appendChild(el("section",{"class":"card"},el("h2",{text:"By check, least done first"}),el("div",{"class":"tw",tabindex:"0",role:"region","aria-label":"Table of each check, scrolls sideways"},tbl)));
+ var wk=Object.keys(why).sort(function(a,b){return why[b]-why[a]}),mx=wk.length?why[wk[0]]:1,ws=el("section",{"class":"card"},el("h2",{text:"Why checks were missed"}));
+ if(!wk.length)ws.appendChild(el("p",{text:"Nothing missed in this period."}));
+ wk.forEach(function(k){var f=el("div",{"class":"fill",style:"width:"+Math.round(why[k]/mx*100)+"%"});ws.appendChild(el("div",{"class":"bar"},el("div",{},el("p",{style:"margin:0 0 2px",text:k}),el("div",{"class":"track","aria-hidden":"true"},f)),el("span",{text:plural(why[k],"time")})))});
+ root.appendChild(ws);
+ var ds=el("section",{"class":"card"},el("h2",{text:"Day by day"}));
+ daily.slice().reverse().forEach(function(x){var f=el("div",{"class":"fill",style:"width:"+(x[1]?Math.round(x[2]/x[1]*100):0)+"%"});ds.appendChild(el("div",{"class":"bar"},el("div",{},el("p",{style:"margin:0 0 2px",text:ukLong(x[0])}),el("div",{"class":"track","aria-hidden":"true"},f)),el("span",{text:x[2]+" of "+x[1]+" done"})))});
+ root.appendChild(ds);
+ var is=el("section",{"class":"card"},el("h2",{text:"Problems found during the routine"}));
+ if(!issues.length)is.appendChild(el("p",{text:"None recorded in this period."}));
+ issues.reverse().slice(0,10).forEach(function(x){is.appendChild(el("p",{},el("strong",{text:uk(x[0])+", "+x[1].name+": "}),x[2].issue+" Escalated to "+x[2].escalated+"."))});
+ root.appendChild(is);
+}
+
+/* ---------- One-to-ones ---------- */
+function viewTeam(root){
+ root.appendChild(el("h2",{text:"One-to-ones","data-fid":"team",tabindex:"-1"}));
+ root.appendChild(el("p",{"class":"muted",text:"Use roles or initials, not full names. Record the date only: what was said belongs in your company's own system."}));
+ var t=today(),list=state.people.slice().sort(function(a,b){var x=nextDue(a)||"0",y=nextDue(b)||"0";return x<y?-1:x>y?1:0}),od=list.filter(function(p){var n=nextDue(p);return !n||n<t}).length;
+ root.appendChild(el("p",{text:plural(list.length,"person","people")+" on the list, "+od+" overdue."}));
+ list.forEach(function(p){
+  var n=nextDue(p),status=!n?["red","Never held"]:n<t?["red","Overdue by "+plural(daysBetween(n,t),"day")]:["green","Due in "+plural(daysBetween(t,n),"day")];
+  var c=el("article",{"class":"card"+(status[0]==="red"?" missed":"")},el("div",{"class":"tags"},el("span",{"class":"tag "+status[0],text:status[1]}),el("span",{"class":"tag",text:"Every "+p.cycle+" days"}),p.demo?el("span",{"class":"tag",text:"Demo"}):null),el("h3",{text:p.name,"data-fid":"p"+p.id,tabindex:"-1"}),el("p",{"class":"muted",text:"Last held: "+uk(p.last)+". Next due: "+uk(n)+"."}));
+  var dt=input(t,"date");dt.max=t;var rec=el("details",{},el("summary",{text:"Record a one-to-one"}),field("Date held",dt));
+  rec.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:"Save",onclick:function(){var pr=[];if(!/^\d{4}-\d{2}-\d{2}$/.test(dt.value)||dt.value>t)pr.push([dt,"Choose a date up to today."]);if(bad(pr,rec))return;commit(function(s){var x=find(s.people,p.id);if(!x)return false;if(!x.last||dt.value>x.last)x.last=dt.value});render({focus:"p"+p.id});say("One-to-one recorded for "+p.name+".")}})));
+  var cy=input(p.cycle,"number");cy.min=7;cy.max=180;var ch=el("details",{},el("summary",{text:"Change how often"}),field("Every how many days?",cy));
+  ch.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:"Save",onclick:function(){if(bad(+cy.value>=7&&+cy.value<=180?[]:[[cy,"Use 7 to 180 days."]],ch))return;commit(function(s){var x=find(s.people,p.id);if(x)x.cycle=Math.round(+cy.value)});render({focus:"p"+p.id});say("Saved.")}}),twoTap("Remove from the list","Tap again to remove",function(){commit(function(s){s.people=s.people.filter(function(x){return x.id!==p.id})});render({focus:"team"});say(p.name+" removed.")})));
+  c.appendChild(rec);c.appendChild(ch);root.appendChild(c)});
+ var nm=input(""),cyc=input(28,"number"),last=input("","date");last.max=t;cyc.min=7;cyc.max=180;
+ var add=el("details",{"class":"card"},el("summary",{text:"Add a person"}),field("Role or initials",nm),el("div",{"class":"two"},field("One-to-one every (days)",cyc),field("Last held (leave blank if never)",last)));if(!list.length)add.open=true;
+ add.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:"Add",onclick:function(){var pr=need(nm,"Add a role or initials.");if(!(+cyc.value>=7&&+cyc.value<=180))pr.push([cyc,"Use 7 to 180 days."]);if(last.value&&last.value>t)pr.push([last,"The last one-to-one cannot be in the future."]);if(bad(pr,add))return;var id;commit(function(s){id=s.next++;s.people.push({id:id,name:nm.value.trim(),cycle:Math.round(+cyc.value),last:last.value||""})});render({focus:"p"+id});say(nm.value.trim()+" added.")}})));
+ root.appendChild(add);
+}
+
+/* ---------- page ---------- */
+function render(opts){
+ var root=$("view");root.textContent="";$("msg").textContent="";
+ document.querySelectorAll("nav.views button").forEach(function(b){if(b.dataset.view===view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ ({today:viewToday,routine:viewRoutine,adherence:viewAdherence,team:viewTeam})[view](root);
+ var f=opts&&opts.focus&&root.querySelector('[data-fid="'+opts.focus+'"]');if(f)f.focus();
+}
+document.querySelectorAll("nav.views button").forEach(function(b){b.addEventListener("click",function(){view=b.dataset.view;render();window.scrollTo(0,0)})});
+$("latest").addEventListener("click",function(){$("stale").hidden=true;render({focus:view})});
+var lastDay=today();document.addEventListener("visibilitychange",function(){if(!document.hidden&&today()!==lastDay){if(day===lastDay)day=today();lastDay=today();render()}});
+render();
+})();
+</script>
+</body>
+</html>

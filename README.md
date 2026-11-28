@@ -19,7 +19,7 @@ The hub opens with eight problem paths, such as "Output is below plan" and "Some
 
 ## What is in it
 
-32 tools. Every link opens the working page.
+33 tools. Every link opens the working page.
 
 ### Operations
 | Tool | What it does |
@@ -33,6 +33,7 @@ The hub opens with eight problem paths, such as "Output is below plan" and "Some
 | [Kaizen and Improvement Idea Log](https://rmilburn1980.github.io/kaizen-idea-log.html) | Ideas from the floor with owner, expected benefit, decision and result. Flags ideas waiting too long, people not told the outcome, and benefits claimed without an independent check. Opens with example data. |
 | [Schedule Adherence](https://rmilburn1980.github.io/schedule-adherence.html) | Planned against actual output by hour or day, with a reason for every miss. Blocks on plan, units short and over, and a Pareto of reasons. Opens with example data. |
 | [Shift Handover Issue Log](https://rmilburn1980.github.io/handover-issue-tool.html) | Prototype. Every issue has an owner, action and due date. Safety first, a second person checks every safety fix, repeats are matched with the reason shown, and each incoming shift signs that it has read the open issues. Backup and restore included. Opens with demo issues. |
+| [Leader Standard Work](https://rmilburn1980.github.io/leader-standard-work.html) | A supervisor's routine each shift, week and month, with the standard for every check. Records what was done, late or missed and why, flags checks that keep getting squeezed, and tracks which one-to-ones are due. Opens with demo data. |
 
 ### Continuous improvement
 | Tool | What it does |
