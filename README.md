@@ -19,7 +19,7 @@ The hub opens with eight problem paths, such as "Output is below plan" and "Some
 
 ## What is in it
 
-33 tools. Every link opens the working page.
+34 tools. Every link opens the working page.
 
 ### Operations
 | Tool | What it does |
@@ -34,6 +34,7 @@ The hub opens with eight problem paths, such as "Output is below plan" and "Some
 | [Schedule Adherence](https://rmilburn1980.github.io/schedule-adherence.html) | Planned against actual output by hour or day, with a reason for every miss. Blocks on plan, units short and over, and a Pareto of reasons. Opens with example data. |
 | [Shift Handover Issue Log](https://rmilburn1980.github.io/handover-issue-tool.html) | Prototype. Every issue has an owner, action and due date. Safety first, a second person checks every safety fix, repeats are matched with the reason shown, and each incoming shift signs that it has read the open issues. Backup and restore included. Opens with demo issues. |
 | [Leader Standard Work](https://rmilburn1980.github.io/leader-standard-work.html) | A supervisor's routine each shift, week and month, with the standard for every check. Records what was done, late or missed and why, flags checks that keep getting squeezed, and tracks which one-to-ones are due. Opens with demo data. |
+| [TWI Job Instruction Builder](https://rmilburn1980.github.io/twi-job-instruction.html) | Important steps, key points and reasons, taught with the four-step Training Within Industry method, then followed up and signed off. A breakdown is only used once someone else has done the job from it, and nobody signs themselves off. Opens with demo data. |
 
 ### Continuous improvement
 | Tool | What it does |
