@@ -17,6 +17,8 @@ The hub opens with eight problem paths, such as "Output is below plan" and "Some
 - Incident log to the Causal tree builder
 - 5 Whys into the A3 sheet
 
+For a two-minute worked example, read [A week on Line 1](https://rmilburn1980.github.io/week-on-line-1.html): one quality problem from Monday's signal to a checked fix, through six of the tools.
+
 ## What is in it
 
 34 tools. Every link opens the working page.
