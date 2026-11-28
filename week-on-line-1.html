@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Week on Line 1</title>
+<meta name="description" content="A worked example: one week on a caravan line, from a first pass yield drop on Monday to a checked fix, told through the tools in the order a supervisor would use them.">
+<meta property="og:title" content="A Week on Line 1">
+<meta property="og:description" content="From a first pass yield drop on Monday to a checked fix: a worked example through the tools, in the order a supervisor would use them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rmilburn1980.github.io/week-on-line-1.html">
+<meta property="og:image" content="https://rmilburn1980.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Richard Milburn: Operations, Lean and EHS evidence portfolio.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:'Special Gothic';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/special-gothic-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Special Gothic';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/special-gothic-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Special Gothic';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/special-gothic-latin-600-normal.woff2') format('woff2')}
+:root{color-scheme:dark;--bg:#0d0b24;--card:#17143a;--field:#100e2d;--line:#37316f;--text:#f1efff;--muted:#bdb8e6;--accent:#a99bff;--ink:#120f30;--red:#ff9a9a;--amber:#ffd27a;--green:#8fe3b0;--cyan:#7fe0f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 "Special Gothic",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px 16px 56px}
+h1{font-size:30px;line-height:1.2;margin:4px 0 8px}
+h2{font-size:22px;margin:0 0 6px}
+h3{font-size:17px;margin:14px 0 6px}
+p{margin:8px 0}
+a{color:var(--cyan)}
+.muted{color:var(--muted);font-size:15px}
+.hub{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);text-decoration:none;margin:0 0 12px}
+.label{display:inline-block;border:1px solid var(--amber);color:var(--amber);border-radius:99px;padding:2px 12px;font-size:14px;margin:0 0 8px}
+.lead{font-size:19px;color:var(--text)}
+nav.days{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+nav.days a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);text-decoration:none;color:var(--text);font-size:15px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.day{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,#a99bff);border-radius:16px;padding:16px 18px;margin:18px 0;scroll-margin-top:12px}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--c,#a99bff);font-weight:600;margin:0}
+.tool{display:inline-flex;align-items:center;min-height:44px;margin:10px 10px 0 0;padding:8px 14px;border-radius:10px;background:var(--accent);color:var(--ink);font-weight:600;text-decoration:none;border:0;font:inherit;font-size:16px;cursor:pointer}
+.tool.sec{background:transparent;color:var(--cyan);border:1px solid var(--line)}
+.show{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.tile b{display:block;font-size:22px}
+.tile span{display:block;font-size:13px;color:var(--muted)}
+.tile.bad{border-color:var(--red)}.tile.bad b{color:var(--red)}
+.tile.ok b{color:var(--green)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.tag{font-size:12px;border:1px solid currentColor;border-radius:99px;padding:1px 9px;color:var(--muted)}
+.tag.red{color:var(--red)}.tag.amber{color:var(--amber)}.tag.green{color:var(--green)}
+ol.whys{margin:6px 0;padding-left:24px}
+ol.whys li{margin:0 0 6px}
+ol.whys small{display:block;color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500}
+.tw{overflow-x:auto}
+.decide{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+.decide b{color:var(--c,#a99bff)}
+svg text{font-family:inherit}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--accent);padding:8px 0;min-height:44px;display:flex;align-items:center}
+.msg{color:var(--amber);font-size:15px;min-height:1px;margin:6px 0 0}
+.close{border:1px solid var(--green);border-radius:16px;padding:16px 18px;margin:22px 0}
+.close h2{color:var(--green)}
+ul.points{margin:6px 0;padding-left:22px}
+ul.points li{margin:0 0 6px}
+.rm-disc{font-size:13px;color:var(--muted);text-align:center;margin:28px 0 0}
+@media print{html,body{background:#fff;color:#000}.hub,nav.days,.tool,.msg{display:none}.day,.show,.close{border-color:#999;background:#fff;break-inside:avoid}.muted,.kicker,.tag,a{color:#000}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Portfolio"><a class="hub" href="https://rmilburn1980.github.io/">&larr; Portfolio hub</a></nav>
+<span class="label">Worked example. The line, people and figures are made up.</span>
+<h1>A week on Line 1</h1>
+<p class="lead">On Monday, first pass yield drops. By Friday the cause is fixed at the root, the people are retrained, and the chart is being watched to prove it holds. This is how I would run that week, step by step, with the tools I built.</p>
+<p class="muted">About two minutes to read. Each day says what happened, what the tool showed, and the decision. Open any tool to try it; they start with matching demo data.</p>
+<nav class="days" aria-label="Days of the week">
+<a href="#mon">Monday: the signal</a><a href="#tue">Tuesday: it comes back</a><a href="#wed">Wednesday: the cause</a><a href="#thu">Thursday: the fix</a><a href="#fri">Friday: the proof</a><a href="#next">Next fortnight</a>
+</nav>
+
+<section class="day" id="mon" style="--c:#ff9a9a" aria-labelledby="mon-h">
+<p class="kicker">Monday, 10:00, half-way board check</p>
+<h2 id="mon-h">The signal: first pass yield is down</h2>
+<p>My routine starts with a safety walk, the handover and the start-of-shift board, then a second board check at half way. At half way, quality is red: first pass yield so far today is 81% against a 92% target. Six vans have been reworked for gaps in the nearside window seal.</p>
+<div class="show" role="group" aria-label="What the SQCDP board showed">
+<div class="tiles">
+<div class="tile ok"><b>0</b><span>Safety: injuries</span></div>
+<div class="tile bad"><b>81%</b><span>Quality: first pass yield, target 92%</span></div>
+<div class="tile ok"><b>On</b><span>Cost: scrap to budget</span></div>
+<div class="tile ok"><b>7/7</b><span>Delivery: vans to plan so far</span></div>
+<div class="tile ok"><b>2</b><span>People: absences covered</span></div>
+</div>
+</div>
+<p class="decide"><b>Decision:</b> contain first. Every nearside seal gets a torch check before the water test, owned by the Bay 5 key operative, so no gap reaches a customer while we find the cause. The issue goes on the handover log so nights know.</p>
+<a class="tool" href="leader-standard-work.html">Open Leader standard work</a><a class="tool sec" href="daily-management-board.html">Open the Daily management board</a>
+</section>
+
+<section class="day" id="tue" style="--c:#ffd27a" aria-labelledby="tue-h">
+<p class="kicker">Tuesday, 06:10, reading the handover</p>
+<h2 id="tue-h">It comes back</h2>
+<p>Nights found two more gaps, both at the lower nearside corner. The handover log matches their note to Monday's open issue instead of opening a new one, so the repeat is visible to everyone.</p>
+<div class="show" role="group" aria-label="What the handover log showed">
+<div class="tags"><span class="tag">Quality</span><span class="tag">Line 1</span><span class="tag amber">Repeated 1 time</span></div>
+<p style="margin:0"><b>Window seal leaving a gap on the nearside</b></p>
+<p class="muted" style="margin:4px 0 0">Action: torch check every nearside seal before the water test. Owner: key operative, Bay 5. Latest, night shift: "Two more at the lower corner, both caught by the torch check."</p>
+</div>
+<p class="decide"><b>Decision:</b> a fault that keeps coming back needs its cause found, not more checking. I send it from the handover log to the 5 Whys, so the problem statement arrives already written.</p>
+<a class="tool" href="handover-issue-tool.html">Open the Shift handover issue log</a><button type="button" class="tool sec" id="send5w">Send this problem to the 5 Whys</button>
+<p class="msg" id="sendmsg" role="status"></p>
+</section>
+
+<section class="day" id="wed" style="--c:#a99bff" aria-labelledby="wed-h">
+<p class="kicker">Wednesday, at the line with the team</p>
+<h2 id="wed-h">The cause: two methods in use</h2>
+<p>Each why needs evidence I have seen or measured, not a guess. Watching three people fit the seal, two started the joint at a corner and stretched it round to save time. Nobody was doing it wrong on purpose: the job had never been written down.</p>
+<div class="show" role="group" aria-label="The 5 Whys">
+<ol class="whys">
+<li>Gaps open at the lower nearside corner. <small>Seen: all eight gaps this week were within 100 mm of that corner.</small></li>
+<li>The seal is stretched round the corner and shrinks back. <small>Seen: stretch marks on the removed seals.</small></li>
+<li>Some fitters start the joint at the corner instead of bottom centre. <small>Seen at the line: two of three fitters started at a corner.</small></li>
+<li>Two methods are in use, each learned from a different person. <small>Asked the fitters who trained them: two different answers.</small></li>
+<li>There is no written breakdown of the job to train from. <small>Checked: no SOP or job breakdown for the seal.</small></li>
+</ol>
+<p style="margin:8px 0 0"><b>Root cause:</b> no standard method for fitting the seal, so training depended on who taught you.</p>
+</div>
+<p class="decide"><b>Decision:</b> three actions, each with an owner, a date and a check by someone else. Write the job breakdown (me, Thursday). Retrain the three fitters (me, by next Friday). Keep the torch check until two clean weeks (Bay 5 key operative). The quality lead checks each one before it closes.</p>
+<a class="tool" href="5-whys-tool.html">Open the 5 Whys</a><a class="tool sec" href="corrective-action-tracker.html">Open the Corrective action tracker</a>
+</section>
+
+<section class="day" id="thu" style="--c:#8fe3b0" aria-labelledby="thu-h">
+<p class="kicker">Thursday, writing it down and teaching it</p>
+<h2 id="thu-h">The fix: one method, taught properly</h2>
+<p>I write the job as a TWI breakdown: important steps, key points and the reason for each. The quality lead then fits a seal using only my breakdown. Where they hesitate, I add a key point. Only then do I train from it.</p>
+<div class="show tw" role="region" aria-label="Part of the job breakdown, scrolls sideways" tabindex="0">
+<table>
+<thead><tr><th scope="col">Important step</th><th scope="col">Key point</th><th scope="col">Reason</th></tr></thead>
+<tbody>
+<tr><th scope="row" rowspan="2">Start the seal at bottom centre</th><td>Joint at bottom centre, not a corner</td><td>Water does not sit at the bottom centre joint</td></tr>
+<tr><td>Do not stretch the seal round corners</td><td>A stretched seal shrinks back and leaves a gap</td></tr>
+<tr><th scope="row">Check the seal with a torch</th><td>No daylight anywhere round the edge</td><td>Daylight means a leak at the water test</td></tr>
+</tbody>
+</table>
+</div>
+<p class="decide"><b>Decision:</b> train two fitters today with the four TWI steps, the third on Monday. Each gets a named person to go to for help and a follow-up check in a week. Nobody signs themselves off.</p>
+<a class="tool" href="twi-job-instruction.html">Open the TWI Job Instruction builder</a>
+</section>
+
+<section class="day" id="fri" style="--c:#7fe0f0" aria-labelledby="fri-h">
+<p class="kicker">Friday, the weekly action review</p>
+<h2 id="fri-h">The proof is not in yet</h2>
+<p>The SPC chart of daily first pass yield shows Monday to Wednesday below the lower control limit: a real signal, not noise. Thursday and Friday are back inside the limits. Two good days prove nothing on their own, so the actions stay open.</p>
+<div class="show">
+<svg id="chart" viewBox="0 0 640 260" role="img" aria-labelledby="chart-t chart-d" style="width:100%;height:auto;display:block"><title id="chart-t">Daily first pass yield over four weeks</title><desc id="chart-d">Fifteen days steady around 92 to 94 percent, then a drop to 81 percent on Monday of week four, recovering to 93 percent by Friday. The same figures are in the table below.</desc></svg>
+<details><summary>Show the figures as a table</summary><div class="tw" role="region" aria-label="Daily first pass yield figures, scrolls sideways" tabindex="0"><table id="fig"></table></div></details>
+<p class="muted" id="limits" style="margin:6px 0 0"></p>
+</div>
+<p class="decide"><b>Decision:</b> the torch check stays until two clean weeks. The quality lead will check the actions before they close, not me. A follow-up on each retrained fitter is booked for next week.</p>
+<a class="tool" href="spc-control-chart.html">Open the SPC control chart</a><a class="tool sec" href="leader-standard-work.html">Open Leader standard work</a>
+</section>
+
+<section class="close" id="next" aria-labelledby="next-h">
+<h2 id="next-h">The next fortnight: the part most CVs skip</h2>
+<ul class="points">
+<li><b>Two clean weeks.</b> First pass yield stays inside the limits, so the torch check is removed and the containment action closes.</li>
+<li><b>Checked by someone else.</b> The quality lead checks each corrective action and closes it. An action I close myself does not count.</li>
+<li><b>People signed off.</b> All three fitters pass their follow-up and are signed off on the skills matrix, so the job has three trained people, not one.</li>
+<li><b>The standard is kept.</b> The breakdown becomes the training standard for the job, and the seal joins the weekly standard work audit in my routine.</li>
+</ul>
+<p>The tools did not fix anything. They made sure the right questions were asked in the right order, and that every answer had evidence, an owner and a check.</p>
+<a class="tool" href="https://rmilburn1980.github.io/#problems">See every problem path on the hub</a>
+</section>
+<p class="rm-disc" role="note">A worked example with made-up figures, to show a way of working. It is not a record of a real event.</p>
+</main>
+<script>
+(function(){
+"use strict";
+/* Daily first pass yield (%), four weeks, illustrative. */
+var D=[92,93,91,94,92,93,92,94,93,91,92,94,93,92,93,81,84,86,90,93];
+var DAYS=["Mon","Tue","Wed","Thu","Fri"],TARGET=92,BASE=15;
+var base=D.slice(0,BASE),mean=base.reduce(function(a,b){return a+b},0)/BASE,mr=0;
+for(var i=1;i<BASE;i++)mr+=Math.abs(base[i]-base[i-1]);mr/=BASE-1;
+var ucl=mean+2.66*mr,lcl=mean-2.66*mr;
+function f1(x){return (Math.round(x*10)/10).toFixed(1)}
+var NS="http://www.w3.org/2000/svg",svg=document.getElementById("chart");
+function s(tag,a,txt){var e=document.createElementNS(NS,tag);Object.keys(a).forEach(function(k){e.setAttribute(k,a[k])});if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
+var L=44,R=628,T=14,B=220,lo=76,hi=100;
+function x(i){return L+(R-L)*i/(D.length-1)}function y(v){return B-(B-T)*(v-lo)/(hi-lo)}
+[80,85,90,95,100].forEach(function(v){s("line",{x1:L,x2:R,y1:y(v),y2:y(v),stroke:"#37316f","stroke-width":1});s("text",{x:L-8,y:y(v)+4,"text-anchor":"end","font-size":12,fill:"#bdb8e6"},v+"%")});
+s("line",{x1:L,x2:R,y1:y(ucl),y2:y(ucl),stroke:"#ff9a9a","stroke-dasharray":"6 4","stroke-width":1.5});
+s("line",{x1:L,x2:R,y1:y(lcl),y2:y(lcl),stroke:"#ff9a9a","stroke-dasharray":"6 4","stroke-width":1.5});
+s("line",{x1:L,x2:R,y1:y(mean),y2:y(mean),stroke:"#bdb8e6","stroke-width":1});
+s("text",{x:R,y:y(ucl)-5,"text-anchor":"end","font-size":11,fill:"#ff9a9a"},"Upper limit");
+s("text",{x:R,y:y(lcl)+14,"text-anchor":"end","font-size":11,fill:"#ff9a9a"},"Lower limit");
+s("polyline",{points:D.map(function(v,i){return x(i)+","+y(v)}).join(" "),fill:"none",stroke:"#7fe0f0","stroke-width":2.5,"stroke-linejoin":"round"});
+D.forEach(function(v,i){var out=v<lcl||v>ucl;s("circle",{cx:x(i),cy:y(v),r:out?6:4,fill:out?"#ff9a9a":"#7fe0f0",stroke:"#0d0b24","stroke-width":1.5})});
+for(var w=0;w<4;w++)s("text",{x:(x(w*5)+x(w*5+4))/2,y:248,"text-anchor":"middle","font-size":12,fill:"#bdb8e6"},w===3?"Week 4 (this week)":"Week "+(w+1));
+document.getElementById("limits").textContent="Limits from the first three weeks (individuals chart): average "+f1(mean)+"%, lower limit "+f1(lcl)+"%, upper limit "+f1(ucl)+"%. Red points are outside the limits.";
+var t=document.getElementById("fig"),hr=document.createElement("tr");["Week","Day","First pass yield","Outside the limits?"].forEach(function(h){var th=document.createElement("th");th.scope="col";th.textContent=h;hr.appendChild(th)});var th0=document.createElement("thead");th0.appendChild(hr);t.appendChild(th0);
+var tb=document.createElement("tbody");D.forEach(function(v,i){var tr=document.createElement("tr");[String(Math.floor(i/5)+1),DAYS[i%5],v+"%",v<lcl?"Yes, below":v>ucl?"Yes, above":"No"].forEach(function(c){var td=document.createElement("td");td.textContent=c;tr.appendChild(td)});tb.appendChild(tr)});t.appendChild(tb);
+/* Tuesday: pass the problem to the 5 Whys, which asks before using it. */
+var btn=document.getElementById("send5w"),msg=document.getElementById("sendmsg");
+btn.addEventListener("click",function(){
+ var KEY="rm-handoff-v1",q=[];try{q=JSON.parse(localStorage.getItem(KEY))||[];if(!Array.isArray(q))q=[]}catch(e){q=[]}
+ q=q.filter(function(h){return !(h&&h.to==="5-whys"&&h.from&&h.from.ref==="Tuesday's problem")});
+ q.push({id:"h"+Date.now().toString(36),to:"5-whys",made:new Date().toISOString(),from:{tool:"Week on Line 1 example",ref:"Tuesday's problem",url:"week-on-line-1.html"},
+  data:{area:"Line 1, Bay 5",date:"",owner:"Cell leader",statement:"Window seal leaving a gap at the lower nearside corner. Reported on day shift on Monday and again on nights, all caught by the torch check before the water test.",size:"Six vans reworked on Monday, two more on Monday night. First pass yield 81% against a 92% target.",ex:true}});
+ try{localStorage.setItem(KEY,JSON.stringify(q.slice(-20)));location.href="5-whys-tool.html"}catch(e){msg.textContent="This browser would not let the page pass the problem on. Open the 5 Whys and type it in instead."}
+});
+})();
+</script>
+</body>
+</html>
