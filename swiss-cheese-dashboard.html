@@ -272,6 +272,8 @@ table.lk{width:100%;border-collapse:collapse;font-size:.85rem}
     <input type="file" id="file" accept="application/json,.json" class="sr" tabindex="-1" aria-label="Load data file">
   </div>
   <p class="savebar" id="saveNote" role="status"></p>
+  <div class="banner" id="damagedBox" role="alert" hidden>The saved dashboard data on this device could not be read, so it has not been loaded and the example has not been put over it. A copy of the unreadable data is kept on this device. <button class="btn sec small" id="dmgGet" type="button">Download the unreadable copy</button> <button class="btn sec small" id="dmgOk" type="button">Dismiss</button></div>
+  <div class="banner" id="stale" role="alert" hidden>This dashboard was changed in another tab. Your newest changes here have not been saved, so nothing in the other tab is lost. <button class="btn sec small" id="staleLoad" type="button">Show the latest</button> <button class="btn sec small" id="staleKeep" type="button">Keep my version</button></div>
   <div class="banner" id="banner" hidden>This scenario holds example numbers so you can see how it works. Overwrite them with your own, or press New scenario to start blank.</div>
 
   <div class="card">
@@ -398,15 +400,16 @@ var CTYPES=["","Eliminate","Substitute","Engineering","Administrative","PPE"];
 var SEV=[[0,"Not set"],[1,"1 Minor"],[2,"2 First aid"],[3,"3 Lost time injury"],[4,"4 Major injury"],[5,"5 Fatality or multiple serious injuries"]];
 var EVTYPES=["Incident","Near miss","Process or layout change","Failed test or check","Worker concern","Other"];
 var CKINDS=[["","How checks were made: not recorded"],["unannounced","Unannounced or random"],["mixed","Mixed"],["announced","Announced (people knew)"]];
-var TYPES=["Audit","Inspection","Near miss log","Incident report","Training record","Photo","Procedure or document","SafetyQube, an EHS management system","Other"];
-var st=load(), roll=null;
+var TYPES=["Audit","Inspection","Near miss log","Incident report","Training record","Photo","Procedure or document","SafetyCube, an EHS management system","Other"];
+var damaged=null,known=0;
+var st=load(), roll=null;known=st.rev||0;
 
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function blankLayer(k){return {name:NAMES[k],what:"",hole:"",kind:"",ctype:"",ctl:"",checks:"",fails:"",ctlOn:false,newHaz:false,shared:"",checkKind:"",cChecks:"",cFails:"",evidence:[]};}
 function blankScenario(name){return {name:name||"New scenario",hazard:"",example:false,riskId:"",riskName:"",modified:"",sev:0,expo:"",target:"",link:10,review:"",owner:"",reviewer:"",second:"",events:[],log:[],layers:[0,1,2,3,4].map(blankLayer)};}
 function exampleScenario(){
   var s=blankScenario("Example: pedestrian struck by forklift");
-  s.hazard="A forklift travelling through a shared walkway.";s.example=true;s.sev=5;s.expo=200;s.target=0.01;s.review="2026-12-01";
+  s.hazard="A forklift travelling through a shared walkway.";s.example=true;s.sev=5;s.expo=200;s.target=0.01;s.review=(function(){var d=new Date();d.setMonth(d.getMonth()+6);return dstr(d);})();
   ["Administrative","Administrative","Engineering","Administrative","PPE"].forEach(function(ct,k){s.layers[k].ctype=ct;});
   var d=[
    ["Traffic policy and safety culture","Traffic plan not reviewed after a layout change.","Review the traffic plan after every layout change.",12,4,12,1],
@@ -439,21 +442,34 @@ function sanitize(d){
       var L=s.layers[k]||{},T=n.layers[k];
       T.name=str(L.name,60)||NAMES[k];T.what=str(L.what,140);T.hole=str(L.hole,140);T.kind=(L.kind==="active"||L.kind==="latent")?L.kind:"";T.ctl=str(L.ctl,140);
       T.ctype=CTYPES.indexOf(L.ctype)>-1?L.ctype:"";T.checks=num(L.checks);T.fails=num(L.fails);T.ctlOn=!!L.ctlOn;T.newHaz=!!L.newHaz;T.shared=str(L.shared,60);T.checkKind=(L.checkKind==="unannounced"||L.checkKind==="mixed"||L.checkKind==="announced")?L.checkKind:"";T.cChecks=num(L.cChecks);T.cFails=num(L.cFails);
-      T.evidence=(Array.isArray(L.evidence)?L.evidence:[]).slice(0,50).map(function(e){return {type:TYPES.indexOf(e.type)>-1?e.type:"Other",date:str(e.date,10),note:str(e.note,200),link:safeLink(e.link)};});
+      T.evidence=(Array.isArray(L.evidence)?L.evidence:[]).slice(0,50).map(function(e){e=e||{};var ty=e.type==="SafetyQube, an EHS management system"?TYPES[7]:e.type;return {type:TYPES.indexOf(ty)>-1?ty:"Other",date:str(e.date,10),note:str(e.note,200),link:safeLink(e.link)};});
     }
     out.scenarios.push(n);
   });
   if(!out.scenarios.length)return null;
-  var i=parseInt(d.i,10);out.i=(i>=0&&i<out.scenarios.length)?i:0;return out;
+  var i=parseInt(d.i,10);out.i=(i>=0&&i<out.scenarios.length)?i:0;var rv=parseInt(d.rev,10);out.rev=rv>0?rv:0;return out;
 }
 function load(){
-  try{var s=sanitize(JSON.parse(localStorage.getItem(KEY)));if(s){s.scenarios.forEach(function(x){if(!x.modified)x.modified=today();});return s;}}catch(e){}
-  return {i:0,scenarios:[exampleScenario()]};
+  var raw=null;
+  try{raw=localStorage.getItem(KEY);}catch(e){}
+  if(raw){
+    var s=null;try{s=sanitize(JSON.parse(raw));}catch(e){}
+    if(s){s.scenarios.forEach(function(x){if(!x.modified)x.modified=today();});return s;}
+    /* unreadable: keep a copy and do not put the example over it */
+    damaged=raw;try{localStorage.setItem(KEY+"-damaged-"+Date.now(),raw);}catch(e){}
+    return {i:0,rev:0,scenarios:[blankScenario()]};
+  }
+  return {i:0,rev:0,scenarios:[exampleScenario()]};
 }
+function storedRev(){try{var d=JSON.parse(localStorage.getItem(KEY));var r=parseInt(d&&d.rev,10);return r>0?r:0;}catch(e){return 0;}}
+function showStale(){var b=document.getElementById("stale");if(b)b.hidden=false;}
 var RKEY="rmilburn-risk-register-v2", RPAGE="risk-assessment-dashboard.html";
 function save(noTouch){
   try{
     if(!noTouch){var c0=cur();if(c0)c0.modified=today();markEdit();}
+    /* another tab saved since this page loaded: do not overwrite it, ask instead */
+    if(storedRev()>known){showStale();return;}
+    known+=1;st.rev=known;
     var out=JSON.parse(JSON.stringify(st));
     out.scenarios.forEach(function(sc,i){sc.summary=summarise(i);});
     localStorage.setItem(KEY,JSON.stringify(out));
@@ -725,7 +741,7 @@ function renderResults(){renderKpis();updateCards();}
 function evList(L,k){
   return L.evidence.map(function(e,j){
     var link=e.link?(' <a href="'+esc(e.link)+'" target="_blank" rel="noopener noreferrer">Open file</a>'):"";
-    return '<li><div><strong>'+esc(e.type)+'</strong><div class="meta">'+esc(e.date)+'</div>'+esc(e.note)+link+'</div><button class="btn sec small" data-rm="'+k+':'+j+'" aria-label="Remove evidence item">Remove</button></li>';
+    return '<li><div><strong>'+esc(e.type)+'</strong><div class="meta">'+esc(fmtD(e.date))+'</div>'+esc(e.note)+link+'</div><button class="btn sec small" data-rm="'+k+':'+j+'" aria-label="Remove evidence item">Remove</button></li>';
   }).join("")||'<li class="meta">No evidence logged yet.</li>';
 }
 function renderLayers(){
@@ -886,7 +902,7 @@ $("file").onchange=function(){
   var f=$("file").files[0];if(!f)return;
   var r=new FileReader();
   r.onload=function(){
-    try{var s=sanitize(JSON.parse(r.result));if(!s)throw 0;st=s;reset();save(true);renderAll();markFile();}
+    try{var s=sanitize(JSON.parse(r.result));if(!s)throw 0;st=s;known=storedRev();reset();save(true);renderAll();markFile();}
     catch(e){alert("That file is not a valid data file from this dashboard.");}
     $("file").value="";
   };
@@ -934,7 +950,12 @@ $("lnav").addEventListener("click",function(e){var t=e.target.closest("button");
 renderSave();
 renderAll();
 save(true);
-window.addEventListener("storage",function(e){if(e.key===RKEY)renderAll();});
+window.addEventListener("storage",function(e){if(e.key===RKEY)renderAll();if(e.key===KEY&&e.newValue&&storedRev()>known)showStale();});
+$("staleLoad").onclick=function(){st=load();known=st.rev||0;$("stale").hidden=true;reset();renderAll();};
+$("staleKeep").onclick=function(){known=storedRev();$("stale").hidden=true;save(true);};
+if(damaged){$("damagedBox").hidden=false;}
+$("dmgGet").onclick=function(){if(damaged)download("swiss-cheese-unreadable-"+today()+".txt",damaged,"text/plain");};
+$("dmgOk").onclick=function(){$("damagedBox").hidden=true;damaged=null;};
 window.addEventListener("pageshow",function(e){if(e.persisted)renderAll();});
 })();
 </script>
