@@ -249,6 +249,7 @@ function fromLine(f,lead){var p=el("p",{"class":"muted"},lead);if(f.url)p.append
 function handoffBox(root){
  var list=HANDOFF.forMe("twi").filter(function(x){return !later[x.id]});if(!list.length)return;
  var x=list[list.length-1],d=x.data||{};
+ if(d.kind==="train"){trainBox(root,x,list.length);return}
  root.appendChild(el("div",{"class":"handoff"},
   el("p",{},el("strong",{text:"Sent from the "+String(x.from.tool).slice(0,60)+", "+String(x.from.ref).slice(0,80)+". "}),"Root cause: "+String(d.root||"").slice(0,300)+(list.length>1?" ("+(list.length-1)+" more waiting)":"")),
   el("p",{"class":"muted",text:"Starting a breakdown from it adds a new job and records why it was written. Nothing you already have is changed."}),
@@ -258,6 +259,29 @@ function handoffBox(root){
     j._ho=x.id;editing="new";draft=j;render({focus:"editor"});say("New breakdown started. Name the job, then write its important steps.")}}),
    el("button",{type:"button",text:"Not now",onclick:function(){later[x.id]=1;render({keepScroll:true})}}),
    el("button",{type:"button",text:"Discard it",onclick:function(){HANDOFF.drop(x.id);render({keepScroll:true})}}))));
+}
+/* A skill short of cover, sent from the skills matrix builder: add people to the training timetable */
+function trainBox(root,x,n){
+ var d=x.data||{},skill=String(d.skill||"").slice(0,80),job=null;state.jobs.forEach(function(j){if(same(j.name,skill)&&String(skill).trim())job=j});
+ var people=(Array.isArray(d.people)?d.people:[]).slice(0,60).map(function(p){p=p||{};return {name:String(p.name||"").slice(0,60),lv:Math.max(0,Math.min(4,parseInt(p.lv,10)||0)),plan:/^\d{4}-\d{2}-\d{2}$/.test(String(p.plan||""))?p.plan:""}}).filter(function(p){return p.name.trim()});
+ var tool=String(x.from.tool).slice(0,60),ref=String(x.from.ref).slice(0,80);
+ var wrap=el("div",{"class":"handoff"});
+ wrap.appendChild(el("p",{},el("strong",{text:"Sent from the "+tool+", "+ref+". "}),skill+" has "+(parseInt(d.have,10)||0)+" of "+(parseInt(d.need,10)||0)+" signed-off people."+(n>1?" ("+(n-1)+" more waiting)":"")));
+ wrap.appendChild(el("p",{"class":"muted",text:job?"There is a breakdown for this job. Choose who to add to the training timetable.":"There is no breakdown called \""+skill+"\" yet. Starting one adds the people you choose to the timetable when you save it."}));
+ var picks=[],fs=el("fieldset",{style:"border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 8px"},el("legend",{text:"Who to train"}));
+ people.forEach(function(p){var b=box(true);picks.push([b,p]);fs.appendChild(check(p.name+" (matrix level "+p.lv+(p.plan?", planned by "+uk(p.plan):"")+")",b))});
+ var dates=people.map(function(p){return p.plan}).filter(Boolean).sort(),by=input(dates[0]||"","date");
+ wrap.appendChild(fs);wrap.appendChild(field("Train by",by));
+ function go(){var names=picks.filter(function(q){return q[0].checked}).map(function(q){return q[1].name}),p=[];
+  if(!names.length&&picks.length)p.push([picks[0][0],"Choose at least one person."]);if(!picks.length)p.push([by,"Nobody was sent to train."]);if(!by.value)p.push([by,"Choose the date to train them by."]);if(bad(p,wrap))return;
+  if(job){var added=0,had=0;commit(function(s){names.forEach(function(nm){if(s.plans.some(function(q){return q.job===job.id&&same(q.trainee,nm)})){had++;return}s.plans.push({id:s.next++,job:job.id,trainee:nm,by:by.value});added++})});
+   HANDOFF.drop(x.id);view="records";render({focus:"records"});say(plural(added,"person","people")+" added to the training timetable for "+job.name+"."+(had?" "+plural(had,"person","people")+" already planned.":""))}
+  else{var j=newJob();j.name=skill;j.area=String(d.area||"").slice(0,120);j.from={tool:tool,ref:ref,url:safeUrl(x.from.url),why:"Skill short of cover: "+(parseInt(d.have,10)||0)+" of "+(parseInt(d.need,10)||0)+" signed off."};
+   j._ho=x.id;j._plans={names:names,by:by.value};editing="new";draft=j;render({focus:"editor"});say("New breakdown started for "+skill+". Write its steps. The people you chose go on the timetable when you save it.")}}
+ wrap.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:job?"Add to the training timetable":"Start a breakdown for this job",onclick:go}),
+  el("button",{type:"button",text:"Not now",onclick:function(){later[x.id]=1;render({keepScroll:true})}}),
+  el("button",{type:"button",text:"Discard it",onclick:function(){HANDOFF.drop(x.id);render({keepScroll:true})}})));
+ root.appendChild(wrap);
 }
 window.addEventListener("storage",function(e){if(e.key===HANDOFF.KEY&&editing===null&&view==="jobs")render({keepScroll:true})});
 function newJob(){return {name:"",area:"",tools:"",ppe:"",target:3,author:"",checkedBy:"",checkedOn:"",steps:[{text:"",kps:[]},{text:"",kps:[]}]}}
@@ -293,8 +317,8 @@ function editor(root){
   if(String(cb.value).trim()&&!co.value)p.push([co,"Add the date it was checked."]);if(co.value&&co.value>today())p.push([co,"The check date cannot be in the future."]);
   if(bad(p,wrap))return;
   d.target=Math.round(+tg.value);d.steps=d.steps.filter(function(s){return String(s.text).trim()||s.kps.length});
-  var ho=d._ho;delete d._ho;
-  var id;commit(function(st){if(editing==="new"){id=st.next++;d.id=id;st.jobs.push(clone(d))}else{var x=find(st.jobs,editing);if(!x)return false;id=x.id;var keep={id:x.id,demo:x.demo};Object.keys(x).forEach(function(k){delete x[k]});Object.keys(d).forEach(function(k){x[k]=clone(d[k])});x.id=keep.id;if(keep.demo)x.demo=true}});
+  var ho=d._ho,pl=d._plans;delete d._ho;delete d._plans;
+  var id;commit(function(st){if(editing==="new"){id=st.next++;d.id=id;st.jobs.push(clone(d));if(pl&&Array.isArray(pl.names))pl.names.forEach(function(nm){st.plans.push({id:st.next++,job:id,trainee:String(nm).slice(0,60),by:pl.by})})}else{var x=find(st.jobs,editing);if(!x)return false;id=x.id;var keep={id:x.id,demo:x.demo};Object.keys(x).forEach(function(k){delete x[k]});Object.keys(d).forEach(function(k){x[k]=clone(d[k])});x.id=keep.id;if(keep.demo)x.demo=true}});
   if(ho)HANDOFF.drop(ho);
   var c=jobCheck(find(state.jobs,id));editing=null;draft=null;render({focus:"j"+id});say("Breakdown saved."+(c.ready?" It is ready to train from.":" It has "+plural(c.gaps.length,"gap")+" to close before you train from it."))}}),
   el("button",{type:"button",text:"Cancel",onclick:function(){var back=editing;editing=null;draft=null;render({focus:back==="new"?"jobs":"j"+back})}})));
@@ -403,7 +427,7 @@ function viewRecords(root){
    var sd=input(t,"date"),sb=input("");sd.max=t;
    var so=el("details",{},el("summary",{text:"Sign off as competent"}),el("p",{"class":"muted",text:"Sign-off is by someone other than the learner, who has seen the job done to the breakdown."}),el("div",{"class":"two"},field("Signed off by",sb),field("Date",sd)));
    so.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:"Sign off",onclick:function(){var p=need(sb,"Say who is signing off.");if(sb.value.trim()&&same(sb.value,r.trainee))p.push([sb,"The learner cannot sign themselves off."]);if(!sd.value||sd.value>t||sd.value<r.follow.date)p.push([sd,"Choose a date between the follow-up and today."]);if(bad(p,so))return;
-    commit(function(s){var x=find(s.records,r.id);if(!x)return false;x.sign={date:sd.value,by:sb.value.trim()}});render({focus:"r"+r.id});say("Signed off. Record it in the skills matrix too.")}})));
+    commit(function(s){var x=find(s.records,r.id);if(!x)return false;x.sign={date:sd.value,by:sb.value.trim()}});render({focus:"r"+r.id});say("Signed off. The skills matrix builder offers to record it, if the job and the person have the same names there.")}})));
    c.appendChild(so)}
   c.appendChild(el("div",{"class":"actions"},twoTap("Remove record","Tap again to remove",function(){commit(function(s){s.records=s.records.filter(function(x){return x.id!==r.id})});render({focus:"records"});say("Record removed.")},"small")));
   root.appendChild(c)});
