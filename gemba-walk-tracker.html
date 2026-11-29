@@ -156,6 +156,44 @@ textarea.csv{font-family:var(--f-mono);font-size:12px;min-height:240px;width:100
 </style>
 
 <link rel="stylesheet" href="https://rmilburn1980.github.io/theme.css">
+<!-- rm-guard: if saved data cannot be read, keep a copy instead of letting the tool save over it; warn when another tab changes it -->
+<script>
+(function(){
+  var KEYS=["gembaTrace.v1"],TABS=true,notes=[];
+  function box(id,text,btns){
+    var b=document.getElementById(id);if(b)b.remove();b=document.createElement("div");b.id=id;b.setAttribute("role","alert");
+    b.style.cssText="box-sizing:border-box;margin:12px auto;max-width:1100px;width:calc(100% - 24px);padding:12px 14px;border:2px solid #ffd27a;border-radius:10px;background:#2b2210;color:#fff3d6;font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif;overflow-wrap:anywhere";
+    var p=document.createElement("p");p.style.margin="0 0 8px";p.textContent=text;b.appendChild(p);
+    var row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
+    btns.forEach(function(x){var k=document.createElement("button");k.type="button";k.textContent=x[0];k.onclick=x[1];
+      k.style.cssText="min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid #ffd27a;background:"+(x[2]?"#ffd27a":"transparent")+";color:"+(x[2]?"#2b2210":"#fff3d6")+";font:600 14px system-ui,Segoe UI,Arial,sans-serif;cursor:pointer";row.appendChild(k);});
+    b.appendChild(row);var m=document.querySelector("main")||document.body;m.insertBefore(b,m.firstChild);return b;
+  }
+  function show(){notes.forEach(function(n){n();});notes=[];}
+  KEYS.forEach(function(key){
+    try{
+      var raw=localStorage.getItem(key);if(raw===null)return;
+      var ok=false;try{var d=JSON.parse(raw);ok=d!==null&&typeof d==="object";}catch(e){}
+      if(ok)return;
+      localStorage.setItem(key+"-damaged-"+Date.now(),raw);localStorage.removeItem(key);
+      notes.push(function(){
+        var b=box("rmGuard-"+key,"The data saved on this device for this tool could not be read, so it was not loaded and nothing has been saved over it. A copy of the unreadable data is kept on this device, and the tool has started afresh.",[
+          ["Download the unreadable copy",function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([raw],{type:"text/plain"}));a.download=key+"-unreadable.txt";document.body.appendChild(a);a.click();a.remove();},true],
+          ["Dismiss",function(){b.remove();}]]);
+      });
+    }catch(e){}
+  });
+  if(TABS){
+    window.addEventListener("storage",function(e){
+      if(KEYS.indexOf(e.key)<0||e.newValue===null||document.getElementById("rmGuardTab"))return;
+      var b=box("rmGuardTab","This tool was changed in another tab. Reload to see the latest. If you carry on here instead, your next change saves over what the other tab saved.",[
+        ["Reload to see the latest",function(){location.reload();},true],["Carry on here",function(){b.remove();}]]);
+    });
+  }
+  if(notes.length){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show();}
+  var st=document.createElement("style");st.textContent="@media print{[id^=rmGuard]{display:none!important}}";document.head.appendChild(st);
+})();
+</script>
 </head>
 <body>
 <main class="wrap">
@@ -169,6 +207,7 @@ textarea.csv{font-family:var(--f-mono);font-size:12px;min-height:240px;width:100
     <div class="actions">
       <button class="btn primary" id="btnLog" type="button">Log observation</button>
       <button class="btn sec" id="btnCsv" type="button">Export CSV</button>
+      <button class="btn sec" id="btnTrack" type="button">Send open actions to the tracker</button>
     </div>
   </header>
 
@@ -541,6 +580,22 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('sheet')
 $('sheet').addEventListener('mousedown',function(e){if(e.target===$('sheet'))closeSheet();});
 $('btnLog').addEventListener('click',function(e){openId=null;openSheet(logHtml(),e.currentTarget);});
 $('btnCsv').addEventListener('click',function(e){openId=null;openSheet(csvHtml(),e.currentTarget);});
+/* Open observations with an action go to the Corrective action tracker. Ones already there are left as they are,
+   so progress and checks recorded in the tracker are never overwritten. */
+$('btnTrack').addEventListener('click',function(){
+  var TK='rmilburn-action-tracker-v1',BASE=7000000;
+  var open=S.obs.filter(function(x){return !x.closedOn&&String(x.action||'').trim();});
+  if(!open.length){toast('There are no open observations with an action to send.');return;}
+  if(!window.confirm('Send '+open.length+' open action'+(open.length===1?'':'s')+' to the corrective action tracker? Any already there are left as they are.'))return;
+  var cur={actions:[]};try{var d=JSON.parse(localStorage.getItem(TK));if(d&&Array.isArray(d.actions))cur=d;}catch(e){}
+  var have={};cur.actions.forEach(function(a){if(a)have[a.id]=1;});var added=0,skip=0;
+  open.forEach(function(x){var num=parseInt(String(x.id).replace(/\D/g,''),10);if(!(num>=0&&num<1000000))return;var id=BASE+num;if(have[id]){skip++;return;}
+    var w=walkOf(x.walk)||{};
+    cur.actions.push({id:id,example:S.seed===true,title:String(x.action).trim().slice(0,140),detail:('From gemba walk '+x.walk+(w.area?', '+w.area:'')+(w.date?', '+w.date:'')+': '+x.text).slice(0,400),source:'Gemba walk',hoc:'',riskId:null,riskText:'',
+      owner:String(x.owner||'').slice(0,60),raised:w.date||TODAY,due:x.due||'',status:'open',doneDate:'',doneNote:'',verifier:'',verDate:'',verNote:'',result:'',cancel:'',log:[]});added++;});
+  try{localStorage.setItem(TK,JSON.stringify(cur));toast('Sent '+added+' action'+(added===1?'':'s')+' to the tracker'+(skip?'. '+skip+' were already there and were left as they are':'')+'.');}
+  catch(e){toast('This browser would not let the page write to the tracker. Nothing was sent.');}
+});
 var clearArmed=false;
 $('btnClear').addEventListener('click',function(){
   var b=$('btnClear');

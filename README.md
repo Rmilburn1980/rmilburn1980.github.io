@@ -10,10 +10,10 @@ A hub of working tools and dashboards built from 21 years on a caravan productio
 
 ## Start from the problem
 
-The hub opens with eight problem paths, such as "Output is below plan" and "Someone was hurt, or nearly was". Each lists the tools in the order I would use them and the question each one answers. Some tools pass their details straight to the next one in your browser, and the next tool always asks before using them:
+The hub opens with eight problem paths, such as "Output is below plan" and "Someone was hurt, or nearly was". Each lists the tools in the order I would use them and the question each one answers. Some tools pass their details on to a later tool in your browser. You always confirm before anything is sent or used:
 
-- Shift handover issue log or OEE and downtime log to the 5 Whys
-- 5 Whys, A3 sheet, incident log and causal tree to the Corrective action tracker
+- Shift handover issue log, OEE and downtime log, schedule adherence tracker or SPC control chart to the 5 Whys
+- 5 Whys, A3 sheet, incident log, causal tree, gemba walk tracker, daily management board and kaizen idea log to the Corrective action tracker
 - Incident log to the Causal tree builder
 - 5 Whys into the A3 sheet
 - 5 Whys to TWI Job Instruction, to write up and teach a job that was never written down

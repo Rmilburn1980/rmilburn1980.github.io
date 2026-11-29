@@ -203,6 +203,44 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
   };
 })();
 </script>
+<!-- rm-guard: if saved data cannot be read, keep a copy instead of letting the tool save over it; warn when another tab changes it -->
+<script>
+(function(){
+  var KEYS=["rmilburn-spc-v1"],TABS=true,notes=[];
+  function box(id,text,btns){
+    var b=document.getElementById(id);if(b)b.remove();b=document.createElement("div");b.id=id;b.setAttribute("role","alert");
+    b.style.cssText="box-sizing:border-box;margin:12px auto;max-width:1100px;width:calc(100% - 24px);padding:12px 14px;border:2px solid #ffd27a;border-radius:10px;background:#2b2210;color:#fff3d6;font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif;overflow-wrap:anywhere";
+    var p=document.createElement("p");p.style.margin="0 0 8px";p.textContent=text;b.appendChild(p);
+    var row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
+    btns.forEach(function(x){var k=document.createElement("button");k.type="button";k.textContent=x[0];k.onclick=x[1];
+      k.style.cssText="min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid #ffd27a;background:"+(x[2]?"#ffd27a":"transparent")+";color:"+(x[2]?"#2b2210":"#fff3d6")+";font:600 14px system-ui,Segoe UI,Arial,sans-serif;cursor:pointer";row.appendChild(k);});
+    b.appendChild(row);var m=document.querySelector("main")||document.body;m.insertBefore(b,m.firstChild);return b;
+  }
+  function show(){notes.forEach(function(n){n();});notes=[];}
+  KEYS.forEach(function(key){
+    try{
+      var raw=localStorage.getItem(key);if(raw===null)return;
+      var ok=false;try{var d=JSON.parse(raw);ok=d!==null&&typeof d==="object";}catch(e){}
+      if(ok)return;
+      localStorage.setItem(key+"-damaged-"+Date.now(),raw);localStorage.removeItem(key);
+      notes.push(function(){
+        var b=box("rmGuard-"+key,"The data saved on this device for this tool could not be read, so it was not loaded and nothing has been saved over it. A copy of the unreadable data is kept on this device, and the tool has started afresh.",[
+          ["Download the unreadable copy",function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([raw],{type:"text/plain"}));a.download=key+"-unreadable.txt";document.body.appendChild(a);a.click();a.remove();},true],
+          ["Dismiss",function(){b.remove();}]]);
+      });
+    }catch(e){}
+  });
+  if(TABS){
+    window.addEventListener("storage",function(e){
+      if(KEYS.indexOf(e.key)<0||e.newValue===null||document.getElementById("rmGuardTab"))return;
+      var b=box("rmGuardTab","This tool was changed in another tab. Reload to see the latest. If you carry on here instead, your next change saves over what the other tab saved.",[
+        ["Reload to see the latest",function(){location.reload();},true],["Carry on here",function(){b.remove();}]]);
+    });
+  }
+  if(notes.length){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show();}
+  var st=document.createElement("style");st.textContent="@media print{[id^=rmGuard]{display:none!important}}";document.head.appendChild(st);
+})();
+</script>
 </head>
 <body>
 <header>
@@ -253,7 +291,7 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
   <p class="disc" id="chartNote"></p>
   <div class="card"><h2 id="h1">Chart</h2><div class="scroll" id="c1"></div></div>
   <div class="card"><h2 id="h2">Range chart</h2><div class="scroll" id="c2"></div></div>
-  <div class="card"><h2>Signals</h2><div class="tablewrap"><table id="sigTable"></table></div></div>
+  <div class="card"><h2>Signals</h2><div class="tablewrap"><table id="sigTable"></table></div><div id="sigNext"></div></div>
   <div class="card"><h2>Capability</h2><div id="capBox"></div></div>
 </section>
 
@@ -498,9 +536,24 @@ function renderStatus(){var A=last,el=$("status");el.innerHTML="";
   if(A.empty){el.className="status st-empty";add(el,h("strong",{text:"No data yet."}),h("div",{class:"sm",text:"Paste measurements below, or load the example."}));return;}
   if(A.gaps.length){el.className="status st-over";add(el,h("strong",{text:"Gaps found. Do not rely on these limits yet."}),h("div",{class:"sm",text:plural(A.gaps.length,"gap")+" and "+plural(A.notes.length,"note")+". "+(A.ok?plural(A.nSig,"point")+" with a signal. ":"")+"Open Checks for the full list."}));}
   else{el.className="status st-ok";add(el,h("strong",{text:"No gaps found by these checks."}),h("div",{class:"sm",text:"This does not mean the process is in control or the data is right. "+(A.ok?plural(A.nSig,"point")+" with a signal. ":"")+plural(A.notes.length,"note")+"."}));}}
+/* next step: signals go to the 5 Whys, which asks before using them */
+function renderSigNext(A){
+  var box=$("sigNext");box.textContent="";if(!A||!A.ok||!A.nSig)return;
+  var pts={};Object.keys(A.sx).concat(Object.keys(A.sr)).forEach(function(i){pts[+i+1]=1;});var list=Object.keys(pts).map(Number).sort(function(a,b){return a-b;});
+  var name=SV.name||"the measure",u=SV.unit?" "+SV.unit:"",dp=dpOf(A),pl=list.length>8?list.slice(0,8).join(", ")+" and "+(list.length-8)+" more":list.join(", ");
+  var p=document.createElement("p");p.className="sm";p.style.margin="10px 0 6px";p.textContent="A signal is a prompt to look for a cause. If it is not explained by something already known, find the cause before adjusting the process.";box.appendChild(p);
+  var b=document.createElement("button");b.type="button";b.className="btn sec small";b.textContent="Find the cause in the 5 Whys";
+  b.onclick=function(){
+    var ok=HANDOFF.send("5-whys",{tool:"SPC control chart",ref:str(name,60)+", "+plural(A.nSig,SV.mode==="imr"?"point":"group")+" with a signal",url:"spc-control-chart.html"},
+      {area:"",date:today(),owner:"",statement:("The "+(SV.mode==="imr"?"individuals":"X-bar")+" chart of "+str(name,80)+" shows a signal at "+(SV.mode==="imr"?"point":"group")+(list.length===1?" ":"s ")+pl+".").slice(0,1000),
+       size:("Centre line "+f(A.cl,dp)+u+", limits "+f(A.lcl,dp)+" to "+f(A.ucl,dp)+u+", worked out from the first "+A.B+" "+(SV.mode==="imr"?"points":"groups")+".").slice(0,400),ex:SV.example===true});
+    if(ok)location.href="5-whys-tool.html";else alert("This browser would not let the page pass the signal on. Nothing was sent.");};
+  box.appendChild(b);
+}
 function renderChart(){
   var A=last,k=$("kpis");k.innerHTML="";var imr=SV.mode==="imr";
   $("fmtHint").textContent=imr?" One value per point. Separate values with a new line, a space or a comma.":" One group per line, the same number of values in each (2 to 10), separated by spaces or commas.";
+  renderSigNext(A);
   if(!A.ok){$("c1").innerHTML="";$("c2").innerHTML="";$("sigTable").innerHTML="";$("capBox").innerHTML="";$("chartNote").textContent=A.empty?"":"No chart could be drawn. See Checks.";$("h1").textContent="Chart";$("h2").textContent="Range chart";return;}
   var dp=dpOf(A),u=SV.unit?" "+SV.unit:"";
   add(k,kpi(String(A.N),imr?"Points":"Groups of "+A.n),kpi(f(A.cl,dp),"Centre line"+u),kpi(f(A.ucl,dp),"Upper limit"+u),kpi(f(A.lcl,dp),"Lower limit"+u),kpi(String(A.nSig),"Points with a signal",A.nSig?"warn":"ok"),kpi(String(A.nb),"Baseline points used"));
