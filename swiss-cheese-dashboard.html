@@ -957,6 +957,9 @@ if(damaged){$("damagedBox").hidden=false;}
 $("dmgGet").onclick=function(){if(damaged)download("swiss-cheese-unreadable-"+today()+".txt",damaged,"text/plain");};
 $("dmgOk").onclick=function(){$("damagedBox").hidden=true;damaged=null;};
 window.addEventListener("pageshow",function(e){if(e.persisted)renderAll();});
+/* read-only hook for the validation page */
+window.__sc={est:est,wilsonUpper:wilsonUpper,blend:blend,example:exampleScenario,
+  combined:function(sc){var keep=st;st={i:0,scenarios:[sc]};try{return {best:combined(true),cautious:vals(true).reduce(mul,1),events:(sc.expo===""?null:sc.expo*blend(vals(true),linkD(sc)))};}finally{st=keep;}}};
 })();
 </script>
 </body>
