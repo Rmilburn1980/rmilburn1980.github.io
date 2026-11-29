@@ -472,12 +472,13 @@ footer a{color:var(--cyan)}
 
   <section class="wrap cases" id="problems" aria-labelledby="pr-h">
     <h2 id="pr-h">Start from the problem</h2>
-    <p class="lead">Pick the problem you are facing. Each path lists the tools in the order I would use them and the question each one answers. Steps marked <b class="passes">passes it on</b> can send their details straight to the next tool in your browser, and the next tool asks before using them.</p>
+    <p class="lead">Pick the problem you are facing. Each path lists the tools in the order I would use them and the question each one answers. Steps marked <b class="passes">passes it on</b> can send their details on to a later tool in the path, in your browser. You always confirm before anything is sent or used.</p>
     <details class="case" style="--c:var(--green)">
       <summary>Output is below plan<span>Find where the time goes, then fix the biggest loss</span></summary>
       <ol class="path-steps">
-        <li><a href="schedule-adherence.html">Schedule adherence</a><span>When and where are we short of plan?</span></li>
+        <li><a href="schedule-adherence.html">Schedule adherence</a> <b class="passes">passes it on</b><span>When and where are we short of plan, and which reason costs the most?</span></li>
         <li><a href="oee-downtime-log.html">OEE and downtime log</a> <b class="passes">passes it on</b><span>Is it availability, performance or quality, and what is the top stop reason?</span></li>
+        <li><a href="5-whys-tool.html">5 Whys root cause analysis</a><span>Why is the biggest loss happening?</span></li>
         <li><a href="smed-simulator.html">SMED changeover simulator</a><span>If changeovers lead: how much shorter could they be?</span></li>
         <li><a href="toc-simulator.html">TOC bottleneck simulator</a><span>If running slow leads: which station limits output?</span></li>
         <li><a href="line-balancing.html">Line balancing</a><span>How do we share the work against takt?</span></li>
@@ -499,7 +500,7 @@ footer a{color:var(--cyan)}
     <details class="case" style="--c:var(--pink)">
       <summary>Quality is falling<span>Separate a real change from noise before acting</span></summary>
       <ol class="path-steps">
-        <li><a href="spc-control-chart.html">SPC control chart</a><span>Is this a real signal or normal variation?</span></li>
+        <li><a href="spc-control-chart.html">SPC control chart</a> <b class="passes">passes it on</b><span>Is this a real signal or normal variation?</span></li>
         <li><a href="5-whys-tool.html">5 Whys root cause analysis</a><span>What is causing the change?</span></li>
         <li><a href="dmaic-fpy-dashboard.html">DMAIC improvement board</a><span>How does a full improvement project run, from define to control?</span></li>
         <li><a href="standard-work-sheet.html">Standard work sheet</a><span>How do we stop it slipping back?</span></li>
@@ -547,11 +548,12 @@ footer a{color:var(--cyan)}
       <summary>Running the shift day to day<span>Keep the routine tight and the issues moving</span></summary>
       <ol class="path-steps">
         <li><a href="leader-standard-work.html">Leader standard work</a><span>Is my own routine happening, and what keeps knocking it off?</span></li>
-        <li><a href="daily-management-board.html">Daily management board</a><span>Did we hit our measures, and what is the action on each miss?</span></li>
+        <li><a href="daily-management-board.html">Daily management board</a> <b class="passes">passes it on</b><span>Did we hit our measures, and what is the action on each miss?</span></li>
         <li><a href="handover-issue-tool.html">Shift handover issue log</a><span>What does the next shift need to know?</span></li>
-        <li><a href="gemba-walk-tracker.html">Gemba walk tracker</a><span>What did we see on the floor, and who owns it?</span></li>
+        <li><a href="gemba-walk-tracker.html">Gemba walk tracker</a> <b class="passes">passes it on</b><span>What did we see on the floor, and who owns it?</span></li>
         <li><a href="7s-audit-dashboard/">7S audit review</a><span>Is the workplace organised, and is it staying that way?</span></li>
-        <li><a href="kaizen-idea-log.html">Kaizen and improvement idea log</a><span>Which ideas from the team are we acting on?</span></li>
+        <li><a href="kaizen-idea-log.html">Kaizen and improvement idea log</a> <b class="passes">passes it on</b><span>Which ideas from the team are we acting on?</span></li>
+        <li><a href="corrective-action-tracker.html">Corrective action tracker</a><span>Is every action from the shift done, and checked by someone else?</span></li>
       </ol>
     </details>
     <p class="note-try"><b>See it in action:</b> <a href="week-on-line-1.html">A week on Line 1</a> follows one quality problem from Monday's signal to a checked fix, through six of these tools, in about two minutes. It is a worked example with made-up figures.</p>

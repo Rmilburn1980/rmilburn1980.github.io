@@ -212,6 +212,44 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
   };
 })();
 </script>
+<!-- rm-guard: if saved data cannot be read, keep a copy instead of letting the tool save over it; warn when another tab changes it -->
+<script>
+(function(){
+  var KEYS=["rmilburn-action-tracker-v1"],TABS=false,notes=[];
+  function box(id,text,btns){
+    var b=document.getElementById(id);if(b)b.remove();b=document.createElement("div");b.id=id;b.setAttribute("role","alert");
+    b.style.cssText="box-sizing:border-box;margin:12px auto;max-width:1100px;width:calc(100% - 24px);padding:12px 14px;border:2px solid #ffd27a;border-radius:10px;background:#2b2210;color:#fff3d6;font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif;overflow-wrap:anywhere";
+    var p=document.createElement("p");p.style.margin="0 0 8px";p.textContent=text;b.appendChild(p);
+    var row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
+    btns.forEach(function(x){var k=document.createElement("button");k.type="button";k.textContent=x[0];k.onclick=x[1];
+      k.style.cssText="min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid #ffd27a;background:"+(x[2]?"#ffd27a":"transparent")+";color:"+(x[2]?"#2b2210":"#fff3d6")+";font:600 14px system-ui,Segoe UI,Arial,sans-serif;cursor:pointer";row.appendChild(k);});
+    b.appendChild(row);var m=document.querySelector("main")||document.body;m.insertBefore(b,m.firstChild);return b;
+  }
+  function show(){notes.forEach(function(n){n();});notes=[];}
+  KEYS.forEach(function(key){
+    try{
+      var raw=localStorage.getItem(key);if(raw===null)return;
+      var ok=false;try{var d=JSON.parse(raw);ok=d!==null&&typeof d==="object";}catch(e){}
+      if(ok)return;
+      localStorage.setItem(key+"-damaged-"+Date.now(),raw);localStorage.removeItem(key);
+      notes.push(function(){
+        var b=box("rmGuard-"+key,"The data saved on this device for this tool could not be read, so it was not loaded and nothing has been saved over it. A copy of the unreadable data is kept on this device, and the tool has started afresh.",[
+          ["Download the unreadable copy",function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([raw],{type:"text/plain"}));a.download=key+"-unreadable.txt";document.body.appendChild(a);a.click();a.remove();},true],
+          ["Dismiss",function(){b.remove();}]]);
+      });
+    }catch(e){}
+  });
+  if(TABS){
+    window.addEventListener("storage",function(e){
+      if(KEYS.indexOf(e.key)<0||e.newValue===null||document.getElementById("rmGuardTab"))return;
+      var b=box("rmGuardTab","This tool was changed in another tab. Reload to see the latest. If you carry on here instead, your next change saves over what the other tab saved.",[
+        ["Reload to see the latest",function(){location.reload();},true],["Carry on here",function(){b.remove();}]]);
+    });
+  }
+  if(notes.length){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show();}
+  var st=document.createElement("style");st.textContent="@media print{[id^=rmGuard]{display:none!important}}";document.head.appendChild(st);
+})();
+</script>
 </head>
 <body>
 <header>
@@ -359,7 +397,7 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
 (function(){
 "use strict";
 var KEY="rmilburn-action-tracker-v1", RKEY="rmilburn-risk-register-v2", UIK="rmilburn-action-tracker-ui", SUMK="rmilburn-action-tracker-summary", STALE=365, RISKPAGE="risk-assessment-dashboard.html";
-var SOURCES=["Audit","Inspection","Incident","Near miss","Risk register review","Swiss cheese layer analysis","Worker concern","5 Whys","A3 sheet","Other"];
+var SOURCES=["Audit","Inspection","Incident","Near miss","Risk register review","Swiss cheese layer analysis","Worker concern","5 Whys","A3 sheet","Gemba walk","Daily board","Kaizen idea","Other"];
 var HOC=["Eliminate","Substitute","Engineering","Administrative","PPE"];
 var STATUSES=[["open","Open"],["progress","In progress"],["done","Done, waiting for check"],["closed","Closed"],["cancelled","Cancelled"]];
 var SL={};STATUSES.forEach(function(s){SL[s[0]]=s[1];});
@@ -457,7 +495,12 @@ function load(){
   try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.actions)){TS=cleanTS(d.timescales);return cleanAll(d.actions);}}catch(e){}
   return null;
 }
-function save(){
+/* Other tools (5 Whys, A3, incident log and more) add actions here while this page may be open.
+   Saving keeps any action saved elsewhere that this tab has not seen, unless this tab deleted it or is replacing everything. */
+var gone={};
+function save(replace){
+  if(!replace){try{var sd=JSON.parse(localStorage.getItem(KEY));if(sd&&Array.isArray(sd.actions)){var have={};actions.forEach(function(a){have[a.id]=1;});
+    var extra=cleanAll(sd.actions.filter(function(a){return a&&!have[a.id]&&!gone[a.id];}));if(extra.length)actions=actions.concat(extra);}}catch(e){}}
   try{localStorage.setItem(KEY,JSON.stringify({actions:actions,timescales:TS}));}catch(e){}
   try{
     var by={},open=0,over=0;
@@ -675,7 +718,7 @@ $("cancelBtn").onclick=function(){$("dlg").close();};
 $("form").addEventListener("submit",function(e){e.preventDefault();saveDlg();});
 $("fStatusSel").onchange=vis;$("fDue").oninput=vis;$("fDue").onchange=vis;
 $("fRisk").onchange=function(){if($("fRisk").value)$("fRiskText").value="";};
-$("del").onclick=function(){if(editId&&confirm("Delete this example action? Real actions cannot be deleted, only cancelled with a reason.")){actions=actions.filter(function(a){return a.id!==editId;});save();$("dlg").close();render();}};
+$("del").onclick=function(){if(editId&&confirm("Delete this example action? Real actions cannot be deleted, only cancelled with a reason.")){gone[editId]=1;actions=actions.filter(function(a){return a.id!==editId;});save();$("dlg").close();render();}};
 ["q","fStatus","fRating","fFlag"].forEach(function(id){$(id).oninput=renderTable;$(id).onchange=renderTable;});
 $("print").onclick=function(){window.print();};
 function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();}
@@ -687,7 +730,7 @@ $("file").onchange=function(){
     try{var d=JSON.parse(rd.result),l=cleanAll(d&&d.actions);
       if(!l.length){alert("No actions were found in that file.");return;}
       if(!confirm("Replace the "+actions.length+" actions here with "+l.length+" from the file?"))return;
-      actions=l;TS=cleanTS(d.timescales);save();render();setTS();
+      actions=l;TS=cleanTS(d.timescales);gone={};save(true);render();setTS();
     }catch(e){alert("That file could not be read.");}
   };rd.readAsText(f);this.value="";
 };
@@ -700,13 +743,17 @@ $("csv").onclick=function(){
 var TSF={tsCritical:"Critical",tsHigh:"High",tsMedium:"Medium",tsLow:"Low",tsVerify:"verify"};
 function setTS(){Object.keys(TSF).forEach(function(id){$(id).value=TS[TSF[id]];});}
 Object.keys(TSF).forEach(function(id){$(id).onchange=function(){var n=parseInt(this.value,10);if(n>=1){TS[TSF[id]]=n;save();render();}setTS();};});
-window.addEventListener("storage",function(e){if(e.key===RKEY&&!$("dlg").open)render();});
+window.addEventListener("storage",function(e){
+  if(e.key===RKEY&&!$("dlg").open)render();
+  /* another tab or tool changed the actions: show the latest, unless an action is open for editing (saving then merges) */
+  if(e.key===KEY&&e.newValue&&!$("dlg").open){var l=load();if(l){actions=l;gone={};setTS();render();}}
+});
 
 /* ---------- start ---------- */
 (function init(){
   risks=readRisks();
   var l=load();
-  if(l===null){actions=seed();save();}else actions=l;
+  if(l===null){actions=seed();save(true);}else actions=l;
   setTS();render();renderSave();
   var o=uiGet();if(o.tab==="actions"||o.tab==="guide")showTab(o.tab);
   handleHash();

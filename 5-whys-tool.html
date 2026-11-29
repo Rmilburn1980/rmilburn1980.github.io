@@ -129,6 +129,44 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
 }
 </style>
 <link rel="stylesheet" href="https://rmilburn1980.github.io/theme.css">
+<!-- rm-guard: if saved data cannot be read, keep a copy instead of letting the tool save over it; warn when another tab changes it -->
+<script>
+(function(){
+  var KEYS=["fivewhys-tool-v1"],TABS=true,notes=[];
+  function box(id,text,btns){
+    var b=document.getElementById(id);if(b)b.remove();b=document.createElement("div");b.id=id;b.setAttribute("role","alert");
+    b.style.cssText="box-sizing:border-box;margin:12px auto;max-width:1100px;width:calc(100% - 24px);padding:12px 14px;border:2px solid #ffd27a;border-radius:10px;background:#2b2210;color:#fff3d6;font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif;overflow-wrap:anywhere";
+    var p=document.createElement("p");p.style.margin="0 0 8px";p.textContent=text;b.appendChild(p);
+    var row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
+    btns.forEach(function(x){var k=document.createElement("button");k.type="button";k.textContent=x[0];k.onclick=x[1];
+      k.style.cssText="min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid #ffd27a;background:"+(x[2]?"#ffd27a":"transparent")+";color:"+(x[2]?"#2b2210":"#fff3d6")+";font:600 14px system-ui,Segoe UI,Arial,sans-serif;cursor:pointer";row.appendChild(k);});
+    b.appendChild(row);var m=document.querySelector("main")||document.body;m.insertBefore(b,m.firstChild);return b;
+  }
+  function show(){notes.forEach(function(n){n();});notes=[];}
+  KEYS.forEach(function(key){
+    try{
+      var raw=localStorage.getItem(key);if(raw===null)return;
+      var ok=false;try{var d=JSON.parse(raw);ok=d!==null&&typeof d==="object";}catch(e){}
+      if(ok)return;
+      localStorage.setItem(key+"-damaged-"+Date.now(),raw);localStorage.removeItem(key);
+      notes.push(function(){
+        var b=box("rmGuard-"+key,"The data saved on this device for this tool could not be read, so it was not loaded and nothing has been saved over it. A copy of the unreadable data is kept on this device, and the tool has started afresh.",[
+          ["Download the unreadable copy",function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([raw],{type:"text/plain"}));a.download=key+"-unreadable.txt";document.body.appendChild(a);a.click();a.remove();},true],
+          ["Dismiss",function(){b.remove();}]]);
+      });
+    }catch(e){}
+  });
+  if(TABS){
+    window.addEventListener("storage",function(e){
+      if(KEYS.indexOf(e.key)<0||e.newValue===null||document.getElementById("rmGuardTab"))return;
+      var b=box("rmGuardTab","This tool was changed in another tab. Reload to see the latest. If you carry on here instead, your next change saves over what the other tab saved.",[
+        ["Reload to see the latest",function(){location.reload();},true],["Carry on here",function(){b.remove();}]]);
+    });
+  }
+  if(notes.length){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show();}
+  var st=document.createElement("style");st.textContent="@media print{[id^=rmGuard]{display:none!important}}";document.head.appendChild(st);
+})();
+</script>
 </head>
 <body>
 <div class="wrap" role="main">
@@ -607,7 +645,9 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
       list.forEach(function(x){var a=x.a,done=a.status==='Done'||a.status==='Verified';
         kept.push({id:BASE+x.i,example:S.ex===true,title:a.text.trim().slice(0,140),detail:('From a 5 Whys: '+(S.problem.statement||'')+(S.rootText?' Root cause: '+S.rootText:'')+src).slice(0,400),source:'5 Whys',hoc:'',riskId:null,riskText:'',
           owner:a.owner.trim(),raised:S.problem.date||new Date().toISOString().slice(0,10),due:a.due,status:done?'done':'open',doneDate:'',doneNote:'',verifier:'',verDate:'',verNote:'',result:'',cancel:'',log:[]});});
-      try{localStorage.setItem(TK,JSON.stringify({actions:kept,timescales:cur.timescales}));
+      /* keep progress already recorded in the tracker (status, done, check, result, log) when sending again */
+  kept=(function(prev,list){var P={};prev.forEach(function(z){if(z&&z.id!=null)P[z.id]=z;});return list.map(function(z){var o=z&&P[z.id];if(!o||o===z)return z;["doneDate","doneNote","verifier","verDate","verNote","result","cancel"].forEach(function(k){if(o[k])z[k]=o[k];});if(Array.isArray(o.log)&&o.log.length)z.log=o.log;if(o.status&&o.status!=="open")z.status=o.status;return z;});})(cur.actions,kept);
+  try{localStorage.setItem(TK,JSON.stringify({actions:kept,timescales:cur.timescales}));
         note.textContent='Sent '+list.length+' action'+(list.length===1?'':'s')+' to the tracker. Checks are not carried across, so each one needs its own check there.';
         note.appendChild(document.createTextNode(' '));note.appendChild(el('a',{href:'corrective-action-tracker.html',text:'Open the tracker'}));
       }catch(e){note.textContent='This browser would not let the page write to the tracker. Nothing was sent.';}

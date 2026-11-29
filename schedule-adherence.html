@@ -209,6 +209,44 @@ td.num,th.num{text-align:right}
   };
 })();
 </script>
+<!-- rm-guard: if saved data cannot be read, keep a copy instead of letting the tool save over it; warn when another tab changes it -->
+<script>
+(function(){
+  var KEYS=["rmilburn-schedule-v1"],TABS=true,notes=[];
+  function box(id,text,btns){
+    var b=document.getElementById(id);if(b)b.remove();b=document.createElement("div");b.id=id;b.setAttribute("role","alert");
+    b.style.cssText="box-sizing:border-box;margin:12px auto;max-width:1100px;width:calc(100% - 24px);padding:12px 14px;border:2px solid #ffd27a;border-radius:10px;background:#2b2210;color:#fff3d6;font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif;overflow-wrap:anywhere";
+    var p=document.createElement("p");p.style.margin="0 0 8px";p.textContent=text;b.appendChild(p);
+    var row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
+    btns.forEach(function(x){var k=document.createElement("button");k.type="button";k.textContent=x[0];k.onclick=x[1];
+      k.style.cssText="min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid #ffd27a;background:"+(x[2]?"#ffd27a":"transparent")+";color:"+(x[2]?"#2b2210":"#fff3d6")+";font:600 14px system-ui,Segoe UI,Arial,sans-serif;cursor:pointer";row.appendChild(k);});
+    b.appendChild(row);var m=document.querySelector("main")||document.body;m.insertBefore(b,m.firstChild);return b;
+  }
+  function show(){notes.forEach(function(n){n();});notes=[];}
+  KEYS.forEach(function(key){
+    try{
+      var raw=localStorage.getItem(key);if(raw===null)return;
+      var ok=false;try{var d=JSON.parse(raw);ok=d!==null&&typeof d==="object";}catch(e){}
+      if(ok)return;
+      localStorage.setItem(key+"-damaged-"+Date.now(),raw);localStorage.removeItem(key);
+      notes.push(function(){
+        var b=box("rmGuard-"+key,"The data saved on this device for this tool could not be read, so it was not loaded and nothing has been saved over it. A copy of the unreadable data is kept on this device, and the tool has started afresh.",[
+          ["Download the unreadable copy",function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([raw],{type:"text/plain"}));a.download=key+"-unreadable.txt";document.body.appendChild(a);a.click();a.remove();},true],
+          ["Dismiss",function(){b.remove();}]]);
+      });
+    }catch(e){}
+  });
+  if(TABS){
+    window.addEventListener("storage",function(e){
+      if(KEYS.indexOf(e.key)<0||e.newValue===null||document.getElementById("rmGuardTab"))return;
+      var b=box("rmGuardTab","This tool was changed in another tab. Reload to see the latest. If you carry on here instead, your next change saves over what the other tab saved.",[
+        ["Reload to see the latest",function(){location.reload();},true],["Carry on here",function(){b.remove();}]]);
+    });
+  }
+  if(notes.length){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show();}
+  var st=document.createElement("style");st.textContent="@media print{[id^=rmGuard]{display:none!important}}";document.head.appendChild(st);
+})();
+</script>
 </head>
 <body>
 <header>
@@ -256,7 +294,7 @@ td.num,th.num{text-align:right}
   <p class="disc" id="dashNote"></p>
   <div class="kpis" id="kpis"></div>
   <div class="card"><h2>Planned and actual by day</h2><div class="chartbox" id="chDay"></div><div class="keyl"><span><i class="p"></i>Planned</span><span><i class="a"></i>Actual</span></div><div class="tablewrap" style="margin-top:10px"><table id="dayTable"></table></div></div>
-  <div class="card"><h2>Units short, by reason</h2><div class="chartbox" id="chPar"></div><div class="keyl"><span><i class="a"></i>Units short</span><span><i class="c"></i>Cumulative share</span></div><div class="tablewrap" style="margin-top:10px"><table id="parTable"></table></div></div>
+  <div class="card"><h2>Units short, by reason</h2><div class="chartbox" id="chPar"></div><div class="keyl"><span><i class="a"></i>Units short</span><span><i class="c"></i>Cumulative share</span></div><div class="tablewrap" style="margin-top:10px"><table id="parTable"></table></div><div id="parNext"></div></div>
   <div class="card"><h2>By line</h2><div class="tablewrap"><table id="lineTable"></table></div></div>
 </section>
 
@@ -328,6 +366,14 @@ function h(tag,a){var e=document.createElement(tag),k,i;a=a||{};
 function add(e){for(var i=1;i<arguments.length;i++)add1(e,arguments[i]);}
 function add1(e,c){if(c===null||c===undefined||c===false)return;if(Array.isArray(c)){c.forEach(function(x){add1(e,x);});return;}e.appendChild(typeof c==="object"?c:document.createTextNode(String(c)));}
 function inList(v,list){for(var i=0;i<list.length;i++)if(list[i][0]===v)return v;return "";}
+/* Hand-offs between portfolio tools: a short queue in this browser only. A person always chooses whether to use one. */
+var HANDOFF={KEY:"rm-handoff-v1",
+   all:function(){try{var q=JSON.parse(localStorage.getItem(this.KEY));return Array.isArray(q)?q.filter(function(x){return x&&x.to&&x.data&&x.from}):[]}catch(e){return []}},
+   put:function(list){try{localStorage.setItem(this.KEY,JSON.stringify(list.slice(-20)));return true}catch(e){return false}},
+   send:function(to,from,data){var q=this.all().filter(function(x){return !(x.to===to&&x.from.tool===from.tool&&x.from.ref===from.ref)});
+    q.push({id:"h"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),to:to,made:new Date().toISOString(),from:from,data:data});return this.put(q)},
+   forMe:function(to){return this.all().filter(function(x){return x.to===to})},
+   drop:function(id){this.put(this.all().filter(function(x){return x.id!==id}))}};
 function rname(v){for(var i=0;i<REASONS.length;i++)if(REASONS[i][0]===v)return REASONS[i][1];return "No reason";}
 
 function cleanRow(x){
@@ -497,6 +543,15 @@ function renderDash(){
   if(pl.length){$("chPar").appendChild(parChart(pl));pt.appendChild(h("thead",{},h("tr",{},["#","Reason","Missed blocks","Units short","Share","Cumulative"].map(function(x,i){return h("th",{class:i>1?"num":"",text:x});}))));
     var tb2=h("tbody"),cum=0;pl.forEach(function(x,i){cum+=x.units;tb2.appendChild(h("tr",{},h("td",{text:String(i+1)}),h("td",{text:rname(x.r)}),[x.count,fnum(x.units),short?Math.round(x.units/short*100)+"%":"n/a",short?Math.round(cum/short*100)+"%":"n/a"].map(function(v){return h("td",{class:"num",text:String(v)});})));});pt.appendChild(tb2);}
   else $("chPar").appendChild(h("p",{class:"sm",text:"No missed blocks in this selection."}));
+  /* next step: the top reason goes to the 5 Whys, which asks before using it */
+  var pn=$("parNext");pn.innerHTML="";
+  if(pl.length&&pl[0].r!=="none"&&pl[0].units>0){var tp=pl[0],lab=rname(tp.r),share=short?Math.round(tp.units/short*100)+"%":"",where=lineF||"all lines",per=period?"the last "+period+" days":"all records";
+    add(pn,h("p",{class:"sm",style:"margin:10px 0 6px",text:lab+" cost the most: "+fnum(tp.units)+" units short over "+tp.count+" missed block"+(tp.count===1?"":"s")+(share?", "+share+" of all units short":"")+"."}),
+      h("button",{class:"btn sec small",type:"button",text:"Find its root cause in the 5 Whys",onclick:function(){
+        var ok=HANDOFF.send("5-whys",{tool:"Schedule adherence tracker",ref:"top reason for missed plan, "+where+", "+per,url:"schedule-adherence.html"},
+          {area:where,date:today(),owner:"",statement:lab+" was the top reason for missing plan on "+where+" over "+per+".",size:fnum(tp.units)+" units short over "+tp.count+" missed blocks"+(share?", "+share+" of all units short":"")+".",ex:D.example===true});
+        if(ok)location.href="5-whys-tool.html";else alert("This browser would not let the page pass the reason on. Nothing was sent.");}}));}
+  else if(pl.length&&pl[0].r==="none")add(pn,h("p",{class:"sm",style:"margin:10px 0 0",text:"The biggest shortfall has no reason recorded. Record a reason for every missed block before acting on the Pareto."}));
   /* lines */
   var lt=$("lineTable");lt.appendChild(h("thead",{},h("tr",{},["Line","Blocks","On plan","Of plan","Units short","Units over","No actual"].map(function(x,i){return h("th",{class:i?"num":"",text:x});}))));
   var tb3=h("tbody");Object.keys(S.lines).sort().forEach(function(n){var x=S.lines[n];tb3.appendChild(h("tr",{},h("td",{text:n}),[x.blocks,x.blocks?Math.round(x.met/x.blocks*100)+"%":"n/a",x.planned>0?Math.round(x.actual/x.planned*100)+"%":"n/a",fnum(x.short),fnum(x.over),x.noact].map(function(v){return h("td",{class:"num",text:String(v)});})));});lt.appendChild(tb3);
