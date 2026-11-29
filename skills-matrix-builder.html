@@ -297,6 +297,7 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
   <div class="kpis" id="kpis"></div>
   <div class="card"><h2>Coverage by skill</h2><div class="tablewrap"><table id="covTable"></table></div></div>
   <div class="card"><h2>Who to cross-train next</h2><div id="suggest"></div></div>
+  <div class="card" id="twiCard"><h2>TWI Job Instruction</h2><div id="twiBox"></div></div>
   <div class="card"><h2>What the checks found</h2><div id="flagList"></div></div>
   <p class="disc">The checks look for gaps in the record. They cannot tell whether a sign-off was a fair judgement of the person's skill.</p>
 </section>
@@ -639,7 +640,59 @@ function rerender(){var ae=document.activeElement,key=ae&&ae.getAttribute&&ae.ge
   if(ae&&typeof ae.selectionStart==="number"){ss=ae.selectionStart;se=ae.selectionEnd;}
   var y=window.scrollY;renderAll();window.scrollTo(0,y);
   if(key){var q=document.querySelector('[data-k="'+key+'"]');if(q){q.focus();if(ss!==null){try{q.setSelectionRange(ss,se);}catch(e){}}}}}
-function renderAll(){renderStatus();renderLegend();renderGrid();renderSetup();renderCover();renderAudit();renderLog();$("banner").hidden=!S.example;}
+function renderAll(){renderStatus();renderLegend();renderGrid();renderSetup();renderCover();renderTwi();renderAudit();renderLog();$("banner").hidden=!S.example;}
+/* ---------- link with TWI Job Instruction ----------
+   Skills short of cover can be sent to TWI as a training plan. TWI sign-offs are offered here to record, one at a time.
+   Jobs match skills, and learners match people, by name (case and spacing ignored). Nothing changes until a person chooses. */
+var HANDOFF={KEY:"rm-handoff-v1",
+   all:function(){try{var q=JSON.parse(localStorage.getItem(this.KEY));return Array.isArray(q)?q.filter(function(x){return x&&x.to&&x.data&&x.from}):[]}catch(e){return []}},
+   put:function(list){try{localStorage.setItem(this.KEY,JSON.stringify(list.slice(-20)));return true}catch(e){return false}},
+   send:function(to,from,data){var q=this.all().filter(function(x){return !(x.to===to&&x.from.tool===from.tool&&x.from.ref===from.ref)});
+    q.push({id:"h"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),to:to,made:new Date().toISOString(),from:from,data:data});return this.put(q)},
+   forMe:function(to){return this.all().filter(function(x){return x.to===to})},
+   drop:function(id){this.put(this.all().filter(function(x){return x.id!==id}))}};
+var TWIKEY="rm-twi-job-instruction-v1";
+function twiData(){try{var d=JSON.parse(localStorage.getItem(TWIKEY));return d&&Array.isArray(d.jobs)&&Array.isArray(d.records)?d:null;}catch(e){return null;}}
+function renderTwi(){
+  var box=$("twiBox");if(!box)return;box.innerHTML="";
+  if(!S.people.length||!S.skills.length){add(box,h("p",{class:"sm",text:"Add people and skills first."}));return;}
+  var A=analyse(),T=twiData(),todo=[],unmatched=0,td=today();
+  if(T){T.records.forEach(function(r){
+    if(!r||!r.sign||!isDate(r.sign.date)||!String(r.sign.by||"").trim()||r.sign.date>td)return;
+    var j=null;T.jobs.forEach(function(x){if(x&&x.id===r.job)j=x;});if(!j)return;
+    var s=null,p=null;S.skills.forEach(function(k){if(norm(k.name)&&norm(k.name)===norm(j.name))s=k;});S.people.forEach(function(q){if(norm(q.name)&&norm(q.name)===norm(r.trainee))p=q;});
+    if(!s||!p){unmatched++;return;}
+    if(norm(r.sign.by)===norm(p.name))return;
+    var st=state(p,s),c=cell(p.id,s.id);if(st.ok&&c.on>=r.sign.date)return;
+    todo.push({p:p,s:s,r:r,c:c,st:st});});}
+  add(box,h("h3",{style:"font-size:1rem;margin:0 0 6px",text:"Sign-offs from TWI to record"}));
+  if(!T)add(box,h("p",{class:"sm",text:"No TWI Job Instruction records in this browser yet."}));
+  else if(!todo.length)add(box,h("p",{class:"sm",text:"Every TWI sign-off that matches a skill and a person here is already recorded."}));
+  else{var ul=h("ul",{class:"twil",style:"list-style:none;margin:0;padding:0"});
+    todo.forEach(function(x){var li=h("li",{style:"border-top:1px solid var(--line);padding:8px 0"});
+      add(li,h("p",{style:"margin:0 0 6px",text:(x.p.name)+", "+(x.s.name)+": signed off in TWI by "+x.r.sign.by+" on "+fmt(x.r.sign.date)+". Here: level "+x.c.lv+(x.c.lv>=3&&!x.st.ok?", not counted ("+x.st.why+")":"")+"."}));
+      add(li,h("button",{class:"btn sec small",type:"button",text:"Record it here as level "+Math.max(3,x.c.lv),onclick:function(){
+        var k=ck(x.p.id,x.s.id),o=cell(x.p.id,x.s.id),v={lv:Math.max(3,o.lv),by:String(x.r.sign.by).slice(0,60),on:x.r.sign.date,plan:o.plan,note:(o.note||"Taught with TWI Job Instruction, followed up and signed off.").slice(0,200),ev:(o.ev||"TWI sign-off").slice(0,60)};
+        var ch=[];if(o.lv!==v.lv)ch.push("level "+o.lv+" to "+v.lv);if(o.by!==v.by)ch.push("assessor \""+o.by+"\" to \""+v.by+"\"");if(o.on!==v.on)ch.push("sign-off date "+(fmt(o.on)||"none")+" to "+fmt(v.on));if((o.ev||"")!==v.ev)ch.push("evidence reference \""+(o.ev||"")+"\" to \""+v.ev+"\"");
+        logAdd("[cell "+x.p.id+":"+x.s.id+"] "+x.p.name+", "+x.s.name+": recorded from a TWI Job Instruction sign-off: "+(ch.join("; ")||"no change"));
+        S.cells[k]=v;S.example=false;touch();rerender();}}));
+      add(ul,li);});add(box,ul);}
+  if(unmatched)add(box,h("p",{class:"sm",style:"margin:8px 0 0",text:plural(unmatched,"TWI sign-off")+" did not match a skill and a person here. Use the same job and person names in both tools for them to show."}));
+  var shortS=S.skills.filter(function(s){return s.name.trim()&&A.cov[s.id].ok.length<s.need;});
+  add(box,h("h3",{style:"font-size:1rem;margin:14px 0 6px",text:"Plan training in TWI"}));
+  if(!shortS.length){add(box,h("p",{class:"sm",text:"Every skill has the signed-off people you need."}));}
+  else{var note=h("p",{class:"sm",role:"status",style:"margin:6px 0 0"});var ul2=h("ul",{style:"list-style:none;margin:0;padding:0"});
+    shortS.forEach(function(s){var have=A.cov[s.id].ok.length,cand=S.people.filter(function(p){return p.name.trim()&&!state(p,s).ok;});
+      var li=h("li",{style:"border-top:1px solid var(--line);padding:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"},
+        h("span",{text:s.name+(s.crit?" (critical)":"")+": "+have+" of "+s.need+" signed off."}),
+        cand.length?h("button",{class:"btn sec small",type:"button",text:"Plan training in TWI","aria-label":"Plan training in TWI for "+s.name,onclick:function(){
+          var ok=HANDOFF.send("twi",{tool:"Skills matrix builder",ref:(S.team||"this team")+", "+s.name,url:"skills-matrix-builder.html"},
+            {kind:"train",skill:s.name,area:s.area||S.team||"",need:s.need,have:have,people:cand.slice(0,60).map(function(p){var c=cell(p.id,s.id);return {name:p.name,lv:c.lv,plan:c.plan||""};}),ex:S.example===true});
+          note.textContent=ok?"Sent. Open TWI Job Instruction and choose who to train. Nothing is added until you choose. ":"This browser would not let the page send it. Nothing was sent.";
+          if(ok)add(note,h("a",{href:"twi-job-instruction.html",text:"Open TWI Job Instruction"}));}}):h("span",{class:"sm",text:"Nobody left to train."}));
+      add(ul2,li);});add(box,ul2,note);}
+}
+window.addEventListener("storage",function(e){if(e.key===TWIKEY)renderTwi();});
 function renderStatus(){
   var A=analyse(),el=$("status");el.innerHTML="";
   if(!S.people.length||!S.skills.length){el.className="status st-empty";add(el,h("strong",{text:"Nothing to check yet."}),h("div",{class:"sm",text:"Add people and skills on the People and skills tab, or load the example."}));return;}

@@ -18,6 +18,8 @@ The hub opens with eight problem paths, such as "Output is below plan" and "Some
 - 5 Whys into the A3 sheet
 - 5 Whys to TWI Job Instruction, to write up and teach a job that was never written down
 - 5 Whys to the SPC control chart, to prove the fix held
+- Skills matrix builder and TWI Job Instruction, both ways: a skill short of cover becomes a training plan, and a TWI sign-off can be recorded in the matrix. Jobs and skills, and learners and people, match by name
+- Skills matrix builder to the Company skills dashboard
 
 For a two-minute worked example, read [A week on Line 1](https://rmilburn1980.github.io/week-on-line-1.html): one quality problem from Monday's signal to a checked fix, through six of the tools.
 
