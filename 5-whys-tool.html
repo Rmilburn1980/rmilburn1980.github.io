@@ -248,11 +248,14 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
     <h2>Next steps</h2>
     <ul class="nextl">
       <li>Follow each action to a checked close in the <a href="corrective-action-tracker.html">Corrective action tracker</a>. Use the button under Actions to send them.</li>
-      <li>Prove the fix held with a <a href="spc-control-chart.html">SPC control chart</a> of the measure in step 5.</li>
+      <li>Prove the fix held with a <a href="spc-control-chart.html">SPC control chart</a> of the measure in step 5. The button below starts one.</li>
+      <li>Was the job never written down, or never taught? Write it up and teach it with <a href="twi-job-instruction.html">TWI Job Instruction</a>. The button below starts a breakdown.</li>
       <li>Lock in the new method with a <a href="standard-work-sheet.html">Standard work sheet</a>.</li>
       <li>Need a one-page write-up for a bigger problem? The <a href="a3-problem-solving.html">A3 sheet</a> can copy this analysis.</li>
       <li>Several causes at once, or someone was hurt? Use the <a href="causal-tree-builder.html">Causal tree builder</a> instead.</li>
     </ul>
+    <div class="btnrow" style="margin:10px 0 0"><button id="btnSendSpc" type="button">Track the measure on an SPC chart</button><button id="btnSendTwi" type="button">Write the job up in TWI Job Instruction</button></div>
+    <p class="sub" id="linkNote" role="status" style="margin:8px 0 0"></p>
   </section>
 
   <section class="card checklistcard noprint">
@@ -609,6 +612,17 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
         note.appendChild(document.createTextNode(' '));note.appendChild(el('a',{href:'corrective-action-tracker.html',text:'Open the tracker'}));
       }catch(e){note.textContent='This browser would not let the page write to the tracker. Nothing was sent.';}
     });
+  };
+  /* Send on to SPC and TWI. The other tool asks before it uses anything. */
+  function fromRef(){var t=trunc(S.problem.statement,60);return t?'"'+t+'"':'an analysis';}
+  function sentNote(ok,url,name){var note=$('linkNote');note.textContent=ok?'Sent. Open '+name+' and choose whether to use it. Nothing is filled in until you choose. ':'This browser would not let the page send it. Nothing was sent.';if(ok)note.appendChild(el('a',{href:url,text:'Open '+name}));}
+  $('btnSendSpc').onclick=function(){
+    if(!S.verify.measure.trim()){$('linkNote').textContent='Write the measure that proves the fix held in step 5 first.';$('v_measure').focus();return;}
+    sentNote(HANDOFF.send('spc',{tool:'5 Whys',ref:fromRef(),url:'5-whys-tool.html'},{measure:S.verify.measure.trim(),target:S.verify.target.trim(),statement:S.problem.statement.trim(),root:S.rootText.trim(),ex:S.ex===true}),'spc-control-chart.html','the SPC chart');
+  };
+  $('btnSendTwi').onclick=function(){
+    if(!S.rootText.trim()){$('linkNote').textContent='Write the root cause in step 3 first, so the breakdown records why it was written.';$('rootText').focus();return;}
+    sentNote(HANDOFF.send('twi',{tool:'5 Whys',ref:fromRef(),url:'5-whys-tool.html'},{area:S.problem.area.trim(),statement:S.problem.statement.trim(),root:S.rootText.trim(),ex:S.ex===true}),'twi-job-instruction.html','TWI Job Instruction');
   };
   window.addEventListener('storage',function(e){if(e.key===HANDOFF.KEY)showHandoff();});
 

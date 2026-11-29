@@ -69,6 +69,8 @@ label.check{display:flex;align-items:center;color:var(--text);font-size:15px;min
 details{margin-top:8px}
 summary{cursor:pointer;color:var(--accent);padding:10px 0}
 .msg{color:var(--amber);font-size:14px;min-height:20px;margin:8px 0 0}
+.handoff{border:1px solid var(--amber);background:var(--card);border-radius:12px;padding:12px 14px;margin:10px 0}
+.handoff p{margin:0 0 8px}
 .step{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;background:var(--field)}
 .kp{border-left:3px solid var(--line);padding:2px 0 6px 10px;margin:8px 0 0}
 .tw{overflow-x:auto}
@@ -233,9 +235,35 @@ function printCard(c){document.body.classList.add("printing");c.classList.add("p
 
 /* ---------- Job breakdowns ---------- */
 var editing=null,draft=null,view="jobs";
+/* Hand-offs between portfolio tools: a short queue in this browser only. A person always chooses whether to use one. */
+var HANDOFF={KEY:"rm-handoff-v1",
+   all:function(){try{var q=JSON.parse(localStorage.getItem(this.KEY));return Array.isArray(q)?q.filter(function(x){return x&&x.to&&x.data&&x.from}):[]}catch(e){return []}},
+   put:function(list){try{localStorage.setItem(this.KEY,JSON.stringify(list.slice(-20)));return true}catch(e){return false}},
+   send:function(to,from,data){var q=this.all().filter(function(x){return !(x.to===to&&x.from.tool===from.tool&&x.from.ref===from.ref)});
+    q.push({id:"h"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),to:to,made:new Date().toISOString(),from:from,data:data});return this.put(q)},
+   forMe:function(to){return this.all().filter(function(x){return x.to===to})},
+   drop:function(id){this.put(this.all().filter(function(x){return x.id!==id}))}};
+var later={};
+function safeUrl(u){u=String(u||"");return /^[a-z0-9-]+\.html$/.test(u)?u:""}
+function fromLine(f,lead){var p=el("p",{"class":"muted"},lead);if(f.url)p.appendChild(el("a",{href:f.url,text:f.tool}));else p.appendChild(document.createTextNode(f.tool));p.appendChild(document.createTextNode(", "+f.ref+". "+f.why));return p}
+function handoffBox(root){
+ var list=HANDOFF.forMe("twi").filter(function(x){return !later[x.id]});if(!list.length)return;
+ var x=list[list.length-1],d=x.data||{};
+ root.appendChild(el("div",{"class":"handoff"},
+  el("p",{},el("strong",{text:"Sent from the "+String(x.from.tool).slice(0,60)+", "+String(x.from.ref).slice(0,80)+". "}),"Root cause: "+String(d.root||"").slice(0,300)+(list.length>1?" ("+(list.length-1)+" more waiting)":"")),
+  el("p",{"class":"muted",text:"Starting a breakdown from it adds a new job and records why it was written. Nothing you already have is changed."}),
+  el("div",{"class":"actions"},
+   el("button",{type:"button","class":"primary",text:"Start a breakdown from this",onclick:function(){var j=newJob();j.area=String(d.area||"").slice(0,120);
+    j.from={tool:String(x.from.tool).slice(0,60),ref:String(x.from.ref).slice(0,80),url:safeUrl(x.from.url),why:("Root cause: "+String(d.root||"").trim()).slice(0,500)};
+    j._ho=x.id;editing="new";draft=j;render({focus:"editor"});say("New breakdown started. Name the job, then write its important steps.")}}),
+   el("button",{type:"button",text:"Not now",onclick:function(){later[x.id]=1;render({keepScroll:true})}}),
+   el("button",{type:"button",text:"Discard it",onclick:function(){HANDOFF.drop(x.id);render({keepScroll:true})}}))));
+}
+window.addEventListener("storage",function(e){if(e.key===HANDOFF.KEY&&editing===null&&view==="jobs")render({keepScroll:true})});
 function newJob(){return {name:"",area:"",tools:"",ppe:"",target:3,author:"",checkedBy:"",checkedOn:"",steps:[{text:"",kps:[]},{text:"",kps:[]}]}}
 function editor(root){
  var d=draft,wrap=el("section",{"class":"card"},el("h2",{text:editing==="new"?"New job breakdown":"Change the job breakdown","data-fid":"editor",tabindex:"-1"}));
+ if(d.from)wrap.appendChild(fromLine(d.from,"Written up after the "));
  function bind(ctrl,obj,key){ctrl.addEventListener("input",function(){obj[key]=ctrl.value});ctrl.addEventListener("change",function(){obj[key]=ctrl.value});return ctrl}
  var name=bind(input(d.name),d,"name"),ar=bind(input(d.area),d,"area"),tools=bind(area(d.tools),d,"tools"),ppe=bind(area(d.ppe),d,"ppe"),tg=bind(input(d.target,"number"),d,"target"),au=bind(input(d.author),d,"author"),cb=bind(input(d.checkedBy),d,"checkedBy"),co=bind(input(d.checkedOn,"date"),d,"checkedOn");
  tg.min=1;tg.max=20;co.max=today();
@@ -265,7 +293,9 @@ function editor(root){
   if(String(cb.value).trim()&&!co.value)p.push([co,"Add the date it was checked."]);if(co.value&&co.value>today())p.push([co,"The check date cannot be in the future."]);
   if(bad(p,wrap))return;
   d.target=Math.round(+tg.value);d.steps=d.steps.filter(function(s){return String(s.text).trim()||s.kps.length});
+  var ho=d._ho;delete d._ho;
   var id;commit(function(st){if(editing==="new"){id=st.next++;d.id=id;st.jobs.push(clone(d))}else{var x=find(st.jobs,editing);if(!x)return false;id=x.id;var keep={id:x.id,demo:x.demo};Object.keys(x).forEach(function(k){delete x[k]});Object.keys(d).forEach(function(k){x[k]=clone(d[k])});x.id=keep.id;if(keep.demo)x.demo=true}});
+  if(ho)HANDOFF.drop(ho);
   var c=jobCheck(find(state.jobs,id));editing=null;draft=null;render({focus:"j"+id});say("Breakdown saved."+(c.ready?" It is ready to train from.":" It has "+plural(c.gaps.length,"gap")+" to close before you train from it."))}}),
   el("button",{type:"button",text:"Cancel",onclick:function(){var back=editing;editing=null;draft=null;render({focus:back==="new"?"jobs":"j"+back})}})));
  root.appendChild(wrap);
@@ -275,6 +305,7 @@ function viewJobs(root){
  if(damaged)root.appendChild(el("div",{"class":"alert",role:"alert"},el("p",{text:"The saved records could not be read, so they have not been loaded and nothing was put in their place. A copy of the unreadable data is kept on this device."}),el("div",{"class":"actions"},el("button",{type:"button",text:"Download the unreadable copy",onclick:function(){download("twi-unreadable-"+today()+".txt",damaged,"text/plain")}}),el("button",{type:"button",text:"Dismiss",onclick:function(){damaged=null;render()}}))));
  if(editing!==null){editor(root);return}
  root.appendChild(el("h2",{text:"Job breakdowns","data-fid":"jobs",tabindex:"-1"}));
+ handoffBox(root);
  root.appendChild(el("p",{"class":"motto",text:"If the worker hasn't learned, the instructor hasn't taught. Training Within Industry"}));
  root.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:"Write a new breakdown",onclick:function(){editing="new";draft=newJob();render({focus:"editor"})}})));
  if(!state.jobs.length)root.appendChild(el("p",{text:"No breakdowns yet."}));
@@ -282,6 +313,7 @@ function viewJobs(root){
   var c=jobCheck(j),signed=state.records.filter(function(r){return r.job===j.id&&r.sign}).length;
   var card=el("article",{"class":"card "+(c.ready?"ready":"draft")},el("div",{"class":"tags"},el("span",{"class":"tag "+(c.ready?"green":"amber"),text:c.ready?"Ready to train":"Not ready: "+plural(c.gaps.length,"gap")}),el("span",{"class":"tag",text:plural(j.steps.length,"step")}),el("span",{"class":"tag "+(signed>=j.target?"green":"amber"),text:signed+" of "+j.target+" signed off"}),j.demo?el("span",{"class":"tag",text:"Demo"}):null),
    el("h3",{text:j.name,"data-fid":"j"+j.id,tabindex:"-1"}),el("p",{"class":"muted",text:(j.area||"Area not set")+". Written by "+(j.author||"not recorded")+". "+(j.checkedBy?"Checked by doing the job: "+j.checkedBy+", "+uk(j.checkedOn)+".":"Not yet checked by doing the job.")}));
+  if(j.from&&typeof j.from==="object")card.appendChild(fromLine({tool:String(j.from.tool||"").slice(0,60),ref:String(j.from.ref||"").slice(0,80),url:safeUrl(j.from.url),why:String(j.from.why||"").slice(0,500)},"Written up after the "));
   card.appendChild(el("p",{text:"Tools and materials: "+(j.tools||"not listed")}));card.appendChild(el("p",{text:"Safety equipment: "+(j.ppe||"not listed")}));
   card.appendChild(sheet(j));
   if(c.gaps.length||c.notes.length){var ul=el("ul",{"class":"checks"});c.gaps.forEach(function(g){ul.appendChild(el("li",{},el("strong",{text:"Gap: "}),g))});c.notes.forEach(function(g){ul.appendChild(el("li",{},el("strong",{text:"Note: "}),g))});card.appendChild(el("details",{"class":"noprint"},el("summary",{text:"Checks ("+(c.gaps.length+c.notes.length)+")"}),ul))}
