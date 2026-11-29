@@ -220,6 +220,7 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
 <main>
 <p class="savebar" id="saveNote" role="status"></p>
 <div class="banner" id="banner" hidden>Example data is loaded. The measurements are made up so you can see how the signals and checks work. They are not from a real process. Press Clear data to start your own.</div>
+<div class="banner" id="handoffBox" hidden></div>
 <div class="status st-empty" id="status" role="status" aria-live="polite"></div>
 <div class="toolbar">
   <button class="btn sec" id="btnExample">Load example</button>
@@ -463,6 +464,35 @@ function drawCharts(R,T,e1,e2,h1,h2){
 function ruleText(r){return {1:"Beyond a control limit",2:"Nine in a row on one side of the centre",3:"Six in a row rising or falling",5:"Two of three beyond 2 sigma",6:"Four of five beyond 1 sigma"}[r];}
 function kpi(n,l,cls){return h("div",{class:"kpi "+(cls||"")},h("div",{class:"n",text:n}),h("div",{class:"l",text:l}));}
 var last=null;
+/* Hand-offs between portfolio tools: a short queue in this browser only. A person always chooses whether to use one. */
+var HANDOFF={KEY:"rm-handoff-v1",
+   all:function(){try{var q=JSON.parse(localStorage.getItem(this.KEY));return Array.isArray(q)?q.filter(function(x){return x&&x.to&&x.data&&x.from}):[]}catch(e){return []}},
+   put:function(list){try{localStorage.setItem(this.KEY,JSON.stringify(list.slice(-20)));return true}catch(e){return false}},
+   send:function(to,from,data){var q=this.all().filter(function(x){return !(x.to===to&&x.from.tool===from.tool&&x.from.ref===from.ref)});
+    q.push({id:"h"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),to:to,made:new Date().toISOString(),from:from,data:data});return this.put(q)},
+   forMe:function(to){return this.all().filter(function(x){return x.to===to})},
+   drop:function(id){this.put(this.all().filter(function(x){return x.id!==id}))}};
+var later={};
+function showHandoff(){
+  var box=$("handoffBox"),list=HANDOFF.forMe("spc").filter(function(x){return !later[x.id];});
+  box.textContent="";box.hidden=!list.length;if(!list.length)return;
+  var x=list[list.length-1],d=x.data||{},has=!!(SV.data.trim()&&!SV.example);
+  function p(t){var e=document.createElement("p");e.style.margin="0 0 8px";if(t)e.textContent=t;return e;}
+  function btn(t,cls,fn){var b=document.createElement("button");b.type="button";b.className="btn small"+(cls?" "+cls:"");b.textContent=t;b.onclick=fn;return b;}
+  var a=p(),s=document.createElement("strong");s.textContent="Sent from the "+str(x.from.tool,60)+", "+str(x.from.ref,80)+". ";a.appendChild(s);
+  a.appendChild(document.createTextNode('Track: "'+str(d.measure,200)+'"'+(d.target?". Target: "+str(d.target,120):"")+(list.length>1?" ("+(list.length-1)+" more waiting)":"")));box.appendChild(a);
+  box.appendChild(p(has?"Starting a chart from it clears the current data and settings. Your current data downloads as a backup first.":"Starting a chart from it fills in what is measured and a note. Then paste the measurements, starting with the readings from before the fix."));
+  var row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
+  row.appendChild(btn("Start a chart from this","",function(){
+    if(has&&!confirm("Start a new chart from the "+str(x.from.tool,60)+"? Your current data downloads as a backup first, then it is cleared."))return;
+    if(has)download("spc-chart-backup-"+today()+".json",JSON.stringify({app:"spc-control-chart",version:1,saved:new Date().toISOString(),data:SV},null,1),"application/json");
+    S=blank();S.name=str(d.measure,80);S.note=("From the "+str(x.from.tool,60)+"."+(d.statement?" Problem: "+str(d.statement,150):"")+(d.root?" Root cause: "+str(d.root,120):"")+(d.target?" Target: "+str(d.target,80):"")).slice(0,400);SV=S;
+    HANDOFF.drop(x.id);syncInputs();touch();renderAll();showHandoff();showTab("chart");$("sData").focus();}));
+  row.appendChild(btn("Not now","sec",function(){later[x.id]=1;showHandoff();}));
+  row.appendChild(btn("Discard it","sec",function(){HANDOFF.drop(x.id);showHandoff();}));
+  box.appendChild(row);
+}
+window.addEventListener("storage",function(e){if(e.key===HANDOFF.KEY)showHandoff();});
 function renderAll(){last=analyse(SV);renderStatus();renderChart();renderChecks();$("banner").hidden=!SV.example;}
 function renderStatus(){var A=last,el=$("status");el.innerHTML="";
   if(A.empty){el.className="status st-empty";add(el,h("strong",{text:"No data yet."}),h("div",{class:"sm",text:"Paste measurements below, or load the example."}));return;}
@@ -530,7 +560,7 @@ function showTab(t){["chart","checks","guide"].forEach(function(x){$("tab-"+x).h
 document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){showTab(b.getAttribute("data-tab"));};});
 
 var sv=load();if(sv){S=sv;}else{S=example();SV=S;saveNow();}SV=S;
-syncInputs();bindAll();renderAll();renderSave();
+syncInputs();bindAll();renderAll();renderSave();showHandoff();
 var ui=uiGet();showTab(["chart","checks","guide"].indexOf(ui.tab)>=0?ui.tab:"chart");
 window.__spc={analyse:function(x){return analyse(x||SV);},state:function(){return SV;},set:function(x){S=clean(x);SV=S;syncInputs();renderAll();},clean:clean};
 })();

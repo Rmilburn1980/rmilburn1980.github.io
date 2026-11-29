@@ -16,6 +16,8 @@ The hub opens with eight problem paths, such as "Output is below plan" and "Some
 - 5 Whys, A3 sheet, incident log and causal tree to the Corrective action tracker
 - Incident log to the Causal tree builder
 - 5 Whys into the A3 sheet
+- 5 Whys to TWI Job Instruction, to write up and teach a job that was never written down
+- 5 Whys to the SPC control chart, to prove the fix held
 
 For a two-minute worked example, read [A week on Line 1](https://rmilburn1980.github.io/week-on-line-1.html): one quality problem from Monday's signal to a checked fix, through six of the tools.
 
