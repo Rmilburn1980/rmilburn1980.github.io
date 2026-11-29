@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gauge Calibration Register</title>
+<meta name="description" content="Keep gauges in date, and review the product measured with any gauge found out of tolerance before it goes back into use. ISO 9001 clause 7.1.5.">
+<meta property="og:title" content="Gauge Calibration Register">
+<meta property="og:description" content="Keep gauges in date, and review the product measured with any gauge found out of tolerance before it goes back into use. ISO 9001 clause 7.1.5.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rmilburn1980.github.io/calibration-register.html">
+<meta property="og:image" content="https://rmilburn1980.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Richard Milburn: Operations, Lean and EHS evidence portfolio.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:'Special Gothic';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/special-gothic-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Special Gothic';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/special-gothic-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Special Gothic';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/special-gothic-latin-600-normal.woff2') format('woff2')}
+:root{color-scheme:dark;--bg:#0d0b24;--card:#17143a;--field:#100e2d;--line:#37316f;--text:#f1efff;--muted:#bdb8e6;--accent:#a99bff;--ink:#120f30;--red:#ff9a9a;--amber:#ffd27a;--green:#8fe3b0;--cyan:#7fe0f0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 "Special Gothic",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:820px;margin:0 auto;padding:16px 14px 48px}
+h1{font-size:24px;margin:0 0 2px}
+h2{font-size:18px;margin:20px 0 8px}
+.card h2{margin-top:0}
+h3{font-size:16px;margin:0 0 4px;overflow-wrap:anywhere}
+h4{font-size:15px;margin:12px 0 4px}
+p{margin:6px 0;overflow-wrap:anywhere}
+a{color:var(--cyan)}
+.muted{color:var(--muted);font-size:14px}
+.hub{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);text-decoration:none;margin:0 0 12px}
+nav.views{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+button,input,select,textarea{font:inherit;color:var(--text);border:1px solid var(--line);border-radius:10px;background:var(--field);min-height:44px}
+input,select,textarea{width:100%;padding:9px 10px}
+input[type=checkbox]{width:22px;min-height:22px;margin:0 8px 0 0;vertical-align:middle;flex:none}
+textarea{min-height:60px;resize:vertical}
+button{background:var(--card);padding:8px 12px;cursor:pointer}
+button.small{min-height:36px;padding:4px 10px;font-size:14px}
+button.primary,nav.views button[aria-current="page"]{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:600}
+nav.views button{padding:8px 2px;font-size:14px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+label{display:block;margin:10px 0 0;font-size:14px;color:var(--muted)}
+label>input,label>select,label>textarea{margin-top:4px;color:var(--text);font-size:16px}
+label.check{display:flex;align-items:center;color:var(--text);font-size:15px;min-height:44px;margin:2px 0}
+[aria-invalid="true"]{border-color:var(--red)}
+.ferr{color:var(--red);font-size:14px;margin:4px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}
+.card.ready{border-left:5px solid var(--green)}
+.card.draft{border-left:5px solid var(--amber)}
+.card.due{border-left:5px solid var(--red)}
+.alert{border:1px solid var(--red);color:var(--red);border-radius:12px;padding:10px 12px;margin:10px 0}
+.motto{border:1px solid var(--accent);border-radius:12px;padding:10px 12px;margin:10px 0;color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:2fr 1fr 2fr;gap:10px}
+@media (max-width:560px){.two,.three{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:420px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:26px}
+.stat span{font-size:13px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.tag{font-size:12px;border:1px solid currentColor;border-radius:99px;padding:1px 9px;color:var(--muted)}
+.tag.red{color:var(--red)}.tag.amber{color:var(--amber)}.tag.green{color:var(--green)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--accent);padding:10px 0}
+.msg{color:var(--amber);font-size:14px;min-height:20px;margin:8px 0 0}
+.handoff{border:1px solid var(--amber);background:var(--card);border-radius:12px;padding:12px 14px;margin:10px 0}
+.handoff p{margin:0 0 8px}
+.step{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;background:var(--field)}
+.kp{border-left:3px solid var(--line);padding:2px 0 6px 10px;margin:8px 0 0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500}
+td.n,th.n{text-align:right}
+.jbs td ul{margin:0;padding-left:18px}
+.checks{margin:0;padding-left:20px}
+.checks li{margin:0 0 6px}
+ol.passes{margin:6px 0 0;padding-left:22px}
+ol.passes li{margin:0 0 4px}
+.rm-disc{font-size:13px;color:var(--muted);text-align:center;margin:28px 0 0}
+@media print{
+ html,body{background:#fff!important;color:#000!important}
+ body.printing main>*:not(#view){display:none!important}
+ body.printing #view>*:not(.printme){display:none!important}
+ .printme{border:0!important;background:#fff!important;padding:0!important}
+ .printme .actions,.printme details,.printme .noprint{display:none!important}
+ .printme *{color:#000!important}
+ .printme th,.printme td{border-color:#999!important}
+}
+</style>
+<!-- rm-guard: if saved data cannot be read, keep a copy instead of letting the tool save over it; warn when another tab changes it -->
+<script>
+(function(){
+  var KEYS=["rm-calibration-v1"],TABS=false,notes=[];
+  function box(id,text,btns){
+    var b=document.getElementById(id);if(b)b.remove();b=document.createElement("div");b.id=id;b.setAttribute("role","alert");
+    b.style.cssText="box-sizing:border-box;margin:12px auto;max-width:1100px;width:calc(100% - 24px);padding:12px 14px;border:2px solid #ffd27a;border-radius:10px;background:#2b2210;color:#fff3d6;font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif;overflow-wrap:anywhere";
+    var p=document.createElement("p");p.style.margin="0 0 8px";p.textContent=text;b.appendChild(p);
+    var row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
+    btns.forEach(function(x){var k=document.createElement("button");k.type="button";k.textContent=x[0];k.onclick=x[1];
+      k.style.cssText="min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid #ffd27a;background:"+(x[2]?"#ffd27a":"transparent")+";color:"+(x[2]?"#2b2210":"#fff3d6")+";font:600 14px system-ui,Segoe UI,Arial,sans-serif;cursor:pointer";row.appendChild(k);});
+    b.appendChild(row);var m=document.querySelector("main")||document.body;m.insertBefore(b,m.firstChild);return b;
+  }
+  function show(){notes.forEach(function(n){n();});notes=[];}
+  KEYS.forEach(function(key){
+    try{
+      var raw=localStorage.getItem(key);if(raw===null)return;
+      var ok=false;try{var d=JSON.parse(raw);ok=d!==null&&typeof d==="object";}catch(e){}
+      if(ok)return;
+      localStorage.setItem(key+"-damaged-"+Date.now(),raw);localStorage.removeItem(key);
+      notes.push(function(){
+        var b=box("rmGuard-"+key,"The data saved on this device for this tool could not be read, so it was not loaded and nothing has been saved over it. A copy of the unreadable data is kept on this device, and the tool has started afresh.",[
+          ["Download the unreadable copy",function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([raw],{type:"text/plain"}));a.download=key+"-unreadable.txt";document.body.appendChild(a);a.click();a.remove();},true],
+          ["Dismiss",function(){b.remove();}]]);
+      });
+    }catch(e){}
+  });
+  if(TABS){
+    window.addEventListener("storage",function(e){
+      if(KEYS.indexOf(e.key)<0||e.newValue===null||document.getElementById("rmGuardTab"))return;
+      var b=box("rmGuardTab","This tool was changed in another tab. Reload to see the latest. If you carry on here instead, your next change saves over what the other tab saved.",[
+        ["Reload to see the latest",function(){location.reload();},true],["Carry on here",function(){b.remove();}]]);
+    });
+  }
+  if(notes.length){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show();}
+  var st=document.createElement("style");st.textContent="@media print{[id^=rmGuard]{display:none!important}}";document.head.appendChild(st);
+})();
+</script>
+<!-- rm-log: a change log for this tool's saved data. Each entry carries a checksum of the one before, so an edit or deletion inside the log shows when it is checked -->
+<script>
+(function(){
+  if(window.__rmLog)return;window.__rmLog=true;
+  var OWN=["rm-calibration-v1"],SHARED=["rmilburn-action-tracker-v1","rmilburn-risk-register-v2"],MAX=200,WHOK="rm-who",ZERO="0000000000000000000000000000000000000000000000000000000000000000";
+  var LS;try{LS=window.localStorage;if(!LS||typeof Storage==="undefined")return;}catch(e){return;}
+  var P=Storage.prototype,oSet=P.setItem,oRem=P.removeItem,oGet=P.getItem;
+  var WATCH=OWN.slice();SHARED.forEach(function(k){if(WATCH.indexOf(k)<0)WATCH.push(k);});
+  function g(k){try{return oGet.call(LS,k);}catch(e){return null;}}
+  function s(k,v){try{oSet.call(LS,k,v);return true;}catch(e){return false;}}
+  function sha(m){var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var b=unescape(encodeURIComponent(m)),l=b.length,w=[],i,j;for(i=0;i<l;i++)w[i>>2]|=(b.charCodeAt(i)&255)<<(24-(i%4)*8);w[l>>2]|=0x80<<(24-(l%4)*8);w[((l+8>>6)<<4)+15]=l*8;
+    var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    function r(x,n){return (x>>>n)|(x<<(32-n));}
+    for(i=0;i<w.length;i+=16){var W=[],a=H[0],bb=H[1],c=H[2],d=H[3],e=H[4],f=H[5],gg=H[6],h=H[7];
+      for(j=0;j<64;j++){if(j<16)W[j]=w[i+j]|0;else{var s0=r(W[j-15],7)^r(W[j-15],18)^(W[j-15]>>>3),s1=r(W[j-2],17)^r(W[j-2],19)^(W[j-2]>>>10);W[j]=(W[j-16]+s0+W[j-7]+s1)|0;}
+        var t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&gg))+K[j]+W[j])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&c)^(bb&c)))|0;h=gg;gg=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0;}
+      H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+gg)|0;H[7]=(H[7]+h)|0;}
+    return H.map(function(x){return ("00000000"+(x>>>0).toString(16)).slice(-8);}).join("");}
+  function lk(k){return k+"~log";}
+  function readLog(k){try{var d=JSON.parse(g(lk(k)));if(d&&Array.isArray(d.e))return d;}catch(e){}return {base:ZERO,last:"",e:[]};}
+  function who(){return String(g(WHOK)||"").trim().slice(0,60);}
+  function trimLogs(){WATCH.forEach(function(k){var L=readLog(k);if(L.e.length>20){var cut=L.e.splice(0,Math.ceil(L.e.length/2));L.base=cut[cut.length-1].h;s(lk(k),JSON.stringify(L));}});}
+  function append(k,what,dataHash){
+    var L=readLog(k),last=L.e.length?L.e[L.e.length-1]:null,n=last?last.n+1:1,prev=last?last.h:L.base,at=new Date().toISOString(),w=String(what).slice(0,500),u=who();
+    L.e.push({n:n,at:at,who:u,what:w,prev:prev,h:sha([prev,n,at,u,w].join("|"))});L.last=dataHash;
+    while(L.e.length>MAX){var o=L.e.shift();L.base=o.h;}
+    if(!s(lk(k),JSON.stringify(L))){trimLogs();s(lk(k),JSON.stringify(L));}
+  }
+  function lab(x){if(!x||typeof x!=="object")return null;var t=x.title||x.name||x.hazard||x.text||x.statement||x.trainee;return t?String(t).slice(0,40):(x.id!==undefined?"#"+x.id:null);}
+  function flat(o,p,out){if(out.n>4000)return;if(o===null||typeof o!=="object"){out.m[p]=o;out.n++;return;}
+    if(Array.isArray(o)){if(!o.length){out.m[p]="(empty)";out.n++;}o.forEach(function(x,i){var l=lab(x);flat(x,p+"["+(l||i)+"]",out);});return;}
+    var ks=Object.keys(o);if(!ks.length){out.m[p]="(empty)";out.n++;}ks.forEach(function(k){flat(o[k],p?p+"."+k:k,out);});}
+  function v(x){var t=x===undefined?"":typeof x==="string"?'"'+x+'"':String(x);return t.length>50?t.slice(0,47)+'..."':t;}
+  function diff(a,b){
+    if(a===null)return "First saved.";if(b===null)return "Saved data cleared.";
+    var A,B;try{A=JSON.parse(a);B=JSON.parse(b);}catch(e){return "Saved data changed.";}
+    var x={m:{},n:0},y={m:{},n:0};flat(A,"",x);flat(B,"",y);if(x.n>4000||y.n>4000)return "Saved data changed. Too large to list the details.";
+    var keys={},out=[];Object.keys(x.m).concat(Object.keys(y.m)).forEach(function(k){keys[k]=1;});
+    Object.keys(keys).forEach(function(k){if(/(^|\.)(rev|summary|modified|updated)(\.|$|\[)/.test(k))return;var i=k in x.m,j=k in y.m;
+      if(i&&j&&x.m[k]!==y.m[k])out.push(k+": "+v(x.m[k])+" to "+v(y.m[k]));else if(!i&&j)out.push(k+" added: "+v(y.m[k]));else if(i&&!j)out.push(k+" removed");});
+    if(!out.length)return null;var more=out.length>6?" And "+(out.length-6)+" more changes.":"";return out.slice(0,6).join("; ")+"."+more;
+  }
+  var base={},pend={},timer=null,page=(document.title||location.pathname).slice(0,60);
+  WATCH.forEach(function(k){base[k]=g(k);});
+  OWN.forEach(function(k){var cur=base[k],L=readLog(k),h=cur===null?"":sha(cur);
+    if(cur!==null&&!L.e.length)append(k,"Log started. Saved data already existed.",h);
+    else if(L.e.length&&L.last!==h)append(k,cur===null?"Saved data cleared outside this page.":"Changed outside this page, for example by another tab. The details were not recorded.",h);});
+  function flush(){clearTimeout(timer);timer=null;Object.keys(pend).forEach(function(k){delete pend[k];var cur=g(k),old=base[k];if(cur===old)return;
+      var d=diff(old,cur);base[k]=cur;if(d===null){var L=readLog(k);L.last=cur===null?"":sha(cur);s(lk(k),JSON.stringify(L));return;}
+      append(k,(OWN.indexOf(k)<0?"From "+page+": ":"")+d,cur===null?"":sha(cur));});
+    if(window.__rmLogDraw)window.__rmLogDraw();}
+  P.setItem=function(k,val){
+    if(this!==LS||WATCH.indexOf(k)<0)return oSet.apply(this,arguments);
+    try{oSet.call(LS,k,val);}catch(e){trimLogs();oSet.call(LS,k,val);}
+    pend[k]=1;if(OWN.indexOf(k)<0||base[k]===null)flush();else{clearTimeout(timer);timer=setTimeout(flush,15000);}
+  };
+  P.removeItem=function(k){var r=oRem.apply(this,arguments);if(this===LS&&WATCH.indexOf(k)>-1){pend[k]=1;flush();}return r;};
+  window.addEventListener("storage",function(e){if(WATCH.indexOf(e.key)>-1&&!pend[e.key])base[e.key]=e.newValue;});
+  window.addEventListener("pagehide",flush);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flush();});
+  function verify(k){var L=readLog(k),prev=L.base;for(var i=0;i<L.e.length;i++){var e=L.e[i];if(e.prev!==prev||sha([e.prev,e.n,e.at,e.who,e.what].join("|"))!==e.h)return {ok:false,at:e.n,count:L.e.length};prev=e.h;}return {ok:true,count:L.e.length};}
+  function csv(t){t=String(t==null?"":t);if(/^[=+\-@]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"';}
+  var lastMsg="";
+  function build(){
+    var host=document.querySelector("footer"),parent=host?host.parentNode:(document.querySelector("main")||document.body);
+    var d=document.createElement("details");d.id="rmLogBox";
+    d.style.cssText="box-sizing:border-box;max-width:1100px;width:calc(100% - 24px);margin:16px auto;padding:10px 14px;border:1px solid rgba(140,140,160,.55);border-radius:10px;font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif;overflow-wrap:anywhere";
+    var sm=document.createElement("summary");sm.style.cssText="cursor:pointer;font-weight:700";d.appendChild(sm);
+    var body=document.createElement("div");d.appendChild(body);
+    if(host)parent.insertBefore(d,host);else parent.appendChild(d);
+    var BTN="min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:600 14px system-ui,Segoe UI,Arial,sans-serif;cursor:pointer";
+    function draw(){
+      var total=0;OWN.forEach(function(k){total+=readLog(k).e.length;});sm.textContent="Change log ("+total+(total===1?" entry":" entries")+")";
+      if(!d.open)return;body.textContent="";
+      var p=document.createElement("p");p.style.margin="8px 0";p.textContent="Every change to this tool's saved data in this browser is recorded here, with the time and the name below. Each entry carries a checksum of the one before, so an edit or deletion inside the log shows up when it is checked. It does not prove that names or times are true. The latest "+MAX+" changes are kept, so download the log to keep a full record.";body.appendChild(p);
+      var lb=document.createElement("label");lb.style.cssText="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px";lb.appendChild(document.createTextNode("Your name in the change log (shared by all the tools in this browser)"));
+      var inp=document.createElement("input");inp.type="text";inp.maxLength=60;inp.value=g(WHOK)||"";inp.id="rmLogWho";inp.style.cssText="font:inherit;padding:6px 8px;border-radius:6px;border:1px solid rgba(140,140,160,.8);background:transparent;color:inherit;min-width:0;flex:1 1 200px";
+      inp.addEventListener("input",function(){s(WHOK,inp.value.slice(0,60));});lb.appendChild(inp);body.appendChild(lb);
+      var res=document.createElement("p");res.setAttribute("role","status");res.style.margin="8px 0";res.textContent=lastMsg;
+      var row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px";
+      var b1=document.createElement("button");b1.type="button";b1.textContent="Check the log has not been altered";b1.style.cssText=BTN;
+      b1.onclick=function(){flush();lastMsg=OWN.map(function(k){var r=verify(k);return r.ok?"The log is intact across "+r.count+(r.count===1?" entry.":" entries."):"The log was altered at entry "+r.at+". Entries from there on cannot be trusted.";}).join(" ");draw();};
+      var b2=document.createElement("button");b2.type="button";b2.textContent="Download the log (CSV)";b2.style.cssText=BTN;
+      b2.onclick=function(){flush();var rows=[["Data","No","When (UTC)","Who","What changed","Previous checksum","Checksum"]];OWN.forEach(function(k){readLog(k).e.forEach(function(e){rows.push([k,e.n,e.at,e.who,e.what,e.prev,e.h]);});});
+        var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(function(r){return r.map(csv).join(",");}).join("\r\n")],{type:"text/csv"}));a.download="change-log-"+(location.pathname.split("/").filter(Boolean).pop()||"tool").replace(/\.html$/,"")+".csv";document.body.appendChild(a);a.click();a.remove();};
+      row.appendChild(b1);row.appendChild(b2);body.appendChild(row);body.appendChild(res);
+      var all=[];OWN.forEach(function(k){readLog(k).e.forEach(function(e){all.push(e);});});all.sort(function(x,y){return x.at<y.at?1:-1;});
+      var ul=document.createElement("ul");ul.style.cssText="list-style:none;margin:0;padding:0";
+      all.slice(0,30).forEach(function(e){var li=document.createElement("li");li.style.cssText="border-top:1px solid rgba(140,140,160,.4);padding:6px 0";
+        var m=document.createElement("div");m.style.cssText="font-size:.85em;opacity:.85";var t=new Date(e.at);m.textContent=(isNaN(t)?e.at:t.toLocaleString("en-GB"))+" · "+(e.who||"no name given")+" · entry "+e.n;li.appendChild(m);
+        var w=document.createElement("div");w.textContent=e.what;li.appendChild(w);ul.appendChild(li);});
+      if(!all.length){var li=document.createElement("li");li.textContent="No changes recorded yet.";ul.appendChild(li);}
+      body.appendChild(ul);if(all.length>30){var mo=document.createElement("p");mo.style.margin="6px 0 0";mo.textContent="Showing the latest 30. The download has them all.";body.appendChild(mo);}
+    }
+    d.addEventListener("toggle",function(){if(d.open)flush();draw();});window.__rmLogDraw=draw;draw();
+    var st=document.createElement("style");st.textContent="@media print{#rmLogBox{display:none!important}}#rmLogBox button:focus-visible,#rmLogBox summary:focus-visible,#rmLogBox input:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}";document.head.appendChild(st);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
+})();
+</script>
+</head>
+<body>
+<main>
+<a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a>
+<h1>Gauge Calibration Register</h1>
+<p class="muted">Keep every gauge and test instrument in date. When one is found out of tolerance, the register asks what was measured with it since its last good calibration and what you decided, before it can go back into use. Saved on this device only. Items tagged Demo are made up.</p>
+<nav class="views" aria-label="Register views">
+<button type="button" data-view="list">Gauges</button>
+<button type="button" data-view="add">Add a gauge</button>
+<button type="button" data-view="how">How it works</button>
+</nav>
+<div class="alert" id="stale" hidden>The register was changed in another tab. Your changes are still saved on top of it. <button type="button" id="latest">Show the latest</button></div>
+<p class="msg" id="msg" role="status"></p>
+<div id="view"></div>
+<p class="rm-disc" role="note">Decision support only. Follow your site's calibration procedure, the maker's instructions and your customers' requirements. Calibration traceable to national standards comes from a competent laboratory, not from this register.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var KEY="rm-calibration-v1",SOON=30;
+var RES=[["pass","Passed, in tolerance as found"],["adjusted","Passed after adjustment (it was in tolerance as found)"],["oot","Out of tolerance as found"]];var RL={};RES.forEach(function(r){RL[r[0]]=r[1]});
+var DEC=[["","Not decided yet"],["none","No effect on product: reviewed and the error was too small to matter"],["recheck","Product re-checked with a good gauge"],["ncr","Nonconforming output report raised"]];var DCL={};DEC.forEach(function(d){DCL[d[0]]=d[1]});
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id)}
+function pad(n){return String(n).padStart(2,"0")}
+function dstr(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function pd(s){var a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2],12)}
+function addDays(s,n){var d=pd(s);d.setDate(d.getDate()+n);return dstr(d)}
+function addMonths(s,m){var p=s.split("-").map(Number),d=new Date(p[0],p[1]-1+m,p[2],12);if(d.getDate()!==p[2])d.setDate(0);return dstr(d)}
+function days(a,b){return Math.round((pd(b)-pd(a))/864e5)}
+function today(){return dstr(new Date())}
+function uk(s){return s?s.split("-").reverse().join("/"):"not set"}
+function plural(n,w,pl){return n+" "+(n===1?w:(pl||w+"s"))}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function el(tag,attrs){var n=document.createElement(tag);attrs=attrs||{};Object.keys(attrs).forEach(function(k){if(attrs[k]===null||attrs[k]===undefined||attrs[k]===false)return;if(k==="text")n.textContent=attrs[k];else if(k.slice(0,2)==="on")n.addEventListener(k.slice(2),attrs[k]);else n.setAttribute(k,attrs[k])});for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c)n.appendChild(typeof c==="string"?document.createTextNode(c):c)}return n}
+function field(label,control,hint){var l=el("label",{},label,control);if(hint)l.appendChild(el("span",{"class":"muted",style:"display:block",text:hint}));return l}
+function input(value,type){var i=el("input",{type:type||"text"});i.value=value==null?"":value;return i}
+function area(value){var t=el("textarea");t.value=value||"";return t}
+function select(opts,value){var s=el("select");opts.forEach(function(o){s.appendChild(el("option",{value:o[0],text:o[1]}))});s.value=value==null?"":value;return s}
+function check(label,b){return el("label",{"class":"check"},b,label)}
+function box(on){var b=el("input",{type:"checkbox"});b.checked=!!on;return b}
+function download(name,text,type){var a=el("a",{href:URL.createObjectURL(new Blob([text],{type:type})),download:name});document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)}
+function twoTap(label,armedLabel,action,cls){var armed=null,b=el("button",{type:"button",text:label});if(cls)b.className=cls;b.addEventListener("click",function(){if(!armed){b.textContent=armedLabel;armed=setTimeout(function(){armed=null;b.textContent=label},5000);return}clearTimeout(armed);armed=null;b.textContent=label;action()});return b}
+var eid=0;
+function clearErr(root){root.querySelectorAll(".ferr").forEach(function(e){e.remove()});root.querySelectorAll("[aria-invalid]").forEach(function(e){e.removeAttribute("aria-invalid");e.removeAttribute("aria-describedby")})}
+function bad(list,root){clearErr(root);if(!list.length)return false;list.forEach(function(p){var id="ferr"+(++eid),host=p[0].closest("label")||p[0].parentNode;p[0].setAttribute("aria-invalid","true");p[0].setAttribute("aria-describedby",id);host.appendChild(el("p",{"class":"ferr",id:id,text:p[1]}))});say(list.length===1?list[0][1]:"Fix the "+list.length+" fields marked in red.");list[0][0].focus();return true}
+function need(c,text){return !String(c.value).trim()?[[c,text]]:[]}
+function say(t){$("msg").textContent=t+(storageOK?"":" This browser is not saving, so changes will be lost on closing. Download a backup.")}
+
+/* ---------- data ---------- */
+function blank(){return {v:1,gauges:[],next:1,rev:1}}
+function newGauge(){return {asset:"",desc:"",range:"",location:"",owner:"",interval:12,by:"",uses:"",labelled:false,sealed:false,retired:false,cals:[]}}
+function demo(){
+ var s=blank(),t=today();
+ function g(o,cals){var x=newGauge();Object.keys(o).forEach(function(k){x[k]=o[k]});x.cals=cals.map(function(c){return Object.assign({id:s.next++,cert:"",by:"",result:"pass",review:"",reviewBy:"",reviewOn:"",reviewNote:""},c)});x.id=s.next++;x.demo=true;s.gauges.push(x)}
+ g({asset:"G-014",desc:"Digital caliper",range:"0 to 150 mm, 0.01 mm",location:"Line 1 inspection bench",owner:"Quality inspector",interval:12,by:"External lab",uses:"Panel cut sizes, trim gaps",labelled:true,sealed:true},[{date:addDays(t,-120),result:"pass",cert:"CAL-23119",by:"External lab"}]);
+ g({asset:"T-007",desc:"Click torque wrench",range:"20 to 100 Nm",location:"Line 3 chassis",owner:"Cell leader",interval:6,by:"External lab",uses:"M10 chassis fixings at 45 Nm",labelled:true,sealed:true},[{date:addMonths(addDays(t,18),-6),result:"adjusted",cert:"CAL-22870",by:"External lab"}]);
+ g({asset:"P-031",desc:"Thread plug gauge, go and no go",range:"M20 x 1.5",location:"Machining cell",owner:"Machinist",interval:12,by:"External lab",uses:"Thread check on M20 entry bodies",labelled:true,sealed:false},[{date:addMonths(addDays(t,-12),-12),result:"pass",cert:"CAL-21544",by:"External lab"}]);
+ g({asset:"H-002",desc:"Height gauge",range:"0 to 300 mm, 0.01 mm",location:"Final inspection",owner:"Quality inspector",interval:12,by:"External lab",uses:"Window frame height",labelled:true,sealed:true},[{date:addDays(t,-370),result:"pass",cert:"CAL-20901",by:"External lab"},{date:addDays(t,-4),result:"oot",cert:"CAL-23402",by:"External lab"}]);
+ g({asset:"PG-11",desc:"Water test pressure gauge",range:"0 to 4 bar",location:"Water test booth",owner:"Water test operator",interval:12,by:"External lab",uses:"Water test pressure",labelled:true,sealed:true},[{date:addDays(t,-60),result:"pass",cert:"CAL-23200",by:"External lab"}]);
+ return s;
+}
+function migrate(s){if(!s||typeof s!=="object"||!Array.isArray(s.gauges))return null;var max=0,ok=true;s.gauges.forEach(function(x){if(!x||typeof x.id!=="number"||!Array.isArray(x.cals))ok=false;else{max=Math.max(max,x.id);x.cals.forEach(function(c){if(c&&c.id>max)max=c.id})}});if(!ok)return null;if(!(s.next>max))s.next=max+1;s.rev=s.rev||1;return s}
+function parse(raw){try{return migrate(JSON.parse(raw))}catch(e){return null}}
+
+/* ---------- storage: re-read before every change, so two tabs cannot overwrite each other ---------- */
+var storageOK=true;
+function readRaw(){try{return {ok:true,raw:localStorage.getItem(KEY)}}catch(e){return {ok:false,raw:null}}}
+function writeRaw(s){try{localStorage.setItem(KEY,JSON.stringify(s));storageOK=true}catch(e){storageOK=false}}
+function commit(op){var r=readRaw(),base=r.ok&&r.raw?parse(r.raw):null;if(!base)base=state;if(op(base)===false)return false;base.rev=(base.rev||0)+1;writeRaw(base);state=base;$("stale").hidden=true;return true}
+var state,start=readRaw();
+if(!start.ok){storageOK=false;state=demo()}
+else if(start.raw===null){state=demo();writeRaw(state)}
+else{state=parse(start.raw)||blank()}
+window.addEventListener("storage",function(e){if(e.key!==KEY||!e.newValue)return;var s=parse(e.newValue);if(s){state=s;$("stale").hidden=false}});
+
+/* ---------- rules ---------- */
+function find(id){for(var i=0;i<state.gauges.length;i++)if(state.gauges[i].id===id)return state.gauges[i];return null}
+function sorted(g){return g.cals.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.id-b.id})}
+function last(g){var c=sorted(g);return c.length?c[c.length-1]:null}
+function lastGood(g,before){var c=sorted(g).filter(function(x){return x.result!=="oot"&&(!before||x.date<before)});return c.length?c[c.length-1]:null}
+function openReview(g){return g.cals.filter(function(c){return c.result==="oot"&&!c.review})}
+function due(g){var l=last(g);return l?addMonths(l.date,parseInt(g.interval,10)||12):""}
+function state_(g){
+ var t=today(),l=last(g),d=due(g);
+ if(g.retired)return {k:"retired",t:"Withdrawn from use",c:""};
+ if(openReview(g).length)return {k:"review",t:"Out of tolerance: review the product",c:"red"};
+ if(!l)return {k:"none",t:"Never calibrated: do not use",c:"red"};
+ if(l.result==="oot")return {k:"oot",t:"Out of tolerance: do not use until recalibrated",c:"red"};
+ if(d<t)return {k:"overdue",t:"Overdue since "+uk(d)+": do not use",c:"red"};
+ if(days(t,d)<=SOON)return {k:"soon",t:"Due "+uk(d),c:"amber"};
+ return {k:"ok",t:"In date until "+uk(d),c:"green"};
+}
+function gaps(g){
+ var p=[];if(g.retired)return p;
+ if(!g.labelled)p.push("Not labelled with its calibration status (ISO 9001 7.1.5.2 b).");
+ if(!g.sealed)p.push("Not protected from adjustment that would make the result invalid (7.1.5.2 c).");
+ var l=last(g);if(l&&!String(l.cert).trim())p.push("The latest calibration has no certificate reference.");
+ openReview(g).forEach(function(c){var lg=lastGood(g,c.date);p.push("Found out of tolerance on "+uk(c.date)+". Review everything measured with it "+(lg?"since its last good calibration on "+uk(lg.date):"since it came into use")+" (7.1.5.2).")});
+ return p;
+}
+
+/* ---------- hand-off to the nonconforming output register ---------- */
+/* Hand-offs between portfolio tools: a short queue in this browser only. A person always chooses whether to use one. */
+var HANDOFF={KEY:"rm-handoff-v1",
+   all:function(){try{var q=JSON.parse(localStorage.getItem(this.KEY));return Array.isArray(q)?q.filter(function(x){return x&&x.to&&x.data&&x.from}):[]}catch(e){return []}},
+   put:function(list){try{localStorage.setItem(this.KEY,JSON.stringify(list.slice(-20)));return true}catch(e){return false}},
+   send:function(to,from,data){var q=this.all().filter(function(x){return !(x.to===to&&x.from.tool===from.tool&&x.from.ref===from.ref)});
+    q.push({id:"h"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),to:to,made:new Date().toISOString(),from:from,data:data});return this.put(q)},
+   forMe:function(to){return this.all().filter(function(x){return x.to===to})},
+   drop:function(id){this.put(this.all().filter(function(x){return x.id!==id}))}};
+function raiseNcr(g,c){
+ var lg=lastGood(g,c.date);
+ var ok=HANDOFF.send("ncr",{tool:"Gauge calibration register",ref:g.asset+", found out of tolerance "+uk(c.date),url:"calibration-register.html"},
+  {part:String(g.uses||"Product measured with "+g.asset).slice(0,120),where:String(g.location).slice(0,120),req:("Measured with "+g.asset+" ("+g.desc+"), which was found out of tolerance. Results since "+(lg?uk(lg.date):"it came into use")+" may be wrong.").slice(0,400),
+   what:("Gauge "+g.asset+" was out of tolerance at calibration on "+uk(c.date)+(c.cert?" (certificate "+c.cert+")":"")+". Product measured with it since "+(lg?uk(lg.date):"it came into use")+" needs reviewing.").slice(0,600),batch:"",why:"Raised from an out-of-tolerance calibration result.",ex:g.demo===true});
+ if(ok)location.href="ncr-register.html";else say("This browser would not let the page pass it on. Nothing was sent.");
+}
+
+/* ---------- views ---------- */
+var view="list",editing=null,calFor=null;
+function listView(root){
+ root.appendChild(el("h2",{text:"Gauges","data-fid":"list",tabindex:"-1"}));
+ var live=state.gauges.filter(function(g){return !g.retired}),cnt={ok:0,soon:0,bad:0,review:0};
+ live.forEach(function(g){var k=state_(g).k;if(k==="ok")cnt.ok++;else if(k==="soon")cnt.soon++;else if(k==="review")cnt.review++;else cnt.bad++});
+ root.appendChild(el("div",{"class":"stats"},el("div",{"class":"stat"},el("b",{text:String(cnt.ok)}),el("span",{text:"In date"})),el("div",{"class":"stat"},el("b",{text:String(cnt.soon)}),el("span",{text:"Due within "+SOON+" days"})),el("div",{"class":"stat"},el("b",{text:String(cnt.bad),style:cnt.bad?"color:var(--red)":""}),el("span",{text:"Overdue or not to be used"})),el("div",{"class":"stat"},el("b",{text:String(cnt.review),style:cnt.review?"color:var(--red)":""}),el("span",{text:"Product reviews open"}))));
+ var order={review:0,none:1,oot:1,overdue:1,soon:2,ok:3,retired:4};
+ state.gauges.slice().sort(function(a,b){return (order[state_(a).k]-order[state_(b).k])||(due(a)<due(b)?-1:1)}).forEach(function(g){root.appendChild(card(g))});
+ if(!state.gauges.length)root.appendChild(el("p",{text:"No gauges yet."}));
+ dataCard(root);
+}
+function card(g){
+ var s=state_(g),gp=gaps(g),l=last(g);
+ var c=el("article",{"class":"card "+(s.c==="red"?"due":s.c==="amber"?"draft":s.c==="green"?"ready":"")},
+  el("div",{"class":"tags"},el("span",{"class":"tag "+s.c,text:s.t}),el("span",{"class":"tag",text:"Every "+plural(parseInt(g.interval,10)||12,"month")}),g.demo?el("span",{"class":"tag",text:"Demo"}):null),
+  el("h3",{text:g.asset+": "+g.desc,"data-fid":"g"+g.id,tabindex:"-1"}),
+  el("p",{"class":"muted",text:(g.range?g.range+". ":"")+(g.location||"Location not set")+". Owner "+(g.owner||"not set")+". Calibrated by "+(g.by||"not set")+"."}),
+  g.uses?el("p",{},el("strong",{text:"Used for: "}),g.uses):null);
+ if(sorted(g).length){var tb=el("tbody");sorted(g).slice().reverse().forEach(function(x){tb.appendChild(el("tr",{},el("td",{text:uk(x.date)}),el("td",{text:RL[x.result]}),el("td",{text:x.cert||"none"}),el("td",{text:x.result==="oot"?(x.review?DCL[x.review]+" ("+(x.reviewBy||"no name")+", "+uk(x.reviewOn)+")":"Review open"):""})))});
+  c.appendChild(el("div",{"class":"tw"},el("table",{},el("thead",{},el("tr",{},el("th",{scope:"col",text:"Date"}),el("th",{scope:"col",text:"Result"}),el("th",{scope:"col",text:"Certificate"}),el("th",{scope:"col",text:"Product review"}))),tb)))}
+ if(gp.length){var ul=el("ul",{"class":"checks"});gp.forEach(function(m){ul.appendChild(el("li",{text:m}))});c.appendChild(ul)}
+ var acts=el("div",{"class":"actions"});
+ openReview(g).forEach(function(x){acts.appendChild(el("button",{type:"button","class":"primary",text:"Record the product review",onclick:function(){calFor={g:g.id,review:x.id};view="cal";render({focus:"cal"})}}));acts.appendChild(el("button",{type:"button",text:"Raise a nonconforming output report",onclick:function(){raiseNcr(g,x)}}))});
+ if(!g.retired)acts.appendChild(el("button",{type:"button",text:"Record a calibration",onclick:function(){calFor={g:g.id};view="cal";render({focus:"cal"})}}));
+ acts.appendChild(el("button",{type:"button",text:"Change details",onclick:function(){editing=g.id;view="add";render({focus:"editor"})}}));
+ acts.appendChild(twoTap("Remove","Tap again to remove "+g.asset,function(){commit(function(st){st.gauges=st.gauges.filter(function(y){return y.id!==g.id})});render({focus:"list"});say(g.asset+" removed.")},"small"));
+ c.appendChild(acts);return c;
+}
+function editor(root){
+ var x=editing?clone(find(editing)):newGauge();
+ var wrap=el("section",{"class":"card"},el("h2",{text:editing?"Change "+x.asset:"Add a gauge","data-fid":"editor",tabindex:"-1"}));
+ var as=input(x.asset),ds=input(x.desc),rg=input(x.range),lc=input(x.location),ow=input(x.owner),iv=input(x.interval,"number"),by=input(x.by),us=area(x.uses),lb=box(x.labelled),sl=box(x.sealed),rt=box(x.retired);
+ iv.min="1";iv.max="60";iv.setAttribute("inputmode","numeric");
+ wrap.appendChild(el("div",{"class":"two"},field("Asset number",as),field("Description",ds)));
+ wrap.appendChild(el("div",{"class":"two"},field("Range and resolution",rg),field("Location",lc)));
+ wrap.appendChild(el("div",{"class":"three"},field("Owner",ow),field("Interval (months)",iv),field("Calibrated by",by)));
+ wrap.appendChild(field("What it is used for",us,"The products and checks measured with it. This is what has to be reviewed if it is ever found out of tolerance."));
+ wrap.appendChild(check("Labelled with its calibration status",lb));wrap.appendChild(check("Protected from adjustment (seal or locked setting)",sl));wrap.appendChild(check("Withdrawn from use",rt));
+ wrap.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:"Save",onclick:function(){
+  var p=[].concat(need(as,"Give it an asset number."),need(ds,"Describe it."));var n=parseInt(iv.value,10);if(!(n>=1&&n<=60))p.push([iv,"Use 1 to 60 months."]);
+  if(!editing&&state.gauges.some(function(g){return g.asset.trim().toLowerCase()===as.value.trim().toLowerCase()}))p.push([as,"That asset number is already in the register."]);
+  if(bad(p,wrap))return;var o={asset:as.value.trim(),desc:ds.value.trim(),range:rg.value.trim(),location:lc.value.trim(),owner:ow.value.trim(),interval:n,by:by.value.trim(),uses:us.value.trim(),labelled:lb.checked,sealed:sl.checked,retired:rt.checked},id;
+  commit(function(s){if(editing){var y=null;s.gauges.forEach(function(z){if(z.id===editing)y=z});if(!y)return false;Object.keys(o).forEach(function(k){y[k]=o[k]});id=y.id}else{var g=newGauge();Object.keys(o).forEach(function(k){g[k]=o[k]});g.id=s.next++;id=g.id;s.gauges.push(g)}});
+  editing=null;view="list";render({focus:"g"+id});say(o.asset+" saved."+(find(id).cals.length?"":" Record its calibration before it is used."))}}),
+  el("button",{type:"button",text:"Cancel",onclick:function(){var b=editing;editing=null;view="list";render({focus:b?"g"+b:"list"})}})));
+ root.appendChild(wrap);
+}
+function calView(root){
+ var g=find(calFor&&calFor.g);if(!g){view="list";listView(root);return}
+ var rv=calFor.review?g.cals.filter(function(c){return c.id===calFor.review})[0]:null;
+ var wrap=el("section",{"class":"card"},el("h2",{text:(rv?"Product review: ":"Record a calibration: ")+g.asset,"data-fid":"cal",tabindex:"-1"}));
+ if(rv){
+  var lg=lastGood(g,rv.date);
+  wrap.appendChild(el("p",{text:g.asset+" was found out of tolerance on "+uk(rv.date)+". Everything measured with it "+(lg?"since its last good calibration on "+uk(lg.date):"since it came into use")+" may be wrong."}));
+  if(g.uses)wrap.appendChild(el("p",{},el("strong",{text:"It is used for: "}),g.uses));
+  var dc=select(DEC,rv.review),rb=input(rv.reviewBy),ro=input(rv.reviewOn||today(),"date"),rn=area(rv.reviewNote);ro.max=today();
+  wrap.appendChild(field("What did the review decide?",dc));wrap.appendChild(el("div",{"class":"two"},field("Reviewed by",rb),field("Date",ro)));
+  wrap.appendChild(field("What was checked and found",rn,"For example: the error was 0.05 mm against a 1 mm tolerance, so no product is affected. Or: 40 frames re-measured, all in tolerance."));
+  wrap.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:"Save the review",onclick:function(){
+   var p=[].concat(need(rb,"Name who reviewed it."),need(rn,"Say what was checked and found."));if(!dc.value)p.push([dc,"Choose what the review decided."]);if(!ro.value)p.push([ro,"Add the date."]);if(bad(p,wrap))return;
+   commit(function(s){var y=null;s.gauges.forEach(function(z){if(z.id===g.id)y=z});if(!y)return false;y.cals.forEach(function(c){if(c.id===rv.id){c.review=dc.value;c.reviewBy=rb.value.trim();c.reviewOn=ro.value;c.reviewNote=rn.value.trim()}})});
+   calFor=null;view="list";render({focus:"g"+g.id});say("Review saved for "+g.asset+". Recalibrate it before it goes back into use.")}}),
+   el("button",{type:"button",text:"Raise a nonconforming output report",onclick:function(){raiseNcr(g,rv)}}),
+   el("button",{type:"button",text:"Cancel",onclick:function(){calFor=null;view="list";render({focus:"g"+g.id})}})));
+ }else{
+  var dt=input(today(),"date"),rs=select(RES,"pass"),ct=input(""),cb=input(g.by);dt.max=today();
+  wrap.appendChild(el("div",{"class":"two"},field("Date calibrated",dt),field("Result",rs)));
+  wrap.appendChild(el("div",{"class":"two"},field("Certificate reference",ct),field("Calibrated by",cb)));
+  wrap.appendChild(el("p",{"class":"muted",text:"If it was out of tolerance as found, the register opens a product review: everything measured with it since its last good calibration has to be looked at."}));
+  wrap.appendChild(el("div",{"class":"actions"},el("button",{type:"button","class":"primary",text:"Save the calibration",onclick:function(){
+   var p=[].concat(need(ct,"Add the certificate reference."),need(cb,"Say who calibrated it."));if(!dt.value)p.push([dt,"Add the date."]);else if(dt.value>today())p.push([dt,"The date cannot be in the future."]);if(bad(p,wrap))return;
+   commit(function(s){var y=null;s.gauges.forEach(function(z){if(z.id===g.id)y=z});if(!y)return false;y.cals.push({id:s.next++,date:dt.value,result:rs.value,cert:ct.value.trim(),by:cb.value.trim(),review:"",reviewBy:"",reviewOn:"",reviewNote:""})});
+   calFor=null;view="list";render({focus:"g"+g.id});say(rs.value==="oot"?g.asset+" recorded as out of tolerance. Review the product measured with it.":"Calibration saved. "+g.asset+" is due again on "+uk(due(find(g.id)))+".")}}),
+   el("button",{type:"button",text:"Cancel",onclick:function(){calFor=null;view="list";render({focus:"g"+g.id})}})));
+ }
+ root.appendChild(wrap);
+}
+function dataCard(root){
+ var data=el("section",{"class":"card noprint"},el("h2",{text:"Your data"}));
+ data.appendChild(el("p",{"class":"muted",text:"Saved in this browser only. Download a backup to keep a copy or move it to another device."}));
+ var file=el("input",{type:"file",accept:"application/json,.json"}),cbx=el("div");
+ file.addEventListener("change",function(){cbx.textContent="";var f=file.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var s=parse(String(rd.result));if(!s){bad([[file,"That file is not a backup from this register."]],data);return}
+  cbx.appendChild(el("p",{text:"Replace everything with this file ("+plural(s.gauges.length,"gauge")+")? A backup of the current data downloads first."}));
+  cbx.appendChild(el("button",{type:"button","class":"primary",text:"Replace",onclick:function(){backup();commit(function(cur){Object.keys(cur).forEach(function(k){delete cur[k]});Object.keys(s).forEach(function(k){cur[k]=s[k]});cur.rev=0});render({focus:"list"});say("Backup restored.")}}))};rd.readAsText(f)});
+ var acts=el("div",{"class":"actions"},el("button",{type:"button",text:"Download backup (JSON)",onclick:backup}),el("button",{type:"button",text:"Download the register (CSV)",onclick:csv}));
+ if(state.gauges.some(function(g){return g.demo}))acts.appendChild(twoTap("Remove demo data","Tap again to remove the demo data",function(){commit(function(s){s.gauges=s.gauges.filter(function(g){return !g.demo})});render({focus:"list"});say("Demo data removed.")}));
+ acts.appendChild(twoTap("Reset to demo data","Tap again: back up, erase and reset",function(){backup();commit(function(s){var d=demo();Object.keys(s).forEach(function(k){delete s[k]});Object.keys(d).forEach(function(k){s[k]=d[k]});s.rev=0});render({focus:"list"});say("Demo data restored. Your previous data was downloaded as a backup.")}));
+ data.appendChild(acts);data.appendChild(field("Restore from a backup file",file));data.appendChild(cbx);root.appendChild(data);
+}
+function backup(){download("gauge-calibration-backup-"+today()+".json",JSON.stringify(state,null,1),"application/json")}
+function csv(){
+ function q(v){v=v==null?"":String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+ var rows=[["Asset","Description","Range","Location","Owner","Interval (months)","Status","Next due","Labelled","Protected from adjustment","Calibration date","Result","Certificate","Calibrated by","Product review","Reviewed by","Reviewed on","Review note","Demo"]];
+ state.gauges.forEach(function(g){var s=state_(g),c=sorted(g);if(!c.length)c=[{}];c.forEach(function(x){rows.push([g.asset,g.desc,g.range,g.location,g.owner,g.interval,s.t,due(g),g.labelled?"Yes":"No",g.sealed?"Yes":"No",x.date||"",RL[x.result]||"",x.cert||"",x.by||"",x.result==="oot"?(DCL[x.review]||"Open"):"",x.reviewBy||"",x.reviewOn||"",x.reviewNote||"",g.demo?"Yes":"No"])})});
+ download("gauge-calibration-register-"+today()+".csv",rows.map(function(r){return r.map(q).join(",")}).join("\r\n"),"text/csv");
+}
+function howView(root){
+ root.appendChild(el("h2",{text:"How it works","data-fid":"how",tabindex:"-1"}));
+ var c=el("section",{"class":"card"});
+ [["In date or not","Each gauge is due again one interval after its latest calibration. It shows amber "+SOON+" days before, and red with \"do not use\" once it is overdue, never calibrated or out of tolerance."],
+  ["Out of tolerance as found","This is the result that matters most. A gauge that was wrong may have passed bad product or failed good product. The register opens a product review covering everything measured with it since its last good calibration, and the review needs a decision, a name and what was checked. If product may be wrong, raise a nonconforming output report straight from the gauge."],
+  ["Adjusted","Passed after adjustment means it was in tolerance as found and then set closer to nominal. If it was out of tolerance before adjustment, record it as out of tolerance."],
+  ["Labelled and protected","ISO 9001 asks for measuring equipment to be identified to show its calibration status, and protected from adjustments that would make results invalid. Each gauge records both."]].forEach(function(r){c.appendChild(el("h3",{text:r[0],style:"margin-top:10px"}));c.appendChild(el("p",{text:r[1]}))});
+ c.appendChild(el("p",{"class":"muted",text:"This supports ISO 9001 clause 7.1.5 (monitoring and measuring resources). Traceability to national standards comes from the calibration laboratory's certificate, so record its reference every time."}));
+ root.appendChild(c);
+}
+function render(opts){
+ var root=$("view"),y=window.scrollY;root.textContent="";$("msg").textContent="";
+ document.querySelectorAll("nav.views button").forEach(function(b){if(b.dataset.view===view||(view==="cal"&&b.dataset.view==="list"))b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ if(view==="list")listView(root);else if(view==="add")editor(root);else if(view==="cal")calView(root);else howView(root);
+ if(opts&&opts.keepScroll)window.scrollTo(0,y);
+ var f=opts&&opts.focus&&root.querySelector('[data-fid="'+opts.focus+'"]');if(f)f.focus({preventScroll:!!(opts&&opts.keepScroll)});
+}
+document.querySelectorAll("nav.views button").forEach(function(b){b.addEventListener("click",function(){view=b.dataset.view;if(view==="add")editing=null;calFor=null;render({focus:view==="add"?"editor":view});window.scrollTo(0,0)})});
+$("latest").addEventListener("click",function(){$("stale").hidden=true;render({focus:view})});
+window.__cal={state_:state_,due:due,gaps:gaps,lastGood:lastGood,addMonths:addMonths,state:function(){return state}};
+render();
+})();
+</script>
+</body>
+</html>

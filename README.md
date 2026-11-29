@@ -20,12 +20,14 @@ The hub opens with eight problem paths, such as "Output is below plan" and "Some
 - 5 Whys to the SPC control chart, to prove the fix held
 - Skills matrix builder and TWI Job Instruction, both ways: a skill short of cover becomes a training plan, and a TWI sign-off can be recorded in the matrix. Jobs and skills, and learners and people, match by name
 - Skills matrix builder to the Company skills dashboard
+- Gauge calibration register to the Nonconforming output register, when a gauge is found out of tolerance
+- Nonconforming output register to the 5 Whys and the Corrective action tracker
 
 For a two-minute worked example, read [A week on Line 1](https://rmilburn1980.github.io/week-on-line-1.html): one quality problem from Monday's signal to a checked fix, through six of the tools.
 
 ## What is in it
 
-34 tools. Every link opens the working page.
+36 tools. Every link opens the working page. How the calculations are checked: [calculation validation record](https://rmilburn1980.github.io/validation.html).
 
 ### Operations
 | Tool | What it does |
@@ -41,6 +43,8 @@ For a two-minute worked example, read [A week on Line 1](https://rmilburn1980.gi
 | [Shift Handover Issue Log](https://rmilburn1980.github.io/handover-issue-tool.html) | Prototype. Every issue has an owner, action and due date. Safety first, a second person checks every safety fix, repeats are matched with the reason shown, and each incoming shift signs that it has read the open issues. Backup and restore included. Opens with demo issues. |
 | [Leader Standard Work](https://rmilburn1980.github.io/leader-standard-work.html) | A supervisor's routine each shift, week and month, with the standard for every check. Records what was done, late or missed and why, flags checks that keep getting squeezed, and tracks which one-to-ones are due. Opens with demo data. |
 | [TWI Job Instruction Builder](https://rmilburn1980.github.io/twi-job-instruction.html) | Important steps, key points and reasons, taught with the four-step Training Within Industry method, then followed up and signed off. A breakdown is only used once someone else has done the job from it, and nobody signs themselves off. Opens with demo data. |
+| [Nonconforming Output Register](https://rmilburn1980.github.io/ncr-register.html) | Contain product that fails its requirement, decide on it with the right authority, and re-inspect rework before it closes. ISO 9001 clause 8.7. |
+| [Gauge Calibration Register](https://rmilburn1980.github.io/calibration-register.html) | Gauges kept in date, and the product measured with one found out of tolerance reviewed before it goes back into use. ISO 9001 clause 7.1.5. |
 
 ### Continuous improvement
 | Tool | What it does |
