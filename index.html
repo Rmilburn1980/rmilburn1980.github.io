@@ -317,7 +317,7 @@ footer a{color:var(--cyan)}
     <p class="eyebrow">Manufacturing leader · Operations, Lean and EHS</p>
     <h1>I get results by <span class="hi">developing people.</span></h1>
     <p class="tagline">Helping you build a better tomorrow.</p>
-    <p class="kick">My Operations, Lean and EHS evidence portfolio: 34 working tools and dashboards, plus the quality, skills and safety results I led.</p>
+    <p class="kick">My Operations, Lean and EHS evidence portfolio: 36 working tools and dashboards, with a <a href="validation.html">validation record</a> for their calculations, plus the quality, skills and safety results I led.</p>
     <p class="lede">Former Cell Leader of 29 people across 260 processes at Erwin Hymer Group UK, after 21 years in caravan manufacturing. I lifted line first pass yield from 58% to 92%, grew team skills cover from 36% to 86.6%, and was the top safety reporter on site, raising 108 of the 324 reports in our new EHS system's first year. The tools below show how I work.</p>
     <p class="open glass"><span class="pulse" aria-hidden="true"></span><span><strong>Open to work, available now, North East England:</strong> Operations Manager, Continuous Improvement, and EHS or Production Supervisor roles.</span></p>
     <div class="actions">
@@ -500,7 +500,9 @@ footer a{color:var(--cyan)}
     <details class="case" style="--c:var(--pink)">
       <summary>Quality is falling<span>Separate a real change from noise before acting</span></summary>
       <ol class="path-steps">
+        <li><a href="calibration-register.html">Gauge calibration register</a> <b class="passes">passes it on</b><span>Can we trust the gauge? One found out of tolerance raises a report on the product it measured.</span></li>
         <li><a href="spc-control-chart.html">SPC control chart</a> <b class="passes">passes it on</b><span>Is this a real signal or normal variation?</span></li>
+        <li><a href="ncr-register.html">Nonconforming output register</a> <b class="passes">passes it on</b><span>Is the bad product contained, and who decided what happens to it?</span></li>
         <li><a href="5-whys-tool.html">5 Whys root cause analysis</a><span>What is causing the change?</span></li>
         <li><a href="dmaic-fpy-dashboard.html">DMAIC improvement board</a><span>How does a full improvement project run, from define to control?</span></li>
         <li><a href="standard-work-sheet.html">Standard work sheet</a><span>How do we stop it slipping back?</span></li>
@@ -641,6 +643,20 @@ footer a{color:var(--cyan)}
           <span class="kind">Tool</span>
           <h3>TWI Job Instruction builder</h3>
           <p>Break a job into important steps, key points and reasons, teach it with the four-step Training Within Industry method, then follow up and sign off. A breakdown is only used once someone else has done the job from it, and nobody signs themselves off. Opens with demo data, clearly tagged.</p>
+          <span class="open-link">Open tool</span>
+        </a>
+        <a class="tile" href="ncr-register.html">
+          <svg class="tg" aria-hidden="true" focusable="false"><use href="#tg16"/></svg>
+          <span class="kind">Tool</span>
+          <h3>Nonconforming output register</h3>
+          <p>Product that fails its requirement is contained first, decided on by someone with the authority, and re-inspected after rework before it closes. Repeats are flagged and the cause goes to the 5 Whys. ISO 9001 clause 8.7. Opens with demo data, clearly tagged.</p>
+          <span class="open-link">Open tool</span>
+        </a>
+        <a class="tile" href="calibration-register.html">
+          <svg class="tg" aria-hidden="true" focusable="false"><use href="#tg17"/></svg>
+          <span class="kind">Tool</span>
+          <h3>Gauge calibration register</h3>
+          <p>Every gauge in date, labelled and protected from adjustment. One found out of tolerance opens a review of the product measured with it since its last good calibration, and can raise a nonconforming output report. ISO 9001 clause 7.1.5. Opens with demo data, clearly tagged.</p>
           <span class="open-link">Open tool</span>
         </a>
       </div>
@@ -902,7 +918,7 @@ footer a{color:var(--cyan)}
 
   var box=document.createElement("div");
   box.className="wrap tabs";box.id="tools";
-  box.innerHTML='<h2 id="tabs-h">All 34 tools, by the role you are hiring for</h2><div class="tablist" role="tablist" aria-labelledby="tabs-h"></div>';
+  box.innerHTML='<h2 id="tabs-h">All 36 tools, by the role you are hiring for</h2><div class="tablist" role="tablist" aria-labelledby="tabs-h"></div>';
   var list=box.querySelector(".tablist");
   var tabs=roles.map(function(r,i){
     var p=panels[i],n=p.querySelectorAll(".tile").length;
