@@ -497,7 +497,7 @@ function readSwiss(){
       var m=s.summary,sm=null;
       if(m&&typeof m==="object"){
         var lv=["inc","none","over","weak","ok"].indexOf(m.level)>-1?m.level:"inc";
-        sm={best:num01(m.best),cautious:num01(m.cautious),evCaut:numPos(m.evCaut),level:lv,head:str(m.head,200),updated:dOk(m.updated),minChecks:(parseInt(m.minChecks,10)>=0?Math.min(parseInt(m.minChecks,10),1000000):null),oldest:dOk(m.oldest)};
+        sm={best:num01(m.best),cautious:num01(m.cautious),evCaut:numPos(m.evCaut),link:num01(m.link),level:lv,head:str(m.head,200),updated:dOk(m.updated),minChecks:(parseInt(m.minChecks,10)>=0?Math.min(parseInt(m.minChecks,10),1000000):null),oldest:dOk(m.oldest)};
         if(sm.best===null||sm.cautious===null)sm=null;
       }
       var sv=parseInt(s.sev,10);
@@ -711,7 +711,7 @@ function renderLayerBox(){
   if(!L){el.innerHTML='<strong>Layer analysis (Swiss cheese)</strong><p class="calc">None linked yet. Use Create layer analysis on this risk in the register. For a severity 4 or 5 risk, examining the layers of defence is strongly advised.</p>';return;}
   var sm=L.summary;
   el.innerHTML='<strong>Layer analysis: '+esc(L.name)+(L.count>1?' (most cautious of '+L.count+' linked analyses)':'')+'</strong>'+
-    (sm?'<p class="calc">Best estimate per exposure '+pct(sm.best)+', cautious (upper end of a 95% interval per layer) '+pct(sm.cautious)+'. Fewest checks on any layer: '+(sm.minChecks===null?'not recorded':sm.minChecks)+'. Oldest latest evidence: '+(sm.oldest?fmt(sm.oldest):'none logged')+'. '+(sm.evCaut===null?'Times per year the hazard is met is not set there.':'Cautious harm events per year, layers 50% linked: '+fmtE(sm.evCaut)+'.')+' Status there: '+esc(sm.head)+' Last changed '+fmt(sm.updated)+'.</p>':'<p class="calc">No saved results yet. Open it and review it.</p>');
+    (sm?'<p class="calc">Best estimate per exposure '+pct(sm.best)+', cautious (upper end of a 95% interval per layer) '+pct(sm.cautious)+'. Fewest checks on any layer: '+(sm.minChecks===null?'not recorded':sm.minChecks)+'. Oldest latest evidence: '+(sm.oldest?fmt(sm.oldest):'none logged')+'. '+(sm.evCaut===null?'Times per year the hazard is met is not set there.':'Cautious harm events per year, '+(sm.link===null?'with the linked share set there':'layers '+Math.round(sm.link*1000)/10+'% linked')+': '+fmtE(sm.evCaut)+'.')+' Status there: '+esc(sm.head)+' Last changed '+fmt(sm.updated)+'.</p>':'<p class="calc">No saved results yet. Open it and review it.</p>');
 }
 function renderLog(){
   $("logList").innerHTML=draft.log.slice().reverse().map(function(e){return '<li><span style="color:var(--muted);font-size:.78rem">'+esc(fmt(e.date))+'</span><br>'+esc(e.note)+'</li>';}).join("")||'<li style="color:var(--muted)">No entries yet.</li>';

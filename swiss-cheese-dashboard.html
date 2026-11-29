@@ -479,7 +479,7 @@ function summarise(i){
   var keep=st.i,o=null;st.i=i;
   try{
     var s=cur(),stt=status();
-    o={best:combined(true),cautious:vals(true).reduce(mul,1),evCaut:(s.expo===""?null:s.expo*blend(vals(true),linkD(s))),level:stt.level,head:stt.head,sev:s.sev,updated:s.modified||today(),minChecks:minChecks(),oldest:oldestEv()};
+    o={best:combined(true),cautious:vals(true).reduce(mul,1),evCaut:(s.expo===""?null:s.expo*blend(vals(true),linkD(s))),level:stt.level,head:stt.head,link:linkD(s),sev:s.sev,updated:s.modified||today(),minChecks:minChecks(),oldest:oldestEv()};
   }catch(e){o=null;}
   st.i=keep;return o;
 }
