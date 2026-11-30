@@ -355,7 +355,7 @@ table.lk{width:100%;border-collapse:collapse;font-size:.85rem}
         <dt>Check</dt><dd>Any time you looked at whether the layer worked: an audit, an inspection, a walk-round, a near miss review. A failed check is one where it did not work.</dd>
         <dt>Cautious estimate</dt><dd>The pessimistic end of the likely range. With few checks the range is wide, so the cautious figure is high.</dd>
         <dt>Tolerable level</dt><dd>The number of harm events a year your organisation would accept. You set it, the tool does not. Reducing risk as far as reasonably practicable (ALARP) still applies below it.</dd>
-        <dt>Hierarchy of controls</dt><dd>Eliminate, substitute, engineer, administrate, then PPE. Higher is stronger.</dd>
+        <dt>Hierarchy of controls</dt><dd>Eliminate, substitute, engineer, administrate, then PPE. Higher is stronger. Some controls sit between levels. A proximity alarm is technology, but it only works if the tag is worn, so count it as no stronger than the behaviour it depends on.</dd>
       </dl>
     </details>
   </details>
@@ -374,7 +374,7 @@ table.lk{width:100%;border-collapse:collapse;font-size:.85rem}
   <p class="savebar" id="saveNote" role="status"></p>
   <div class="banner" id="damagedBox" role="alert" hidden>The saved dashboard data on this device could not be read, so it has not been loaded and the example has not been put over it. A copy of the unreadable data is kept on this device. <button class="btn sec small" id="dmgGet" type="button">Download the unreadable copy</button> <button class="btn sec small" id="dmgOk" type="button">Dismiss</button></div>
   <div class="banner" id="stale" role="alert" hidden>This dashboard was changed in another tab. Your newest changes here have not been saved, so nothing in the other tab is lost. <button class="btn sec small" id="staleLoad" type="button">Show the latest</button> <button class="btn sec small" id="staleKeep" type="button">Keep my version</button></div>
-  <div class="banner" id="banner" hidden>This scenario holds example numbers so you can see how it works. Overwrite them with your own, or press New scenario to start blank.</div>
+  <div class="banner" id="banner" hidden>This scenario holds example numbers so you can see how it works. It is deliberately simple: a real assessment would start by separating people from forklifts, would add layers for reversing and visibility and for driver training and authorisation, and would count far more than 200 crossings a year. Overwrite the numbers with your own, or press New scenario to start blank.</div>
 
   <div class="card">
     <div class="names">
@@ -383,10 +383,14 @@ table.lk{width:100%;border-collapse:collapse;font-size:.85rem}
     </div>
     <div class="meta4">
       <label class="fld">Severity of the credible worst outcome<select id="sSev"></select><small class="hint">The worst outcome that could credibly happen, not the usual one.</small></label>
-      <label class="fld">Times per year the hazard is met<input id="sExpo" type="number" min="0" step="1" inputmode="numeric"><small class="hint">How often people meet this hazard in a year. A daily task over 250 working days is 250.</small></label>
+      <label class="fld">Times per year the hazard is met<input id="sExpo" type="number" min="0" step="1" inputmode="numeric"><small class="hint">Count every time a person meets the hazard, not every day. Twenty people crossing a forklift route twice a shift is about 10,000 a year, not 250.</small></label>
       <label class="fld">Tolerable harm events per year (your own target)<input id="sTarget" type="number" min="0" step="any" inputmode="decimal"><small class="hint">What your organisation would accept, from your own risk criteria.</small></label>
       <label class="fld">Share of failures that are linked (%)<input id="sLink" type="number" min="0" max="100" step="any" inputmode="decimal"><small class="hint">How often the layers fail together from one cause. 10% is a usual starting point (the beta factor in IEC 61508). Raise it where layers share people, equipment or a supervisor.</small></label>
       <label class="fld">Review due<input id="sReview" type="date"></label>
+    </div>
+    <div class="meta4">
+      <label class="fld">Before the layers: can the hazard be removed, or people kept away from it?<select id="sElim"><option value="">Not considered yet</option><option value="done">Yes, removed or separated as far as practicable</option><option value="notpract">Considered, not reasonably practicable</option></select><small class="hint">The top of the hierarchy of controls. For forklifts: separate walkways, timed separation, or a route that never crosses.</small></label>
+      <label class="fld">What was done, or why it is not practicable<input id="sElimWhy" maxlength="200" placeholder="For example, walkway moved off the forklift route except at one gated crossing"></label>
     </div>
     <p class="note">Choose severity from the worst outcome that could credibly happen, not the usual one. Set the tolerable level from your organisation's own risk criteria, the tool does not choose it for you.</p>
   </div>
@@ -506,7 +510,7 @@ var st=load(), roll=null;known=st.rev||0;
 
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function blankLayer(k){return {name:NAMES[k],what:"",hole:"",kind:"",ctype:"",ctl:"",checks:"",fails:"",ctlOn:false,newHaz:false,shared:"",checkKind:"",cChecks:"",cFails:"",evidence:[]};}
-function blankScenario(name){return {name:name||"New scenario",hazard:"",example:false,riskId:"",riskName:"",modified:"",sev:0,expo:"",target:"",link:10,review:"",owner:"",reviewer:"",second:"",events:[],log:[],layers:[0,1,2,3,4].map(blankLayer)};}
+function blankScenario(name){return {name:name||"New scenario",hazard:"",example:false,riskId:"",riskName:"",modified:"",sev:0,expo:"",target:"",link:10,review:"",owner:"",reviewer:"",second:"",elim:"",elimWhy:"",events:[],log:[],layers:[0,1,2,3,4].map(blankLayer)};}
 function exampleScenario(){
   var s=blankScenario("Example: pedestrian struck by forklift");
   s.hazard="A forklift travelling through a shared walkway.";s.example=true;s.sev=5;s.expo=200;s.target=0.01;s.review=(function(){var d=new Date();d.setMonth(d.getMonth()+6);return dstr(d);})();
@@ -536,6 +540,7 @@ function sanitize(d){
     n.riskId=(parseInt(s.riskId,10)>0)?parseInt(s.riskId,10):"";n.riskName=str(s.riskName,120);n.modified=/^\d{4}-\d{2}-\d{2}$/.test(String(s.modified||""))?String(s.modified):"";
     var sv=parseInt(s.sev,10);n.sev=(sv>=0&&sv<=5)?sv:0;n.expo=bigNum(s.expo);n.target=fnum(s.target);var lk=parseFloat(s.link);n.link=(isFinite(lk)&&lk>=0&&lk<=100)?lk:10;n.review=/^\d{4}-\d{2}-\d{2}$/.test(String(s.review||""))?String(s.review):"";
     n.owner=str(s.owner,60);n.reviewer=str(s.reviewer,60);n.second=str(s.second,60);
+    n.elim=(s.elim==="done"||s.elim==="notpract")?s.elim:"";n.elimWhy=str(s.elimWhy,200);
     n.events=(Array.isArray(s.events)?s.events:[]).slice(0,30).map(function(e){e=e||{};return {type:EVTYPES.indexOf(e.type)>-1?e.type:"Other",date:/^\d{4}-\d{2}-\d{2}$/.test(String(e.date||""))?String(e.date):"",note:str(e.note,200)};}).filter(function(e){return e.date;});
     n.log=(Array.isArray(s.log)?s.log:[]).slice(0,200).map(function(e){e=e||{};return {date:/^\d{4}-\d{2}-\d{2}$/.test(String(e.date||""))?String(e.date):"",note:str(e.note,300)};}).filter(function(e){return e.date&&e.note.trim();});
     for(var k=0;k<5;k++){
@@ -750,6 +755,8 @@ function status(){
   if(old.length)reasons.push("Evidence over 12 months old for "+lst(old)+".");
   var rel=L.filter(function(l){return l.ctype==="Administrative"||l.ctype==="PPE";}).length;
   if(rel>=3)reasons.push(rel+" layers rely mainly on procedures or PPE, which depend on people getting it right every time. Look higher up the hierarchy of controls.");
+  if(!s.elim)reasons.push("Removing the hazard, or keeping people away from it, has not been considered. Start at the top of the hierarchy of controls before relying on layers of defence.");
+  else if(!(s.elimWhy||"").trim())reasons.push(s.elim==="done"?"Say what was done to remove the hazard or separate people from it.":"Say why removing the hazard or separating people from it is not reasonably practicable.");
   if(!s.owner.trim())reasons.push("No named owner.");
   if(!s.reviewer.trim())reasons.push("No competent reviewer named.");
   if(s.sev>=4&&!s.second.trim())reasons.push("Severity "+s.sev+": this tool asks for a second reviewer's name before you rely on the result.");
@@ -896,7 +903,7 @@ function renderModes(){
 }
 function renderTop(){
   var s=cur();
-  $("sName").value=s.name;$("sHaz").value=s.hazard;$("sSev").value=String(s.sev);$("sExpo").value=s.expo;$("sTarget").value=s.target;$("sLink").value=(s.link===""||s.link==null)?10:s.link;$("sReview").value=s.review;$("banner").hidden=!s.example;
+  $("sName").value=s.name;$("sHaz").value=s.hazard;$("sSev").value=String(s.sev);$("sExpo").value=s.expo;$("sTarget").value=s.target;$("sLink").value=(s.link===""||s.link==null)?10:s.link;$("sReview").value=s.review;$("sElim").value=s.elim||"";$("sElimWhy").value=s.elimWhy||"";$("banner").hidden=!s.example;
   $("scn").innerHTML=st.scenarios.map(function(x,i){return '<option value="'+i+'">'+esc(x.name||"Untitled")+'</option>';}).join("");
   $("scn").value=st.i;
 }
@@ -937,6 +944,8 @@ $("sTarget").oninput=function(){cur().target=fnum($("sTarget").value);setMeta();
 $("sLink").oninput=function(){var v=parseFloat($("sLink").value);cur().link=(isFinite(v)&&v>=0&&v<=100)?v:10;setMeta();};
 $("sReview").onchange=function(){var v=$("sReview").value;cur().review=/^\d{4}-\d{2}-\d{2}$/.test(v)?v:"";setMeta();};
 $("sOwner").oninput=function(){cur().owner=$("sOwner").value;setMeta();};
+$("sElim").onchange=function(){var v=$("sElim").value;cur().elim=(v==="done"||v==="notpract")?v:"";setMeta();};
+$("sElimWhy").oninput=function(){cur().elimWhy=$("sElimWhy").value.slice(0,200);setMeta();};
 $("sReviewer").oninput=function(){cur().reviewer=$("sReviewer").value;setMeta();};
 $("sSecond").oninput=function(){cur().second=$("sSecond").value;setMeta();};
 $("logAdd").onclick=function(){
@@ -1009,11 +1018,11 @@ $("file").onchange=function(){
   r.readAsText(f);
 };
 $("csv").onclick=function(){
-  var head=["Scenario","Layer no","Layer","What it is","Hole","Hole type","Control","Checks made","Checks failed","Failure chance (before)","Control in place","Checks since control","Failed since control","Failure chance used","Evidence items","Control type","Cautious failure chance (95% upper)","May create new hazard","Severity","Times per year hazard met","Tolerable events per year","Review due","Evidence strength","How checks were made","Shared cause","Owner","Competent reviewer","Second reviewer"];
+  var head=["Scenario","Layer no","Layer","What it is","Hole","Hole type","Control","Checks made","Checks failed","Failure chance (before)","Control in place","Checks since control","Failed since control","Failure chance used","Evidence items","Control type","Cautious failure chance (95% upper)","May create new hazard","Severity","Times per year hazard met","Tolerable events per year","Review due","Evidence strength","How checks were made","Shared cause","Owner","Competent reviewer","Second reviewer","Hazard removed or people separated","What was done or why not"];
   var rows=[];
   st.scenarios.forEach(function(s){s.layers.forEach(function(L,k){
     var b=baseP(L),q=est(L.cFails,L.cChecks),e=effP(L);
-    rows.push([s.name,k+1,L.name,L.what,L.hole,L.kind||"Not classified",L.ctl,L.checks,L.fails,b===null?"":(b*100).toFixed(2)+"%",L.ctlOn?"Yes":"No",L.cChecks,L.cFails,e.p===null?"No data":(e.p*100).toFixed(2)+"%",L.evidence.length,L.ctype||"Not set",(upP(L)*100).toFixed(2)+"%",L.newHaz?"Yes":"No",s.sev||"Not set",s.expo,s.target,s.review,(layerUse(L)?tier(layerUse(L).n):"No data"),(L.checkKind||"Not recorded"),L.shared,s.owner,s.reviewer,s.second]);
+    rows.push([s.name,k+1,L.name,L.what,L.hole,L.kind||"Not classified",L.ctl,L.checks,L.fails,b===null?"":(b*100).toFixed(2)+"%",L.ctlOn?"Yes":"No",L.cChecks,L.cFails,e.p===null?"No data":(e.p*100).toFixed(2)+"%",L.evidence.length,L.ctype||"Not set",(upP(L)*100).toFixed(2)+"%",L.newHaz?"Yes":"No",s.sev||"Not set",s.expo,s.target,s.review,(layerUse(L)?tier(layerUse(L).n):"No data"),(L.checkKind||"Not recorded"),L.shared,s.owner,s.reviewer,s.second,s.elim==="done"?"Yes":s.elim==="notpract"?"Not reasonably practicable":"Not considered",s.elimWhy||""]);
   });});
   var csv=[head].concat(rows).map(function(r){return r.map(function(c){var v=String(c);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';}).join(",");}).join("\r\n");
   download("swiss-cheese-layers.csv",csv,"text/csv");
