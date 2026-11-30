@@ -342,7 +342,7 @@ table.lk{width:100%;border-collapse:collapse;font-size:.85rem}
   <details class="card startcard" id="start" open>
     <summary>Start here: how to use this dashboard</summary>
     <ol>
-      <li>Describe the scenario below: name the hazard, pick the worst outcome that could credibly happen, say how often the hazard is met in a year, and set your own tolerable harm events per year.</li>
+      <li>Describe the scenario below: name the hazard, pick the worst outcome that could credibly happen, say how often the hazard is met in a year, and say how many of those really test the defences, and set your own target for potential harm events a year.</li>
       <li>Work through the five layers of defence. Press <b>One layer at a time</b> if you want to be guided. For each layer enter how many checks you made and how many failed. A layer with no data is counted as always failing.</li>
       <li>Add evidence for your numbers, such as an audit, a near miss or a photo.</li>
       <li>Read the status box. It is deliberately cautious. If it says action needed, it means the evidence does not yet show the risk is under control.</li>
@@ -354,7 +354,7 @@ table.lk{width:100%;border-collapse:collapse;font-size:.85rem}
         <dt>Hole</dt><dd>A weakness in that defence. Active holes are unsafe acts in the moment. Latent holes are underlying causes that can lie dormant, such as poor design or too little time.</dd>
         <dt>Check</dt><dd>Any time you looked at whether the layer worked: an audit, an inspection, a walk-round, a near miss review. A failed check is one where it did not work.</dd>
         <dt>Cautious estimate</dt><dd>The pessimistic end of the likely range. With few checks the range is wide, so the cautious figure is high.</dd>
-        <dt>Tolerable level</dt><dd>The number of harm events a year your organisation would accept. You set it, the tool does not. Reducing risk as far as reasonably practicable (ALARP) still applies below it.</dd>
+        <dt>Target</dt><dd>The number of potential harm events a year your organisation would accept, from its own risk criteria. You set it, the tool does not. Reducing risk as far as reasonably practicable (ALARP) still applies below it.</dd>
         <dt>Hierarchy of controls</dt><dd>Eliminate, substitute, engineer, administrate, then PPE. Higher is stronger. Some controls sit between levels. A proximity alarm is technology, but it only works if the tag is worn, so count it as no stronger than the behaviour it depends on.</dd>
       </dl>
     </details>
@@ -374,7 +374,7 @@ table.lk{width:100%;border-collapse:collapse;font-size:.85rem}
   <p class="savebar" id="saveNote" role="status"></p>
   <div class="banner" id="damagedBox" role="alert" hidden>The saved dashboard data on this device could not be read, so it has not been loaded and the example has not been put over it. A copy of the unreadable data is kept on this device. <button class="btn sec small" id="dmgGet" type="button">Download the unreadable copy</button> <button class="btn sec small" id="dmgOk" type="button">Dismiss</button></div>
   <div class="banner" id="stale" role="alert" hidden>This dashboard was changed in another tab. Your newest changes here have not been saved, so nothing in the other tab is lost. <button class="btn sec small" id="staleLoad" type="button">Show the latest</button> <button class="btn sec small" id="staleKeep" type="button">Keep my version</button></div>
-  <div class="banner" id="banner" hidden>This scenario holds example numbers so you can see how it works. It is deliberately simple: a real assessment would start by separating people from forklifts, would add layers for reversing and visibility and for driver training and authorisation, and would count far more than 200 crossings a year. Overwrite the numbers with your own, or press New scenario to start blank.</div>
+  <div class="banner" id="banner" hidden>This scenario holds example numbers so you can see how it works. It is deliberately simple: a real assessment would start by separating people from forklifts, would add layers for reversing and visibility and for driver training and authorisation. Its 10,000 crossings a year, of which 2% put someone in a moving truck's path, are figures to replace with your own counts. Overwrite the numbers with your own, or press New scenario to start blank.</div>
 
   <div class="card">
     <div class="names">
@@ -383,16 +383,17 @@ table.lk{width:100%;border-collapse:collapse;font-size:.85rem}
     </div>
     <div class="meta4">
       <label class="fld">Severity of the credible worst outcome<select id="sSev"></select><small class="hint">The worst outcome that could credibly happen, not the usual one.</small></label>
-      <label class="fld">Times per year the hazard is met<input id="sExpo" type="number" min="0" step="1" inputmode="numeric"><small class="hint">Count every time a person meets the hazard, not every day. Twenty people crossing a forklift route twice a shift is about 10,000 a year, not 250.</small></label>
-      <label class="fld">Tolerable harm events per year (your own target)<input id="sTarget" type="number" min="0" step="any" inputmode="decimal"><small class="hint">What your organisation would accept, from your own risk criteria.</small></label>
-      <label class="fld">Share of failures that are linked (%)<input id="sLink" type="number" min="0" max="100" step="any" inputmode="decimal"><small class="hint">How often the layers fail together from one cause. 10% is a usual starting point (the beta factor in IEC 61508). Raise it where layers share people, equipment or a supervisor.</small></label>
+      <label class="fld">Times per year the hazard is met<input id="sExpo" type="number" min="0" step="1" inputmode="numeric"><small class="hint">Count every time a person meets the hazard, not every day. Twenty people crossing a forklift route twice a shift is about 10,000 a year, not 250. Use the next box for how many of those really test the defences.</small></label>
+      <label class="fld">Share of those that test the defences (%)<input id="sDemand" type="number" min="0" max="100" step="any" inputmode="decimal"><small class="hint">Most exposures never test the layers. For forklifts: the share of crossings where a person and a moving truck actually meet. Leave blank for 100%, which treats every exposure as a full test.</small></label>
+      <label class="fld">Your target: potential harm events per year<input id="sTarget" type="number" min="0" step="any" inputmode="decimal"><small class="hint">What your organisation would accept, from your own risk criteria.</small></label>
+      <label class="fld">Share of failures that are linked (%)<input id="sLink" type="number" min="0" max="100" step="any" inputmode="decimal"><small class="hint">How often the layers fail together from one cause. 10% is a judgement, by analogy with the common-cause beta factor used for redundant equipment in IEC 61508. Raise it where layers share people, equipment or a supervisor.</small></label>
       <label class="fld">Review due<input id="sReview" type="date"></label>
     </div>
     <div class="meta4">
       <label class="fld">Before the layers: can the hazard be removed, or people kept away from it?<select id="sElim"><option value="">Not considered yet</option><option value="done">Yes, removed or separated as far as practicable</option><option value="notpract">Considered, not reasonably practicable</option></select><small class="hint">The top of the hierarchy of controls. For forklifts: separate walkways, timed separation, or a route that never crosses.</small></label>
       <label class="fld">What was done, or why it is not practicable<input id="sElimWhy" maxlength="200" placeholder="For example, walkway moved off the forklift route except at one gated crossing"></label>
     </div>
-    <p class="note">Choose severity from the worst outcome that could credibly happen, not the usual one. Set the tolerable level from your organisation's own risk criteria, the tool does not choose it for you.</p>
+    <p class="note">Choose severity from the worst outcome that could credibly happen, not the usual one. Set your target from your organisation's own risk criteria, the tool does not choose it for you.</p>
   </div>
 
   <div class="card" id="acctCard">
@@ -417,11 +418,11 @@ table.lk{width:100%;border-collapse:collapse;font-size:.85rem}
 
   <div class="card">
     <h2>The layers of defence</h2>
-    <p class="sub">Aligned holes show the layers that failed on the rolled day. A solid layer stops the hazard.</p>
+    <p class="sub">Aligned holes show the layers that failed in the rolled conflict. A solid layer stops the hazard.</p>
     <div class="stage"><svg id="svg" viewBox="0 0 760 300" role="img" aria-label="Five slices of Swiss cheese with a hazard trajectory"></svg></div>
     <div class="ends"><span>Hazard</span><span>Harm</span></div>
     <div class="verdict" id="verdict"></div>
-    <div class="tools" style="margin:12px 0 0"><button class="btn" id="roll">Roll one day</button></div>
+    <div class="tools" style="margin:12px 0 0"><button class="btn" id="roll">Roll one conflict</button></div>
   </div>
 
   <div class="modebar" id="modebar" role="group" aria-label="How much detail to show">
@@ -435,7 +436,7 @@ table.lk{width:100%;border-collapse:collapse;font-size:.85rem}
 
   <div class="card">
     <h2>How much does this rely on layers failing independently?</h2>
-    <p class="sub">Layers often fail together, for example one supervision problem can weaken several layers. The first row assumes they never do, the last assumes the strongest layer is the only one that counts. The 50% row is a judgement setting used for the status, not a measured value. Figures quoted for engineered protection systems are much lower, but people and organisation layers share causes more often, so show a reviewer the whole range.</p>
+    <p class="sub">Layers often fail together, for example one supervision problem can weaken several layers. The first row assumes they never do, the last assumes the strongest layer is the only one that counts. Your setting (10% unless you change it) is the row used for the status. It is a judgement, not a measured value. Figures quoted for engineered protection systems are much lower, but people and organisation layers share causes more often, so show a reviewer the whole range.</p>
     <div class="tw"><table class="lk" id="lk"></table></div>
     <p class="note" id="lkNote"></p>
   </div>
@@ -451,10 +452,10 @@ table.lk{width:100%;border-collapse:collapse;font-size:.85rem}
   </div>
 
   <div class="card">
-    <h2>Run 1,000 days</h2>
-    <p class="sub">Each day, every layer fails at random using the failure chance worked out from your data. Harm only occurs when all five fail together.</p>
+    <h2>Run 1,000 conflicts</h2>
+    <p class="sub">A conflict is one time a person and the hazard actually meet. In each one, every layer fails at random using its best estimate, with the layers treated as independent. Harm only gets through when all five fail together, so this is a gentler picture than the cautious figures above.</p>
     <div class="sim">
-      <div><button class="btn" id="mc">Simulate 1,000 days</button></div>
+      <div><button class="btn" id="mc">Simulate 1,000 conflicts</button></div>
       <div id="mcOut" aria-live="polite">No simulation run yet.</div>
     </div>
   </div>
@@ -485,9 +486,10 @@ table.lk{width:100%;border-collapse:collapse;font-size:.85rem}
 
   <div class="card">
     <h2>How the numbers work and what it cannot tell you</h2>
-    <p class="calc"><b>Best estimate</b> for a layer = (checks failed + 0.5) / (checks made + 1). This is a deliberately gentle figure and always sits beside the cautious one. <b>Cautious estimate</b> = the upper end of a two-sided 95% confidence interval (Wilson) for the same checks. Strictly that makes it a one-sided 97.5% bound, so it errs on the cautious side. A layer with few checks gets a wide, pessimistic figure: with no failures in 20 checks the best estimate is about 2.4% but the cautious figure is about 16%. The combined chance multiplies the layers together, which assumes they fail independently, so look at the linkage table as well.</p>
-    <p class="calc" style="margin-top:8px"><b>Status</b> compares harm events per year (times the hazard is met multiplied by the cautious chance, with the share of linked failures you set, 10% unless you change it) against your own tolerable level. The linked share is how often the layers fail together from one cause rather than independently. Common-cause failure models (the beta factor in IEC 61508) usually start around 5 to 10%. Raise it where layers depend on the same people, equipment or supervision, and record that in the Shared cause field. The table below shows the result at other settings. It also flags layers with no data, thin evidence (under 10 checks very weak, 10 to 29 weak, 30 to 59 moderate, 60 or more stronger), no evidence logged, evidence over 12 months old or dated before a logged event, announced checks, layers that share a cause, heavy reliance on procedures and PPE, no owner or reviewer, and a missing second reviewer for severity 4 or 5.</p>
-    <p class="note"><b>Settings that are this tool's own defaults, not from a standard:</b> the 12 month evidence age, the check tiers, the 50% linkage, treating a layer with no data as always failing, and giving a control credit only from checks made after it went in. They are fixed in the tool. If your organisation's criteria differ, record that in the change log and do not rely on the status.</p>
+    <p class="calc"><b>Best estimate</b> for a layer = (checks failed + 0.5) / (checks made + 1). This is the Jeffreys estimate, a deliberately gentle figure, and it always sits beside the cautious one. <b>Cautious estimate</b> = the upper end of a two-sided 95% confidence interval (Wilson) for the same checks. Strictly that makes it a one-sided 97.5% bound, so it errs on the cautious side. A layer with few checks gets a wide, pessimistic figure: with no failures in 20 checks the best estimate is about 2.4% but the cautious figure is about 16%. The combined chance multiplies the layers together, which assumes they fail independently, so look at the linkage table as well.</p>
+    <p class="calc" style="margin-top:8px"><b>The key assumption.</b> The share of checks that found a layer not working is used as the chance it is down when a real conflict happens. That is an assumption, not a measurement: a latent weakness such as an out-of-date traffic plan stays down for months, not one conflict at a time. Treat the results as a screen for where the evidence is weak, not a forecast of accidents.</p>
+    <p class="calc" style="margin-top:8px"><b>Status</b> compares potential harm events per year with your own target. Potential harm events are real conflicts a year (exposures times the share that test the defences) multiplied by the cautious chance that every layer is down at once, with the linked share you set, 10% unless you change it. They are not deaths or injuries: severity does not enter the calculation. The linked share is how often the layers fail together from one cause rather than independently. The 10% default is a judgement, by analogy with the common-cause beta factor used for redundant equipment in IEC 61508. Raise it where layers depend on the same people, equipment or supervision, and record that in the Shared cause field. The table below shows the result at other settings. It also flags layers with no data, thin evidence (under 10 checks very weak, 10 to 29 weak, 30 to 59 moderate, 60 or more stronger), no evidence logged, evidence over 12 months old or dated before a logged event, announced checks, layers that share a cause, heavy reliance on procedures and PPE, no owner or reviewer, and a missing second reviewer for severity 4 or 5.</p>
+    <p class="note"><b>Settings that are this tool's own defaults, not from a standard:</b> the 12 month evidence age, the check tiers, the 10% default linked share (you can change it), treating a layer with no data as always failing, and giving a control credit only from checks made after it went in. Apart from the linked share, they are fixed in the tool. If your organisation's criteria differ, record that in the change log and do not rely on the status.</p>
     <p class="note">Count checks that could genuinely fail: unannounced or random checks, near misses and incident data. Counts from announced audits where people knew they were watched will understate failure. Use one consistent definition of a failed check for each layer. A control only earns credit once you enter checks made after it went in.</p>
     <p class="note">Not covered: hazards and failure modes nobody has thought of. Severity does not change the calculation, it only raises how much evidence you should demand. This tool supports a risk assessment and does not replace a suitable and sufficient assessment by a competent person, or your site's own procedures and legal duties.</p>
   </div>
@@ -510,10 +512,10 @@ var st=load(), roll=null;known=st.rev||0;
 
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function blankLayer(k){return {name:NAMES[k],what:"",hole:"",kind:"",ctype:"",ctl:"",checks:"",fails:"",ctlOn:false,newHaz:false,shared:"",checkKind:"",cChecks:"",cFails:"",evidence:[]};}
-function blankScenario(name){return {name:name||"New scenario",hazard:"",example:false,riskId:"",riskName:"",modified:"",sev:0,expo:"",target:"",link:10,review:"",owner:"",reviewer:"",second:"",elim:"",elimWhy:"",events:[],log:[],layers:[0,1,2,3,4].map(blankLayer)};}
+function blankScenario(name){return {name:name||"New scenario",hazard:"",example:false,riskId:"",riskName:"",modified:"",sev:0,expo:"",target:"",link:10,demand:"",review:"",owner:"",reviewer:"",second:"",elim:"",elimWhy:"",events:[],log:[],layers:[0,1,2,3,4].map(blankLayer)};}
 function exampleScenario(){
   var s=blankScenario("Example: pedestrian struck by forklift");
-  s.hazard="A forklift travelling through a shared walkway.";s.example=true;s.sev=5;s.expo=200;s.target=0.01;s.review=(function(){var d=new Date();d.setMonth(d.getMonth()+6);return dstr(d);})();
+  s.hazard="A forklift travelling through a shared walkway.";s.example=true;s.sev=5;s.expo=10000;s.demand=2;s.target=0.01;s.review=(function(){var d=new Date();d.setMonth(d.getMonth()+6);return dstr(d);})();
   ["Administrative","Administrative","Engineering","Administrative","PPE"].forEach(function(ct,k){s.layers[k].ctype=ct;});
   var d=[
    ["Traffic policy and safety culture","Traffic plan not reviewed after a layout change.","Review the traffic plan after every layout change.",12,4,12,1],
@@ -538,7 +540,7 @@ function sanitize(d){
     if(!s||!Array.isArray(s.layers))return;
     var n=blankScenario(str(s.name,80)||"Scenario");n.hazard=str(s.hazard,140);n.example=!!s.example;
     n.riskId=(parseInt(s.riskId,10)>0)?parseInt(s.riskId,10):"";n.riskName=str(s.riskName,120);n.modified=/^\d{4}-\d{2}-\d{2}$/.test(String(s.modified||""))?String(s.modified):"";
-    var sv=parseInt(s.sev,10);n.sev=(sv>=0&&sv<=5)?sv:0;n.expo=bigNum(s.expo);n.target=fnum(s.target);var lk=parseFloat(s.link);n.link=(isFinite(lk)&&lk>=0&&lk<=100)?lk:10;n.review=/^\d{4}-\d{2}-\d{2}$/.test(String(s.review||""))?String(s.review):"";
+    var sv=parseInt(s.sev,10);n.sev=(sv>=0&&sv<=5)?sv:0;n.expo=bigNum(s.expo);var dm=parseFloat(s.demand);n.demand=(isFinite(dm)&&dm>=0&&dm<=100)?dm:"";n.target=fnum(s.target);var lk=parseFloat(s.link);n.link=(isFinite(lk)&&lk>=0&&lk<=100)?lk:10;n.review=/^\d{4}-\d{2}-\d{2}$/.test(String(s.review||""))?String(s.review):"";
     n.owner=str(s.owner,60);n.reviewer=str(s.reviewer,60);n.second=str(s.second,60);
     n.elim=(s.elim==="done"||s.elim==="notpract")?s.elim:"";n.elimWhy=str(s.elimWhy,200);
     n.events=(Array.isArray(s.events)?s.events:[]).slice(0,30).map(function(e){e=e||{};return {type:EVTYPES.indexOf(e.type)>-1?e.type:"Other",date:/^\d{4}-\d{2}-\d{2}$/.test(String(e.date||""))?String(e.date):"",note:str(e.note,200)};}).filter(function(e){return e.date;});
@@ -584,7 +586,7 @@ function summarise(i){
   var keep=st.i,o=null;st.i=i;
   try{
     var s=cur(),stt=status();
-    o={best:combined(true),cautious:vals(true).reduce(mul,1),evCaut:(s.expo===""?null:s.expo*blend(vals(true),linkD(s))),level:stt.level,head:stt.head,link:linkD(s),sev:s.sev,updated:s.modified||today(),minChecks:minChecks(),oldest:oldestEv()};
+    o={best:combined(true),cautious:vals(true).reduce(mul,1),evCaut:(conflicts(s)===null?null:conflicts(s)*blend(vals(true),linkD(s))),level:stt.level,head:stt.head,link:linkD(s),sev:s.sev,updated:s.modified||today(),minChecks:minChecks(),oldest:oldestEv()};
   }catch(e){o=null;}
   st.i=keep;return o;
 }
@@ -626,7 +628,7 @@ function expn(x){return x>=10?x.toFixed(0):x>=1?x.toFixed(1):x.toPrecision(2);}
 function cur(){return st.scenarios[st.i];}
 
 /* maths */
-function est(fails,checks){if(checks===""||!(checks>0))return null;var f=Math.min(fails===""?0:fails,checks);return (f+0.5)/(checks+1);}
+function est(fails,checks){if(checks===""||!(checks>0)||fails==="")return null;var f=Math.min(fails===""?0:fails,checks);return (f+0.5)/(checks+1);}
 function baseP(L){return est(L.fails,L.checks);}
 function effP(L){
   var b=baseP(L);
@@ -666,12 +668,12 @@ function drawSvg(){
 }
 function setVerdict(){
   var v=$("verdict");
-  if(!roll){v.className="verdict";v.textContent="Roll a day to see whether the hazard gets through.";return;}
+  if(!roll){v.className="verdict";v.textContent="Roll a conflict to see whether the hazard gets through.";return;}
   var L=cur().layers,first=roll.indexOf(false);
   var nodata=L.filter(function(l){return effP(l).p===null;}).length;
   var extra=nodata?" "+nodata+" layer"+(nodata>1?"s have":" has")+" no data and counted as failing.":"";
   if(first===-1){v.className="verdict hit";v.textContent="All five layers failed together. The holes lined up and harm occurred."+extra;}
-  else{v.className="verdict stop";v.textContent="Stopped at layer "+(first+1)+" ("+L[first].name+"). "+roll.filter(Boolean).length+" of 5 layers failed today, but one solid layer was enough."+extra;}
+  else{v.className="verdict stop";v.textContent="Stopped at layer "+(first+1)+" ("+L[first].name+"). "+roll.filter(Boolean).length+" of 5 layers failed this time, but one solid layer was enough."+extra;}
 }
 
 /* results (no re-render of inputs) */
@@ -685,8 +687,8 @@ function wilsonUpper(f,n){
   return Math.min(1,(ph+z2/(2*n)+z*Math.sqrt(ph*(1-ph)/n+z2/(4*n*n)))/(1+z2/n));
 }
 function layerUse(L){
-  if(L.ctlOn&&L.cChecks!==""&&L.cChecks>0)return {n:L.cChecks,f:L.cFails};
-  if(L.checks!==""&&L.checks>0)return {n:L.checks,f:L.fails};
+  if(L.ctlOn&&L.cChecks!==""&&L.cChecks>0&&L.cFails!=="")return {n:L.cChecks,f:L.cFails};
+  if(L.checks!==""&&L.checks>0&&L.fails!=="")return {n:L.checks,f:L.fails};
   return null;
 }
 function upP(L){var u=layerUse(L);return u?wilsonUpper(u.f,u.n):1;}
@@ -703,7 +705,8 @@ function sharedGroups(){
 function listN(a){return a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:String(a[0]);}
 function layerFlags(L){
   var fl=[],u=layerUse(L);
-  if(!u)fl.push("No data entered. Counted as always failing.");
+  if(!u&&L.checks!==""&&L.checks>0&&L.fails==="")fl.push("Checks entered but failed checks left blank. Enter 0 if none failed. Until then the layer counts as having no data.");
+  else if(!u)fl.push("No data entered. Counted as always failing.");
   else if(u.n<30)fl.push("Only "+u.n+" checks. Evidence is "+tier(u.n)+".");
   else if(u.n<60)fl.push(u.n+" checks. Evidence is moderate. Even with no failures the cautious figure would still be "+pct(wilsonUpper(0,u.n))+".");
   if(!L.evidence.length)fl.push("No evidence logged to back these numbers.");
@@ -717,6 +720,8 @@ function layerFlags(L){
 function vals(up){return cur().layers.map(function(L){if(up)return upP(L);var v=effP(L).p;return v===null?1:v;});}
 function blend(v,d){return (1-d)*v.reduce(mul,1)+d*Math.min.apply(null,v);}
 /* Share of failures that are linked (common cause). Set per scenario; 10% is a usual starting point (beta factor). */
+function demand(sc){var v=parseFloat((sc||cur()).demand);return (isFinite(v)&&v>=0&&v<=100)?v/100:1;}
+function conflicts(sc){sc=sc||cur();return sc.expo===""?null:sc.expo*demand(sc);}
 function linkD(sc){var v=parseFloat((sc||cur()).link);return (isFinite(v)&&v>=0&&v<=100)?v/100:0.1;}
 function linkTxt(sc){return Math.round(linkD(sc)*1000)/10+"%";}
 function fmtE(x){return x===0?"0":x>=1?x.toFixed(1):x>=0.001?x.toPrecision(2):"under 0.001";}
@@ -763,14 +768,14 @@ function status(){
   if(!s.review)reasons.push("No review date set.");
   else if(s.review<dstr(new Date()))reasons.push("Review overdue since "+fmtD(s.review)+".");
   var weak=vweak.length||low.length||noev.length||old.length||ann.length||pre.length;
-  var ev=(s.expo===""?0:s.expo)*blend(vals(true),linkD(s));
+  var ev=(conflicts(s)===null?0:conflicts(s))*blend(vals(true),linkD(s));
   var level,head;
   if(blocking){level="inc";head="Not assessed yet. Fill in the missing items listed below.";}
-  else if(s.target===""){level="none";head="No tolerable level set. Enter your own target to get a comparison.";}
-  else if(ev>s.target){level="over";head="Above your tolerable level on the cautious estimate. Action needed.";}
+  else if(s.target===""){level="none";head="No target set. Enter your own target to get a comparison.";}
+  else if(ev>s.target){level="over";head="Above your target on the cautious estimate. Action needed.";}
   else if(weak||(s.sev>=4&&reasons.length)){level="weak";head="Under your target, but the evidence is weak. Do not rely on it yet.";}
-  else{level="ok";head="Under your tolerable level on the cautious estimate. Keep reducing the risk where reasonably practicable (ALARP) and keep reviewing.";}
-  var line=blocking?"":"Cautious estimate with layers "+linkTxt(s)+" linked (your setting): "+fmtE(ev)+" harm events per year"+(s.target!==""?", against a tolerable level of "+fmtE(s.target)+".":".");
+  else{level="ok";head="Under your target on the cautious estimate. Keep reducing the risk where reasonably practicable (ALARP) and keep reviewing.";}
+  var line=blocking?"":"Cautious estimate with layers "+linkTxt(s)+" linked (your setting): "+fmtE(ev)+" potential harm events a year (times every layer is down together in a real conflict, not deaths)"+(s.target!==""?", against your target of "+fmtE(s.target)+".":".");
   return {level:level,head:head,reasons:reasons,line:line};
 }
 function renderStatus(){
@@ -778,16 +783,16 @@ function renderStatus(){
   el.className="status st-"+r.level;
   el.innerHTML='<strong>'+esc(r.head)+'</strong>'+(r.line?'<p class="calc">'+esc(r.line)+'</p>':'')+
     (r.reasons.length?'<ul class="rs">'+r.reasons.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>':'')+
-    '<p class="disc">This shows how strong or weak the evidence is. It is not a probability of harm, a compliance check or a sign-off. A competent person must judge the result.</p>';
+    '<p class="disc">This shows how strong or weak the evidence is. The figures are rough estimates from your check data, not a prediction, a compliance check or a sign-off. A competent person must judge the result.</p>';
 }
 function renderLinked(){
   var s=cur(),b=vals(false),u=vals(true);
   var d=linkD(s),rows=[["Layers fail independently (best case)",0]];
   [[d,linkTxt(s)+" linked (your setting, used for the status)"],[0.25,"25% linked"],[0.5,"50% linked"]].forEach(function(r){if(r[0]>0&&r[0]<1&&!rows.some(function(x){return Math.abs(x[1]-r[0])<1e-9;}))rows.push([r[1],r[0]]);});
   rows.sort(function(a,b){return a[1]-b[1];});rows.push(["Fully linked (worst case, only the strongest layer counts)",1]);
-  $("lk").innerHTML='<thead><tr><th>Assumption</th><th>Best estimate per exposure</th><th>Cautious per exposure</th><th>Cautious events per year</th><th>Roughly</th></tr></thead><tbody>'+
+  $("lk").innerHTML='<thead><tr><th>Assumption</th><th>Best estimate per conflict</th><th>Cautious per conflict</th><th>Cautious potential harm events a year</th><th>Roughly</th></tr></thead><tbody>'+
    rows.map(function(r){
-     var pb=blend(b,r[1]),pu=blend(u,r[1]),ey=s.expo===""?null:s.expo*pu;
+     var pb=blend(b,r[1]),pu=blend(u,r[1]),ey=conflicts(s)===null?null:conflicts(s)*pu;
      return '<tr><td data-l="Assumption">'+esc(r[0])+'</td><td data-l="Best per exposure">'+pct(pb)+'</td><td data-l="Cautious per exposure">'+pct(pu)+'</td><td data-l="Cautious events per year">'+(ey===null?'Enter times per year':fmtE(ey))+'</td><td data-l="Roughly">'+(ey===null?'':yearsStr(ey))+'</td></tr>';
    }).join("")+'</tbody>';
 }
@@ -802,12 +807,12 @@ function kpisOnly(){
   var ev=s.layers.reduce(function(a,L){return a+L.evidence.length;},0);
   var fold=(c>0&&b>0)?b/c:1;
   var lat=s.layers.filter(function(L){return L.kind==='latent';}).length,act=s.layers.filter(function(L){return L.kind==='active';}).length;
-  var evy=s.expo===""?null:s.expo*blend(vals(true),linkD(s));
+  var evy=conflicts(s)===null?null:conflicts(s)*blend(vals(true),linkD(s)),cub=blend(vals(true),linkD(s));
   $("kpis").innerHTML=
-   '<div class="kpi warn"><div class="n">'+pct(c)+'</div><div class="l">Best estimate that harm gets through, per exposure</div></div>'+
-   '<div class="kpi crit"><div class="n">'+pct(cu)+'</div><div class="l">Cautious estimate per exposure (upper end of a 95% interval for each layer)</div></div>'+
-   '<div class="kpi crit"><div class="n">'+(evy===null?'Set times per year':fmtE(evy))+'</div><div class="l">Harm events per year, cautious, layers '+linkTxt(s)+' linked</div></div>'+
-   '<div class="kpi ok"><div class="n">'+(fold>=100?fold.toFixed(0):fold.toFixed(1))+'x</div><div class="l">Best estimate reduction from evidenced controls ('+ctl+' layer'+(ctl===1?'':'s')+')</div></div>'+
+   '<div class="kpi warn"><div class="n">'+pct(c)+'</div><div class="l">Best estimate every layer is down at once, per real conflict (layers independent)</div></div>'+
+   '<div class="kpi crit"><div class="n">'+pct(cub)+'</div><div class="l">Cautious estimate per real conflict, layers '+linkTxt(s)+' linked ('+pct(cu)+' if fully independent)</div></div>'+
+   '<div class="kpi crit"><div class="n">'+(evy===null?'Set times per year':fmtE(evy))+'</div><div class="l">Potential harm events a year, cautious, layers '+linkTxt(s)+' linked</div></div>'+
+   '<div class="kpi ok"><div class="n">'+(fold>=100?fold.toFixed(0):fold.toFixed(1))+'x</div><div class="l">Reduction from evidenced controls, on the best estimate ('+ctl+' layer'+(ctl===1?'':'s')+')</div></div>'+
    '<div class="kpi"><div class="n">'+withData+' of 5</div><div class="l">Layers with data</div></div>'+
    '<div class="kpi"><div class="n">'+ev+'</div><div class="l">Evidence items logged</div></div>'+
    '<div class="kpi"><div class="n">'+minChecks()+'</div><div class="l">Fewest checks on any layer ('+tier(minChecks())+' evidence)</div></div>'+
@@ -903,7 +908,7 @@ function renderModes(){
 }
 function renderTop(){
   var s=cur();
-  $("sName").value=s.name;$("sHaz").value=s.hazard;$("sSev").value=String(s.sev);$("sExpo").value=s.expo;$("sTarget").value=s.target;$("sLink").value=(s.link===""||s.link==null)?10:s.link;$("sReview").value=s.review;$("sElim").value=s.elim||"";$("sElimWhy").value=s.elimWhy||"";$("banner").hidden=!s.example;
+  $("sName").value=s.name;$("sHaz").value=s.hazard;$("sSev").value=String(s.sev);$("sExpo").value=s.expo;$("sDemand").value=(s.demand===""||s.demand==null)?"":s.demand;$("sTarget").value=s.target;$("sLink").value=(s.link===""||s.link==null)?10:s.link;$("sReview").value=s.review;$("sElim").value=s.elim||"";$("sElimWhy").value=s.elimWhy||"";$("banner").hidden=!s.example;
   $("scn").innerHTML=st.scenarios.map(function(x,i){return '<option value="'+i+'">'+esc(x.name||"Untitled")+'</option>';}).join("");
   $("scn").value=st.i;
 }
@@ -940,6 +945,7 @@ $("sSev").innerHTML=SEV.map(function(o){return '<option value="'+o[0]+'">'+esc(o
 function setMeta(){cur().example=false;$("banner").hidden=true;save();renderKpis();}
 $("sSev").onchange=function(){cur().sev=+$("sSev").value;setMeta();};
 $("sExpo").oninput=function(){cur().expo=bigNum($("sExpo").value);setMeta();};
+$("sDemand").oninput=function(){var v=parseFloat($("sDemand").value);cur().demand=(isFinite(v)&&v>=0&&v<=100)?v:"";setMeta();};
 $("sTarget").oninput=function(){cur().target=fnum($("sTarget").value);setMeta();};
 $("sLink").oninput=function(){var v=parseFloat($("sLink").value);cur().link=(isFinite(v)&&v>=0&&v<=100)?v:10;setMeta();};
 $("sReview").onchange=function(){var v=$("sReview").value;cur().review=/^\d{4}-\d{2}-\d{2}$/.test(v)?v:"";setMeta();};
@@ -1000,7 +1006,7 @@ $("mc").onclick=function(){
   var n=1000,hits=0,d,k,fail,P=cur().layers.map(rollP);
   for(d=0;d<n;d++){fail=true;for(k=0;k<5&&fail;k++){if(Math.random()>=P[k])fail=false;}if(fail)hits++;}
   var exp=P.reduce(function(a,b){return a*b;},1)*n;
-  $("mcOut").innerHTML='<strong>'+hits+' harm events in 1,000 days</strong> ('+(hits/n*100).toFixed(1)+'%). Expected from the maths: '+expn(exp)+'.<div class="bar" aria-hidden="true"><div style="width:'+Math.min(100,hits/n*100*8)+'%"></div></div>';
+  $("mcOut").innerHTML='<strong>'+hits+' times all five layers failed together in 1,000 conflicts</strong> ('+(hits/n*100).toFixed(1)+'%). Expected on the best estimate, layers independent: '+expn(exp)+'.<div class="bar" aria-hidden="true"><div style="width:'+Math.min(100,hits/n*100*8)+'%"></div></div>';
 };
 function download(name,text,type){
   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();
@@ -1018,11 +1024,11 @@ $("file").onchange=function(){
   r.readAsText(f);
 };
 $("csv").onclick=function(){
-  var head=["Scenario","Layer no","Layer","What it is","Hole","Hole type","Control","Checks made","Checks failed","Failure chance (before)","Control in place","Checks since control","Failed since control","Failure chance used","Evidence items","Control type","Cautious failure chance (95% upper)","May create new hazard","Severity","Times per year hazard met","Tolerable events per year","Review due","Evidence strength","How checks were made","Shared cause","Owner","Competent reviewer","Second reviewer","Hazard removed or people separated","What was done or why not"];
+  var head=["Scenario","Layer no","Layer","What it is","Hole","Hole type","Control","Checks made","Checks failed","Failure chance (before)","Control in place","Checks since control","Failed since control","Failure chance used","Evidence items","Control type","Cautious failure chance (95% upper)","May create new hazard","Severity","Times per year hazard met","Tolerable events per year","Review due","Evidence strength","How checks were made","Shared cause","Owner","Competent reviewer","Second reviewer","Share that test the defences (%)","Hazard removed or people separated","What was done or why not"];
   var rows=[];
   st.scenarios.forEach(function(s){s.layers.forEach(function(L,k){
     var b=baseP(L),q=est(L.cFails,L.cChecks),e=effP(L);
-    rows.push([s.name,k+1,L.name,L.what,L.hole,L.kind||"Not classified",L.ctl,L.checks,L.fails,b===null?"":(b*100).toFixed(2)+"%",L.ctlOn?"Yes":"No",L.cChecks,L.cFails,e.p===null?"No data":(e.p*100).toFixed(2)+"%",L.evidence.length,L.ctype||"Not set",(upP(L)*100).toFixed(2)+"%",L.newHaz?"Yes":"No",s.sev||"Not set",s.expo,s.target,s.review,(layerUse(L)?tier(layerUse(L).n):"No data"),(L.checkKind||"Not recorded"),L.shared,s.owner,s.reviewer,s.second,s.elim==="done"?"Yes":s.elim==="notpract"?"Not reasonably practicable":"Not considered",s.elimWhy||""]);
+    rows.push([s.name,k+1,L.name,L.what,L.hole,L.kind||"Not classified",L.ctl,L.checks,L.fails,b===null?"":(b*100).toFixed(2)+"%",L.ctlOn?"Yes":"No",L.cChecks,L.cFails,e.p===null?"No data":(e.p*100).toFixed(2)+"%",L.evidence.length,L.ctype||"Not set",(upP(L)*100).toFixed(2)+"%",L.newHaz?"Yes":"No",s.sev||"Not set",s.expo,s.target,s.review,(layerUse(L)?tier(layerUse(L).n):"No data"),(L.checkKind||"Not recorded"),L.shared,s.owner,s.reviewer,s.second,s.demand===""?100:s.demand,s.elim==="done"?"Yes":s.elim==="notpract"?"Not reasonably practicable":"Not considered",s.elimWhy||""]);
   });});
   var csv=[head].concat(rows).map(function(r){return r.map(function(c){var v=String(c);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';}).join(",");}).join("\r\n");
   download("swiss-cheese-layers.csv",csv,"text/csv");
@@ -1068,7 +1074,7 @@ $("dmgOk").onclick=function(){$("damagedBox").hidden=true;damaged=null;};
 window.addEventListener("pageshow",function(e){if(e.persisted)renderAll();});
 /* read-only hook for the validation page */
 window.__sc={est:est,wilsonUpper:wilsonUpper,blend:blend,example:exampleScenario,
-  combined:function(sc){var keep=st;st={i:0,scenarios:[sc]};try{return {best:combined(true),cautious:vals(true).reduce(mul,1),events:(sc.expo===""?null:sc.expo*blend(vals(true),linkD(sc)))};}finally{st=keep;}}};
+  combined:function(sc){var keep=st;st={i:0,scenarios:[sc]};try{return {best:combined(true),cautious:vals(true).reduce(mul,1),events:(conflicts(sc)===null?null:conflicts(sc)*blend(vals(true),linkD(sc)))};}finally{st=keep;}}};
 })();
 </script>
 </body>
