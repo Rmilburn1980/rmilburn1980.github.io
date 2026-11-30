@@ -463,6 +463,7 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
     <p class="calc"><b>Basis and evidence.</b> Every risk needs a written basis for its likelihood and severity scores and at least one evidence item such as audit results, incident or near miss data, measurements or inspection records. A risk without these is shown as Not assured.</p>
     <p class="calc"><b>Verified controls only.</b> A control reduces residual risk only if its status is Verified working and it was last checked less than 12 months ago. Otherwise the risk is treated at its inherent level, however low the claimed residual score is.</p>
     <p class="calc"><b>Weak assurance.</b> A risk is flagged Weak for any of these: no controls recorded, a claimed reduction that is not demonstrated, verification or evidence over 12 months old, a severity 4 or 5 risk resting on procedures or PPE only, reliance on PPE alone, missing senior sign-off on a severity 4 or 5 risk, no owner or competent reviewer, no second reviewer on a High or Critical risk, or no review date or an overdue review.</p>
+    <p class="calc"><b>Assured is not the same as acceptable.</b> Assured means the scores have evidence and the controls are verified working. It does not mean the remaining risk is low enough. A risk still High or Critical after verified controls is listed in the status box until it is reduced further, so far as is reasonably practicable, or the reason it cannot be is recorded in the change log.</p>
     <p class="calc"><b>Layer analysis.</b> Each risk can be linked to a Swiss cheese analysis of its layers of defence. The register reads that analysis (it never changes it) and shows its best and cautious estimates beside your scores. It flags a linked analysis that is incomplete, stale, above its own tolerable level, based on weak evidence, uses a different severity, or suggests the event happens at least once a year while the likelihood is scored 1 or 2. It never changes a score for you. Both dashboards must sit in the same folder on the same site, and saved data stays in one browser, so use Save data file and Load data file to move both between devices.</p>
     <p class="calc"><b>Corrective actions.</b> Each risk has an Add action button that opens the Corrective Action Tracker with that risk selected. The register reads the tracker (it never changes it), shows how many actions are open or overdue for each risk, and flags a risk when a linked action is overdue. Closing an action does not lower a risk. Verify the control and update the control status here.</p>
     <p class="calc"><b>Reviewers and change log.</b> Each risk needs a named owner and a named competent reviewer. A risk rated High or Critical after controls should also name a second reviewer. Missing names make a risk Weak. The change log records why scores, evidence or controls changed. Entries can be added but not edited or removed in this tool.</p>
@@ -715,15 +716,18 @@ function renderStatus(){
   var noVer=count(function(r,a){return !a.demo;});
   var overdue=count(function(r){return r.review&&r.review<todayStr();});
   var noEv=count(function(r){return !r.evidence.length;});
+  var asHigh=count(function(r,a){return (a.eff==="High"||a.eff==="Critical")&&a.level==="assured";});
   var lvl,head;
   if(crit){lvl="over";head="A critical risk is on the register. Stop and escalate before work continues.";}
   else if(hiNot||highNot){lvl="weak";head="Some serious risks are not assured. Do not treat this register as reliable yet.";}
+  else if(asHigh){lvl="weak";head="Serious risks have evidence and verified controls, but some are still High. Reduce them further where reasonably practicable.";}
   else{lvl="ok";head="Every serious risk has evidence and verified controls. Keep verifying and reviewing, a register is never finished.";}
   var R=[];
   if(crit)R.push(crit+" critical risk"+(crit>1?"s":"")+" after verified controls.");
   if(hiNot)R.push(hiNot+" severity 4 or 5 risk"+(hiNot>1?"s are":" is")+" not assured.");
   if(noSign)R.push(noSign+" severity 4 or 5 risk"+(noSign>1?"s are":" is")+" missing senior sign-off.");
   if(highNot)R.push(highNot+" high or critical risk"+(highNot>1?"s are":" is")+" not assured.");
+  if(asHigh)R.push(asHigh+" risk"+(asHigh>1?"s are":" is")+" assured but still High or Critical after verified controls. Assured means the controls are shown to work, not that the risk is acceptable. Reduce "+(asHigh>1?"them":"it")+" further so far as is reasonably practicable, or record why that is not possible.");
   if(noVer)R.push(noVer+" risk"+(noVer>1?"s have":" has")+" no control verified in the last 12 months, so "+(noVer>1?"they are":"it is")+" shown at the inherent level.");
   if(noEv)R.push(noEv+" risk"+(noEv>1?"s have":" has")+" no evidence logged.");
   if(overdue)R.push(overdue+" review"+(overdue>1?"s are":" is")+" overdue.");
