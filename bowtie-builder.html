@@ -499,7 +499,8 @@ function seed(){
     threats:[
       {text:"Pedestrian enters the forklift route unseen",barriers:[B("Barriers and segregated walkways","Engineering","verified",-35,"Walkway audit, 60 spot checks (example)",{fail:"Barrier damaged by impact",failCtl:"Weekly barrier inspection"}),B("Gated pedestrian crossing","Engineering","implemented"),B("Banksman at the loading bay","Administrative","implemented")]},
       {text:"Driver loses attention or travels too fast",barriers:[B("Speed limiter fitted to every truck","Engineering","verified",-50,"Limiter test on all trucks (example)",{fail:"Limiter bypassed",failCtl:"Monthly limiter check"}),B("Driver training and authorisation","Administrative","verified",-120,"Training records checked against licence list (example)",{shared:"Supervisor checks"}),B("Horn and blue spot light","Engineering","verified",-20,"Walked the route and observed warnings (example)",{fail:"Light failure",failCtl:"Daily pre-use check"})]},
-      {text:"Poor visibility at the blind corner",barriers:[B("Convex mirrors at the corner","Engineering","implemented"),B("Traffic plan reviewed after layout change","Administrative","proposed")]}
+      {text:"Poor visibility at the blind corner",barriers:[B("Convex mirrors at the corner","Engineering","implemented"),B("Traffic plan reviewed after layout change","Administrative","proposed")]},
+      {text:"Truck reversing, or the load blocks the driver's view",barriers:[B("Reversing alarm and rear camera","Engineering","verified",-40,"Alarms and cameras tested on all trucks (example)",{fail:"Alarm faulty or turned down",failCtl:"Pre-use check every shift"}),B("Travel in reverse when the load blocks the forward view","Administrative","implemented")]}
     ],
     cons:[
       {text:"Fatality or life changing injury",barriers:[B("Proximity sensor slows the truck","Engineering","proposed"),B("High visibility clothing","PPE","implemented")]},
