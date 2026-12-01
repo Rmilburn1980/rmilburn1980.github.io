@@ -50,6 +50,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-
 /* Header */
 .top { padding: 28px 0 8px; }
 .back { font-size: 14px; }
+.toplinks { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.see-also { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
 h1 {
   font-family: var(--font-head);
   font-weight: 700;
@@ -287,7 +289,7 @@ footer { margin: 36px 0 40px; color: var(--muted); font-size: 14px; }
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="back" href="index.html">Back to portfolio hub</a>
+    <div class="toplinks"><a class="back" href="index.html">Back to portfolio hub</a><a class="back" href="sqcdp-dashboard/board.html">SQCDP production board</a></div>
     <h1>Skills matrix and cross-training</h1>
     <p class="lede">How my team of 29 grew process coverage on a caravan production line, how I fully developed 11 people before I took over the whole line, and how cross-training put three or more trained operators on almost every critical SOP.</p>
     <ul class="facts">
@@ -377,6 +379,7 @@ footer { margin: 36px 0 40px; color: var(--muted); font-size: 14px; }
         <li><span class="ev-head">Cross-training that landed</span><span class="ev-body">The 3x3 programme took critical-to-quality SOPs with three or more trained operators from 70% (60 of 86) in September 2025 to 97.7% (84 of 86) by December, and 98.8% (85 of 86) in the latest status. All 36 in Bays 5 to 8 are covered.</span></li>
         <li><span class="ev-head">Coverage from the matrix</span><span class="ev-body">Skills coverage across my team of 29 rose from 36% to 86.6% over two years. Before I took over the whole line, I fully developed 11 people.</span></li>
       </ul>
+      <p class="see-also">To see skill cover alongside safety, quality, cost and delivery for a line's week, open the <a href="sqcdp-dashboard/board.html">SQCDP Production Board</a>. It is a separate page with illustrative example data and does not use the figures here.</p>
     </div>
   </section>
 </main>
