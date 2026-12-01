@@ -27,12 +27,13 @@ For a two-minute worked example, read [A week on Line 1](https://rmilburn1980.gi
 
 ## What is in it
 
-36 tools. Every link opens the working page. How the calculations are checked: [calculation validation record](https://rmilburn1980.github.io/validation.html).
+37 tools. Every link opens the working page. How the calculations are checked: [calculation validation record](https://rmilburn1980.github.io/validation.html).
 
 ### Operations
 | Tool | What it does |
 |---|---|
 | [SQCDP Interview Evidence Dashboard](https://rmilburn1980.github.io/sqcdp-dashboard/) | Interview evidence organised on Safety, Quality, Cost, Delivery and People. |
+| [SQCDP Production Board](https://rmilburn1980.github.io/sqcdp-dashboard/board.html) | A daily line board: safety cross, first pass yield, cost against budget, throughput, on-time delivery, OEE, downtime Pareto, skill matrix, suggestions and kaizen. Each SQCDP status is worked out from the data, and the page sets out the route from prototype to a site rollout. Opens with example data. |
 | [Skills Matrix and Cross-Training Dashboard](https://rmilburn1980.github.io/skills-matrix-dashboard.html) | Coverage, the 3x3 cross-training programme and how I developed people. Team totals are my own figures; person-level detail is illustrative and names are anonymised. |
 | [Skills Matrix Builder](https://rmilburn1980.github.io/skills-matrix-builder.html) | Build a matrix for any team. A level only counts once someone other than the operator has signed it off, sign-offs expire, and SOP numbers are recorded per skill. |
 | [Company Skills Dashboard](https://rmilburn1980.github.io/company-skills-dashboard.html) | Rolls up every team's matrix: cover against target, critical skills with too few signed-off people, sign-offs about to expire, and where the matrix claims more than the checks support. |
