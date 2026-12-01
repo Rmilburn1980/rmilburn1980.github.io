@@ -316,7 +316,7 @@ input.bad{border-color:var(--red)}
 
 <header role="none" class="top">
   <div>
-    <a class="back" id="hubLink" href="https://rmilburn1980.github.io/" hidden>Back to portfolio hub</a>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="back" id="hubLink" href="https://rmilburn1980.github.io/" hidden>Back to portfolio hub</a><a class="back" id="boardLink" href="sqcdp-dashboard/board.html" hidden>SQCDP production board</a></div>
     <h1>SIPOC and Value Stream Map</h1>
     <p class="sub">Scope any process with a SIPOC, then map the current state and see where time is lost. Works for manufacturing and for office or service processes.</p>
   </div>
@@ -493,7 +493,7 @@ var FF='Segoe UI, system-ui, Arial, sans-serif';
 var UNIT={s:{short:'s'},min:{short:'min'},h:{short:'h'},d:{short:'d'}};
 
 /* show the hub link only when hosted on the portfolio hub */
-if(location.hostname==='rmilburn1980.github.io'){$('#hubLink').hidden=false}
+if(location.hostname==='rmilburn1980.github.io'){$('#hubLink').hidden=false;$('#boardLink').hidden=false}
 
 function newStep(){return {name:'',ops:'',ct:'',co:'',up:'',fpy:'',va:'',wait:'',qty:'',type:'',owner:'',waste:''}}
 function blank(){return {
