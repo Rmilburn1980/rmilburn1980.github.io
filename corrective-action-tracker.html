@@ -357,7 +357,7 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
     <h1>Corrective Action Tracker</h1>
     <p>Follow every action from raised to closed. An action is only closed when someone other than its owner has checked, in practice, that it was done and that it works. Actions can link to a risk in the Risk Register, so a flagged risk becomes tracked work.</p>
   </div>
-  <a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a>
+  <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></div>
 </header>
 <nav aria-label="Tracker sections"><div class="tablist" role="tablist" aria-label="Tracker sections">
   <button role="tab" aria-selected="true" data-tab="overview">Overview</button>
@@ -444,6 +444,10 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
       <label>Low (days)<input type="number" min="1" max="730" id="tsLow"></label>
       <label>Check window after done (days)<input type="number" min="1" max="365" id="tsVerify"></label>
     </div>
+  </div>
+  <div class="card">
+    <h2>Related tools</h2>
+    <p>A miss on a line's <a href="sqcdp-dashboard/board.html">SQCDP Production Board</a> is the kind of problem that becomes an action here. The board is a separate page and does not send actions to this tracker.</p>
   </div>
   <div class="card">
     <h2>Limits</h2>
