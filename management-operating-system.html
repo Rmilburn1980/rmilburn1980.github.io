@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Management Operating System</title>
+<meta name="description" content="How I would run a manufacturing site day to day with my portfolio tools: tiered meetings, escalation rules, the problem-solving path, leader routines, people and safety.">
+<meta property="og:title" content="Management Operating System">
+<meta property="og:description" content="How I would run a manufacturing site day to day with my portfolio tools: tiered meetings, escalation rules, the problem-solving path, leader routines, people and safety.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rmilburn1980.github.io/management-operating-system.html">
+<meta property="og:image" content="https://rmilburn1980.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="rm-monogram.svg">
+<link rel="apple-touch-icon" href="rm-monogram-512.png">
+<style>
+@font-face{font-family:'Special Gothic';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/special-gothic-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Special Gothic';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/special-gothic-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Special Gothic';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/special-gothic-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Special Gothic';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/special-gothic-latin-700-normal.woff2') format('woff2')}
+/* Same palette as the SQCDP production board and the SQCDP interview evidence dashboard */
+:root {
+  color-scheme: dark;
+  --page: #070a1a; --surface: #12143a; --surface-2: #090b24;
+  --ink: #f2f1ff; --ink-2: #bcbbdc; --line: #343a7a;
+  --brand: #22d3ee; --violet: #8b5cf6; --label: #7EB8F7;
+  --pc: #22d3ee;
+  --s: #00E68A; --q: #00D9C0; --c: #FFB800; --d: #B57AF9; --p: #FF3D9A;
+  --t1: #00D9C0; --t2: #B57AF9; --t3: #FF3D9A;
+  --bad: #EF4444; --warn: #F59E0B;
+  --shadow: 0 12px 32px -20px rgba(124,58,237,.65);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background-color: var(--page); background-image: radial-gradient(900px 520px at 88% -6%, rgba(124,58,237,.34), transparent 70%), radial-gradient(800px 500px at -10% 8%, rgba(34,211,238,.14), transparent 70%); background-repeat: no-repeat; color: var(--ink); font: 15px/1.55 "Special Gothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--brand); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 8px; background: var(--surface); padding: 8px 12px; z-index: 10; }
+.topbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 20px; background: #11192B; border-bottom: 1px solid #2A3A52; font-size: 14px; font-weight: 600; }
+.topbar a { color: #00D9C0; text-decoration: none; }
+.topbar a:hover { text-decoration: underline; }
+.stripe { height: 4px; background: linear-gradient(90deg, var(--s) 0 20%, var(--q) 20% 40%, var(--c) 40% 60%, var(--d) 60% 80%, var(--p) 80% 100%); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 40px; }
+.kicker { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); margin: 0 0 6px; }
+h1 { font-size: clamp(28px, 4.5vw, 44px); line-height: 1.1; margin: 0 0 12px; font-weight: 800; }
+h2 { font-size: 22px; margin: 0 0 6px; line-height: 1.25; }
+h3 { font-size: 16px; margin: 0 0 6px; }
+.lede { font-size: 17px; color: var(--ink-2); max-width: 820px; margin: 0 0 14px; }
+.note { border-left: 3px solid var(--warn); background: var(--surface-2); padding: 10px 14px; border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; max-width: 900px; }
+.note b { color: var(--ink); }
+section { margin-top: 40px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+.sec-head .n { font-size: 13px; font-weight: 700; color: var(--label); letter-spacing: .08em; }
+.sub { color: var(--ink-2); margin: 0 0 16px; max-width: 860px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); min-width: 0; }
+.grid { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid color-mix(in srgb, var(--pc) 45%, transparent); color: var(--pc); background: color-mix(in srgb, var(--pc) 10%, transparent); }
+.chip:hover { background: color-mix(in srgb, var(--pc) 22%, transparent); }
+.p-s { --pc: var(--s); } .p-q { --pc: var(--q); } .p-c { --pc: var(--c); } .p-d { --pc: var(--d); } .p-p { --pc: var(--p); }
+.t1 { --pc: var(--t1); } .t2 { --pc: var(--t2); } .t3 { --pc: var(--t3); }
+.muted { color: var(--ink-2); font-size: 14px; }
+ul.tight { margin: 6px 0 0; padding-left: 20px; }
+ul.tight li { margin-bottom: 4px; }
+
+/* The map */
+.map { display: grid; grid-template-columns: minmax(0,1fr) 230px; gap: 14px; align-items: stretch; }
+.tiers { display: flex; flex-direction: column; gap: 0; }
+.tier { background: var(--surface); border: 1px solid color-mix(in srgb, var(--pc) 45%, var(--line)); border-left: 4px solid var(--pc); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
+.tier-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; align-items: baseline; }
+.tier-head h3 { color: var(--pc); font-size: 17px; margin: 0; }
+.tier-head .when { font-size: 13px; color: var(--ink-2); }
+.tier p { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); }
+.flow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 6px 12px; font-size: 12.5px; color: var(--ink-2); }
+.flow span { display: flex; align-items: center; gap: 6px; }
+.flow .up { color: var(--warn); justify-content: flex-start; }
+.flow .down { color: var(--label); justify-content: flex-end; }
+.flow b { font-size: 18px; line-height: 1; }
+.side { display: flex; flex-direction: column; gap: 14px; }
+.side .card { flex: 1; }
+.side h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--label); }
+
+/* Tables */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--label); background: var(--surface-2); }
+tbody th { font-weight: 700; color: var(--ink); background: var(--surface-2); white-space: nowrap; }
+tbody th .muted { display: block; font-weight: 400; font-size: 13px; white-space: normal; }
+tr:last-child td { border-bottom: 0; }
+td .chips { margin-top: 0; }
+.lt { display: inline-block; font-weight: 800; color: var(--pc); background: color-mix(in srgb, var(--pc) 13%, transparent); border-radius: 6px; width: 24px; height: 24px; text-align: center; line-height: 24px; margin-right: 6px; }
+.to { font-weight: 700; white-space: nowrap; }
+
+/* Problem-solving path */
+ol.path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 10px; counter-reset: step; }
+ol.path li { counter-increment: step; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; position: relative; box-shadow: var(--shadow); }
+ol.path li::before { content: counter(step); display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: color-mix(in srgb, var(--brand) 18%, transparent); color: var(--brand); font-weight: 800; font-size: 13px; margin-bottom: 6px; }
+ol.path li h3 { font-size: 15px; }
+ol.path li p { margin: 0; font-size: 13px; color: var(--ink-2); }
+ol.path li:not(:last-child)::after { content: "→"; position: absolute; right: -10px; top: 14px; color: var(--brand); font-weight: 800; }
+
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 13px; }
+
+@media (max-width: 980px) {
+  .map { grid-template-columns: 1fr; }
+  .side { flex-direction: row; flex-wrap: wrap; }
+  .side .card { flex: 1 1 260px; }
+  ol.path { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  ol.path li::after { display: none; }
+  .g3 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  .tablewrap { overflow: visible; border: 0; background: none; box-shadow: none; }
+  .tablewrap table, .tablewrap tbody, .tablewrap tr, .tablewrap th, .tablewrap td { display: block; width: 100%; }
+  .tablewrap thead { position: absolute; left: -9999px; }
+  .tablewrap tr { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; overflow: hidden; box-shadow: var(--shadow); }
+  .tablewrap tbody th { white-space: normal; border-bottom: 1px solid var(--line); }
+  .tablewrap td { border-bottom: 0; padding: 6px 12px; }
+  .tablewrap td:last-child { padding-bottom: 12px; }
+  .tablewrap td[data-label]::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--label); margin-bottom: 2px; }
+  .g2, .g3 { grid-template-columns: 1fr; }
+  ol.path { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr; }
+  .flow .down { justify-content: flex-start; }
+  th, td { padding: 8px 10px; }
+}
+@media print {
+  :root { color-scheme: light; --page:#fff; --surface:#fff; --surface-2:#f4f4f4; --ink:#111; --ink-2:#444; --line:#bbb; --label:#1f4f8a; --brand:#0e7490; --shadow:none; --s:#008a4e; --q:#00897b; --c:#a86f00; --d:#7a3fd1; --p:#c2185b; --t1:#00897b; --t2:#7a3fd1; --t3:#c2185b; }
+  body { background-image: none; }
+  .topbar, .stripe { display: none; }
+  .card, .tier, ol.path li, .tablewrap { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav class="topbar" aria-label="Portfolio"><a href="https://rmilburn1980.github.io/">&larr; Back to portfolio hub</a><a href="sqcdp-dashboard/board.html">SQCDP production board &rarr;</a></nav>
+<div class="stripe" aria-hidden="true"></div>
+
+<main class="wrap" id="main">
+  <p class="kicker">How the tools fit together</p>
+  <h1>Management Operating System</h1>
+  <p class="lede">How I would run a manufacturing site day to day with the tools in this portfolio: who meets when, what they look at, what makes a problem go up a level, and how a problem is worked to a fix that holds.</p>
+  <p class="note"><b>What this is.</b> A design for running a site, built from my experience as a cell leader and from standard lean practice. It is not a record of a site I ran. The times, attendees and triggers are starting points to agree with a site's own team, not fixed rules. The tools are separate pages and do not share data; this page shows where each one fits.</p>
+
+  <!-- 1. Map -->
+  <section aria-labelledby="h-map">
+    <div class="sec-head"><span class="n">01</span><h2 id="h-map">The system on one page</h2></div>
+    <p class="sub">Three meeting tiers, each held every day. Problems go up a tier when they cannot be fixed with that tier's people and authority. Decisions and support come back down, ideally the same day.</p>
+    <div class="map">
+      <div class="tiers">
+        <div class="tier t3">
+          <div class="tier-head"><h3>Tier 3 · Site</h3><span class="when">Example: 09:00, 20 minutes · Operations manager and department heads</span></div>
+          <p>Site-wide safety, customer and cost risks; decisions no single area can make.</p>
+          <div class="chips">
+            <a class="chip t3" href="incident-log.html">Incident log</a>
+            <a class="chip t3" href="risk-assessment-dashboard.html">Risk register</a>
+            <a class="chip t3" href="corrective-action-tracker.html">Corrective actions</a>
+            <a class="chip t3" href="company-skills-dashboard.html">Company skills</a>
+          </div>
+        </div>
+        <div class="flow" aria-hidden="true"><span class="up"><b>↑</b> Escalate what this tier can't fix</span><span class="down">Decisions and support come back <b>↓</b></span></div>
+        <div class="tier t2">
+          <div class="tier-head"><h3>Tier 2 · Area</h3><span class="when">Example: 08:15, 15 minutes · Area leader, team leaders, quality, maintenance</span></div>
+          <p>Losses across lines, open actions, nonconforming product, and anything the lines escalated.</p>
+          <div class="chips">
+            <a class="chip t2" href="daily-management-board.html">Daily management board</a>
+            <a class="chip t2" href="oee-downtime-log.html">OEE and downtime</a>
+            <a class="chip t2" href="ncr-register.html">NCR register</a>
+            <a class="chip t2" href="corrective-action-tracker.html">Corrective actions</a>
+          </div>
+        </div>
+        <div class="flow" aria-hidden="true"><span class="up"><b>↑</b> Escalate what this tier can't fix</span><span class="down">Decisions and support come back <b>↓</b></span></div>
+        <div class="tier t1">
+          <div class="tier-head"><h3>Tier 1 · Line</h3><span class="when">Example: start of shift, 10 minutes · Team leader and the team, at the board</span></div>
+          <p>Yesterday against target on all five measures, today's plan, and who does what about each miss.</p>
+          <div class="chips">
+            <a class="chip t1" href="sqcdp-dashboard/board.html">SQCDP production board</a>
+            <a class="chip t1" href="handover-issue-tool.html">Shift handover</a>
+            <a class="chip t1" href="schedule-adherence.html">Schedule adherence</a>
+          </div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="card">
+          <h3>Leader routines</h3>
+          <p class="muted" style="margin:0">Keep the system honest between meetings.</p>
+          <div class="chips">
+            <a class="chip" href="leader-standard-work.html">Leader standard work</a>
+            <a class="chip" href="gemba-walk-tracker.html">Gemba walks</a>
+            <a class="chip" href="7s-audit-dashboard/">7S audits</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Problem solving</h3>
+          <p class="muted" style="margin:0">Turns a red mark into a fix that holds.</p>
+          <div class="chips">
+            <a class="chip" href="5-whys-tool.html">5 Whys</a>
+            <a class="chip" href="a3-problem-solving.html">A3</a>
+            <a class="chip" href="spc-control-chart.html">SPC</a>
+            <a class="chip" href="standard-work-sheet.html">Standard work</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Daily rhythm -->
+  <section aria-labelledby="h-rhythm">
+    <div class="sec-head"><span class="n">02</span><h2 id="h-rhythm">The daily rhythm</h2></div>
+    <p class="sub">The tiers run in order, so a problem raised at the line at the start of the shift can reach the site meeting the same morning. Every meeting is stand-up, at a board, to a fixed agenda and a fixed time limit.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th scope="col">Meeting</th><th scope="col">Who</th><th scope="col">Agenda</th><th scope="col">Tools</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Shift handover<span class="muted">End of each shift, 5 min</span></th><td data-label="Who">Outgoing and incoming team leaders</td><td data-label="Agenda">Open issues, safety first; the incoming leader signs that they have read them.</td><td data-label="Tools"><div class="chips"><a class="chip t1" href="handover-issue-tool.html">Shift handover</a></div></td></tr>
+          <tr><th scope="row">Tier 1 · Line<span class="muted">Start of shift, 10 min</span></th><td data-label="Who">Team leader and team</td><td data-label="Agenda">Safety cross and any near miss; yesterday's quality, cost and delivery against target; skills cover for today; a named owner and date for every miss.</td><td data-label="Tools"><div class="chips"><a class="chip t1" href="sqcdp-dashboard/board.html">SQCDP board</a><a class="chip t1" href="schedule-adherence.html">Schedule adherence</a></div></td></tr>
+          <tr><th scope="row">Tier 2 · Area<span class="muted">About 45 min after shift start, 15 min</span></th><td data-label="Who">Area leader, team leaders, quality, maintenance, health and safety rep</td><td data-label="Agenda">Each line's red items and escalations; downtime by reason; new NCRs and containment; actions due or overdue.</td><td data-label="Tools"><div class="chips"><a class="chip t2" href="daily-management-board.html">Daily management board</a><a class="chip t2" href="oee-downtime-log.html">OEE and downtime</a><a class="chip t2" href="ncr-register.html">NCR register</a></div></td></tr>
+          <tr><th scope="row">Tier 3 · Site<span class="muted">About 90 min after shift start, 20 min</span></th><td data-label="Who">Operations manager, heads of quality, engineering, health and safety, planning, HR</td><td data-label="Agenda">Incidents and high-potential near misses; customer deliveries at risk; escalations from the areas; overdue actions by owner.</td><td data-label="Tools"><div class="chips"><a class="chip t3" href="incident-log.html">Incident log</a><a class="chip t3" href="corrective-action-tracker.html">Corrective actions</a><a class="chip t3" href="risk-assessment-dashboard.html">Risk register</a></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">For a worked example of one quality problem going from Monday's signal to a checked fix through these tools, see <a href="week-on-line-1.html">A week on Line 1</a>.</p>
+  </section>
+
+  <!-- 3. Escalation -->
+  <section aria-labelledby="h-esc">
+    <div class="sec-head"><span class="n">03</span><h2 id="h-esc">Escalation rules</h2></div>
+    <p class="sub">Written down so nobody has to decide on the day whether something is serious enough. The general rule: if a tier cannot fix it with its own people and authority by the agreed date, it goes up one tier. Safety skips the queue.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Trigger</th><th scope="col">Goes to</th><th scope="col">Where it is recorded</th></tr></thead>
+        <tbody>
+          <tr class="p-s"><th scope="row"><span class="lt">S</span>Safety</th><td data-label="Trigger">Any injury, or a near miss that could have caused serious harm</td><td class="to" data-label="Goes to">Tier 3, same day</td><td data-label="Recorded in"><div class="chips"><a class="chip p-s" href="incident-log.html">Incident log</a><a class="chip p-s" href="causal-tree-builder.html">Causal tree</a></div></td></tr>
+          <tr class="p-s"><th scope="row"><span class="lt">S</span>Safety</th><td data-label="Trigger">A hazard with no verified control</td><td class="to" data-label="Goes to">Tier 2</td><td data-label="Recorded in"><div class="chips"><a class="chip p-s" href="risk-assessment-dashboard.html">Risk register</a></div></td></tr>
+          <tr class="p-q"><th scope="row"><span class="lt">Q</span>Quality</th><td data-label="Trigger">A defect reaches the customer, or suspect product cannot be contained at the line</td><td class="to" data-label="Goes to">Tier 3</td><td data-label="Recorded in"><div class="chips"><a class="chip p-q" href="ncr-register.html">NCR register</a></div></td></tr>
+          <tr class="p-q"><th scope="row"><span class="lt">Q</span>Quality</th><td data-label="Trigger">First pass yield below goal two days running, or an SPC signal</td><td class="to" data-label="Goes to">Tier 2</td><td data-label="Recorded in"><div class="chips"><a class="chip p-q" href="spc-control-chart.html">SPC chart</a><a class="chip p-q" href="5-whys-tool.html">5 Whys</a></div></td></tr>
+          <tr class="p-c"><th scope="row"><span class="lt">C</span>Cost</th><td data-label="Trigger">A cost line more than 10% over budget, or a stoppage over the agreed limit</td><td class="to" data-label="Goes to">Tier 2</td><td data-label="Recorded in"><div class="chips"><a class="chip p-c" href="oee-downtime-log.html">OEE and downtime</a></div></td></tr>
+          <tr class="p-d"><th scope="row"><span class="lt">D</span>Delivery</th><td data-label="Trigger">Output below target two days running</td><td class="to" data-label="Goes to">Tier 2</td><td data-label="Recorded in"><div class="chips"><a class="chip p-d" href="schedule-adherence.html">Schedule adherence</a></div></td></tr>
+          <tr class="p-d"><th scope="row"><span class="lt">D</span>Delivery</th><td data-label="Trigger">A customer delivery at risk</td><td class="to" data-label="Goes to">Tier 3, same day</td><td data-label="Recorded in"><div class="chips"><a class="chip p-d" href="daily-management-board.html">Daily management board</a></div></td></tr>
+          <tr class="p-p"><th scope="row"><span class="lt">P</span>People</th><td data-label="Trigger">A critical task with fewer qualified people than the minimum</td><td class="to" data-label="Goes to">Tier 2</td><td data-label="Recorded in"><div class="chips"><a class="chip p-p" href="skills-matrix-builder.html">Skills matrix</a></div></td></tr>
+          <tr><th scope="row"><span class="lt">→</span>Any</th><td data-label="Trigger">An action past its due date</td><td class="to" data-label="Goes to">Up one tier</td><td data-label="Recorded in"><div class="chips"><a class="chip" href="corrective-action-tracker.html">Corrective actions</a></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. Problem solving -->
+  <section aria-labelledby="h-ps">
+    <div class="sec-head"><span class="n">04</span><h2 id="h-ps">From a red mark to a fix that holds</h2></div>
+    <p class="sub">Every miss on a board follows the same path. The steps most often skipped are proving the fix worked and changing the standard so it stays fixed.</p>
+    <ol class="path">
+      <li><h3>Signal</h3><p>A miss shows red on the <a href="sqcdp-dashboard/board.html">board</a> or the <a href="daily-management-board.html">daily management board</a>.</p></li>
+      <li><h3>Contain</h3><p>Protect the customer and the team first: <a href="ncr-register.html">NCR register</a> for product, <a href="incident-log.html">incident log</a> for safety.</p></li>
+      <li><h3>Find the cause</h3><p><a href="5-whys-tool.html">5 Whys</a> for a simple cause, <a href="a3-problem-solving.html">A3</a> for a bigger problem, <a href="causal-tree-builder.html">causal tree</a> for injuries or several causes.</p></li>
+      <li><h3>Act</h3><p>An owner and a date in the <a href="corrective-action-tracker.html">corrective action tracker</a>, closed only when someone else has checked it.</p></li>
+      <li><h3>Prove</h3><p>Show the measure has moved and stayed there with an <a href="spc-control-chart.html">SPC chart</a>.</p></li>
+      <li><h3>Hold</h3><p>Change the <a href="standard-work-sheet.html">standard work</a>, retrain with <a href="twi-job-instruction.html">TWI</a>, and add a check to <a href="leader-standard-work.html">leader standard work</a>.</p></li>
+      <li><h3>Share</h3><p>Record it in the <a href="kaizen-idea-log.html">kaizen log</a> so other lines can copy it.</p></li>
+    </ol>
+  </section>
+
+  <!-- 5. Leader routines -->
+  <section aria-labelledby="h-lsw">
+    <div class="sec-head"><span class="n">05</span><h2 id="h-lsw">Leader routines</h2></div>
+    <p class="sub">The meetings only work if leaders see the work for themselves. Each level has a written routine in <a href="leader-standard-work.html">leader standard work</a>, and a missed check is a signal, not a failure.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Team leader · daily</h3>
+        <ul class="tight">
+          <li>Run tier 1 and update the board</li>
+          <li>Walk the line at least twice a shift</li>
+          <li>Complete the shift handover</li>
+          <li>Check one standard is being followed</li>
+        </ul>
+        <div class="chips"><a class="chip t1" href="sqcdp-dashboard/board.html">SQCDP board</a><a class="chip t1" href="handover-issue-tool.html">Shift handover</a></div>
+      </div>
+      <div class="card"><h3>Area leader · weekly</h3>
+        <ul class="tight">
+          <li>A structured gemba walk on each line</li>
+          <li>A 7S audit of one area</li>
+          <li>Review schedule adherence and the downtime Pareto</li>
+          <li>Decide the kaizen ideas waiting</li>
+        </ul>
+        <div class="chips"><a class="chip t2" href="gemba-walk-tracker.html">Gemba walks</a><a class="chip t2" href="7s-audit-dashboard/">7S audit</a><a class="chip t2" href="kaizen-idea-log.html">Kaizen log</a></div>
+      </div>
+      <div class="card"><h3>Operations manager · monthly</h3>
+        <ul class="tight">
+          <li>Loss review: OEE trend and top losses</li>
+          <li>Risk register and incident trends</li>
+          <li>Skills cover and cross-training plan</li>
+          <li>Gauges due for calibration</li>
+          <li>Check claimed kaizen benefits are real</li>
+        </ul>
+        <div class="chips"><a class="chip t3" href="oee-downtime-log.html">OEE</a><a class="chip t3" href="risk-assessment-dashboard.html">Risk register</a><a class="chip t3" href="company-skills-dashboard.html">Skills</a><a class="chip t3" href="calibration-register.html">Calibration</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. People and safety -->
+  <section aria-labelledby="h-ps2">
+    <div class="sec-head"><span class="n">06</span><h2 id="h-ps2">People and safety</h2></div>
+    <p class="sub">The two measures that sit under all the others. Both have their own tools, and both feed the daily boards.</p>
+    <div class="grid g2">
+      <div class="card p-p" style="border-color:color-mix(in srgb, var(--p) 40%, var(--line))"><h3 style="color:var(--p)">People and capability</h3>
+        <p class="muted" style="margin:0">Every team keeps a <a href="skills-matrix-builder.html">skills matrix</a> signed off by someone other than the operator. The site sees them together in the <a href="company-skills-dashboard.html">company skills dashboard</a>, which drives the cross-training plan. New and changed jobs are taught with <a href="twi-job-instruction.html">TWI job instruction</a>. Ideas from the floor go in the <a href="kaizen-idea-log.html">kaizen log</a>, and everyone hears what happened to theirs.</p>
+        <p class="muted">Results from running this on my own team: <a href="skills-matrix-dashboard.html">skills matrix and cross-training</a>.</p>
+      </div>
+      <div class="card p-s" style="border-color:color-mix(in srgb, var(--s) 40%, var(--line))"><h3 style="color:var(--s)">Health and safety</h3>
+        <p class="muted" style="margin:0">Every incident and near miss goes in the <a href="incident-log.html">incident and near-miss log</a>, with the reporting deadline worked out. Hazards and controls live in the <a href="risk-assessment-dashboard.html">risk register</a>, with <a href="rams-dashboard.html">RAMS</a> for planned work. Serious events are investigated with a <a href="causal-tree-builder.html">causal tree</a>, and major hazards are reviewed with a <a href="bowtie-builder.html">bow-tie</a> and the <a href="swiss-cheese-dashboard.html">Swiss cheese model</a>. Manual handling is assessed with the <a href="qec-ergonomics-dashboard.html">QEC</a>, and changes in the law are tracked with the <a href="regulatory-intelligence-tool.html">regulatory intelligence tool</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Improvement projects -->
+  <section aria-labelledby="h-imp">
+    <div class="sec-head"><span class="n">07</span><h2 id="h-imp">Improvement projects</h2></div>
+    <p class="sub">Daily problem solving fixes what went wrong. Projects change how the line works. These tools are used when a loss is too big or too spread out for a 5 Whys, and they are chosen at the monthly loss review.</p>
+    <div class="grid g3">
+      <div class="card"><h3>See the whole flow</h3><p class="muted" style="margin:0">Scope it with a SIPOC, then map where time is lost.</p><div class="chips"><a class="chip" href="sipoc-vsm-tool.html">SIPOC and VSM</a></div></div>
+      <div class="card"><h3>Time and balance the work</h3><p class="muted" style="margin:0">Measure the work, then spread it evenly against takt.</p><div class="chips"><a class="chip" href="cycle-time-waste-tool.html">Cycle time and waste</a><a class="chip" href="SMV-TOOL/">SMV</a><a class="chip" href="line-balancing.html">Line balancing</a></div></div>
+      <div class="card"><h3>Remove the constraint</h3><p class="muted" style="margin:0">Find what limits output and cut changeover time.</p><div class="chips"><a class="chip" href="toc-simulator.html">TOC simulator</a><a class="chip" href="smed-simulator.html">SMED</a></div></div>
+    </div>
+    <p class="muted">A full example of a project run this way: my <a href="dmaic-fpy-dashboard.html">DMAIC first pass yield project</a>. How the calculations in all of these tools are checked: <a href="validation.html">validation record</a>.</p>
+  </section>
+
+  <!-- 8. Limits -->
+  <section aria-labelledby="h-lim">
+    <div class="sec-head"><span class="n">08</span><h2 id="h-lim">What it would take on a real site</h2></div>
+    <div class="grid g2">
+      <div class="card"><h3>What the tools do now</h3><p class="muted" style="margin:0">Each tool works on its own in a browser, with its own data. That is enough to run one team or to try the system out. It is not enough for a whole site, where every screen needs to show the same figures.</p></div>
+      <div class="card"><h3>What a site rollout would add</h3><p class="muted" style="margin:0">Shared storage so the boards and trackers agree; feeds from MES, ERP and the incident system so nobody retypes figures; sign-in and a change history; and the site's own times, triggers and targets in place of the examples here. The route is set out on the <a href="sqcdp-dashboard/board.html#about">SQCDP production board</a>.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Richard Milburn, operations and continuous improvement. <a href="sqcdp-dashboard/">SQCDP interview evidence</a> · <a href="https://rmilburn1980.github.io/">Portfolio hub</a></p>
+    <p>A design for running a site, not a record of one. Decision support only, not a substitute for a competent person's judgement or for a company's own procedures.</p>
+  </footer>
+</main>
+</body>
+</html>
