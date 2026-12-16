@@ -20,28 +20,28 @@
 @font-face{font-family:'Special Gothic';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/special-gothic-latin-600-normal.woff2') format('woff2')}
 @font-face{font-family:'Special Gothic';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/special-gothic-latin-700-normal.woff2') format('woff2')}
 :root{
-  --bg:#070A1A; --card:#1E1C48; --card2:#17153A; --line:#3B3578;
-  --text:#F2F1FF; --body:#D9D7F3; --muted:#B9B8DA;
-  --cyan:#22D3EE; --pink:#F0ABFC; --green:#4ADE80; --yellow:#FCD34D; --red:#F87171; --violet:#A78BFA;
+  --bg:#0f1b2d; --card:#16263d; --card2:#12213a; --line:#2c4466;
+  --text:#e8eef7; --body:#d6e0ee; --muted:#a9b8cf;
+  --cyan:#2dd4bf; --pink:#F0ABFC; --green:#4ADE80; --yellow:#FCD34D; --red:#F87171; --violet:#2dd4bf;
   --font:'Special Gothic','Segoe UI',system-ui,-apple-system,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font);font-size:15px;line-height:1.4}
-body{padding:20px 16px 80px;max-width:1240px;margin:0 auto}
+body{padding:20px 16px 40px;max-width:1240px;margin:0 auto}
 a{color:var(--cyan)}
-.hub{position:fixed;left:12px;bottom:12px;z-index:20;background:var(--card);border:1px solid var(--line);color:var(--text);
-  text-decoration:none;padding:9px 14px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.5)}
-.hub:hover,.hub:focus-visible{border-color:var(--cyan);outline:none}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin:8px 0 16px}
+.hub{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--cyan);border-radius:8px;color:var(--cyan);text-decoration:none;font-weight:600;font-size:14px}
+.hub:hover{background:var(--cyan);color:#06211d}
+.hublinks{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;margin:8px 0 16px}
 .eyebrow{font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--violet);text-transform:uppercase}
 h1{margin:4px 0 4px;font-size:clamp(26px,5vw,40px);line-height:1.1;color:var(--text)}
 .sub{margin:0;color:var(--muted);max-width:60ch}
-.badge{background:var(--yellow);color:#070A1A;font-weight:800;font-size:12px;letter-spacing:.06em;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.badge{display:inline-block;margin-top:10px;background:var(--yellow);color:#070A1A;font-weight:800;font-size:12px;letter-spacing:.06em;padding:6px 12px;border-radius:999px;white-space:nowrap}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .card h2{margin:0 0 10px;font-size:15px;color:var(--text);letter-spacing:.02em}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 button,select,input{font-family:inherit}
-.btn{background:#2A2760;border:1px solid var(--line);color:var(--text);padding:9px 14px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:#1c3050;border:1px solid var(--line);color:var(--text);padding:9px 14px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
 .btn:hover{border-color:var(--cyan)}
 .btn:focus-visible,select:focus-visible,input:focus-visible,.hub:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .btn.on{background:var(--cyan);color:#070A1A;border-color:var(--cyan)}
@@ -79,11 +79,30 @@ tr.active td{background:rgba(34,211,238,.14)}
 .dot.I{background:var(--red)} .dot.E{background:var(--green)}
 .good{color:var(--green);font-weight:700} .bad{color:var(--red);font-weight:700}
 .tabs{display:flex;gap:6px;margin-bottom:8px}
-.tabs .btn{padding:6px 12px;min-height:34px;font-size:13px}
-.edit input[type=number],.edit select{background:#0E0C2B;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 6px;width:76px;font-size:13px}
+.tabs .btn{padding:8px 14px;min-height:40px;font-size:14px}
+.edit input[type=number],.edit select{background:#0b1626;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 6px;width:76px;font-size:13px}
 .edit select{width:auto}
+.edit input[type=text]{background:#0b1626;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 6px;width:100%;min-width:170px;font-size:13px}
+.editnote{margin:0 0 8px;color:var(--yellow);font-size:13px}
+.btn.danger{background:transparent;color:#ff8f8f;border-color:#ff8f8f}
+.speedlab{color:var(--muted);font-size:13px;font-weight:600;align-self:center}
+.lane .scroll>.inner{min-width:640px}
+.filemenu{margin:0 0 14px}
+.filemenu>summary{display:inline-flex;align-items:center;gap:10px;list-style:none;cursor:pointer;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600}
+.filemenu>summary::-webkit-details-marker{display:none}
+.filemenu>summary::after{content:"\25BE";font-size:13px}
+.filemenu[open]>summary::after{content:"\25B4"}
+.filemenu>summary span{font-weight:400;color:var(--muted);font-size:13px}
+@media (max-width:560px){.filemenu>summary span{display:none}}
+.filemenu .card{margin-top:10px}
+.filemenu .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ferr{color:var(--red);font-size:13px;margin:8px 0 0}
+.glegend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.glegend i{display:inline-block;width:22px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.glegend i.I{background:var(--red)}
+.glegend i.E{background-color:#4ADE80;background-image:repeating-linear-gradient(135deg,#4ADE80 0 4px,#1f8f4e 4px 7px)}
 .bars .row{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:center;margin:8px 0;font-size:13px}
-.bars .track{position:relative;height:30px;background:#0E0C2B;border-radius:8px;border:1px solid var(--line)}
+.bars .track{position:relative;height:30px;background:#0b1626;border-radius:8px;border:1px solid var(--line)}
 .bars .seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#070A1A;white-space:nowrap;overflow:hidden}
 .bars .seg.I{background:var(--red)} .bars .seg.E{background:var(--green)}
 .bars .seg.run{background-color:#4ADE80;background-image:repeating-linear-gradient(135deg,#4ADE80 0 6px,#34c46f 6px 12px)}
@@ -91,12 +110,12 @@ tr.active td{background:rgba(34,211,238,.14)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:12px;margin-top:8px}
 .note{color:var(--muted);font-size:12.5px;margin:14px 2px 0}
 .ideas td.c{width:34px}
-.tag{display:inline-block;min-width:22px;text-align:center;padding:1px 6px;border-radius:6px;background:#2A2760;color:var(--text);font-weight:700;font-size:12px}
+.tag{display:inline-block;min-width:22px;text-align:center;padding:1px 6px;border-radius:6px;background:#1c3050;color:var(--text);font-weight:700;font-size:12px}
 .row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;color:var(--muted);font-size:13px}
 .row2 label{display:flex;gap:6px;align-items:center}
-.row2 input{background:#0E0C2B;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 6px;width:70px;font-size:13px}
+.row2 input{background:#0b1626;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 6px;width:70px;font-size:13px}
 @media(prefers-reduced-motion:reduce){#opB,#opA{transition:none!important}}
-@media print{.hub{display:none}}
+@media print{.hub,.filemenu{display:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <!-- rm-guard: if saved data cannot be read, keep a copy instead of letting the tool save over it; warn when another tab changes it -->
@@ -239,7 +258,6 @@ tr.active td{background:rgba(34,211,238,.14)}
 </script>
 </head>
 <body>
-<nav aria-label="Portfolio" style="position:fixed;left:12px;bottom:12px;z-index:20;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100vw - 24px)"><a class="hub" style="position:static" href="https://rmilburn1980.github.io" aria-label="Back to the portfolio hub">&larr; Portfolio hub</a><a class="hub" style="position:static" href="sqcdp-dashboard/board.html">SQCDP production board</a></nav>
 
 <main>
 <header>
@@ -247,40 +265,45 @@ tr.active td{background:rgba(34,211,238,.14)}
     <div class="eyebrow">Continuous improvement</div>
     <h1>SMED changeover simulator</h1>
     <p class="sub">Step through the same die change before and after a kaizen. See which tasks move out of the machine stop, and what it is worth.</p>
+    <span class="badge">ILLUSTRATIVE DATA ONLY</span>
   </div>
-  <div class="badge">ILLUSTRATIVE DATA ONLY</div>
+  <nav class="hublinks" aria-label="Portfolio"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></nav>
 </header>
+<details class="filemenu" id="fileMenu"><summary>File and data <span>Backup, CSV, restore, reset</span></summary>
+<div class="card"><p class="note" style="margin:0">Your changes to the sheet are saved in this browser only. Download a backup to keep a copy or move it to another device.</p>
+<div class="acts"><button class="btn" id="fBackup" type="button">Download backup (JSON)</button><button class="btn" id="fCsv" type="button">Download the sheet (CSV)</button><button class="btn" id="fRestore" type="button">Restore from a backup file</button><button class="btn danger" id="fReset" type="button">Reset to example data</button>
+<input type="file" id="fFile" accept="application/json,.json" hidden></div><div id="fMsg"></div></div></details>
 
 <section class="card" aria-label="Playback controls">
   <div class="controls">
     <button class="btn play" id="play" aria-label="Play or pause">Play</button>
     <button class="btn" id="reset">Reset</button>
-    <div class="speed" role="group" aria-label="Simulation speed">
-      <button class="btn" data-sp="15" aria-pressed="false">x15</button>
-      <button class="btn on" data-sp="60" aria-pressed="true">x60</button>
-      <button class="btn" data-sp="120" aria-pressed="false">x120</button>
+    <div class="speed" role="group" aria-label="Speed">
+      <span class="speedlab" aria-hidden="true">Speed</span>
+      <button class="btn" data-sp="15" aria-pressed="false" title="1 second = 15 seconds" aria-label="x15: 1 second = 15 seconds">x15</button>
+      <button class="btn on" data-sp="60" aria-pressed="true" title="1 second = 1 minute" aria-label="x60: 1 second = 1 minute">x60</button>
+      <button class="btn" data-sp="120" aria-pressed="false" title="1 second = 2 minutes" aria-label="x120: 1 second = 2 minutes">x120</button>
     </div>
     <div class="scrub"><input type="range" id="scrub" step="1" aria-label="Simulation time"></div>
     <div class="clock" id="clock" aria-live="off">0:00<small>from last OK part</small></div>
   </div>
 
-  <p class="hint">Scroll sideways to see the full scene and timeline.</p>
-  <div class="scroll" tabindex="0" role="region" aria-label="Changeover scene, scrolls sideways"><div class="inner">
+  <p class="hint">The scenes follow the operator. Scroll sideways to see the rest.</p>
     <div class="lane">
       <div class="laneHead"><b>BEFORE: current method</b><span class="chip run" id="stB">Running</span><span id="coB"></span><span class="meta" id="ptB"></span></div>
-      <div id="sceneB"></div>
       <div class="now" id="nowB"></div>
+      <div class="scroll" id="scB" tabindex="0" role="region" aria-label="Before scene, scrolls sideways"><div class="inner"><div id="sceneB"></div></div></div>
     </div>
     <div class="lane">
       <div class="laneHead"><b>AFTER: SMED applied</b><span class="chip run" id="stA">Running</span><span id="coA"></span><span class="meta" id="ptA"></span></div>
-      <div id="sceneA"></div>
       <div class="now" id="nowA"></div>
+      <div class="scroll" id="scA" tabindex="0" role="region" aria-label="After scene, scrolls sideways"><div class="inner"><div id="sceneA"></div></div></div>
     </div>
-  </div></div>
 </section>
 
 <section class="card" style="margin-top:14px" aria-label="Changeover timeline">
-  <h2>Changeover timeline <span style="color:var(--muted);font-weight:500">(red = internal, machine stopped. green = external, machine running)</span></h2>
+  <h2>Changeover timeline</h2>
+  <div class="glegend"><span><i class="I"></i>Internal (INT): the machine is stopped</span><span><i class="E"></i>External (EXT): done while the machine runs</span></div>
   <div class="scroll" tabindex="0" role="region" aria-label="Changeover timeline, scrolls sideways"><div class="inner" style="min-width:760px"><div id="gantt"></div></div></div>
 </section>
 
@@ -357,7 +380,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
 var data=load();
 
 var $=function(id){return document.getElementById(id);};
-var T=0,playing=false,speed=60,last=0,tmin=-300,tmax=1800,tab='b',edit=false,SB,SA;
+var follow={},T=0,playing=false,speed=60,last=0,tmin=-300,tmax=1800,tab='b',edit=false,SB,SA;
 
 function fmt(s){var neg=s<0;s=Math.abs(Math.round(s));var m=Math.floor(s/60),r=s%60;return (neg?'-':'')+m+':'+(r<10?'0':'')+r;}
 function mins(s){return (Math.round(s/6)/10).toFixed(1).replace(/\.0$/,'');}
@@ -381,26 +404,26 @@ function schedule(k){
 /* ---------- scene ---------- */
 function scene(id,slotLabel){
   var s='<svg viewBox="0 0 680 150" width="100%" role="img" aria-label="Press, stations and operator">';
-  s+='<rect x="0" y="126" width="680" height="3" fill="#3B3578"/>';
+  s+='<rect x="0" y="126" width="680" height="3" fill="#2c4466"/>';
   // docs board
-  s+='<rect x="38" y="62" width="40" height="52" rx="3" fill="#2A2760" stroke="#B9B8DA" stroke-width="1.5"/><path d="M46 74h24M46 83h24M46 92h24M46 101h16" stroke="#B9B8DA" stroke-width="2"/><rect x="56" y="114" width="4" height="12" fill="#B9B8DA"/>';
+  s+='<rect x="38" y="62" width="40" height="52" rx="3" fill="#1c3050" stroke="#a9b8cf" stroke-width="1.5"/><path d="M46 74h24M46 83h24M46 92h24M46 101h16" stroke="#a9b8cf" stroke-width="2"/><rect x="56" y="114" width="4" height="12" fill="#a9b8cf"/>';
   // tools
-  s+='<rect x="112" y="62" width="40" height="52" rx="3" fill="#2A2760" stroke="#B9B8DA" stroke-width="1.5"/><path d="M122 70v36M132 70v36M142 70v36" stroke="#B9B8DA" stroke-width="3"/>';
+  s+='<rect x="112" y="62" width="40" height="52" rx="3" fill="#1c3050" stroke="#a9b8cf" stroke-width="1.5"/><path d="M122 70v36M132 70v36M142 70v36" stroke="#a9b8cf" stroke-width="3"/>';
   // rack / cart
-  s+='<rect x="196" y="54" width="52" height="72" rx="2" fill="none" stroke="#B9B8DA" stroke-width="2"/><path d="M196 80h52M196 104h52" stroke="#B9B8DA" stroke-width="2"/><rect x="206" y="62" width="14" height="18" fill="#FCD34D"/>';
+  s+='<rect x="196" y="54" width="52" height="72" rx="2" fill="none" stroke="#a9b8cf" stroke-width="2"/><path d="M196 80h52M196 104h52" stroke="#a9b8cf" stroke-width="2"/><rect x="206" y="62" width="14" height="18" fill="#FCD34D"/>';
   // material
   s+='<rect x="292" y="108" width="20" height="18" fill="#FB923C"/><rect x="314" y="96" width="20" height="30" fill="#FB923C"/><rect x="292" y="90" width="20" height="18" fill="#FDBA74"/>';
   // press
-  s+='<rect x="396" y="116" width="76" height="10" fill="#3B3578"/><rect x="402" y="36" width="12" height="80" fill="#6D6BA8"/><rect x="454" y="36" width="12" height="80" fill="#6D6BA8"/><rect x="396" y="24" width="76" height="22" rx="3" fill="#8B89C9"/>';
-  s+='<rect id="'+id+'Die" x="420" y="92" width="28" height="24" fill="#FCD34D"/><rect id="'+id+'Ram" x="426" y="46" width="16" height="30" fill="#B9B8DA"/>';
+  s+='<rect x="396" y="116" width="76" height="10" fill="#2c4466"/><rect x="402" y="36" width="12" height="80" fill="#5a7396"/><rect x="454" y="36" width="12" height="80" fill="#5a7396"/><rect x="396" y="24" width="76" height="22" rx="3" fill="#7f97b8"/>';
+  s+='<rect id="'+id+'Die" x="420" y="92" width="28" height="24" fill="#FCD34D"/><rect id="'+id+'Ram" x="426" y="46" width="16" height="30" fill="#a9b8cf"/>';
   s+='<circle id="'+id+'Led" cx="434" cy="16" r="6" fill="#4ADE80"/>';
   // conveyor
-  s+='<rect x="490" y="112" width="100" height="6" fill="#6D6BA8"/><g id="'+id+'Conv"></g>';
+  s+='<rect x="490" y="112" width="100" height="6" fill="#5a7396"/><g id="'+id+'Conv"></g>';
   // QC
-  s+='<rect x="596" y="86" width="44" height="6" fill="#B9B8DA"/><rect x="602" y="92" width="4" height="34" fill="#B9B8DA"/><rect x="630" y="92" width="4" height="34" fill="#B9B8DA"/>';
+  s+='<rect x="596" y="86" width="44" height="6" fill="#a9b8cf"/><rect x="602" y="92" width="4" height="34" fill="#a9b8cf"/><rect x="630" y="92" width="4" height="34" fill="#a9b8cf"/>';
   // labels
   var lab=[['docs','Docs board'],['tools','Tools'],['slot',slotLabel],['material','Material'],['press','Press'],['qc','QC']];
-  lab.forEach(function(l){s+='<text x="'+STX[l[0]]+'" y="144" text-anchor="middle" font-size="12" fill="#B9B8DA">'+l[1]+'</text>';});
+  lab.forEach(function(l){s+='<text x="'+STX[l[0]]+'" y="144" text-anchor="middle" font-size="12" fill="#a9b8cf">'+l[1]+'</text>';});
   // operator
   s+='<g id="op'+id+'" style="transition:transform .5s ease;transform:translate(432px,0px)"><circle cx="0" cy="90" r="7" fill="#F0ABFC"/><rect x="-7" y="98" width="14" height="22" rx="5" fill="#F0ABFC"/></g>';
   s+='</svg>';
@@ -419,29 +442,31 @@ function buildGantt(){
   SB=schedule('b');SA=schedule('a');
   tmin=Math.min(0,SA.items.reduce(function(m,x){return Math.min(m,x.start);},0))-60;
   tmax=Math.max(SB.restart,SA.restart)+60;
-  var W=900,LX=250,PX=LX+8,PW=W-PX-14,RH=16,TOP=34;
+  var W=900,LX=250,PX=LX+8,PW=W-PX-14,RH=20,TOP=34;
   var X=function(t){return PX+(t-tmin)/(tmax-tmin)*PW;};
   var H=TOP+2*(10*RH+34)+46,AX=H-42;
   var s='<svg id="gsvg" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Before and after changeover timeline">';
+  s+='<defs><pattern id="stripeE" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#4ADE80"/><rect width="3" height="7" fill="#1f8f4e"/></pattern></defs>';
   // axis ticks every 5 min
   var t0=Math.ceil(tmin/300)*300;
   for(var t=t0;t<=tmax;t+=300){
-    s+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+(TOP-6)+'" y2="'+AX+'" stroke="#3B3578" stroke-width="1"/>';
-    s+='<text x="'+X(t)+'" y="'+(AX+16)+'" text-anchor="middle" font-size="12" fill="#B9B8DA">'+(t/60)+'</text>';
+    s+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+(TOP-6)+'" y2="'+AX+'" stroke="#2c4466" stroke-width="1"/>';
+    s+='<text x="'+X(t)+'" y="'+(AX+16)+'" text-anchor="middle" font-size="12" fill="#a9b8cf">'+(t/60)+'</text>';
   }
-  s+='<text x="'+(PX+PW)+'" y="'+(AX+34)+'" text-anchor="end" font-size="11" fill="#B9B8DA">Minutes (0 = last OK part)</text>';
+  s+='<text x="'+(PX+PW)+'" y="'+(AX+34)+'" text-anchor="end" font-size="11" fill="#a9b8cf">Minutes (0 = last OK part)</text>';
   [['b',SB,'BEFORE'],['a',SA,'AFTER']].forEach(function(g,gi){
     var y0=TOP+gi*(10*RH+34);
-    s+='<text x="6" y="'+(y0+4)+'" font-size="13" font-weight="700" fill="#F2F1FF">'+g[2]+'</text>';
+    s+='<text x="6" y="'+(y0+4)+'" font-size="13" font-weight="700" fill="#e8eef7">'+g[2]+'</text>';
     // stop window
     s+='<rect x="'+X(0)+'" y="'+(y0+10)+'" width="'+Math.max(0,X(g[1].restart)-X(0))+'" height="'+(10*RH+4)+'" fill="#F87171" opacity=".12"/>';
     s+='<text x="'+(X(0)+4)+'" y="'+(y0+8)+'" font-size="11" fill="#F87171" font-weight="700">C/O '+mins(g[1].restart)+' min</text>';
     g[1].items.forEach(function(x,i){
       var y=y0+12+i*RH;
-      s+='<text x="6" y="'+(y+11)+'" font-size="11" fill="#D9D7F3">'+(i+1)+'. '+esc(x.op.length>34?x.op.slice(0,33)+'.':x.op)+'</text>';
+      s+='<text x="6" y="'+(y+12)+'" font-size="12" fill="#d6e0ee">'+(i+1)+'. '+esc(x.op.length>30?x.op.slice(0,29).replace(/\s+$/,'')+'\u2026':x.op)+'</text>';
+      s+='<text x="'+(LX-4)+'" y="'+(y+12)+'" text-anchor="end" font-size="10" font-weight="700" fill="'+(x.type==='I'?'#F87171':'#4ADE80')+'">'+(x.type==='I'?'INT':'EXT')+'</text>';
       var w=Math.max(2,X(x.end)-X(x.start));
-      s+='<rect id="g'+g[0]+i+'" x="'+X(x.start)+'" y="'+y+'" width="'+w+'" height="11" rx="2" fill="'+(x.type==='I'?'#F87171':'#4ADE80')+'"/>';
-      if(w>18)s+='<text x="'+(X(x.start)+w/2)+'" y="'+(y+9)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#070A1A">'+mins(x.dur)+'</text>';
+      s+='<rect id="g'+g[0]+i+'" x="'+X(x.start)+'" y="'+y+'" width="'+w+'" height="15" rx="2" fill="'+(x.type==='I'?'#F87171':'url(#stripeE)')+'"/>';
+      if(w>22)s+='<text x="'+(X(x.start)+w/2)+'" y="'+(y+12)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#070A1A" paint-order="stroke" stroke="'+(x.type==='I'?'#F87171':'#4ADE80')+'" stroke-width="3">'+mins(x.dur)+'</text>';
     });
     s+='<line x1="'+X(g[1].restart)+'" x2="'+X(g[1].restart)+'" y1="'+(y0+10)+'" y2="'+(y0+10*RH+16)+'" stroke="#4ADE80" stroke-width="1.5"/>';
     var rx=X(g[1].restart),nr=rx>W-110;
@@ -498,7 +523,7 @@ function buildSplit(){
      '<div class="seg I" style="left:0;width:'+w(SA.sumI)+'">'+mins(SA.sumI)+'</div>'+
      '<div class="seg E run" style="left:'+w(SA.sumI)+';width:'+w(SA.sumE)+'">'+mins(SA.sumE)+'</div>'+
      '<div class="tg" style="left:'+w(k.tg)+'"></div></div></div>';
-  var tl=function(big,lab,col){return '<div style="background:#17153A;border:1px solid var(--line);border-radius:12px;padding:10px 12px"><div style="font-size:22px;font-weight:800;color:'+col+'">'+big+'</div><div style="font-size:12px;color:var(--muted)">'+lab+'</div></div>';};
+  var tl=function(big,lab,col){return '<div style="background:#12213a;border:1px solid var(--line);border-radius:12px;padding:10px 12px"><div style="font-size:22px;font-weight:800;color:'+col+'">'+big+'</div><div style="font-size:12px;color:var(--muted)">'+lab+'</div></div>';};
   h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0 4px">'+
      tl(mins(SB.stop)+' to '+mins(SA.stop)+' min','Changeover, machine stopped','var(--cyan)')+
      tl(mins(k.gapB)+' to '+mins(k.gapA)+' min','Gap to target','var(--pink)')+
@@ -509,7 +534,7 @@ function buildSplit(){
 function stName(st,k){return st==='slot'?(k==='b'?'Die rack':'Die cart'):STN[st];}
 function buildSheet(){
   var k=tab,S=k==='b'?SB:SA,cum=0;
-  var h='<table class="'+(edit?'edit':'')+'"><tr><th class="n">No</th><th>Station</th><th>Operation</th><th class="n">Dur (s)</th><th class="n">Cum (min)</th><th>Int/Ext</th></tr>';
+  var h=(edit?'<p class="editnote">Editing the '+(k==='b'?'before':'after')+' sheet. Changes save in this browser as you make them.</p>':'')+'<table class="'+(edit?'edit':'')+'"><tr><th class="n">No</th><th>Station</th><th>Operation</th><th class="n">Dur (s)</th><th class="n">Cum (min)</th><th>Int/Ext</th></tr>';
   var order=k==='b'?S.items.slice():S.items.slice().sort(function(a,b){return a.start-b.start;});
   order.forEach(function(x){
     var i=x.i;
@@ -517,20 +542,20 @@ function buildSheet(){
     var d=edit?'<input type="number" min="0" step="10" data-i="'+i+'" data-f="dur" value="'+x.dur+'" aria-label="Duration of task '+(i+1)+'">':x.dur;
     var ty=edit?'<select data-i="'+i+'" data-f="type" aria-label="Type of task '+(i+1)+'"><option value="I"'+(x.type==='I'?' selected':'')+'>Internal</option><option value="E"'+(x.type==='E'?' selected':'')+'>External</option></select>':
       '<span class="dot '+x.type+'"></span>'+(x.type==='I'?'INT':'EXT');
-    h+='<tr data-row="'+i+'"><td class="n">'+(i+1)+'</td><td>'+stName(x.st,k)+'</td><td>'+esc(x.op)+'</td><td class="n">'+d+'</td><td class="n">'+mins(cum)+'</td><td>'+ty+'</td></tr>';
+    h+='<tr data-row="'+i+'"><td class="n">'+(i+1)+'</td><td>'+stName(x.st,k)+'</td><td>'+(edit?'<input type="text" maxlength="60" data-i="'+i+'" data-f="op" value="'+esc(x.op)+'" aria-label="Operation '+(i+1)+'">':esc(x.op))+'</td><td class="n">'+d+'</td><td class="n">'+mins(cum)+'</td><td>'+ty+'</td></tr>';
   });
   h+='<tr><td></td><td></td><td><b>Total</b></td><td class="n"><b>'+(S.sumI+S.sumE)+'</b></td><td class="n"><b>'+mins(S.sumI+S.sumE)+'</b></td><td>Int '+mins(S.sumI)+' / Ext '+mins(S.sumE)+'</td></tr></table>';
-  if(edit)h+='<div style="margin-top:10px"><button class="btn" id="resetData">Reset to example data</button></div>';
+  if(edit)h+='<div style="margin-top:10px"><button class="btn danger" id="resetData" type="button">Reset to example data</button></div>';
   $('sheet').innerHTML=h;
   if(edit){
     $('sheet').querySelectorAll('[data-i]').forEach(function(el){
       el.addEventListener('change',function(){
         var i=+el.dataset.i,f=el.dataset.f;
-        data.tasks[i][k][f]=f==='dur'?Math.max(0,Math.round(+el.value||0)):el.value;
+        data.tasks[i][k][f]=f==='dur'?Math.max(0,Math.round(+el.value||0)):f==='op'?(String(el.value).trim().slice(0,60)||data.tasks[i][k].op):el.value;
         save();rebuild(true);
       });
     });
-    $('resetData').addEventListener('click',function(){data=clone(DEF);save();$('target').value=data.target;$('takt').value=data.takt;rebuild(true);});
+    armReset($('resetData'));
   }
 }
 function buildIdeas(){
@@ -569,6 +594,9 @@ function laneState(k,S,id){
   var x=STX[key];
   var op=$('op'+id);
   op.style.transform='translate('+x+'px,0px)';
+  var sc=$('sc'+id);
+  if(sc&&sc.scrollWidth>sc.clientWidth+1&&follow[id]!==key){follow[id]=key;var inner=sc.firstElementChild,left=x/680*inner.scrollWidth-sc.clientWidth/2;
+    try{sc.scrollTo({left:Math.max(0,left),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}catch(e){sc.scrollLeft=Math.max(0,left);}}
   // die colour: old die until swapped, new after (simple cue)
   var done=S.items[5]&&T>=S.items[5].end;
   $(id+'Die').setAttribute('fill',done?'#22D3EE':'#FCD34D');
@@ -611,6 +639,27 @@ function rebuild(keepT){
   frame();
 }
 
+/* ---------- file and data ---------- */
+function valid(d){return !!(d&&typeof d==='object'&&Array.isArray(d.tasks)&&d.tasks.length===10&&d.tasks.every(function(t){return t&&['a','b'].every(function(k){var x=t[k];return x&&typeof x.op==='string'&&STX[x.st]!==undefined&&isFinite(+x.dur)&&(x.type==='I'||x.type==='E');});}));}
+function applyData(d){data=d;save();$('target').value=data.target;$('takt').value=data.takt;rebuild(true);}
+function armReset(b){var label=b.textContent,t=null;b.addEventListener('click',function(){
+  if(!t){b.textContent='Tap again to reset to the example';t=setTimeout(function(){t=null;b.textContent=label;},5000);return;}
+  clearTimeout(t);t=null;b.textContent=label;download('smed-changeover-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(data,null,1),'application/json');applyData(clone(DEF));$('fileMenu').open=false;$('fMsg').textContent='';});}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);}
+function csvq(v){v=v==null?'':String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';}
+$('fBackup').addEventListener('click',function(){download('smed-changeover-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(data,null,1),'application/json');});
+$('fCsv').addEventListener('click',function(){var rows=[['Sheet','No','Station','Operation','Duration (s)','Internal or external','Start (s)','End (s)']];
+  [['b',SB,'Before'],['a',SA,'After']].forEach(function(g){g[1].items.forEach(function(x){rows.push([g[2],x.i+1,stName(x.st,g[0]),x.op,x.dur,x.type==='I'?'Internal':'External',x.start,x.end]);});});
+  download('smed-changeover-sheet-'+new Date().toISOString().slice(0,10)+'.csv',rows.map(function(r){return r.map(csvq).join(',');}).join('\r\n'),'text/csv');});
+$('fRestore').addEventListener('click',function(){$('fFile').click();});
+$('fFile').addEventListener('change',function(){var f=this.files[0],m=$('fMsg');m.textContent='';if(!f)return;var rd=new FileReader();rd.onload=function(){$('fFile').value='';var d=null;try{d=JSON.parse(String(rd.result));}catch(e){}
+  if(!valid(d)){m.innerHTML='';var p=document.createElement('p');p.className='ferr';p.setAttribute('role','alert');p.textContent='That file is not a backup from this simulator. Nothing was changed.';m.appendChild(p);return;}
+  m.innerHTML='';var q=document.createElement('p');q.className='note';q.textContent='Replace your changeover with this file? A backup of the current data downloads first.';
+  var row=document.createElement('div');row.className='acts';var ok=document.createElement('button');ok.type='button';ok.className='btn on';ok.textContent='Replace';
+  ok.onclick=function(){download('smed-changeover-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(data,null,1),'application/json');d.takt=Math.max(1,+d.takt||112);d.target=Math.max(1,+d.target||9);applyData(d);m.textContent='';$('fileMenu').open=false;};
+  var no=document.createElement('button');no.type='button';no.className='btn';no.textContent='Cancel';no.onclick=function(){m.textContent='';};
+  row.appendChild(ok);row.appendChild(no);m.appendChild(q);m.appendChild(row);};rd.readAsText(f);});
+armReset($('fReset'));
 /* ---------- wiring ---------- */
 buildScenes();
 $('target').value=data.target;$('takt').value=data.takt;
