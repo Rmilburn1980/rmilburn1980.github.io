@@ -64,9 +64,41 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible,nav button:focus-visi
 .f label input,.f label select,.f label textarea{width:100%}
 .f .full{grid-column:1/-1}
 @media (max-width:700px){.f{grid-template-columns:1fr}}
-.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:700;color:var(--ink);background:#a9b8cf;white-space:nowrap}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.75rem;font-weight:700;color:var(--ink);background:#a9b8cf;white-space:nowrap}
 .chip.g{background:var(--high)}.chip.ok{background:var(--low)}.chip.r{background:#ff8f8f}.chip.y{background:var(--med)}.chip.c{background:var(--b1)}.chip.v{background:var(--b2)}
 .list{display:grid;gap:10px}
+.topnotes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
+.topnotes .savebar,.topnotes .banner{margin:0;display:flex;align-items:center}
+.topnotes .banner[hidden]{display:none}
+@media (max-width:760px){.topnotes{grid-template-columns:1fr}}
+#dpNotice summary{cursor:pointer;list-style-position:inside}
+#dpNotice:not([open]){padding:8px 16px!important}
+.filemenu{margin:0 0 14px}
+.filemenu>summary{list-style:none;display:inline-flex;align-items:center;gap:10px}
+.filemenu>summary::-webkit-details-marker{display:none}
+.filemenu>summary::after{content:"\25BE";font-size:.8rem}
+.filemenu[open]>summary::after{content:"\25B4"}
+.filemenu>summary .sm{font-weight:400;color:var(--muted)}
+@media (max-width:560px){.filemenu>summary .sm{display:none}}
+.filemenu .toolbar{margin:10px 0 0}
+.status .linkbtn{font-size:inherit;min-height:32px}
+.listbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.ftabs{display:flex;flex-wrap:wrap;gap:6px}
+.ftabs button{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:34px;font:inherit;font-size:.85rem;cursor:pointer}
+.ftabs button:hover{border-color:var(--accent)}
+.ftabs button[aria-pressed="true"]{background:var(--panel2);border-color:var(--accent);font-weight:700}
+.ftabs button .n{color:var(--muted);margin-left:4px;font-weight:400}
+.ftabs button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.inc .t{display:flex;justify-content:space-between;gap:12px}
+.inc .edit{color:var(--muted);font-weight:600;font-size:.85rem;white-space:nowrap}
+.inc:hover .edit,.inc:focus-visible .edit{color:var(--accent)}
+.inc .why{margin:8px 0 0;padding-left:18px;font-size:.85rem;color:#fcd34d}
+.inc .why li{margin:2px 0}
+.chip.ap{background:#93c5fd}
+#kpis{display:block}
+.kgroup h3{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.kgroup .kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px}
+#flagList .linkbtn{min-height:32px;padding:4px 2px}
 .inc{display:block;width:100%;text-align:left;background:var(--panel);color:var(--text);border:1px solid var(--line);border-left-width:6px;border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit}
 .inc:hover{border-color:var(--accent)}
 .inc.gap{border-left-color:var(--high)}.inc.clean{border-left-color:var(--low)}.inc.closed{opacity:.9}
@@ -357,12 +389,14 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
   <button role="tab" aria-selected="false" data-tab="guide">How it works</button>
 </div></nav>
 <main>
+<div class="topnotes">
 <p class="savebar" id="saveNote" role="status"></p>
-<div id="dpNotice" role="note" style="background:#16263d;border:1px solid #facc15;border-radius:12px;padding:12px 16px;margin:0 0 14px;color:#e8eef7"><strong style="display:block;margin-bottom:4px">Data protection notice</strong><span style="font-size:.82rem;color:#a9b8cf">This tool records the names or roles of people who raise, own and check ideas. It stays in this browser and in files you save. Nothing is sent to this website. If you enter names, your employer is responsible for that data. Use initials or roles where you can. Describe the idea and the work, not the person, and do not record health detail or anything about an individual's conduct. Only use the tool with your employer's approval, on a company device, and save files only to your company's approved location. Clear data from this browser when you have finished.</span></div>
-<div class="banner" id="banner" hidden>Example data is loaded. Every idea tagged Example is made up so you can see how the checks work. It is not a real record. Press Clear log to start your own.</div>
+<div class="banner" id="banner" hidden>Example data: every idea tagged Example is made up. Use Clear log in the File menu to start your own.</div>
+</div>
+<details id="dpNotice" role="note" open style="background:#16263d;border:1px solid #facc15;border-radius:12px;padding:12px 16px;margin:0 0 14px;color:#e8eef7"><summary><strong>Data protection notice</strong></summary><span style="display:block;margin-top:6px;font-size:.82rem;color:#a9b8cf">This tool records the names or roles of people who raise, own and check ideas. It stays in this browser and in files you save. Nothing is sent to this website. If you enter names, your employer is responsible for that data. Use initials or roles where you can. Describe the idea and the work, not the person, and do not record health detail or anything about an individual's conduct. Only use the tool with your employer's approval, on a company device, and save files only to your company's approved location. Clear data from this browser when you have finished.</span></details>
 <div class="status st-empty" id="status" role="status" aria-live="polite"></div>
+<details class="filemenu" id="fileMenu"><summary class="btn sec">File and data <span class="sm">Load example, save, load, CSV, print, send, clear</span></summary>
 <div class="toolbar">
-  <button class="btn" id="btnAdd">Add an idea</button>
   <button class="btn sec" id="btnExample">Load example</button>
   <button class="btn sec" id="btnSave">Save data file</button>
   <button class="btn sec" id="btnLoad">Load data file</button>
@@ -372,10 +406,11 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
   <button class="btn danger" id="btnClear">Clear log</button>
   <input type="file" id="file" accept="application/json,.json" style="position:absolute;left:-9999px" tabindex="-1" aria-label="Load data file">
 </div>
+</details>
 <p class="sm" id="sendNote" role="status"></p>
 
 <section id="tab-log">
-  <div class="toolbar"><label class="sm">Show <select id="fStatus" aria-label="Filter by status"><option value="open">Not finished</option><option value="wait">Waiting for a decision</option><option value="gap">With gaps</option><option value="done">Done</option><option value="all">All</option></select></label></div>
+  <div class="listbar"><button class="btn" id="btnAdd">Add an idea</button><div class="ftabs" id="fTabs" role="group" aria-label="Show ideas"></div><span class="sm" id="fCount" role="status"></span><select id="fStatus" hidden aria-label="Filter by status"><option value="open">Not finished</option><option value="wait">Waiting for a decision</option><option value="gap">With gaps</option><option value="done">Done</option><option value="all">All</option></select></div>
   <div class="list" id="list"></div>
 </section>
 
@@ -530,9 +565,9 @@ function touch(){dirty=true;renderSave();clearTimeout(saveT);saveT=setTimeout(sa
 window.addEventListener("pagehide",function(){if(dirty)saveNow();});
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&dirty)saveNow();});
 function renderSave(){var el=$("saveNote");
-  if(!storeOk){el.className="savebar dirty";el.textContent="This browser is not keeping your work. Use Save data file before you close the page.";}
+  if(!storeOk){el.className="savebar dirty";el.textContent="This browser is not keeping your work. Use Save data file in the File menu before you close the page.";}
   else if(dirty){el.className="savebar dirty";el.textContent="Saving in this browser…";}
-  else{el.className="savebar";el.textContent="Saved in this browser only. Use Save data file to keep a copy you can move or restore.";}}
+  else{el.className="savebar";el.textContent="Saved in this browser only. Use Save data file in the File menu to keep a copy you can move or restore.";}}
 function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();}
 function nextNo(){var m=0;D.ideas.forEach(function(i){if(i.no>m)m=i.no;});return m+1;}
 function nextId(){var m=0;D.ideas.forEach(function(i){if(i.id>m)m=i.id;});return m+1;}
@@ -542,28 +577,33 @@ function renderAll(){renderStatus();renderList();renderDash();renderChecks();$("
 function renderStatus(){
   var A=analyse(),el=$("status");el.innerHTML="";
   if(!D.ideas.length){el.className="status st-empty";add(el,h("strong",{text:"No ideas logged yet."}),h("div",{class:"sm",text:"Add an idea, or load the example."}));return;}
-  if(A.gaps.length){el.className="status st-over";add(el,h("strong",{text:"Gaps found. Do not rely on this log until they are dealt with."}),h("div",{class:"sm",text:plural(A.gaps.length,"gap")+" and "+plural(A.notes.length,"note")+". Open Checks for the full list."}));}
+  if(A.gaps.length){el.className="status st-over";add(el,h("strong",{text:"Gaps found. Do not rely on this log until they are dealt with."}),h("div",{class:"sm"},plural(A.gaps.length,"gap")+" and "+plural(A.notes.length,"note")+". ",h("button",{type:"button",class:"linkbtn",text:"Open Checks for the full list",onclick:function(){showTab("checks");$("tab-checks").scrollIntoView({block:"start"});}})));}
   else{el.className="status st-ok";add(el,h("strong",{text:"No gaps found by these checks."}),h("div",{class:"sm",text:"This does not mean the ideas are good or the benefits are real."}));}
 }
 function renderList(){
   var L=$("list");L.innerHTML="";var f=$("fStatus").value,td=today();
-  var list=D.ideas.filter(function(i){var c=ideaCheck(i);
-    if(f==="open")return i.status!=="done"&&i.status!=="rejected";if(f==="wait")return i.status==="new";if(f==="gap")return c.gaps.length>0;if(f==="done")return i.status==="done";return true;});
+  function inF(i,f){if(f==="open")return i.status!=="done"&&i.status!=="rejected";if(f==="wait")return i.status==="new";if(f==="gap")return ideaCheck(i).gaps.length>0;if(f==="done")return i.status==="done";return true;}
+  var T=$("fTabs");T.innerHTML="";[].forEach.call($("fStatus").options,function(o){var n=D.ideas.filter(function(i){return inF(i,o.value);}).length;
+    T.appendChild(h("button",{type:"button","aria-pressed":String(o.value===f),onclick:function(){$("fStatus").value=o.value;uiSet("filter",o.value);renderList();}},o.textContent,h("span",{class:"n",text:String(n)})));});
+  var list=D.ideas.filter(function(i){return inF(i,f);});
+  $("fCount").textContent=D.ideas.length?"Showing "+list.length+" of "+plural(D.ideas.length,"idea"):"";
   list.sort(function(a,b){return b.no-a.no;});
   if(!list.length){L.appendChild(h("p",{class:"sm",text:D.ideas.length?"No ideas match this filter.":"Nothing here yet."}));return;}
   list.forEach(function(i){var c=ideaCheck(i),ver=i.status==="done"&&checked(i);
     L.appendChild(h("button",{class:"inc "+(c.gaps.length?"gap":"clean")+(i.status==="done"||i.status==="rejected"?" closed":""),type:"button","data-k":"i"+i.id,onclick:function(){openIdea(i.id);}},
-      h("div",{class:"t",text:ref(i)+"  "+short(i.title,100)}),
-      h("div",{class:"m"},h("span",{class:"chip "+(i.status==="done"?"ok":i.status==="new"?"y":i.status==="rejected"||i.status==="parked"?"":"c"),text:lname(STAT,i.status)}),
+      h("div",{class:"t"},h("span",{text:ref(i)+"  "+short(i.title,100)}),h("span",{class:"edit",text:"Edit ›"})),
+      h("div",{class:"m"},h("span",{class:"chip "+(i.status==="done"?"ok":i.status==="new"?"y":i.status==="rejected"||i.status==="parked"?"":i.status==="approved"?"ap":"c"),text:lname(STAT,i.status)}),
         i.cat?h("span",{class:"chip v",text:lname(CATS,i.cat)}):null,
         c.gaps.length?h("span",{class:"chip g",text:plural(c.gaps.length,"gap")}):h("span",{class:"chip ok",text:"No gaps found"}),
         i.status==="done"&&i.bAct!==null?h("span",{class:"chip "+(ver?"ok":"y"),text:ver?"Benefit verified":"Benefit claimed, not verified"}):null,
         i.ex?h("span",{class:"chip",text:"Example"}):null,
-        h("span",{class:"sm",text:(i.owner||"No owner")+(i.raised?" · raised "+fmt(i.raised):"")})))); });
+        h("span",{class:"sm",text:(i.owner||"No owner")+(i.raised?" · raised "+fmt(i.raised):"")})),
+      c.gaps.length?h("ul",{class:"why"},c.gaps.map(function(g){return h("li",{text:g});})):null)); });
 }
 $("fStatus").addEventListener("change",renderList);
 
 /* ---------- dashboard ---------- */
+function bcell(v,n){return n?fnum(v)+" ("+plural(n,"idea")+")":"—";}
 function benKey(i){return (i.bType||"?")+"|"+norm(i.bUnit);}
 function renderDash(){
   var k=$("kpis");k.innerHTML="";var td=today(),all=D.ideas;
@@ -577,10 +617,12 @@ function renderDash(){
   var people={};L.forEach(function(i){if(i.by.trim())people[norm(i.by)]=1;});
   var over=all.filter(function(i){return (i.status==="approved"||i.status==="doing")&&i.due&&i.due<td;}).length;
   var md=median(dd),mn=median(dn);
-  add(k,kpi(L.length,"Ideas raised in the period"),kpi(Object.keys(people).length,"Different people who raised one"),
-    kpi(waiting.length,"Waiting for a decision",waiting.length?"warn":"ok"),kpi(md===null?"None":md+" days","Median time to a decision"),
-    kpi(dd.length?Math.round(fast/dd.length*100)+"%":"None","Decided within 14 days"),kpi(dec.length?Math.round(told/dec.length*100)+"%":"None","Decided ideas where the person was told",dec.length&&told<dec.length?"warn":"ok"),
-    kpi(done.length,"Done"),kpi(mn===null?"None":mn+" days","Median time from raised to done"),kpi(over,"Approved ideas overdue",over?"crit":"ok"));
+  function grp(t,list){var g=h("div",{class:"kpis"});list.forEach(function(x){g.appendChild(x);});return h("div",{class:"kgroup"},h("h3",{text:t}),g);}
+  add(k,grp("Follow-through",[kpi(dec.length?Math.round(told/dec.length*100)+"%":"None","Decided ideas where the person was told",dec.length&&told<dec.length?"warn":"ok"),
+      kpi(done.length,"Done"),kpi(mn===null?"None":mn+" days","Median time from raised to done"),kpi(over,"Approved ideas overdue",over?"crit":"ok")]),
+    grp("Flow",[kpi(L.length,"Ideas raised in the period"),kpi(Object.keys(people).length,"Different people who raised one"),
+      kpi(waiting.length,"Waiting for a decision",waiting.length?"warn":"ok"),kpi(md===null?"None":md+" days","Median time to a decision"),
+      kpi(dd.length?Math.round(fast/dd.length*100)+"%":"None","Decided within 14 days")]));
   $("cult").textContent="The number of ideas is not the aim and must not be turned into a league table of people. Look at how fast ideas get an answer, whether people are told, and how much benefit was verified. A fall in ideas can mean people have stopped believing anything happens. Ask them.";
   /* benefit */
   var B={};function slot(i){var key=benKey(i);return B[key]||(B[key]={t:i.bType,u:i.bUnit.trim(),ver:0,vn:0,claim:0,cn:0,exp:0,en:0});}
@@ -590,16 +632,18 @@ function renderDash(){
   var bt=$("benTable");bt.innerHTML="";var keys=Object.keys(B);
   bt.appendChild(h("thead",{},h("tr",{},["Kind","Unit","Verified","Claimed, not verified","Expected from open ideas"].map(function(x,i){return h("th",{class:i>1?"num":"",text:x});}))));
   var tb=h("tbody");if(!keys.length)tb.appendChild(h("tr",{},h("td",{colspan:"5",text:"No benefits recorded yet."})));
-  keys.forEach(function(key){var s=B[key];tb.appendChild(h("tr",{},h("td",{text:lname(BT,s.t)||"No kind"}),h("td",{text:s.u||"No unit"}),h("td",{class:"num",text:fnum(s.ver)+" ("+plural(s.vn,"idea")+")"}),h("td",{class:"num",text:fnum(s.claim)+" ("+plural(s.cn,"idea")+")"}),h("td",{class:"num",text:fnum(s.exp)+" ("+plural(s.en,"idea")+")"})));});
+  keys.forEach(function(key){var s=B[key];tb.appendChild(h("tr",{},h("td",{text:lname(BT,s.t)||"No kind"}),h("td",{text:s.u||"No unit"}),h("td",{class:"num",text:bcell(s.ver,s.vn)}),h("td",{class:"num",text:bcell(s.claim,s.cn)}),h("td",{class:"num",text:bcell(s.exp,s.en)})));});
   bt.appendChild(tb);
   /* month */
   var months=[],d=new Date();d.setDate(1);
   for(var m=11;m>=0;m--){var x=new Date(d.getFullYear(),d.getMonth()-m,1);months.push({key:x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0"),r:0,dn:0,ppl:{}});}
   all.forEach(function(i){if(i.raised){months.forEach(function(mm){if(mm.key===i.raised.slice(0,7)){mm.r++;if(i.by.trim())mm.ppl[norm(i.by)]=1;}});}if(i.status==="done"&&i.doneOn)months.forEach(function(mm){if(mm.key===i.doneOn.slice(0,7))mm.dn++;});});
+  var first=0;while(first<months.length-1&&!months[first].r&&!months[first].dn)first++;var skipped=months.slice(0,first);months=months.slice(first);
   var mx=1;months.forEach(function(mm){mx=Math.max(mx,mm.r,mm.dn);});
   var mt=$("monthTable");mt.innerHTML="";mt.appendChild(h("thead",{},h("tr",{},h("th",{text:"Month"}),h("th",{text:"Ideas raised"}),h("th",{text:"Ideas finished"}),h("th",{class:"num",text:"Different people raising"}))));
-  var tb2=h("tbody");months.forEach(function(mm){tb2.appendChild(h("tr",{},h("td",{text:mm.key.slice(5)+"/"+mm.key.slice(0,4)}),h("td",{},h("span",{class:"bar b1",style:"width:"+Math.round(120*mm.r/mx)+"px","aria-hidden":"true"}),String(mm.r)),h("td",{},h("span",{class:"bar b2",style:"width:"+Math.round(120*mm.dn/mx)+"px","aria-hidden":"true"}),String(mm.dn)),h("td",{class:"num",text:String(Object.keys(mm.ppl).length)})));});
+  var tb2=h("tbody");months.forEach(function(mm){tb2.appendChild(h("tr",{},h("td",{text:mm.key.slice(5)+"/"+mm.key.slice(0,4)}),h("td",{},mm.r?h("span",{class:"bar b1",style:"width:"+Math.round(120*mm.r/mx)+"px","aria-hidden":"true"}):null,String(mm.r)),h("td",{},mm.dn?h("span",{class:"bar b2",style:"width:"+Math.round(120*mm.dn/mx)+"px","aria-hidden":"true"}):null,String(mm.dn)),h("td",{class:"num",text:String(Object.keys(mm.ppl).length)})));});
   mt.appendChild(tb2);
+  if(skipped.length){mt.appendChild(h("caption",{class:"sm",style:"caption-side:bottom;text-align:left;padding:8px 12px",text:"No ideas raised or finished from "+skipped[0].key.slice(5)+"/"+skipped[0].key.slice(0,4)+" to "+skipped[skipped.length-1].key.slice(5)+"/"+skipped[skipped.length-1].key.slice(0,4)+", so those months are not listed."}));}
   var ct=$("catTable");ct.innerHTML="";ct.appendChild(h("thead",{},h("tr",{},["Heading","Raised","Waiting","In progress","Done","Not going ahead or parked"].map(function(x,i){return h("th",{class:i?"num":"",text:x});}))));
   var tb3=h("tbody");CATS.concat([["","No heading"]]).forEach(function(c){var s=L.filter(function(i){return i.cat===c[0];});if(!s.length)return;
     function cnt(f){return s.filter(f).length;}
@@ -731,6 +775,9 @@ function example(){
 
 var sv=load();if(sv)D=sv;else{D=example();saveNow();}
 renderAll();renderSave();
+(function(){var d=$("dpNotice"),fm=$("fileMenu"),u=uiGet();if(u.dpClosed)d.open=false;if(u.fileOpen)fm.open=true;
+  if(u.filter&&[].some.call($("fStatus").options,function(o){return o.value===u.filter;})){$("fStatus").value=u.filter;renderList();}
+  d.addEventListener("toggle",function(){uiSet("dpClosed",!d.open);});fm.addEventListener("toggle",function(){uiSet("fileOpen",fm.open);});})();
 var ui=uiGet();showTab(["log","dash","checks","guide"].indexOf(ui.tab)>=0?ui.tab:"log");
 window.__kz={analyse:analyse,ideaCheck:ideaCheck,state:function(){return D;},clean:clean,set:function(x){D=clean(x);renderAll();}};
 })();
