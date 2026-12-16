@@ -79,7 +79,7 @@ a{color:inherit;text-decoration:none}
 .result .fig small{font-size:.9rem;color:var(--muted);font-weight:600}
 .result p{margin:0;color:var(--muted);font-size:.92rem}
 .result a{color:var(--cyan);font-weight:700;font-size:.9rem;margin-top:auto;padding-top:6px}
-.cases{margin:50px 0 0}
+.cases{margin-top:50px}
 .cases h2{font-family:var(--display);font-size:1.5rem;margin:0 0 4px}
 .cases .lead{color:var(--muted);margin:0 0 16px}
 .case{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;background:var(--panel);margin:0 0 12px}
@@ -116,6 +116,7 @@ h1 .hi{background:linear-gradient(90deg,#a78bfa,#22d3ee);-webkit-background-clip
 .open strong{color:var(--green)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .open{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;justify-content:center;text-align:center}
+@media (max-width:640px){.open{justify-content:flex-start;text-align:left}}
 .sub-actions{text-align:center}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:700;font-size:.95rem;border:1px solid var(--line);background:var(--panel)}
 .btn.primary{background:linear-gradient(90deg,#8b5cf6,#22d3ee);color:#06061a;border-color:transparent;box-shadow:0 0 24px rgba(139,92,246,.45)}
@@ -180,6 +181,7 @@ h1 .hi{background:linear-gradient(90deg,#a78bfa,#22d3ee);-webkit-background-clip
 .role b{display:block;font-size:1.02rem}
 .role span{display:block;color:var(--muted);font-size:.88rem;margin-top:2px}
 .role em{font-style:normal;color:var(--c);font-size:.85rem;font-weight:700}
+.role em [data-tool-count]{display:inline;margin:0;color:inherit;font:inherit}
 
 /* groups */
 section.group{padding:46px 0 4px}
@@ -266,6 +268,8 @@ footer a{color:var(--cyan)}
 .refs blockquote{margin:0;color:var(--text);font-size:1rem;line-height:1.6}
 .refs blockquote p{margin:0 0 10px}
 .refs figcaption{margin-top:6px;color:var(--muted);font-size:.9rem;font-weight:700}
+.refs .ref-more summary{cursor:pointer;color:var(--cyan);font-weight:700;font-size:.9rem;padding:6px 0;margin-bottom:6px}
+.refs .ref-more[open] summary{margin-bottom:10px}
 .refs .refnote{margin:8px 0 0;color:var(--muted);font-size:.85rem;line-height:1.5}
 
 /* graphics */
@@ -317,7 +321,7 @@ footer a{color:var(--cyan)}
     <p class="eyebrow">Manufacturing leader · Operations, Lean and EHS</p>
     <h1>I get results by <span class="hi">developing people.</span></h1>
     <p class="tagline">Helping you build a better tomorrow.</p>
-    <p class="kick">My Operations, Lean and EHS evidence portfolio: 37 working tools and dashboards, with a <a href="validation.html">validation record</a> for their calculations, plus the quality, skills and safety results I led.</p>
+    <p class="kick">My Operations, Lean and EHS evidence portfolio: <span data-tool-count="all">38</span> working tools and dashboards, with a <a href="validation.html">validation record</a> for their calculations, plus the quality, skills and safety results I led.</p>
     <p class="lede">Former Cell Leader of 29 people across 260 processes at Erwin Hymer Group UK, after 21 years in caravan manufacturing. I lifted line first pass yield from 58% to 92%, grew team skills cover from 36% to 86.6%, and was the top safety reporter on site, raising 108 of the 324 reports in our new EHS system's first year. The tools below show how I work.</p>
     <p class="open glass"><span class="pulse" aria-hidden="true"></span><span><strong>Open to work, available now, North East England:</strong> Operations Manager, Continuous Improvement, and EHS or Production Supervisor roles.</span></p>
     <div class="actions">
@@ -349,13 +353,15 @@ footer a{color:var(--cyan)}
     <figure class="refs glass" id="reference-2" aria-label="What another colleague says">
       <blockquote>
         <p>&ldquo;I had the pleasure of having Richie Milburn as part of my team for two years in his role as Cell Leader. Richie was a key member of our team and its development.</p>
+        <details class="ref-more"><summary>Read the full reference</summary>
         <p>During this time, Richie consistently demonstrated strong leadership, commitment, and a genuine dedication to developing his team through engaging with all his team members.</p>
         <p>Through clear direction, effective communication, and excellent engagement with his team members, Richie played a key role in driving improvements across the business. His leadership contributed significantly to enhancements in health and safety performance (LTI from &gt; 5 to &lt;1), first pass yield from 45% to &gt;95%, and overall productivity within his area of responsibility 33% to &gt; 65%.</p>
         <p>Richie has a natural ability to bring people together, create accountability, and provide the support and guidance needed to achieve results. He leads by example, maintains high standards, and was highly respected by all members of the wider team.</p>
         <p>Richie will be an asset to any business, and I would have no hesitation in recommending Richie for future opportunities and wish him every success in his career.&rdquo;</p>
+        <p class="refnote">Nigel&rsquo;s figures cover a different time period from the first pass yield figures elsewhere on this site, which come from my line performance tracker (September 2024 to March 2025 average of 58%, 92% in July 2025).</p>
+        </details>
       </blockquote>
       <figcaption>Nigel Freeman, Head of Manufacturing</figcaption>
-      <p class="refnote">Nigel&rsquo;s figures cover a different time period from the first pass yield figures elsewhere on this site, which come from my line performance tracker (September 2024 to March 2025 average of 58%, 92% in July 2025).</p>
     </figure>
 
     <div class="board-wrap">
@@ -420,9 +426,9 @@ footer a{color:var(--cyan)}
     <div class="chooser">
       <h2>Hiring for a particular role? Start here.</h2>
       <div class="roles">
-        <a class="role" style="--c:var(--green)" href="#operations"><b>Operations Manager</b><span>For site and production leadership roles. I run a team to SQCDP measures and develop the people in it.</span><em>11 tools</em></a>
-        <a class="role" style="--c:var(--pink)" href="#ci"><b>Continuous Improvement</b><span>For improvement roles. Root cause with data, measuring the work, and gains that stick.</span><em>13 tools</em></a>
-        <a class="role" style="--c:var(--rose)" href="#ehs"><b>EHS and Production Supervisor</b><span>For safety and supervisor roles. Incident, risk and corrective action tools, and safety ownership on the line.</span><em>10 tools</em></a>
+        <a class="role" style="--c:var(--green)" href="#operations"><b>Operations Manager</b><span>For site and production leadership roles. I run a team to SQCDP measures and develop the people in it.</span><em><span data-tool-count="operations">15</span> tools</em></a>
+        <a class="role" style="--c:var(--pink)" href="#ci"><b>Continuous Improvement</b><span>For improvement roles. Root cause with data, measuring the work, and gains that stick.</span><em><span data-tool-count="ci">13</span> tools</em></a>
+        <a class="role" style="--c:var(--rose)" href="#ehs"><b>EHS and Production Supervisor</b><span>For safety and supervisor roles. Incident, risk and corrective action tools, and safety ownership on the line.</span><em><span data-tool-count="ehs">10</span> tools</em></a>
       </div>
       <div class="start">
         <h3>Short on time? Open these five first.</h3>
@@ -468,98 +474,6 @@ footer a{color:var(--cyan)}
         <figure class="chart"><h3>Hazard and near miss reports a month</h3><svg viewBox="0 0 290 172" role="img" aria-label="Bar chart of hazard and near miss reports raised each month from April 2025 to February 2026: 23 in April 2025, rising to a peak of 48 in November 2025."><rect class="b1" x="10.0" y="85.7" width="17.3" height="54.3" rx="3"/><text class="lb" x="18.6" y="80.7" text-anchor="middle">23</text><text class="ax" x="18.6" y="154" text-anchor="middle">A</text><rect class="b0" x="35.3" y="99.9" width="17.3" height="40.1" rx="3"/><text class="ax" x="43.9" y="94.9" text-anchor="middle">17</text><text class="ax" x="43.9" y="154" text-anchor="middle">M</text><rect class="b0" x="60.5" y="73.9" width="17.3" height="66.1" rx="3"/><text class="ax" x="69.2" y="68.9" text-anchor="middle">28</text><text class="ax" x="69.2" y="154" text-anchor="middle">J</text><rect class="b0" x="85.8" y="52.7" width="17.3" height="87.3" rx="3"/><text class="ax" x="94.5" y="47.7" text-anchor="middle">37</text><text class="ax" x="94.5" y="154" text-anchor="middle">J</text><rect class="b0" x="111.1" y="107.0" width="17.3" height="33.0" rx="3"/><text class="ax" x="119.7" y="102.0" text-anchor="middle">14</text><text class="ax" x="119.7" y="154" text-anchor="middle">A</text><rect class="b0" x="136.4" y="45.6" width="17.3" height="94.4" rx="3"/><text class="ax" x="145.0" y="40.6" text-anchor="middle">40</text><text class="ax" x="145.0" y="154" text-anchor="middle">S</text><rect class="b0" x="161.6" y="102.2" width="17.3" height="37.8" rx="3"/><text class="ax" x="170.3" y="97.2" text-anchor="middle">16</text><text class="ax" x="170.3" y="154" text-anchor="middle">O</text><rect class="b1" x="186.9" y="26.7" width="17.3" height="113.3" rx="3"/><text class="lb" x="195.5" y="21.7" text-anchor="middle">48</text><text class="ax" x="195.5" y="154" text-anchor="middle">N</text><rect class="b0" x="212.2" y="78.6" width="17.3" height="61.4" rx="3"/><text class="ax" x="220.8" y="73.6" text-anchor="middle">26</text><text class="ax" x="220.8" y="154" text-anchor="middle">D</text><rect class="b0" x="237.5" y="88.1" width="17.3" height="51.9" rx="3"/><text class="ax" x="246.1" y="83.1" text-anchor="middle">22</text><text class="ax" x="246.1" y="154" text-anchor="middle">J</text><rect class="b0" x="262.7" y="104.6" width="17.3" height="35.4" rx="3"/><text class="ax" x="271.4" y="99.6" text-anchor="middle">15</text><text class="ax" x="271.4" y="154" text-anchor="middle">F</text><line class="gl" x1="6" x2="284" y1="140" y2="140"/><text class="ax" x="10" y="168">Apr 2025</text><text class="ax" x="280" y="168" text-anchor="end">Feb 2026</text></svg><figcaption>Site-wide reports raised in SafetyQube, April 2025 to February 2026. Before SafetyQube, reporting relied on a paper form that was rarely filled in.</figcaption></figure><figure class="chart"><h3>Site accidents a month, on average</h3><svg viewBox="0 0 290 62" role="img" aria-label="Bar chart. Site accidents averaged about 2.5 a month from August 2024 to March 2025 and about 1.5 a month from April 2025 to February 2026."><text class="ax" x="8" y="17">Aug 2024 to Mar 2025</text><rect class="b0" x="128" y="6" width="108.3" height="15" rx="3"/><text class="lb" x="242.3" y="18">2.5</text><text class="ax" x="8" y="43">Apr 2025 to Feb 2026</text><rect class="b1" x="128" y="32" width="65.0" height="15" rx="3"/><text class="lb" x="199.0" y="44">1.5</text></svg><figcaption>20 accidents from August 2024 to March 2025, then 17 from April 2025 to February 2026, by date of occurrence in the SafetyQube export.</figcaption></figure><div><h3>The evidence</h3><ul><li><a href="ehs-dashboard/">EHS readiness dashboard</a></li><li><a href="incident-log.html">Incident and near-miss log</a></li><li><a href="risk-assessment-dashboard.html">Risk assessment dashboard</a></li></ul></div>
       </div>
     </details>
-  </section>
-
-  <section class="wrap cases" id="problems" aria-labelledby="pr-h">
-    <h2 id="pr-h">Start from the problem</h2>
-    <p class="lead">Pick the problem you are facing. Each path lists the tools in the order I would use them and the question each one answers. Steps marked <b class="passes">passes it on</b> can send their details on to a later tool in the path, in your browser. You always confirm before anything is sent or used.</p>
-    <details class="case" style="--c:var(--green)">
-      <summary>Output is below plan<span>Find where the time goes, then fix the biggest loss</span></summary>
-      <ol class="path-steps">
-        <li><a href="schedule-adherence.html">Schedule adherence</a> <b class="passes">passes it on</b><span>When and where are we short of plan, and which reason costs the most?</span></li>
-        <li><a href="oee-downtime-log.html">OEE and downtime log</a> <b class="passes">passes it on</b><span>Is it availability, performance or quality, and what is the top stop reason?</span></li>
-        <li><a href="5-whys-tool.html">5 Whys root cause analysis</a><span>Why is the biggest loss happening?</span></li>
-        <li><a href="smed-simulator.html">SMED changeover simulator</a><span>If changeovers lead: how much shorter could they be?</span></li>
-        <li><a href="toc-simulator.html">TOC bottleneck simulator</a><span>If running slow leads: which station limits output?</span></li>
-        <li><a href="line-balancing.html">Line balancing</a><span>How do we share the work against takt?</span></li>
-        <li><a href="standard-work-sheet.html">Standard work sheet</a><span>How do we lock in the new way of working?</span></li>
-      </ol>
-    </details>
-    <details class="case" style="--c:var(--pink)">
-      <summary>The same fault keeps coming back<span>Find the cause, fix it, and prove it stays fixed</span></summary>
-      <ol class="path-steps">
-        <li><a href="handover-issue-tool.html">Shift handover issue log</a> <b class="passes">passes it on</b><span>How often has it come back, and who owns it?</span></li>
-        <li><a href="5-whys-tool.html">5 Whys root cause analysis</a> <b class="passes">passes it on</b><span>Why does it happen, with evidence at each step?</span></li>
-        <li><a href="a3-problem-solving.html">A3 problem solving sheet</a> <b class="passes">passes it on</b><span>Does it need a one-page plan? It can copy the 5 Whys in.</span></li>
-        <li><a href="corrective-action-tracker.html">Corrective action tracker</a><span>Is every action done, and checked by someone else?</span></li>
-        <li><a href="twi-job-instruction.html">TWI Job Instruction builder</a><span>Was the job never written down or taught? The 5 Whys can start the breakdown.</span></li>
-        <li><a href="spc-control-chart.html">SPC control chart</a><span>Has the fix really held? The 5 Whys can start the chart.</span></li>
-        <li><a href="gemba-walk-tracker.html">Gemba walk tracker</a><span>Does it look right when we go back and see?</span></li>
-      </ol>
-    </details>
-    <details class="case" style="--c:var(--pink)">
-      <summary>Quality is falling<span>Separate a real change from noise before acting</span></summary>
-      <ol class="path-steps">
-        <li><a href="calibration-register.html">Gauge calibration register</a> <b class="passes">passes it on</b><span>Can we trust the gauge? One found out of tolerance raises a report on the product it measured.</span></li>
-        <li><a href="spc-control-chart.html">SPC control chart</a> <b class="passes">passes it on</b><span>Is this a real signal or normal variation?</span></li>
-        <li><a href="ncr-register.html">Nonconforming output register</a> <b class="passes">passes it on</b><span>Is the bad product contained, and who decided what happens to it?</span></li>
-        <li><a href="5-whys-tool.html">5 Whys root cause analysis</a><span>What is causing the change?</span></li>
-        <li><a href="dmaic-fpy-dashboard.html">DMAIC improvement board</a><span>How does a full improvement project run, from define to control?</span></li>
-        <li><a href="standard-work-sheet.html">Standard work sheet</a><span>How do we stop it slipping back?</span></li>
-      </ol>
-    </details>
-    <details class="case" style="--c:var(--rose)">
-      <summary>Someone was hurt, or nearly was<span>Record it, investigate it, and close every action with a check</span></summary>
-      <ol class="path-steps">
-        <li><a href="incident-log.html">Incident and near-miss tracker</a> <b class="passes">passes it on</b><span>What happened, and is it reportable under RIDDOR?</span></li>
-        <li><a href="causal-tree-builder.html">Causal tree builder</a> <b class="passes">passes it on</b><span>What combination of causes led to it?</span></li>
-        <li><a href="swiss-cheese-dashboard.html">Swiss Cheese layers of defence</a><span>Which defences failed, and how often do they line up?</span></li>
-        <li><a href="corrective-action-tracker.html">Corrective action tracker</a><span>Is every action done, and checked by someone else?</span></li>
-        <li><a href="risk-assessment-dashboard.html">Risk assessment register</a><span>Does the risk assessment need to change?</span></li>
-      </ol>
-    </details>
-    <details class="case" style="--c:var(--rose)">
-      <summary>A risky job is coming up<span>Plan the controls before the work starts</span></summary>
-      <ol class="path-steps">
-        <li><a href="risk-assessment-dashboard.html">Risk assessment register</a><span>What could go wrong, and how bad is it?</span></li>
-        <li><a href="rams-dashboard.html">RAMS dashboard</a><span>Is the method statement complete and signed?</span></li>
-        <li><a href="qec-ergonomics-dashboard.html">Quick Exposure Check</a><span>If there is manual handling: what is the strain on the body?</span></li>
-        <li><a href="bowtie-builder.html">Bow-tie builder</a><span>Which barriers stop it happening, and which limit the harm?</span></li>
-      </ol>
-    </details>
-    <details class="case" style="--c:var(--pink)">
-      <summary>The line cannot hit takt<span>Measure the work, then rebalance it</span></summary>
-      <ol class="path-steps">
-        <li><a href="cycle-time-waste-tool.html">Cycle time and waste analysis</a><span>How long does each task really take, and how much is waste?</span></li>
-        <li><a href="SMV-TOOL/">Standard minute value tool</a><span>What should each job take, and what target does that set?</span></li>
-        <li><a href="line-balancing.html">Line balancing</a><span>Which stations are over takt?</span></li>
-        <li><a href="standard-work-sheet.html">Standard work sheet</a><span>Does the operator's sequence fit the cycle?</span></li>
-        <li><a href="sipoc-vsm-tool.html">SIPOC and value stream map</a><span>Where does work wait between steps?</span></li>
-      </ol>
-    </details>
-    <details class="case" style="--c:var(--green)">
-      <summary>Only one person can do the job<span>Find the single points of failure and train cover</span></summary>
-      <ol class="path-steps">
-        <li><a href="skills-matrix-builder.html">Skills Matrix Builder</a> <b class="passes">passes it on</b><span>Who is signed off on what, and who checked them? A skill short of cover can go to TWI as a training plan.</span></li>
-        <li><a href="company-skills-dashboard.html">Company Skills Dashboard</a><span>Which critical skills have too few people?</span></li>
-        <li><a href="twi-job-instruction.html">TWI Job Instruction builder</a><span>How do we teach the job so it sticks, and prove they can do it? Sign-offs can be recorded back in the matrix.</span></li>
-        <li><a href="standard-work-sheet.html">Standard work sheet</a><span>What is the method to train against?</span></li>
-      </ol>
-    </details>
-    <details class="case" style="--c:var(--green)">
-      <summary>Running the shift day to day<span>Keep the routine tight and the issues moving</span></summary>
-      <ol class="path-steps">
-        <li><a href="leader-standard-work.html">Leader standard work</a><span>Is my own routine happening, and what keeps knocking it off?</span></li>
-        <li><a href="daily-management-board.html">Daily management board</a> <b class="passes">passes it on</b><span>Did we hit our measures, and what is the action on each miss?</span></li>
-        <li><a href="handover-issue-tool.html">Shift handover issue log</a><span>What does the next shift need to know?</span></li>
-        <li><a href="gemba-walk-tracker.html">Gemba walk tracker</a> <b class="passes">passes it on</b><span>What did we see on the floor, and who owns it?</span></li>
-        <li><a href="7s-audit-dashboard/">7S audit review</a><span>Is the workplace organised, and is it staying that way?</span></li>
-        <li><a href="kaizen-idea-log.html">Kaizen and improvement idea log</a> <b class="passes">passes it on</b><span>Which ideas from the team are we acting on?</span></li>
-        <li><a href="corrective-action-tracker.html">Corrective action tracker</a><span>Is every action from the shift done, and checked by someone else?</span></li>
-      </ol>
-    </details>
-    <p class="note-try"><b>See it in action:</b> <a href="week-on-line-1.html">A week on Line 1</a> follows one quality problem from Monday's signal to a checked fix, through six of these tools, in about two minutes. It is a worked example with made-up figures.</p>
-    <p class="note-try"><b>How it all fits together:</b> the <a href="management-operating-system.html">management operating system</a> shows which meeting uses which tool, what makes a problem go up a tier, and how each miss is worked to a fix that holds.</p>
   </section>
 
   <section class="group" id="operations" style="--c:var(--green)">
@@ -861,6 +775,98 @@ footer a{color:var(--cyan)}
     </div>
   </section>
 
+  <section class="wrap cases" id="problems" aria-labelledby="pr-h">
+    <h2 id="pr-h">Start from the problem</h2>
+    <p class="lead">Pick the problem you are facing. Each path lists the tools in the order I would use them and the question each one answers. Steps marked <b class="passes">passes it on</b> can send their details on to a later tool in the path, in your browser. You always confirm before anything is sent or used.</p>
+    <details class="case" style="--c:var(--green)">
+      <summary>Output is below plan<span>Find where the time goes, then fix the biggest loss</span></summary>
+      <ol class="path-steps">
+        <li><a href="schedule-adherence.html">Schedule adherence</a> <b class="passes">passes it on</b><span>When and where are we short of plan, and which reason costs the most?</span></li>
+        <li><a href="oee-downtime-log.html">OEE and downtime log</a> <b class="passes">passes it on</b><span>Is it availability, performance or quality, and what is the top stop reason?</span></li>
+        <li><a href="5-whys-tool.html">5 Whys root cause analysis</a><span>Why is the biggest loss happening?</span></li>
+        <li><a href="smed-simulator.html">SMED changeover simulator</a><span>If changeovers lead: how much shorter could they be?</span></li>
+        <li><a href="toc-simulator.html">TOC bottleneck simulator</a><span>If running slow leads: which station limits output?</span></li>
+        <li><a href="line-balancing.html">Line balancing</a><span>How do we share the work against takt?</span></li>
+        <li><a href="standard-work-sheet.html">Standard work sheet</a><span>How do we lock in the new way of working?</span></li>
+      </ol>
+    </details>
+    <details class="case" style="--c:var(--pink)">
+      <summary>The same fault keeps coming back<span>Find the cause, fix it, and prove it stays fixed</span></summary>
+      <ol class="path-steps">
+        <li><a href="handover-issue-tool.html">Shift handover issue log</a> <b class="passes">passes it on</b><span>How often has it come back, and who owns it?</span></li>
+        <li><a href="5-whys-tool.html">5 Whys root cause analysis</a> <b class="passes">passes it on</b><span>Why does it happen, with evidence at each step?</span></li>
+        <li><a href="a3-problem-solving.html">A3 problem solving sheet</a> <b class="passes">passes it on</b><span>Does it need a one-page plan? It can copy the 5 Whys in.</span></li>
+        <li><a href="corrective-action-tracker.html">Corrective action tracker</a><span>Is every action done, and checked by someone else?</span></li>
+        <li><a href="twi-job-instruction.html">TWI Job Instruction builder</a><span>Was the job never written down or taught? The 5 Whys can start the breakdown.</span></li>
+        <li><a href="spc-control-chart.html">SPC control chart</a><span>Has the fix really held? The 5 Whys can start the chart.</span></li>
+        <li><a href="gemba-walk-tracker.html">Gemba walk tracker</a><span>Does it look right when we go back and see?</span></li>
+      </ol>
+    </details>
+    <details class="case" style="--c:var(--pink)">
+      <summary>Quality is falling<span>Separate a real change from noise before acting</span></summary>
+      <ol class="path-steps">
+        <li><a href="calibration-register.html">Gauge calibration register</a> <b class="passes">passes it on</b><span>Can we trust the gauge? One found out of tolerance raises a report on the product it measured.</span></li>
+        <li><a href="spc-control-chart.html">SPC control chart</a> <b class="passes">passes it on</b><span>Is this a real signal or normal variation?</span></li>
+        <li><a href="ncr-register.html">Nonconforming output register</a> <b class="passes">passes it on</b><span>Is the bad product contained, and who decided what happens to it?</span></li>
+        <li><a href="5-whys-tool.html">5 Whys root cause analysis</a><span>What is causing the change?</span></li>
+        <li><a href="dmaic-fpy-dashboard.html">DMAIC improvement board</a><span>How does a full improvement project run, from define to control?</span></li>
+        <li><a href="standard-work-sheet.html">Standard work sheet</a><span>How do we stop it slipping back?</span></li>
+      </ol>
+    </details>
+    <details class="case" style="--c:var(--rose)">
+      <summary>Someone was hurt, or nearly was<span>Record it, investigate it, and close every action with a check</span></summary>
+      <ol class="path-steps">
+        <li><a href="incident-log.html">Incident and near-miss tracker</a> <b class="passes">passes it on</b><span>What happened, and is it reportable under RIDDOR?</span></li>
+        <li><a href="causal-tree-builder.html">Causal tree builder</a> <b class="passes">passes it on</b><span>What combination of causes led to it?</span></li>
+        <li><a href="swiss-cheese-dashboard.html">Swiss Cheese layers of defence</a><span>Which defences failed, and how often do they line up?</span></li>
+        <li><a href="corrective-action-tracker.html">Corrective action tracker</a><span>Is every action done, and checked by someone else?</span></li>
+        <li><a href="risk-assessment-dashboard.html">Risk assessment register</a><span>Does the risk assessment need to change?</span></li>
+      </ol>
+    </details>
+    <details class="case" style="--c:var(--rose)">
+      <summary>A risky job is coming up<span>Plan the controls before the work starts</span></summary>
+      <ol class="path-steps">
+        <li><a href="risk-assessment-dashboard.html">Risk assessment register</a><span>What could go wrong, and how bad is it?</span></li>
+        <li><a href="rams-dashboard.html">RAMS dashboard</a><span>Is the method statement complete and signed?</span></li>
+        <li><a href="qec-ergonomics-dashboard.html">Quick Exposure Check</a><span>If there is manual handling: what is the strain on the body?</span></li>
+        <li><a href="bowtie-builder.html">Bow-tie builder</a><span>Which barriers stop it happening, and which limit the harm?</span></li>
+      </ol>
+    </details>
+    <details class="case" style="--c:var(--pink)">
+      <summary>The line cannot hit takt<span>Measure the work, then rebalance it</span></summary>
+      <ol class="path-steps">
+        <li><a href="cycle-time-waste-tool.html">Cycle time and waste analysis</a><span>How long does each task really take, and how much is waste?</span></li>
+        <li><a href="SMV-TOOL/">Standard minute value tool</a><span>What should each job take, and what target does that set?</span></li>
+        <li><a href="line-balancing.html">Line balancing</a><span>Which stations are over takt?</span></li>
+        <li><a href="standard-work-sheet.html">Standard work sheet</a><span>Does the operator's sequence fit the cycle?</span></li>
+        <li><a href="sipoc-vsm-tool.html">SIPOC and value stream map</a><span>Where does work wait between steps?</span></li>
+      </ol>
+    </details>
+    <details class="case" style="--c:var(--green)">
+      <summary>Only one person can do the job<span>Find the single points of failure and train cover</span></summary>
+      <ol class="path-steps">
+        <li><a href="skills-matrix-builder.html">Skills Matrix Builder</a> <b class="passes">passes it on</b><span>Who is signed off on what, and who checked them? A skill short of cover can go to TWI as a training plan.</span></li>
+        <li><a href="company-skills-dashboard.html">Company Skills Dashboard</a><span>Which critical skills have too few people?</span></li>
+        <li><a href="twi-job-instruction.html">TWI Job Instruction builder</a><span>How do we teach the job so it sticks, and prove they can do it? Sign-offs can be recorded back in the matrix.</span></li>
+        <li><a href="standard-work-sheet.html">Standard work sheet</a><span>What is the method to train against?</span></li>
+      </ol>
+    </details>
+    <details class="case" style="--c:var(--green)">
+      <summary>Running the shift day to day<span>Keep the routine tight and the issues moving</span></summary>
+      <ol class="path-steps">
+        <li><a href="leader-standard-work.html">Leader standard work</a><span>Is my own routine happening, and what keeps knocking it off?</span></li>
+        <li><a href="daily-management-board.html">Daily management board</a> <b class="passes">passes it on</b><span>Did we hit our measures, and what is the action on each miss?</span></li>
+        <li><a href="handover-issue-tool.html">Shift handover issue log</a><span>What does the next shift need to know?</span></li>
+        <li><a href="gemba-walk-tracker.html">Gemba walk tracker</a> <b class="passes">passes it on</b><span>What did we see on the floor, and who owns it?</span></li>
+        <li><a href="7s-audit-dashboard/">7S audit review</a><span>Is the workplace organised, and is it staying that way?</span></li>
+        <li><a href="kaizen-idea-log.html">Kaizen and improvement idea log</a> <b class="passes">passes it on</b><span>Which ideas from the team are we acting on?</span></li>
+        <li><a href="corrective-action-tracker.html">Corrective action tracker</a><span>Is every action from the shift done, and checked by someone else?</span></li>
+      </ol>
+    </details>
+    <p class="note-try"><b>See it in action:</b> <a href="week-on-line-1.html">A week on Line 1</a> follows one quality problem from Monday's signal to a checked fix, through six of these tools, in about two minutes. It is a worked example with made-up figures.</p>
+    <p class="note-try"><b>How it all fits together:</b> the <a href="management-operating-system.html">management operating system</a> shows which meeting uses which tool, what makes a problem go up a tier, and how each miss is worked to a fix that holds.</p>
+  </section>
+
   <section class="group" id="ai" style="--c:var(--violet)">
     <div class="wrap">
       <div class="group-head"><span class="num">04</span><h2>AI and digital skills</h2></div>
@@ -936,10 +942,15 @@ footer a{color:var(--cyan)}
 
   var box=document.createElement("div");
   box.className="wrap tabs";box.id="tools";
-  box.innerHTML='<h2 id="tabs-h">All 36 tools, by the role you are hiring for</h2><div class="tablist" role="tablist" aria-labelledby="tabs-h"></div>';
+  /* Every tool count on the page is the number of tool cards, so the figures cannot drift apart. */
+  var counts={},total=0;
+  panels.forEach(function(p,i){var n=p.querySelectorAll(".tile").length;counts[roles[i].id]=n;total+=n;});
+  counts.all=total;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tool-count]"),function(el){var n=counts[el.getAttribute("data-tool-count")];if(n!==undefined)el.textContent=n;});
+  box.innerHTML='<h2 id="tabs-h">All '+total+' tools, by the role you are hiring for</h2><div class="tablist" role="tablist" aria-labelledby="tabs-h"></div>';
   var list=box.querySelector(".tablist");
   var tabs=roles.map(function(r,i){
-    var p=panels[i],n=p.querySelectorAll(".tile").length;
+    var p=panels[i],n=counts[r.id];
     var b=document.createElement("button");
     b.type="button";b.className="tab";b.id="tab-"+r.id;
     b.setAttribute("role","tab");b.setAttribute("aria-controls",r.id);

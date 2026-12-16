@@ -27,7 +27,7 @@ For a two-minute worked example, read [A week on Line 1](https://rmilburn1980.gi
 
 ## What is in it
 
-37 tools. Every link opens the working page. How the calculations are checked: [calculation validation record](https://rmilburn1980.github.io/validation.html).
+38 tools. Every link opens the working page. How the calculations are checked: [calculation validation record](https://rmilburn1980.github.io/validation.html).
 
 ### Operations
 | Tool | What it does |
