@@ -105,8 +105,35 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
   #report table{font-size:.75rem;width:100%}#report th,#report td{border:1px solid #888;padding:3px 5px;background:#fff;color:#000}
   #report li{font-size:.85rem;margin:3px 0}#report .gapx{font-weight:700}
 }
-.mrow{display:grid;grid-template-columns:minmax(150px,1.4fr) minmax(110px,.8fr) 110px 90px minmax(140px,1.4fr);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.mrow{display:grid;grid-template-columns:minmax(170px,1.3fr) minmax(130px,170px) 110px minmax(220px,2fr);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .mrow:last-child{border-bottom:none}
+.topnotes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
+.topnotes .savebar,.topnotes .banner{margin:0;display:flex;align-items:center}
+.topnotes .banner[hidden]{display:none}
+@media (max-width:760px){.topnotes{grid-template-columns:1fr}}
+#dpNotice summary{cursor:pointer;list-style-position:inside}
+#dpNotice:not([open]){padding:8px 16px!important}
+.filemenu{margin:0 0 14px}
+.filemenu>summary{list-style:none;display:inline-flex;align-items:center;gap:10px}
+.filemenu>summary::-webkit-details-marker{display:none}
+.filemenu>summary::after{content:"\25BE";font-size:.8rem}
+.filemenu[open]>summary::after{content:"\25B4"}
+.filemenu>summary .sm{font-weight:400;color:var(--muted)}
+@media (max-width:560px){.filemenu>summary .sm{display:none}}
+.filemenu .toolbar{margin:10px 0 0}
+.status .linkbtn{font-size:inherit;min-height:32px}
+.mrow .nm .chip{margin-left:8px;vertical-align:2px}
+.mrow .val{display:flex;align-items:center;gap:6px}
+.mrow .val input{width:110px;flex:none}
+.mrow .val .tg{white-space:nowrap}
+.mrow .why{display:flex;align-items:center;gap:10px}
+.mrow .why input{flex:1;min-width:0}
+.mrow .why .linkbtn{white-space:nowrap;min-height:32px;min-width:92px;text-align:right}
+.mrow .why .none{color:var(--muted)}
+.mrow.hit{animation:hit 1.6s ease-out}
+@keyframes hit{0%{background:rgba(58,167,199,.25)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.mrow.hit{animation:none;outline:2px solid var(--accent)}}
+#flagList .linkbtn{min-height:32px;padding:4px 2px}
 .mrow .nm{font-weight:600}.mrow .tg{font-size:.78rem;color:var(--muted)}
 .mrow input{width:100%}
 .cat{display:inline-block;min-width:26px;text-align:center;border-radius:6px;padding:1px 6px;font-weight:700;font-size:.75rem;background:var(--b1);color:var(--ink);margin-right:6px}
@@ -130,7 +157,7 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 16px}
 .keyl{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:6px 0 0}
 .keyl i{display:inline-block;width:22px;height:0;border-top:3px solid var(--accent);vertical-align:middle;margin-right:6px}.keyl i.p{border-top:2px dashed var(--muted)}
-@media (max-width:760px){.mrow{grid-template-columns:1fr 1fr}.mrow .nmc{grid-column:1/-1}}
+@media (max-width:760px){.mrow{grid-template-columns:1fr 1fr}.mrow .nmc,.mrow .why{grid-column:1/-1}.mrow .why .none{display:none}}
 @media print{
   #report .rag{border:1px solid #000;background:#fff;color:#000}
 }
@@ -387,10 +414,13 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
   <button role="tab" aria-selected="false" data-tab="guide">How it works</button>
 </div></nav>
 <main>
+<div class="topnotes">
 <p class="savebar" id="saveNote" role="status"></p>
-<div id="dpNotice" role="note" style="background:#16263d;border:1px solid #facc15;border-radius:12px;padding:12px 16px;margin:0 0 14px;color:#e8eef7"><strong style="display:block;margin-bottom:4px">Data protection notice</strong><span style="font-size:.82rem;color:#a9b8cf">This tool records the names or roles of people who own and check actions. It stays in this browser and in files you save. Nothing is sent to this website. If you enter names, your employer is responsible for that data. Use initials or roles where you can, and do not record who was absent or why, health detail, or anything about an individual's conduct. Only use the tool with your employer's approval, on a company device, and save files only to your company's approved location. Clear data from this browser when you have finished.</span></div>
-<div class="banner" id="banner" hidden>Example data is loaded. Every measure, reading and action tagged Example is made up so you can see how the checks work. It is not a real record. Press Clear everything to start your own.</div>
+<div class="banner" id="banner" hidden>Example data: every measure, reading and action tagged Example is made up. Use Clear everything in the File menu to start your own.</div>
+</div>
+<details id="dpNotice" role="note" open style="background:#16263d;border:1px solid #facc15;border-radius:12px;padding:12px 16px;margin:0 0 14px;color:#e8eef7"><summary><strong>Data protection notice</strong></summary><span style="display:block;margin-top:6px;font-size:.82rem;color:#a9b8cf">This tool records the names or roles of people who own and check actions. It stays in this browser and in files you save. Nothing is sent to this website. If you enter names, your employer is responsible for that data. Use initials or roles where you can, and do not record who was absent or why, health detail, or anything about an individual's conduct. Only use the tool with your employer's approval, on a company device, and save files only to your company's approved location. Clear data from this browser when you have finished.</span></details>
 <div class="status st-empty" id="status" role="status" aria-live="polite"></div>
+<details class="filemenu" id="fileMenu"><summary class="btn sec">File and data <span class="sm">Load example, save, load, CSV, print, send, clear</span></summary>
 <div class="toolbar">
   <button class="btn sec" id="btnExample">Load example</button>
   <button class="btn sec" id="btnSave">Save data file</button>
@@ -401,6 +431,7 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
   <button class="btn danger" id="btnClear">Clear everything</button>
   <input type="file" id="file" accept="application/json,.json" style="position:absolute;left:-9999px" tabindex="-1" aria-label="Load data file">
 </div>
+</details>
 <p class="sm" id="sendNote" role="status"></p>
 
 <section id="tab-board">
@@ -571,8 +602,8 @@ function openLinked(mid){return D.actions.filter(function(a){return a.mid===mid&
 /* ---------- checks ---------- */
 function analyse(){
   var gaps=[],notes=[],td=today();
-  function g(msg,o){gaps.push({msg:msg,a:o&&o.a||0,m:o&&o.m||0});}
-  function n(msg,o){notes.push({msg:msg,a:o&&o.a||0,m:o&&o.m||0});}
+  function g(msg,o){gaps.push({msg:msg,a:o&&o.a||0,m:o&&o.m||0,d:o&&o.d||""});}
+  function n(msg,o){notes.push({msg:msg,a:o&&o.a||0,m:o&&o.m||0,d:o&&o.d||""});}
   var anyRecent=false;
   D.measures.forEach(function(m){
     var nm=(catName(m.cat)||"")+": "+(m.name.trim()||"(unnamed measure)");
@@ -582,15 +613,15 @@ function analyse(){
     var days=Object.keys(D.entries).filter(function(k){return D.entries[k][m.id]&&D.entries[k][m.id].v!==null;}).sort();
     var wk=lastWork(5),miss=wk.filter(function(d){var e=reading(m.id,d);return !e||e.v===null;});
     if(days.length&&days[days.length-1]>=off(-7))anyRecent=true;
-    if(miss.length&&m.name.trim())g(nm+": no reading on "+miss.length+" of the last "+wk.length+" working days ("+miss.slice().reverse().map(fmt).join(", ")+").",{m:m.id});
+    if(miss.length&&m.name.trim())g(nm+": no reading on "+miss.length+" of the last "+wk.length+" working days ("+miss.slice().reverse().map(fmt).join(", ")+").",{m:m.id,d:miss[0]});
     /* latest reading within a week */
     var last=days.length?days[days.length-1]:"";
     if(last&&daysBetween(last,td)<=7){
       var e=reading(m.id,last),r=ragOf(m,e.v),lk=openLinked(m.id);
-      if(r==="r"&&!lk.length)g(nm+" was red on "+fmt(last)+" ("+fnum(e.v)+(m.unit?" "+m.unit:"")+") and has no open action against it.",{m:m.id});
+      if(r==="r"&&!lk.length)g(nm+" was red on "+fmt(last)+" ("+fnum(e.v)+(m.unit?" "+m.unit:"")+") and has no open action against it.",{m:m.id,d:last});
       /* streak of red readings */
       var st=0;for(var i=days.length-1;i>=0;i--){if(ragOf(m,reading(m.id,days[i]).v)==="r")st++;else break;}
-      if(st>=3&&!lk.some(function(a){return a.esc;}))g(nm+" has been red on "+st+" readings in a row and nothing is marked for the next tier.",{m:m.id});
+      if(st>=3&&!lk.some(function(a){return a.esc;}))g(nm+" has been red on "+st+" readings in a row and nothing is marked for the next tier.",lk.length?{a:lk[0].id}:{m:m.id,d:last});
     }
   });
   if(D.measures.length&&!anyRecent)g("No readings in the last 7 days. Either the board is not being filled in, or the readings are being kept elsewhere.");
@@ -624,9 +655,9 @@ function touch(){dirty=true;renderSave();clearTimeout(saveT);saveT=setTimeout(sa
 window.addEventListener("pagehide",function(){if(dirty)saveNow();});
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&dirty)saveNow();});
 function renderSave(){var el=$("saveNote");
-  if(!storeOk){el.className="savebar dirty";el.textContent="This browser is not keeping your work. Use Save data file before you close the page.";}
+  if(!storeOk){el.className="savebar dirty";el.textContent="This browser is not keeping your work. Use Save data file in the File menu before you close the page.";}
   else if(dirty){el.className="savebar dirty";el.textContent="Saving in this browser…";}
-  else{el.className="savebar";el.textContent="Saved in this browser only. Use Save data file to keep a copy you can move or restore.";}}
+  else{el.className="savebar";el.textContent="Saved in this browser only. Use Save data file in the File menu to keep a copy you can move or restore.";}}
 function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();}
 function nextMid(){var m=0;D.measures.forEach(function(x){if(x.id>m)m=x.id;});return m+1;}
 function nextAid(){var m=0;D.actions.forEach(function(x){if(x.id>m)m=x.id;});return m+1;}
@@ -638,7 +669,7 @@ function renderAll(){renderStatus();renderBoard();renderMonth();renderScore();re
 function renderStatus(){
   var A=analyse(),el=$("status");el.innerHTML="";
   if(!D.measures.length){el.className="status st-empty";add(el,h("strong",{text:"No measures yet."}),h("div",{class:"sm",text:"Add measures on the Measures tab, or load the example."}));return;}
-  if(A.gaps.length){el.className="status st-over";add(el,h("strong",{text:"Gaps found. Do not rely on this board until they are dealt with."}),h("div",{class:"sm",text:plural(A.gaps.length,"gap")+" and "+plural(A.notes.length,"note")+". Open Checks for the full list."}));}
+  if(A.gaps.length){el.className="status st-over";add(el,h("strong",{text:"Gaps found. Do not rely on this board until they are dealt with."}),h("div",{class:"sm"},plural(A.gaps.length,"gap")+" and "+plural(A.notes.length,"note")+". ",h("button",{type:"button",class:"linkbtn",text:"Open Checks for the full list",onclick:function(){showTab("checks");$("tab-checks").scrollIntoView({block:"start"});}})));}
   else{el.className="status st-ok";add(el,h("strong",{text:"No gaps found by these checks."}),h("div",{class:"sm",text:"This does not mean the readings are true or the process is under control."}));}
 }
 
@@ -666,19 +697,30 @@ function renderBoard(){
         var v=num(inp.value),n=note.value.slice(0,160),day=D.entries[curDate]||(D.entries[curDate]={});
         if(inp.value.trim()!==""&&v===null){inp.setAttribute("aria-invalid","true");return;}inp.removeAttribute("aria-invalid");
         if(v===null&&!n.trim()){delete day[m.id];if(!Object.keys(day).length)delete D.entries[curDate];}else day[m.id]={v:v,n:n};
-        var rr=ragOf(m,v);chip.className="rag "+rr;chip.textContent=RAGT[rr]+"  "+RAGW[rr];touch();renderStatus();renderChecks();renderMonth();renderKpisOnly();
+        var rr=ragOf(m,v);chip.className="rag "+rr;chip.textContent=RAGT[rr]+"  "+RAGW[rr];var foc=document.activeElement===note;if(!foc)row._fill(rr);touch();renderStatus();renderChecks();renderMonth();renderKpisOnly();
       }
       inp.addEventListener("change",commit);note.addEventListener("change",commit);
-      card.appendChild(h("div",{class:"mrow"},
-        h("div",{class:"nmc"},h("div",{class:"nm",text:m.name||"(unnamed)"}),h("div",{class:"tg",text:targetText(m)+(m.unit&&false?"":"")})),
-        h("div",{},inp,m.unit?h("span",{class:"tg",text:" "+m.unit}):null),
+      var isEx=m.ex&&/^Example:\s*/.test(m.name),nmTxt=isEx?m.name.replace(/^Example:\s*/,""):(m.name||"(unnamed)");
+      var why=h("div",{class:"why"}),row=h("div",{class:"mrow","data-mid":m.id,"data-rag":r},
+        h("div",{class:"nmc"},h("div",{class:"nm"},nmTxt,isEx?h("span",{class:"chip",text:"Example"}):null),h("div",{class:"tg",text:targetText(m)})),
+        h("div",{class:"val"},inp,m.unit?h("span",{class:"tg",text:m.unit}):null),
         h("div",{},chip),
-        h("div",{},lk.length?h("button",{class:"linkbtn",type:"button",text:plural(lk.length,"open action"),onclick:function(){$("aFilter").value="open";showTab("actions");}}):(r==="r"?h("button",{class:"linkbtn",type:"button",text:"Add an action",onclick:function(){newAction(m.id);}}):null)),
-        note));
+        why);
+      function fillWhy(rr){why.innerHTML="";var need=rr==="a"||rr==="r"||note.value.trim()!=="";row.setAttribute("data-rag",rr);
+        if(need)why.appendChild(note);else why.appendChild(h("span",{class:"none sm","aria-hidden":"true",text:"—"}));
+        var l2=openLinked(m.id);
+        if(l2.length)why.appendChild(h("button",{class:"linkbtn",type:"button",text:plural(l2.length,"open action"),onclick:function(){$("aFilter").value="open";showTab("actions");}}));
+        else if(rr==="r")why.appendChild(h("button",{class:"linkbtn",type:"button",text:"Add an action",onclick:function(){newAction(m.id);}}));}
+      fillWhy(r);row._fill=fillWhy;
+      card.appendChild(row);
     });
     t.appendChild(card);
   });
 }
+function goRow(mid,d){setDate(d);showTab("board");var row=document.querySelector('#tiles .mrow[data-mid="'+mid+'"]');if(!row)return;
+  row.scrollIntoView({block:"center"});row.classList.remove("hit");void row.offsetWidth;row.classList.add("hit");
+  var r=row.getAttribute("data-rag"),vi=row.querySelector(".val input"),add=[].filter.call(row.querySelectorAll(".why .linkbtn"),function(b){return b.textContent==="Add an action";})[0],
+    t=vi.value===""?vi:(add||((r==="a"||r==="r")?row.querySelector(".why input"):vi));if(t)t.focus({preventScroll:true});}
 function renderKpisOnly(){
   var k=$("kpis");k.innerHTML="";var td=today(),cnt={g:0,a:0,r:0,n:0};
   D.measures.forEach(function(m){var e=reading(m.id,curDate);cnt[ragOf(m,e?e.v:null)]++;});
@@ -856,6 +898,7 @@ function renderChecks(){
   function grp(title,list,cls){if(!list.length)return;add(fl,h("h3",{text:title+" ("+list.length+")"}));var ul=h("ul",{class:"fl"});
     list.forEach(function(x){var li=h("li",{class:cls,text:x.msg+" "});
       if(x.a)li.appendChild(h("button",{class:"linkbtn",type:"button",text:"Open it",onclick:function(){showTab("actions");$("aFilter").value="all";renderActions();openAction(x.a);}}));
+      else if(x.m&&x.d)li.appendChild(h("button",{class:"linkbtn",type:"button",text:"Go to "+fmt(x.d).slice(0,5)+" on the board",onclick:function(){goRow(x.m,x.d);}}));
       else if(x.m)li.appendChild(h("button",{class:"linkbtn",type:"button",text:"Open measures",onclick:function(){showTab("measures");}}));
       ul.appendChild(li);});fl.appendChild(ul);}
   grp("Gaps",A.gaps,"g");grp("Notes",A.notes,"o");
@@ -950,6 +993,8 @@ function defDate(){var td=today();if(D.example&&!D.entries[td]){var k=Object.key
 var sv=load();if(sv)D=sv;else{D=example();saveNow();}
 curDate=defDate();$("bDate").value=curDate;curMonth=curDate.slice(0,7);$("mSel").value=curMonth;
 renderAll();renderSave();
+(function(){var d=$("dpNotice"),fm=$("fileMenu"),u=uiGet();if(u.dpClosed)d.open=false;if(u.fileOpen)fm.open=true;
+  d.addEventListener("toggle",function(){uiSet("dpClosed",!d.open);});fm.addEventListener("toggle",function(){uiSet("fileOpen",fm.open);});})();
 var ui=uiGet();showTab(["board","month","score","actions","measures","checks","guide"].indexOf(ui.tab)>=0?ui.tab:"board");
 window.__tb={analyse:analyse,ragOf:ragOf,state:function(){return D;},clean:clean,set:function(x){D=clean(x);renderAll();},monthStats:monthStats,score:score,setDate:setDate};
 })();
