@@ -106,6 +106,58 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
   #report li{font-size:.85rem;margin:3px 0}#report .gapx{font-weight:700}
 }
 .chartbox{overflow-x:auto}
+.topnotes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
+.topnotes .savebar,.topnotes .banner{margin:0;display:flex;align-items:center}
+.topnotes .banner[hidden]{display:none}
+@media (max-width:760px){.topnotes{grid-template-columns:1fr}}
+#dpNotice summary{cursor:pointer;list-style-position:inside}
+#dpNotice:not([open]){padding:8px 16px!important}
+.filemenu{margin:0 0 14px}
+.filemenu>summary{list-style:none;display:inline-flex;align-items:center;gap:10px}
+.filemenu>summary::-webkit-details-marker{display:none}
+.filemenu>summary::after{content:"\25BE";font-size:.8rem}
+.filemenu[open]>summary::after{content:"\25B4"}
+.filemenu>summary .sm{font-weight:400;color:var(--muted)}
+@media (max-width:560px){.filemenu>summary .sm{display:none}}
+.filemenu .toolbar{margin:10px 0 0}
+.status .linkbtn{font-size:inherit;min-height:32px}
+#flagList .linkbtn{min-height:32px;padding:4px 2px}
+.rules{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:8px 14px;margin:0 0 14px}
+.rules summary{cursor:pointer}.rules[open] summary{margin-bottom:6px}.rules .toolbar{margin:6px 0 4px}
+#rows tr.dayrow th{background:var(--panel2);color:var(--text);text-transform:none;letter-spacing:0;font-size:.9rem;white-space:normal}
+#rows tr.dayrow .sm{font-weight:400;color:var(--muted);margin-left:8px}
+#rows tr.grp td{background:rgba(255,255,255,.02)}
+#rows tr.grp .tg{white-space:nowrap;background:none;border:0;color:var(--accent);font:inherit;font-size:.85rem;cursor:pointer;padding:6px 0;min-height:32px;text-align:left}
+#rows tr.grp .tg:hover{text-decoration:underline}
+#rows tr.child td.c-line{color:var(--muted);padding-left:24px}
+#rows td.c-line,#rows td.g-line{white-space:nowrap}#rows td.g-line{font-weight:700}#rows td.c-res,#rows td.g-res{white-space:nowrap}
+#rows .btn.small{font-size:.85rem;min-height:34px}
+.chip{font-size:.75rem}
+.kgroup h3{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.kgroup .kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px}
+#kpis{display:block}
+.sa2{width:100%;height:auto;display:block}
+.sa2 text{font-family:inherit}
+.keyl i.bad{background:#ff8f8f}.keyl i.ref{background:none;border-top:2px dashed var(--muted);height:0;vertical-align:middle}
+@media (max-width:760px){
+  #rows{min-width:0}#rows thead{display:none}
+  #rows tr.rec{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  #rows tr.rec td{border:0;padding:0}
+  #rows tr.rec td.c-line{grid-column:1;font-weight:700}
+  #rows tr.rec td.c-block{grid-column:1;color:var(--muted)}
+  #rows tr.rec td.c-act{grid-column:2;grid-row:1/span 2;align-self:center}
+  #rows tr.rec td.c-plan,#rows tr.rec td.c-actual,#rows tr.rec td.c-pct{display:none}
+  #rows tr.rec td.c-sum{display:block;grid-column:1/-1;margin-top:4px;text-align:left}
+  #rows tr.rec td.c-res{grid-column:1/-1;margin-top:6px}
+  #rows tr.rec td.c-why{grid-column:1/-1;margin-top:4px;color:var(--muted)}
+  #rows tr.rec td.c-why:empty{display:none}
+  #rows tr.dayrow{display:block}#rows tr.dayrow th{display:block}
+  #rows tr.grp{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  #rows tr.grp td{border:0;padding:0;background:none}#rows tr.grp td.g-num,#rows tr.grp td.g-act{display:none}
+  #rows tr.grp td.g-res,#rows tr.grp td.g-why{grid-column:1/-1;margin-top:4px}#rows tr.grp td.g-why{color:var(--muted)}#rows tr.grp td.g-why:empty{display:none}
+  #rows tr.child td.c-line{padding-left:0}
+}
+#rows td.c-sum{display:none}
 .sa{width:100%;height:auto;display:block;min-width:520px}
 .sa text{fill:var(--text);font-size:11px;font-family:inherit}.sa .mut{fill:var(--muted);font-size:10px}
 .sa .grid{stroke:var(--line);stroke-width:1}.sa .pl{fill:var(--muted)}.sa .ac{fill:var(--accent)}.sa .cum{fill:none;stroke:var(--med);stroke-width:2.5}.sa .cd{fill:var(--med)}
@@ -363,12 +415,14 @@ td.num,th.num{text-align:right}
   <button role="tab" aria-selected="false" data-tab="guide">How it works</button>
 </div></nav>
 <main>
+<div class="topnotes">
 <p class="savebar" id="saveNote" role="status"></p>
-<div id="dpNotice" role="note" style="background:#16263d;border:1px solid #facc15;border-radius:12px;padding:12px 16px;margin:0 0 14px;color:#e8eef7"><strong style="display:block;margin-bottom:4px">Data protection notice</strong><span style="font-size:.82rem;color:#a9b8cf">This tool records production output, which can reveal how a team or shift performed. It stays in this browser and in files you save. Nothing is sent to this website. Name lines or cells, not people. Do not use it to rank individuals, and do not record who was absent or why. Only use the tool with your employer's approval, on a company device, and save files only to your company's approved location. Clear data from this browser when you have finished.</span></div>
-<div class="banner" id="banner" hidden>Example data is loaded. Every record tagged Example is made up so you can see how the checks work. It is not a real record. Press Clear everything to start your own.</div>
+<div class="banner" id="banner" hidden>Example data: every record tagged Example is made up. Use Clear everything in the File menu to start your own.</div>
+</div>
+<details id="dpNotice" role="note" open style="background:#16263d;border:1px solid #facc15;border-radius:12px;padding:12px 16px;margin:0 0 14px;color:#e8eef7"><summary><strong>Data protection notice</strong></summary><span style="display:block;margin-top:6px;font-size:.82rem;color:#a9b8cf">This tool records production output, which can reveal how a team or shift performed. It stays in this browser and in files you save. Nothing is sent to this website. Name lines or cells, not people. Do not use it to rank individuals, and do not record who was absent or why. Only use the tool with your employer's approval, on a company device, and save files only to your company's approved location. Clear data from this browser when you have finished.</span></details>
 <div class="status st-empty" id="status" role="status" aria-live="polite"></div>
+<details class="filemenu" id="fileMenu"><summary class="btn sec">File and data <span class="sm">Load example, save, load, CSV, print, clear</span></summary>
 <div class="toolbar">
-  <button class="btn" id="btnAdd">Add a record</button>
   <button class="btn sec" id="btnExample">Load example</button>
   <button class="btn sec" id="btnSave">Save data file</button>
   <button class="btn sec" id="btnLoad">Load data file</button>
@@ -377,11 +431,15 @@ td.num,th.num{text-align:right}
   <button class="btn danger" id="btnClear">Clear everything</button>
   <input type="file" id="file" accept="application/json,.json" style="position:absolute;left:-9999px" tabindex="-1" aria-label="Load data file">
 </div>
+</details>
 
 <section id="tab-log">
-  <div class="toolbar"><label class="sm">Show <select id="fRange" aria-label="Range"><option value="14" selected>Last 14 days</option><option value="31">Last 31 days</option><option value="0">All records</option></select></label>
-    <label class="sm">A block counts as met when actual is at least <input type="number" id="tol" min="0" max="50" step="1" style="width:70px" aria-label="Tolerance percent"> % below plan or better</label>
-    <label class="sm">Overbuild noted above <input type="number" id="ovr" min="1" max="200" step="1" style="width:70px" aria-label="Overbuild percent"> % over plan</label></div>
+  <div class="toolbar"><button class="btn" id="btnAdd">Add a record</button><label class="sm">Show <select id="fRange" aria-label="Range"><option value="14" selected>Last 14 days</option><option value="31">Last 31 days</option><option value="0">All records</option></select></label>
+    <button class="btn sec small" type="button" id="btnExpand">Show every block</button></div>
+  <details class="rules" id="rulesBox"><summary><strong>Rules</strong> <span class="sm" id="rulesSum"></span></summary>
+    <p class="sm">These rules change how every block is judged, on every tab.</p>
+    <div class="toolbar"><label class="sm">A block counts as met when actual is at least <input type="number" id="tol" min="0" max="50" step="1" style="width:70px" aria-label="Tolerance percent"> % below plan or better</label>
+    <label class="sm">Overbuild noted above <input type="number" id="ovr" min="1" max="200" step="1" style="width:70px" aria-label="Overbuild percent"> % over plan</label></div></details>
   <div class="tablewrap"><table id="rows"></table></div>
   <p class="sm" id="rowNote"></p>
 </section>
@@ -393,8 +451,8 @@ td.num,th.num{text-align:right}
     <label class="sm">Unit <select id="unitSel" aria-label="Unit"></select></label></div>
   <p class="disc" id="dashNote"></p>
   <div class="kpis" id="kpis"></div>
-  <div class="card"><h2>Planned and actual by day</h2><div class="chartbox" id="chDay"></div><div class="keyl"><span><i class="p"></i>Planned</span><span><i class="a"></i>Actual</span></div><div class="tablewrap" style="margin-top:10px"><table id="dayTable"></table></div></div>
-  <div class="card"><h2>Units short, by reason</h2><div class="chartbox" id="chPar"></div><div class="keyl"><span><i class="a"></i>Units short</span><span><i class="c"></i>Cumulative share</span></div><div class="tablewrap" style="margin-top:10px"><table id="parTable"></table></div><div id="parNext"></div></div>
+  <div class="card"><h2>Output against plan, by day</h2><div class="chartbox" id="chDay"></div><div class="keyl"><span><i class="a"></i>Met the plan</span><span><i class="bad"></i>Below plan</span><span><i class="ref"></i>100% of plan</span></div><div class="tablewrap" style="margin-top:10px"><table id="dayTable"></table></div></div>
+  <div class="card"><h2>Units short, by reason</h2><div class="chartbox" id="chPar"></div><p class="sm" style="margin:6px 0 0">Units short by reason, largest first. Orange: the reasons that make up the first 80% of units short.</p><div class="tablewrap" style="margin-top:10px"><table id="parTable"></table></div><div id="parNext"></div></div>
   <div class="card"><h2>By line</h2><div class="tablewrap"><table id="lineTable"></table></div></div>
 </section>
 
@@ -556,9 +614,9 @@ function touch(){dirty=true;renderSave();clearTimeout(saveT);saveT=setTimeout(sa
 window.addEventListener("pagehide",function(){if(dirty)saveNow();});
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&dirty)saveNow();});
 function renderSave(){var el=$("saveNote");
-  if(!storeOk){el.className="savebar dirty";el.textContent="This browser is not keeping your work. Use Save data file before you close the page.";}
+  if(!storeOk){el.className="savebar dirty";el.textContent="This browser is not keeping your work. Use Save data file in the File menu before you close the page.";}
   else if(dirty){el.className="savebar dirty";el.textContent="Saving in this browser…";}
-  else{el.className="savebar";el.textContent="Saved in this browser only. Use Save data file to keep a copy you can move or restore.";}}
+  else{el.className="savebar";el.textContent="Saved in this browser only. Use Save data file in the File menu to keep a copy you can move or restore.";}}
 function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();}
 function nextId(){var m=0;D.rows.forEach(function(i){if(i.id>m)m=i.id;});return m+1;}
 function kpi(n,l,c){return h("div",{class:"kpi "+(c||"")},h("div",{class:"n",text:String(n)}),h("div",{class:"l",text:l}));}
@@ -566,26 +624,48 @@ function renderAll(){$("tol").value=String(D.tol);$("ovr").value=String(D.ovr);r
 function renderStatus(){
   var A=analyse(),el=$("status");el.innerHTML="";
   if(!D.rows.length){el.className="status st-empty";add(el,h("strong",{text:"No records yet."}),h("div",{class:"sm",text:"Add a record, or load the example."}));return;}
-  if(A.gaps.length){el.className="status st-over";add(el,h("strong",{text:"Gaps found. Do not rely on these results until they are dealt with."}),h("div",{class:"sm",text:plural(A.gaps.length,"gap")+" and "+plural(A.notes.length,"note")+". Open Checks for the full list."}));}
+  if(A.gaps.length){el.className="status st-over";add(el,h("strong",{text:"Gaps found. Do not rely on these results until they are dealt with."}),h("div",{class:"sm"},plural(A.gaps.length,"gap")+" and "+plural(A.notes.length,"note")+". ",h("button",{type:"button",class:"linkbtn",text:"Open Checks for the full list",onclick:function(){showTab("checks");$("tab-checks").scrollIntoView({block:"start"});}})));}
   else{el.className="status st-ok";add(el,h("strong",{text:"No gaps found by these checks."}),h("div",{class:"sm",text:"This does not mean the plan was right or the counts are true."}));}
 }
 
 /* ---------- records ---------- */
+var openGrp={},expandAll=false;
 function renderRows(){
   var t=$("rows");t.innerHTML="";var td=today();
+  $("rulesSum").textContent="A block is met at "+D.tol+"% below plan or better. Overbuild is noted above "+D.ovr+"% over plan.";
   var list=D.rows.filter(function(r){return !range||!r.date||r.date>td||daysBetween(r.date,td)<range;});
   list.sort(function(a,b){return (b.date||"").localeCompare(a.date||"")||a.line.localeCompare(b.line)||a.block.localeCompare(b.block);});
   var shown=list.slice(0,300);
-  t.appendChild(h("thead",{},h("tr",{},["Date","Line","Block","Planned","Actual","Of plan","Result","Reason","Actions"].map(function(x,i){return h("th",{class:(i>=3&&i<=5)?"num":"",text:x});}))));
+  t.appendChild(h("thead",{},h("tr",{},["Line","Block","Planned","Actual","Of plan","Result","Reason","Actions"].map(function(x,i){return h("th",{class:(i>=2&&i<=4)?"num":"",text:x});}))));
   var tb=h("tbody");
-  if(!shown.length)tb.appendChild(h("tr",{},h("td",{colspan:"9",text:D.rows.length?"No records in this range.":"Nothing here yet."})));
-  shown.forEach(function(r){var j=judge(r),res={met:["ok","On plan"],miss:["r","Missed"],noact:["y","No actual"],noplan:["y","No plan"],zero:["ok","Nothing planned"],unplanned:["y","Built with nothing planned"]}[j];
-    tb.appendChild(h("tr",{},h("td",{text:fmt(r.date)}),h("td",{text:r.line}),h("td",{text:r.block}),h("td",{class:"num",text:fnum(r.planned)+(r.unit&&r.planned!==null?" "+r.unit:"")}),h("td",{class:"num",text:fnum(r.actual)}),
-      h("td",{class:"num",text:(r.planned>0&&r.actual!==null)?Math.round(r.actual/r.planned*100)+"%":""}),h("td",{},h("span",{class:"chip "+res[0],text:res[1]}),r.ex?h("span",{class:"chip",text:"Example"}):null),h("td",{text:j==="miss"?rname(r.reason):""}),
-      h("td",{},h("button",{class:"btn sec small",type:"button","data-k":"r"+r.id,text:"Edit",onclick:function(){openRow(r.id);}}))));});
+  if(!shown.length)tb.appendChild(h("tr",{},h("td",{colspan:"8",text:D.rows.length?"No records in this range.":"Nothing here yet."})));
+  var RES={met:["ok","On plan"],miss:["r","Missed"],noact:["y","No actual"],noplan:["y","No plan"],zero:["ok","Nothing planned"],unplanned:["y","Built with nothing planned"]};
+  function pct(r){return (r.planned>0&&r.actual!==null)?Math.round(r.actual/r.planned*100)+"%":"";}
+  function recRow(r,child){var j=judge(r),res=RES[j],u=r.unit&&r.planned!==null?" "+r.unit:"";
+    return h("tr",{class:"rec"+(child?" child":"")},h("td",{class:"c-line",text:r.line}),h("td",{class:"c-block",text:r.block}),
+      h("td",{class:"num c-plan",text:fnum(r.planned)+u}),h("td",{class:"num c-actual",text:fnum(r.actual)}),h("td",{class:"num c-pct",text:pct(r)}),
+      h("td",{class:"c-sum",text:r.actual!==null&&r.planned!==null?fnum(r.actual)+" of "+fnum(r.planned)+u+(pct(r)?" ("+pct(r)+")":""):(r.planned!==null?"Planned "+fnum(r.planned)+u+", no actual":"")}),
+      h("td",{class:"c-res"},h("span",{class:"chip "+res[0],text:res[1]}),r.ex?h("span",{class:"chip",text:"Example"}):null),h("td",{class:"c-why",text:j==="miss"?rname(r.reason):""}),
+      h("td",{class:"c-act"},h("button",{class:"btn sec small",type:"button","data-k":"r"+r.id,text:"Edit",onclick:function(){openRow(r.id);}})));}
+  var days=[],byDay={};shown.forEach(function(r){var d=r.date||"";if(!byDay[d]){byDay[d]=[];days.push(d);}byDay[d].push(r);});
+  days.forEach(function(d){var rs=byDay[d],c={met:0,miss:0,noact:0,blocks:0};rs.forEach(function(r){var j=judge(r);if(j==="met"||j==="miss"){c.blocks++;c[j]++;}else if(j==="noact")c.noact++;});
+    tb.appendChild(h("tr",{class:"dayrow"},h("th",{colspan:"8"},d?fmt(d):"No date",h("span",{class:"sm",text:c.met+" of "+plural(c.blocks,"block")+" on plan"+(c.miss?" · "+c.miss+" missed":"")+(c.noact?" · "+c.noact+" with no actual":"")}))));
+    var lines=[],byLine={};rs.forEach(function(r){var l=r.line;if(!byLine[l]){byLine[l]=[];lines.push(l);}byLine[l].push(r);});
+    lines.forEach(function(l){var ls=byLine[l];
+      if(ls.length<3){ls.forEach(function(r){tb.appendChild(recRow(r,false));});return;}
+      var gk=d+"|"+l,open=expandAll||openGrp[gk],m={met:0,miss:0,blocks:0,pl:0,ac:0},units={},why={};
+      ls.forEach(function(r){var j=judge(r);if(j==="met"||j==="miss"){m.blocks++;m[j]++;m.pl+=r.planned;m.ac+=r.actual;}units[r.unit||""]=1;if(j==="miss"){var w=rname(r.reason);why[w]=(why[w]||0)+1;}});
+      var oneU=Object.keys(units).length===1?Object.keys(units)[0]:null,whyT=Object.keys(why).map(function(w){return w+(why[w]>1?" ×"+why[w]:"");}).join(", ");
+      var tg=h("button",{class:"tg",type:"button","aria-expanded":String(!!open),text:(open?"Hide":"Show")+" "+ls.length+" blocks "+(open?"▴":"▾"),onclick:function(){openGrp[gk]=!open;renderRows();}});
+      tb.appendChild(h("tr",{class:"grp"},h("td",{class:"g-line",text:l}),h("td",{class:"g-tg"},tg),
+        h("td",{class:"num g-num",text:oneU!==null?fnum(m.pl)+(oneU?" "+oneU:""):""}),h("td",{class:"num g-num",text:oneU!==null?fnum(m.ac):""}),h("td",{class:"num g-num",text:oneU!==null&&m.pl>0?Math.round(m.ac/m.pl*100)+"%":""}),
+        h("td",{class:"g-res"},h("span",{class:"chip "+(m.miss?"r":"ok"),text:m.met+" of "+m.blocks+" on plan"})),h("td",{class:"g-why",text:whyT}),h("td",{class:"g-act"})));
+      if(open)ls.forEach(function(r){tb.appendChild(recRow(r,true));});});});
   t.appendChild(tb);
+  $("btnExpand").textContent=expandAll?"Fold hourly blocks":"Show every block";
   $("rowNote").textContent=list.length>shown.length?"Showing the latest 300 of "+list.length+" records. Use the range to narrow it.":"";
 }
+$("btnExpand").addEventListener("click",function(){expandAll=!expandAll;if(!expandAll)openGrp={};renderRows();});
 $("fRange").addEventListener("change",function(){range=parseInt(this.value,10)||0;renderRows();});
 $("tol").addEventListener("change",function(){var v=parseFloat(this.value);D.tol=isFinite(v)?Math.min(50,Math.max(0,v)):0;this.value=String(D.tol);touch();renderAll();});
 $("ovr").addEventListener("change",function(){var v=parseFloat(this.value);D.ovr=isFinite(v)?Math.min(200,Math.max(1,v)):10;this.value=String(D.ovr);touch();renderAll();});
@@ -594,30 +674,40 @@ $("ovr").addEventListener("change",function(){var v=parseFloat(this.value);D.ovr
 function niceMax(v){if(v<=0)return 1;var p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p,n=f<=1?1:f<=2?2:f<=5?5:10;return n*p;}
 function svgEl(t,a){var e=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in a)e.setAttribute(k,String(a[k]));return e;}
 function txt(s,x,y,a,cls){var e=svgEl("text",{x:x,y:y,"text-anchor":a||"start",class:cls||""});e.textContent=s;return e;}
+function narrow(){return !!(window.matchMedia&&matchMedia("(max-width:640px)").matches);}
 function dayChart(days){
-  var keys=Object.keys(days).sort().slice(-31),W=640,H=280,L=48,B=44,T=12,R=12,pw=W-L-R,ph=H-T-B;
-  var s=svgEl("svg",{viewBox:"0 0 "+W+" "+H,class:"sa",role:"img","aria-label":"Planned and actual output for each of "+keys.length+" days. The table below gives every figure."});
-  var mx=0;keys.forEach(function(k){mx=Math.max(mx,days[k].planned,days[k].actual);});mx=niceMax(mx);
-  for(var i=0;i<=4;i++){var y=T+ph-ph*i/4;s.appendChild(svgEl("line",{x1:L,x2:W-R,y1:y,y2:y,class:"grid"}));s.appendChild(txt(String(Math.round(mx*i/4*100)/100),L-6,y+4,"end","mut"));}
-  var gw=pw/Math.max(keys.length,1),bw=Math.min(18,gw*0.38);
-  keys.forEach(function(k,i){var cx=L+gw*i+gw/2,p=days[k].planned/mx*ph,a=days[k].actual/mx*ph;
-    s.appendChild(svgEl("rect",{x:(cx-bw-1).toFixed(1),y:(T+ph-p).toFixed(1),width:bw.toFixed(1),height:Math.max(p,0).toFixed(1),class:"pl"}));
-    s.appendChild(svgEl("rect",{x:(cx+1).toFixed(1),y:(T+ph-a).toFixed(1),width:bw.toFixed(1),height:Math.max(a,0).toFixed(1),class:"ac"}));
-    if(keys.length<=16||i%Math.ceil(keys.length/12)===0)s.appendChild(txt(k.slice(8)+"/"+k.slice(5,7),cx,H-B+16,"middle","mut"));});
+  /* Each day's actual as a share of plan, against a 100% line, so the misses stand out. */
+  var keys=Object.keys(days).sort().slice(-31),nar=narrow(),W=nar?380:1000,H=nar?190:200,L=40,B=26,T=18,R=8,pw=W-L-R,ph=H-T-B;
+  var s=svgEl("svg",{viewBox:"0 0 "+W+" "+H,class:"sa2",role:"img","aria-label":"Actual output as a share of plan for each of "+keys.length+" days, against a 100% line. The table below gives every figure."});
+  var pv=keys.map(function(k){return days[k].planned>0?days[k].actual/days[k].planned*100:0;}),top=Math.max(120,Math.ceil(Math.max.apply(null,pv.concat([0]))/20)*20);
+  [0,50,100].forEach(function(v){var y=T+ph-ph*v/top;s.appendChild(svgEl("line",{x1:L,x2:W-R,y1:y,y2:y,stroke:v===100?"#a9b8cf":"#2c4466","stroke-width":v===100?1.5:1,"stroke-dasharray":v===100?"5 4":""}));var t=txt(v+"%",L-6,y+4,"end");t.setAttribute("fill","#a9b8cf");t.setAttribute("font-size","12");s.appendChild(t);});
+  var gw=pw/Math.max(keys.length,1),bw=Math.min(36,gw*0.6),thr=100-D.tol,every=Math.ceil(keys.length/(nar?7:16));
+  keys.forEach(function(k,i){var cx=L+gw*i+gw/2,v=pv[i],hh=Math.min(v,top)/top*ph,ok=v>=thr-1e-9;
+    s.appendChild(svgEl("rect",{x:(cx-bw/2).toFixed(1),y:(T+ph-hh).toFixed(1),width:bw.toFixed(1),height:Math.max(hh,0).toFixed(1),rx:3,fill:ok?"#22d3ee":"#ff8f8f"}));
+    if(!nar||!ok){var vt=txt(Math.round(v)+"%",cx,T+ph-hh-5,"middle");vt.setAttribute("fill",ok?"#e8eef7":"#ffb4b4");vt.setAttribute("font-size","12");vt.setAttribute("font-weight",ok?"400":"700");s.appendChild(vt);}
+    if(i%every===0||i===keys.length-1){var dt=txt(k.slice(8)+"/"+k.slice(5,7),cx,H-B+16,"middle");dt.setAttribute("fill","#a9b8cf");dt.setAttribute("font-size","12");s.appendChild(dt);}});
   return s;
 }
+function niceStep(max){var raw=max/4,mag=Math.pow(10,Math.floor(Math.log10(raw||1))),f=raw/mag;return (f<=1?1:f<=2?2:f<=5?5:10)*mag;}
 function parChart(list){
-  var W=640,H=300,L=48,B=40,T=14,R=48,pw=W-L-R,ph=H-T-B,tot=0;list.forEach(function(x){tot+=x.units;});
-  var s=svgEl("svg",{viewBox:"0 0 "+W+" "+H,class:"sa",role:"img","aria-label":"Pareto of units short by reason. The table below gives every figure."});
-  var mx=niceMax(list.length?list[0].units:1);
-  for(var i=0;i<=4;i++){var y=T+ph-ph*i/4;s.appendChild(svgEl("line",{x1:L,x2:W-R,y1:y,y2:y,class:"grid"}));s.appendChild(txt(String(Math.round(mx*i/4*100)/100),L-6,y+4,"end","mut"));s.appendChild(txt(String(i*25)+"%",W-R+6,y+4,"start","mut"));}
-  var gw=pw/Math.max(list.length,1),bw=Math.min(40,gw*0.6),cum=0,pts=[];
-  list.forEach(function(x,i){var cx=L+gw*i+gw/2,hh=x.units/mx*ph;cum+=x.units;
-    s.appendChild(svgEl("rect",{x:(cx-bw/2).toFixed(1),y:(T+ph-hh).toFixed(1),width:bw.toFixed(1),height:Math.max(hh,0).toFixed(1),class:"ac"}));
-    s.appendChild(txt(String(i+1),cx,H-B+16,"middle"));pts.push([cx,T+ph-(tot?cum/tot:0)*ph]);});
-  if(pts.length){s.appendChild(svgEl("polyline",{points:pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" "),class:"cum"}));pts.forEach(function(p){s.appendChild(svgEl("circle",{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:3.5,class:"cd"}));});}
+  /* Horizontal bars, labelled with their reasons; the cumulative share is in the right-hand column. */
+  var nar=narrow(),tot=0;list.forEach(function(x){tot+=x.units;});
+  var W=nar?380:1000,L=nar?2:260,R=nar?60:96,T=26,rowH=nar?44:34,n=list.length,H=T+n*rowH+24,pw=W-L-R-(nar?50:64),max=list[0].units||1,cut=nar?40:34,bt=nar?20:6,bh=nar?16:22,ty=nar?bt+bh-3:rowH/2+4;
+  var step=niceStep(max),top=Math.ceil(max/step)*step;
+  var s=svgEl("svg",{viewBox:"0 0 "+W+" "+H,class:"sa2",role:"img","aria-label":"Pareto of units short by reason, largest first, with the cumulative share. The table below gives every figure."});
+  function t2(str,x,y,a,attrs){var e=txt(str,x,y,a);for(var k in attrs)e.setAttribute(k,attrs[k]);s.appendChild(e);return e;}
+  for(var v=0;v<=top+1e-9;v+=step){var x=L+pw*v/top;s.appendChild(svgEl("line",{x1:x,x2:x,y1:T-6,y2:T+n*rowH,stroke:"#2c4466","stroke-width":1}));t2(String(v),x,T+n*rowH+16,"middle",{fill:"#a9b8cf","font-size":12});}
+  t2("Cumulative",W-4,T-10,"end",{fill:"#a9b8cf","font-size":12,"font-weight":700});
+  var cum=0;
+  list.forEach(function(it,i){var y=T+i*rowH,bw=pw*it.units/top,name=rname(it.r),short=name.length>cut?name.slice(0,cut-1)+"…":name;cum+=it.units;
+    var lab=nar?t2(short,L,y+14,"start",{fill:"#e8eef7","font-size":13}):t2(short,L-10,y+rowH/2+4,"end",{fill:"#e8eef7","font-size":13});
+    if(short!==name){var ti=svgEl("title",{});ti.textContent=name;lab.appendChild(ti);}
+    s.appendChild(svgEl("rect",{x:L,y:y+bt,width:Math.max(bw,1).toFixed(1),height:bh,rx:3,fill:it.r==="none"?"#a9b8cf":"#22d3ee"}));
+    t2(fnum(it.units)+" units",L+bw+6,y+ty,"start",{fill:"#e8eef7","font-size":12});
+    t2(tot?Math.round(cum/tot*100)+"%":"",W-4,y+ty,"end",{fill:tot&&cum/tot<=0.8001?"#fb923c":"#a9b8cf","font-size":13,"font-weight":700});});
   return s;
 }
+if(window.matchMedia)(function(){var mq=matchMedia("(max-width:640px)"),f=function(){renderDash();};if(mq.addEventListener)mq.addEventListener("change",f);else if(mq.addListener)mq.addListener(f);})();
 function renderDash(){
   var td=today(),k=$("kpis");k.innerHTML="";
   var lines={};D.rows.forEach(function(r){if(r.date&&r.date<=td&&(!period||daysBetween(r.date,td)<period)&&r.line.trim())lines[r.line.trim()]=1;});
@@ -631,8 +721,9 @@ function renderDash(){
   ["dayTable","parTable","lineTable"].forEach(function(id){$(id).innerHTML="";});$("chDay").innerHTML="";$("chPar").innerHTML="";
   if(!rows.length){$("dashNote").textContent=D.rows.length?"No records in this selection.":"";return;}
   var S=summarise(rows),short=S.short,missRs=S.miss?Math.round(S.missReason/S.miss*100)+"%":"None missed";
-  add(k,kpi(pc(S.onPlan),"Blocks on plan ("+S.met+" of "+S.blocks+")",S.onPlan!==null&&S.onPlan<100?"warn":"ok"),kpi(pc(S.att),"Attainment, total actual over total planned"),kpi(pc(S.adh),"Adherence, each block counted only up to its plan"),kpi(fnum(S.planned),"Planned"+(unitF?" ("+unitF+")":"")),kpi(fnum(S.actual),"Actual"),
-    kpi(fnum(short),"Units short, on missed blocks",short?"crit":"ok"),kpi(fnum(S.over),"Units over, on all blocks",S.over?"warn":""),kpi(missRs,"Missed blocks with a reason"),kpi(S.noact+S.noplan,"Left out: no actual or no plan",(S.noact+S.noplan)?"warn":"ok"));
+  function grp(t,list){var g=h("div",{class:"kpis"});list.forEach(function(x){g.appendChild(x);});return h("div",{class:"kgroup"},h("h3",{text:t}),g);}
+  add(k,grp("Plan",[kpi(pc(S.onPlan),"Blocks on plan ("+S.met+" of "+S.blocks+")",S.onPlan!==null&&S.onPlan<100?"warn":"ok"),kpi(missRs,"Missed blocks with a reason"),kpi(pc(S.adh),"Adherence, each block counted only up to its plan"),kpi(pc(S.att),"Attainment, total actual over total planned")]),
+    grp("Units",[kpi(fnum(S.planned),"Planned"+(unitF?" ("+unitF+")":"")),kpi(fnum(S.actual),"Actual"),kpi(fnum(short),"Units short, on missed blocks",short?"crit":"ok"),kpi(fnum(S.over),"Units over, on all blocks",S.over?"warn":""),kpi(S.noact+S.noplan,"Left out: no actual or no plan",(S.noact+S.noplan)?"warn":"ok")]));
   /* day */
   $("chDay").appendChild(dayChart(S.days));
   var dt=$("dayTable"),dk=Object.keys(S.days).sort();dt.appendChild(h("thead",{},h("tr",{},["Date","Planned","Actual","Of plan","Blocks on plan"].map(function(x,i){return h("th",{class:i?"num":"",text:x});}))));
@@ -640,8 +731,8 @@ function renderDash(){
   /* pareto */
   var pl=Object.keys(S.reasons).map(function(r){return {r:r,units:S.reasons[r].units,count:S.reasons[r].count};}).sort(function(a,b){return b.units-a.units||b.count-a.count;});
   var pt=$("parTable");
-  if(pl.length){$("chPar").appendChild(parChart(pl));pt.appendChild(h("thead",{},h("tr",{},["#","Reason","Missed blocks","Units short","Share","Cumulative"].map(function(x,i){return h("th",{class:i>1?"num":"",text:x});}))));
-    var tb2=h("tbody"),cum=0;pl.forEach(function(x,i){cum+=x.units;tb2.appendChild(h("tr",{},h("td",{text:String(i+1)}),h("td",{text:rname(x.r)}),[x.count,fnum(x.units),short?Math.round(x.units/short*100)+"%":"n/a",short?Math.round(cum/short*100)+"%":"n/a"].map(function(v){return h("td",{class:"num",text:String(v)});})));});pt.appendChild(tb2);}
+  if(pl.length){$("chPar").appendChild(parChart(pl));pt.appendChild(h("thead",{},h("tr",{},["Reason","Missed blocks","Units short","Share","Cumulative"].map(function(x,i){return h("th",{class:i>0?"num":"",text:x});}))));
+    var tb2=h("tbody"),cum=0;pl.forEach(function(x,i){cum+=x.units;tb2.appendChild(h("tr",{},h("td",{text:rname(x.r)}),[x.count,fnum(x.units),short?Math.round(x.units/short*100)+"%":"n/a",short?Math.round(cum/short*100)+"%":"n/a"].map(function(v){return h("td",{class:"num",text:String(v)});})));});pt.appendChild(tb2);}
   else $("chPar").appendChild(h("p",{class:"sm",text:"No missed blocks in this selection."}));
   /* next step: the top reason goes to the 5 Whys, which asks before using it */
   var pn=$("parNext");pn.innerHTML="";
@@ -756,6 +847,8 @@ function example(){
 
 var sv=load();if(sv)D=sv;else{D=example();saveNow();}
 renderAll();renderSave();
+(function(){var d=$("dpNotice"),fm=$("fileMenu"),u=uiGet();if(u.dpClosed)d.open=false;if(u.fileOpen)fm.open=true;
+  d.addEventListener("toggle",function(){uiSet("dpClosed",!d.open);});fm.addEventListener("toggle",function(){uiSet("fileOpen",fm.open);});})();
 var ui=uiGet();showTab(["log","dash","checks","guide"].indexOf(ui.tab)>=0?ui.tab:"log");
 window.__sa={analyse:analyse,judge:judge,summarise:summarise,inScope:inScope,state:function(){return D;},clean:clean,set:function(x){D=clean(x);renderAll();}};
 })();
