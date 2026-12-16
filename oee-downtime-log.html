@@ -46,7 +46,10 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible,nav button:focus-visi
 .nextl{margin:0;padding-left:20px}.nextl li{margin:0 0 8px}
 .btn.small{padding:5px 10px;font-size:.78rem;min-height:32px}
 .linkbtn{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;font-size:.8rem;padding:2px 0}
-.banner{background:var(--panel2);border:1px solid var(--med);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.88rem}
+.banner{background:var(--panel2);border:1px solid var(--med);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:.85rem}
+.topnotes{display:flex;flex-wrap:wrap;gap:0 10px}.topnotes>*{flex:1 1 320px}
+#dpNotice summary{cursor:pointer;list-style-position:outside;margin-left:16px}#dpNotice[open] summary{margin-bottom:4px}
+.status .linkbtn{font-size:inherit;margin-left:2px}
 .savebar{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;font-size:.85rem;color:var(--muted);margin:0 0 12px}
 .savebar.dirty{border-color:var(--med);color:var(--text)}
 .status{border:1px solid var(--line);border-left-width:6px;border-radius:12px;padding:14px 16px;margin-bottom:16px;background:var(--panel)}
@@ -65,13 +68,15 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible,nav button:focus-visi
 .f label input,.f label select,.f label textarea{width:100%}
 .f .full{grid-column:1/-1}
 @media (max-width:700px){.f{grid-template-columns:1fr}}
-.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:700;color:var(--ink);background:#a9b8cf;white-space:nowrap}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.75rem;font-weight:700;color:var(--ink);background:#a9b8cf;white-space:nowrap}
 .chip.g{background:var(--high)}.chip.ok{background:var(--low)}.chip.r{background:#ff8f8f}.chip.y{background:var(--med)}.chip.c{background:var(--b1)}.chip.v{background:var(--b2)}
 .list{display:grid;gap:10px}
 .inc{display:block;width:100%;text-align:left;background:var(--panel);color:var(--text);border:1px solid var(--line);border-left-width:6px;border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit}
 .inc:hover{border-color:var(--accent)}
 .inc.gap{border-left-color:var(--high)}.inc.clean{border-left-color:var(--low)}.inc.closed{opacity:.9}
-.inc .t{font-weight:700}.inc .m{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.inc .t{font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.inc .edit{font-size:.85rem;font-weight:700;color:var(--muted);white-space:nowrap}.inc:hover .edit,.inc:focus-visible .edit{color:var(--accent)}
+.chip.apq{white-space:normal}.inc .m{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
 .fl{margin:8px 0 0;padding-left:18px;font-size:.84rem}.fl li{margin:4px 0}.fl li.g{color:#fcd9a8}.fl li.o{color:var(--muted)}
 .tablewrap{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow-x:auto;margin-bottom:12px}
 table{border-collapse:collapse;width:100%;font-size:.86rem}
@@ -356,9 +361,8 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
   <button role="tab" aria-selected="false" data-tab="guide">How it works</button>
 </div></nav>
 <main>
-<p class="savebar" id="saveNote" role="status"></p>
-<div id="dpNotice" role="note" style="background:#16263d;border:1px solid #facc15;border-radius:12px;padding:12px 16px;margin:0 0 14px;color:#e8eef7"><strong style="display:block;margin-bottom:4px">Data protection notice</strong><span style="font-size:.82rem;color:#a9b8cf">This tool records production figures and the initials or names of the people who recorded and checked them. It stays in this browser and in files you save. Nothing is sent to this website. Your employer is responsible for this data. Only use it with your employer's approval, on a company device, and save files only to your company's approved location. Use initials or a role rather than a full name. Do not record the names of operators against stops or rejects, and do not use the figures to judge individuals. Clear data from this browser when you have finished.</span></div>
-<div class="banner" id="banner" hidden>Example data is loaded. Every run tagged Example is made up so you can see how the checks work. It is not a real record. Press Clear log to start your own.</div>
+<div class="topnotes"><p class="savebar" id="saveNote" role="status"></p><div class="banner" id="banner" hidden>Example data: every run tagged Example is made up. Press Clear log to start your own.</div></div>
+<details id="dpNotice" role="note" open style="background:#16263d;border:1px solid #facc15;border-radius:12px;padding:12px 16px;margin:0 0 14px;color:#e8eef7"><summary><strong>Data protection notice</strong></summary><span style="font-size:.82rem;color:#a9b8cf">This tool records production figures and the initials or names of the people who recorded and checked them. It stays in this browser and in files you save. Nothing is sent to this website. Your employer is responsible for this data. Only use it with your employer's approval, on a company device, and save files only to your company's approved location. Use initials or a role rather than a full name. Do not record the names of operators against stops or rejects, and do not use the figures to judge individuals. Clear data from this browser when you have finished.</span></details>
 <div class="status st-empty" id="status" role="status" aria-live="polite"></div>
 <div class="toolbar">
   <button class="btn" id="btnAdd">Add a run</button>
@@ -552,7 +556,7 @@ function renderAll(){renderStatus();renderList();renderDash();renderChecks();$("
 function renderStatus(){
   var A=analyse(),el=$("status");el.innerHTML="";
   if(!D.runs.length){el.className="status st-empty";add(el,h("strong",{text:"Nothing recorded yet."}),h("div",{class:"sm",text:"Add a run, or load the example."}));return;}
-  if(A.gaps.length){el.className="status st-over";add(el,h("strong",{text:"Gaps found. Do not rely on these figures yet."}),h("div",{class:"sm",text:plural(A.gaps.length,"gap")+" and "+plural(A.notes.length,"note")+". Open Checks for the full list."}));}
+  if(A.gaps.length){el.className="status st-over";add(el,h("strong",{text:"Gaps found. Do not rely on these figures yet."}),h("div",{class:"sm"},plural(A.gaps.length,"gap")+" and "+plural(A.notes.length,"note")+". ",h("button",{type:"button",class:"linkbtn",text:"Open Checks for the full list",onclick:function(){showTab("checks");$("tab-checks").scrollIntoView({block:"start"});}}),"."));}
   else{el.className="status st-ok";add(el,h("strong",{text:"No gaps found by these checks."}),h("div",{class:"sm",text:"This does not mean the counts, the ideal rate or the stop reasons are right. A second person must still check them against the line. "+plural(A.notes.length,"note")+"."}));}}
 function renderList(){
   var A=analyse(),el=$("list");el.innerHTML="";
@@ -560,11 +564,11 @@ function renderList(){
   D.runs.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"")||b.id-a.id;}).forEach(function(r){
     var a=A.by[r.id],c=a.c;
     var b=h("button",{type:"button",class:"inc "+(a.g.length?"gap":"clean"),"data-k":"r"+r.id,onclick:function(){openRun(r.id);}},
-      h("div",{class:"t",text:runLabel(r)}),
+      h("div",{class:"t"},h("span",{text:runLabel(r)}),h("span",{class:"edit",text:"Edit ›"})),
       h("div",{class:"m"},
         r.example?h("span",{class:"chip v",text:"Example"}):null,
         c.ok?h("span",{class:"chip c",text:"OEE "+pct(c.oee)}):h("span",{class:"chip g",text:"Left out of totals"}),
-        c.ok?h("span",{class:"chip",text:"A "+pct(c.A)+" P "+pct(c.P)+" Q "+pct(c.Q)}):null,
+        c.ok?h("span",{class:"chip apq",text:"Availability "+pct(c.A)+" · Performance "+pct(c.P)+" · Quality "+pct(c.Q)}):null,
         h("span",{class:"chip",text:"Stops "+mins(c.stopMin)}),
         a.g.length?h("span",{class:"chip g",text:plural(a.g.length,"gap")}):h("span",{class:"chip ok",text:"No gaps found"})));
     if(a.g.length||a.n.length){var ul=h("ul",{class:"fl"});a.g.forEach(function(m){add(ul,h("li",{class:"g",text:m}));});a.n.forEach(function(m){add(ul,h("li",{class:"o",text:m}));});add(b,ul);}
@@ -628,7 +632,7 @@ function renderDash(){
   var wrap=$("paretoWrap");wrap.innerHTML="";var pr=[],cum=0;
   items.forEach(function(it,i){cum+=it.m;pr.push([String(i+1)+" "+reasonLabel(it.k),Math.round(it.m)+" min",pct(it.m/tot),pct(cum/tot)]);});
   tbl($("paretoTable"),["Reason","Minutes","Share","Cumulative"],pr,1);
-  if(items.length)add(wrap,pareto(items,tot));
+  if(items.length)add(wrap,pareto(items,tot),h("p",{class:"sm",text:"Minutes lost by reason, longest first. Orange: the reasons that make up the first 80% of stop time."}));
   renderNext(p,items,tot);
   $("paretoNote").textContent=items.length?"Counts "+Math.round(tot)+" recorded stop minutes. The Pareto only shows stops somebody wrote down. Short stops that were not recorded show up as performance loss above."+(Math.round(tot)!==Math.round(p.stopMin)?" It also counts stops from runs left out of the OEE figures for other reasons, so its total differs from the availability loss in the table above ("+Math.round(p.stopMin)+" min).":""):"No stops recorded in this period.";
   /* by line */
@@ -641,20 +645,23 @@ function renderDash(){
   tbl($("weekTable"),["Week starting","Runs counted","Left out","OEE","Availability","Performance","Quality"],ws.map(function(w){var q=pooled(wk[w],"");return [fmt(w),String(q.n),String(q.excluded),pct(q.oee),pct(q.A),pct(q.P),pct(q.Q)];}),1);
 }
 function pareto(items,tot){
-  var W=640,H=300,L=44,R=44,T=16,B=36,pw=W-L-R,ph=H-T-B,n=items.length,bw=pw/n,max=items[0].m;
-  var s=svg("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Pareto chart of downtime minutes by reason, with a cumulative percentage line. The same figures are in the table below.",style:"width:100%;height:auto;max-width:760px;display:block"});
-  [0,.25,.5,.75,1].forEach(function(f){var y=T+ph-ph*f;add1(s,svg("line",{x1:L,x2:W-R,y1:y,y2:y,stroke:"#2c4466","stroke-width":1}));
-    add1(s,svg("text",{x:L-6,y:y+4,"text-anchor":"end","font-size":11,fill:"#a9b8cf"},Math.round(max*f)));
-    add1(s,svg("text",{x:W-R+6,y:y+4,"text-anchor":"start","font-size":11,fill:"#a9b8cf"},Math.round(f*100)+"%"));});
-  var cum=0,pts=[];
-  items.forEach(function(it,i){var bh=ph*it.m/max,x=L+i*bw+bw*.15,w=bw*.7;
-    add1(s,svg("rect",{x:x,y:T+ph-bh,width:w,height:bh,fill:it.k==="none"?"#a9b8cf":"#3aa7c7"}));
-    add1(s,svg("text",{x:L+i*bw+bw/2,y:H-B+16,"text-anchor":"middle","font-size":12,fill:"#e8eef7"},String(i+1)));
-    cum+=it.m;pts.push([L+i*bw+bw/2,T+ph-ph*cum/tot]);});
-  add1(s,svg("polyline",{points:pts.map(function(p){return p[0]+","+p[1];}).join(" "),fill:"none",stroke:"#fb923c","stroke-width":2.5}));
-  pts.forEach(function(p){add1(s,svg("circle",{cx:p[0],cy:p[1],r:3.5,fill:"#fb923c"}));});
-  add1(s,svg("text",{x:L,y:H-4,"font-size":11,fill:"#a9b8cf"},"Bars: minutes lost. Line: cumulative share. Numbers match the table rows."));
+  /* Horizontal bars, so each bar carries its reason; the cumulative share is in the right-hand column. */
+  var nar=window.matchMedia&&matchMedia("(max-width:640px)").matches,W=nar?380:1000,L=nar?2:260,R=nar?60:96,T=26,rowH=nar?44:34,n=items.length,H=T+n*rowH+24,pw=W-L-R-(nar?50:56),max=items[0].m,cut=nar?40:34,bt=nar?20:6,bh=nar?16:22,ty=nar?bt+bh-3:rowH/2+4;
+  var step=niceStep(max),top=Math.ceil(max/step)*step;
+  var s=svg("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Pareto chart of downtime minutes by reason, longest first, with the cumulative share of stop time. The same figures are in the table below.",style:"width:100%;height:auto;display:block"});
+  for(var v=0;v<=top+0.001;v+=step){var x=L+pw*v/top;
+    add1(s,svg("line",{x1:x,x2:x,y1:T-6,y2:T+n*rowH,stroke:"#2c4466","stroke-width":1}));
+    add1(s,svg("text",{x:x,y:T+n*rowH+16,"text-anchor":"middle","font-size":12,fill:"#a9b8cf"},String(v)));}
+  add1(s,svg("text",{x:W-4,y:T-10,"text-anchor":"end","font-size":12,"font-weight":700,fill:"#a9b8cf"},"Cumulative"));
+  var cum=0;
+  items.forEach(function(it,i){var y=T+i*rowH,bw=pw*it.m/top,name=reasonLabel(it.k),short=name.length>cut?name.slice(0,cut-1)+"…":name;cum+=it.m;
+    var lab=nar?svg("text",{x:L,y:y+14,"font-size":13,fill:"#e8eef7"},short):svg("text",{x:L-10,y:y+rowH/2+4,"text-anchor":"end","font-size":13,fill:"#e8eef7"},short);if(short!==name)add1(lab,svg("title",{},name));add1(s,lab);
+    add1(s,svg("rect",{x:L,y:y+bt,width:Math.max(bw,1),height:bh,rx:3,fill:it.k==="none"?"#a9b8cf":"#3aa7c7"}));
+    add1(s,svg("text",{x:L+bw+6,y:y+ty,"font-size":12,fill:"#e8eef7"},Math.round(it.m)+" min"));
+    add1(s,svg("text",{x:W-4,y:y+ty,"text-anchor":"end","font-size":13,"font-weight":700,fill:cum/tot<=0.8001?"#fb923c":"#a9b8cf"},pct(cum/tot)));});
   return s;}
+if(window.matchMedia)(function(){var mq=matchMedia("(max-width:640px)"),f=function(){renderDash();};if(mq.addEventListener)mq.addEventListener("change",f);else if(mq.addListener)mq.addListener(f);})();
+function niceStep(max){var raw=max/4,mag=Math.pow(10,Math.floor(Math.log10(raw||1))),f=raw/mag;return (f<=1?1:f<=2?2:f<=5?5:10)*mag;}
 
 function renderChecks(){var A=analyse(),el=$("flagList");el.innerHTML="";
   if(!D.runs.length){add(el,h("p",{class:"sm",text:"Nothing recorded yet."}));return;}
@@ -736,6 +743,8 @@ $("btnPrint").onclick=function(){var A=analyse(),R=$("report");R.innerHTML="";va
 function showTab(t){["runs","dash","checks","guide"].forEach(function(x){$("tab-"+x).hidden=x!==t;});
   document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected",b.getAttribute("data-tab")===t?"true":"false");});uiSet("tab",t);}
 document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){showTab(b.getAttribute("data-tab"));};});
+/* The data protection notice stays open until it is closed once; closed, it stays a one-line summary. */
+(function(){var d=$("dpNotice");if(uiGet().dpClosed)d.open=false;d.addEventListener("toggle",function(){uiSet("dpClosed",!d.open);});})();
 $("period").onchange=function(e){period=Number(e.target.value)||0;uiSet("period",period);renderDash();renderStatus();renderChecks();};
 $("lineSel").onchange=function(e){lineF=e.target.value;renderDash();};
 
