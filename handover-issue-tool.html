@@ -18,7 +18,7 @@
 @font-face{font-family:'Special Gothic';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/special-gothic-latin-400-normal.woff2') format('woff2')}
 @font-face{font-family:'Special Gothic';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/special-gothic-latin-500-normal.woff2') format('woff2')}
 @font-face{font-family:'Special Gothic';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/special-gothic-latin-600-normal.woff2') format('woff2')}
-:root{color-scheme:dark;--bg:#0d0b24;--card:#17143a;--field:#100e2d;--line:#37316f;--text:#f1efff;--muted:#bdb8e6;--accent:#a99bff;--ink:#120f30;--red:#ff9a9a;--amber:#ffd27a;--green:#8fe3b0}
+:root{color-scheme:dark;--bg:#0f1b2d;--card:#16263d;--field:#0f1b2d;--line:#2c4466;--text:#e8eef7;--muted:#a9b8cf;--accent:#2dd4bf;--ink:#06211d;--red:#ff9a9a;--amber:#ffd27a;--green:#8fe3b0}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 "Special Gothic",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -29,15 +29,13 @@ h2{font-size:18px;margin:20px 0 8px}
 h3{font-size:16px;margin:0 0 4px;overflow-wrap:anywhere}
 p{margin:6px 0;overflow-wrap:anywhere}
 .muted{color:var(--muted);font-size:14px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
 button,input,select,textarea{font:inherit;color:var(--text);border:1px solid var(--line);border-radius:10px;background:var(--field);min-height:44px}
 input,select,textarea{width:100%;padding:9px 10px}
 input[type=checkbox]{width:22px;min-height:22px;margin:0 8px 0 0;vertical-align:middle;flex:none}
 input[type=file]{padding:8px}
 textarea{min-height:96px;resize:vertical}
 button{background:var(--card);padding:8px 12px;cursor:pointer}
-button.primary,nav button[aria-current="page"]{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:600}
-nav button{padding:8px 2px;font-size:14px}
+button.primary{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:600}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 [tabindex="-1"]:focus{outline:none}
 label{display:block;margin:10px 0 0;font-size:14px;color:var(--muted)}
@@ -57,12 +55,51 @@ label.check{display:flex;align-items:center;color:var(--text);font-size:15px;min
 .stat span{font-size:13px;color:var(--muted)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .tag{font-size:12px;border:1px solid currentColor;border-radius:99px;padding:1px 9px;color:var(--muted)}
-.tag.red{color:var(--red)}.tag.amber{color:var(--amber)}.tag.green{color:var(--green)}
+.tag.red{color:var(--ink);background:var(--red);border-color:var(--red);font-weight:600}.tag.amber{color:var(--ink);background:var(--amber);border-color:var(--amber);font-weight:600}.tag.green{color:var(--green)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 details{margin-top:8px}
 summary{cursor:pointer;color:var(--accent);padding:10px 0}
 .msg{color:var(--amber);font-size:14px;min-height:20px;margin:8px 0 0}
-.hub{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);text-decoration:none;margin:0 0 12px}
+header.top{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header.top h1{font-size:20px;margin:0;text-transform:uppercase;letter-spacing:.01em}
+header.top p{margin:2px 0 0;color:var(--muted);font-size:14px;max-width:780px}
+.hublinks{display:flex;flex-wrap:wrap;gap:8px}
+.hub{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--accent);border-radius:8px;color:var(--accent);text-decoration:none;font-weight:600;font-size:14px}
+nav.tabs{display:flex;gap:4px;padding:10px 20px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav.tabs button{background:transparent;color:var(--muted);border:1px solid transparent;border-bottom:none;padding:10px 16px;border-radius:8px 8px 0 0;font-size:15px;font-weight:600;min-height:44px}
+nav.tabs button[aria-current="page"]{background:var(--card);color:var(--text);border-color:var(--line)}
+nav.tabs button .n{margin-left:6px;font-weight:400;color:var(--muted)}
+#dpNotice{background:#16263d;border:1px solid #facc15;border-radius:12px;padding:10px 14px;margin:12px 0 0}
+#dpNotice summary{color:var(--text);padding:2px 0;list-style-position:inside}
+#dpNotice p{font-size:14px;color:var(--muted);margin:6px 0 0}
+.filemenu{margin:12px 0 0}
+.filemenu>summary{display:inline-flex;align-items:center;gap:10px;list-style:none;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600}
+.filemenu>summary::-webkit-details-marker{display:none}
+.filemenu>summary::after{content:"\25BE";font-size:13px}
+.filemenu[open]>summary::after{content:"\25B4"}
+.filemenu>summary .muted{font-weight:400}
+@media (max-width:560px){.filemenu>summary .muted{display:none}}
+.filemenu .card{margin-top:10px}
+button.danger{color:#ff8f8f;border-color:#ff8f8f}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.filters button{border-radius:999px;min-height:38px;padding:6px 12px;font-size:14px;background:transparent}
+.filters button[aria-pressed="true"]{border-color:var(--accent);background:var(--card);font-weight:600}
+.filters button .n{margin-left:4px;color:var(--muted);font-weight:400}
+.cardacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.cardacts button[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+.cardacts details{margin:0}.cardacts details>summary{padding:8px 4px;min-height:40px}
+details.panel>summary{display:none}
+details.panel:not([open]){display:none}
+a{color:var(--accent)}
+details.panel{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
+.histwrap{margin-top:4px}
+.stat{font:inherit;color:var(--text);width:100%;min-height:0;cursor:pointer}
+.stat:hover{border-color:var(--accent)}
+.openit{background:none;border:0;color:var(--accent);padding:4px 0;min-height:32px;font-size:14px;text-decoration:underline}
+.cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cardhead .tags{margin-bottom:8px}
+.reopenbox{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:8px}
+.reopenbox label{flex:1 1 200px;margin:0}
 .rm-disc{font-size:13px;color:var(--muted);text-align:center;margin:28px 0 0}
 .link{border:1px dashed var(--red);border-radius:10px;padding:8px 10px;margin:10px 0}
 </style>
@@ -168,16 +205,22 @@ summary{cursor:pointer;color:var(--accent);padding:10px 0}
 </script>
 </head>
 <body>
-<main>
-<nav aria-label="Portfolio" style="display:flex;flex-wrap:wrap;gap:0 8px"><a class="hub" href="https://rmilburn1980.github.io/">&larr; Portfolio hub</a><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a></nav>
-<h1>Shift Handover Issue Log</h1>
-<p class="muted">Every issue has a home and stays open until someone closes it. Prototype, saved on this device only. Issues tagged Demo are made up. Urgent safety concerns still go straight to a person and into your site's reporting system.</p>
-<nav aria-label="Log views">
+<header class="top">
+  <div>
+    <h1>Shift Handover Issue Log</h1>
+    <p>Every issue has a home and stays open until someone closes it. Prototype, saved on this device only. Issues tagged Demo are made up. Urgent safety concerns still go straight to a person and into your site's reporting system.</p>
+  </div>
+  <div class="hublinks"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></div>
+</header>
+<nav class="tabs" aria-label="Log views">
 <button type="button" data-view="handover">Handover</button>
 <button type="button" data-view="capture">Capture</button>
 <button type="button" data-view="open">Open</button>
 <button type="button" data-view="fixes">Fixes</button>
 </nav>
+<main>
+<details id="dpNotice" role="note" open><summary><strong>Data protection notice</strong></summary><p>This tool records issues and the names or roles of the people who report, own, close and check them. It stays in this browser and in files you save. Nothing is sent to this website. Use initials or roles rather than full names, and describe the work, not the person. Do not record health detail or anything about an individual's conduct. Only use the tool with your employer's approval, on a company device, and save files only to your company's approved location. Clear data from this browser when you have finished.</p></details>
+<details class="filemenu" id="fileMenu"><summary>File and data <span class="muted">Backup, CSV, restore, demo data</span></summary><div id="dataHost"></div></details>
 <div class="alert" id="stale" hidden>The log was changed in another tab. Your changes are still saved on top of it. <button type="button" id="latest">Show the latest</button></div>
 <p class="msg" id="msg" role="status"></p>
 <div id="view"></div>
@@ -349,7 +392,7 @@ var HANDOFF={KEY:"rm-handoff-v1",
  drop:function(id){this.put(this.all().filter(function(x){return x.id!==id}))}};
 
 /* ---------- messages, errors and focus ---------- */
-function say(t){$("msg").textContent=t+(storageOK?"":" This browser is not saving, so changes will be lost on closing. Download a backup from Handover.")}
+function say(t){$("msg").textContent=t+(storageOK?"":" This browser is not saving, so changes will be lost on closing. Download a backup from the File and data menu.")}
 var eid=0;
 function clearErr(root){root.querySelectorAll(".ferr").forEach(function(n){n.remove()});root.querySelectorAll("[aria-invalid]").forEach(function(n){n.removeAttribute("aria-invalid");n.removeAttribute("aria-describedby")})}
 function bad(list,root){
@@ -372,7 +415,7 @@ function tags(i){
 }
 function card(i){
  var last=i.updates[i.updates.length-1]||{};
- return el("article",{"class":"card"+(isS(i)?" safety":"")},tags(i),el("h3",{text:i.note,"data-fid":"issue"+i.id,tabindex:"-1"}),
+ return el("article",{"class":"card"+(isS(i)?" safety":"")},el("div",{"class":"cardhead"},tags(i)),el("h3",{text:i.note,"data-fid":"issue"+i.id,tabindex:"-1"}),
   isS(i)&&i.made?el("p",{text:"Made safe: "+i.made+(i.ref?" (report "+i.ref+")":"")}):null,
   el("p",{text:"Action: "+i.action}),
   el("p",{"class":"muted",text:"Owner: "+i.owner+". Due: "+uk(i.due)+"."+(i.link?" Linked to #"+i.link+".":"")}),
@@ -380,7 +423,7 @@ function card(i){
 }
 function history(i){var h=el("details",{},el("summary",{text:"History ("+i.updates.length+")"}));i.updates.forEach(function(u){h.appendChild(el("p",{"class":"muted",text:stamp(u.at)+(u.by?", "+u.by:"")+(u.repeat?" (repeat)":"")+": "+u.text}))});return h}
 function twoTap(label,armedLabel,action){
- var armed=null,b=el("button",{type:"button",text:label});
+ var armed=null,b=el("button",{type:"button",text:label,"class":"danger"});
  b.addEventListener("click",function(){if(!armed){b.textContent=armedLabel;armed=setTimeout(function(){armed=null;b.textContent=label},5000);return}clearTimeout(armed);armed=null;b.textContent=label;action()});return b;
 }
 function backup(){download("handover-log-backup-"+iso()+".json",JSON.stringify(state,null,1),"application/json")}
@@ -400,11 +443,11 @@ function viewHandover(root){
  var list=openList(),safe=list.filter(isS),od=safe.filter(overdue);
  if(od.length)root.appendChild(el("div",{"class":"alert"},el("strong",{text:plural(od.length,"overdue safety issue")+". "}),"Escalate to the shift manager before the outgoing shift leaves. Sign off asks who it was escalated to."));
  var stats=el("div",{"class":"stats"});
- [[list.length,"Open"],[safe.length,"Safety"],[list.filter(overdue).length,"Overdue"],[list.filter(repeats).length,"Repeating"]].forEach(function(s){stats.appendChild(el("div",{"class":"stat"},el("b",{text:String(s[0])}),el("span",{text:s[1]})))});
+ [[list.length,"Open","all"],[safe.length,"Safety","S"],[list.filter(overdue).length,"Overdue","overdue"],[list.filter(repeats).length,"Repeating","repeat"]].forEach(function(s){stats.appendChild(el("button",{"class":"stat",type:"button","aria-label":"Show "+s[0]+" "+s[1].toLowerCase()+" in Open",onclick:function(){view="open";filter=s[2];render({focus:"open"});window.scrollTo(0,0)}},el("b",{text:String(s[0])}),el("span",{text:s[1]})))});
  root.appendChild(stats);
  root.appendChild(el("h2",{text:"Read these: safety first, then overdue and repeats","data-fid":"handover",tabindex:"-1"}));
  if(!list.length)root.appendChild(el("p",{text:"No open issues."}));
- list.forEach(function(i){root.appendChild(card(i))});
+ list.forEach(function(i){var c=card(i);c.querySelector(".cardhead").appendChild(el("button",{"class":"openit",type:"button",text:"Open it ›",onclick:function(){view="open";filter="all";render({focus:"issue"+i.id})}}));root.appendChild(c)});
 
  var last=state.acks[state.acks.length-1];
  var sec=el("section",{"class":"card"},el("h2",{text:"Incoming shift sign off","data-fid":"signoff",tabindex:"-1"}));
@@ -426,18 +469,23 @@ function viewHandover(root){
   state.acks.slice().reverse().forEach(function(a){h.appendChild(el("p",{"class":"muted",text:stamp(a.at)+": "+a.by+", "+a.count+" open"+(a.safety!=null?", "+a.safety+" safety":"")+(a.escalatedTo?". Overdue safety escalated to "+a.escalatedTo:"")+"."}))});sec.appendChild(h)}
  root.appendChild(sec);
 
+ renderData();
+}
+function renderData(){
+ var host=$("dataHost");host.textContent="";
  var data=el("section",{"class":"card"},el("h2",{text:"Backup and data"}),el("p",{"class":"muted",text:"The log is saved on this device only. Download a backup regularly, and before clearing the browser or changing device."}));
- var file=el("input",{type:"file",accept:".json,application/json"}),confirmBox=el("div");
+ var file=el("input",{type:"file",accept:".json,application/json",hidden:"",id:"restoreFile"}),confirmBox=el("div");
  file.addEventListener("change",function(){confirmBox.textContent="";clearErr(data);var f=file.files[0];if(!f)return;var rd=new FileReader();
   rd.onload=function(){var s=parse(String(rd.result));if(!s){bad([[file,"That file is not a handover log backup."]],data);return}
    confirmBox.appendChild(el("p",{text:"Replace the current log with this file ("+plural(s.issues.length,"issue")+")? A backup of the current log downloads first."}));
-   confirmBox.appendChild(el("button",{"class":"primary",type:"button",text:"Replace the log",onclick:function(){backup();commit(function(cur){Object.keys(cur).forEach(function(k){delete cur[k]});Object.keys(s).forEach(function(k){cur[k]=s[k]});cur.rev=0});damaged=null;render({focus:"handover"});say("Backup restored.")}}))};
+   confirmBox.appendChild(el("button",{"class":"primary",type:"button",text:"Replace the log",onclick:function(){backup();commit(function(cur){Object.keys(cur).forEach(function(k){delete cur[k]});Object.keys(s).forEach(function(k){cur[k]=s[k]});cur.rev=0});damaged=null;$("fileMenu").open=false;render({focus:"handover"});say("Backup restored.")}}))};
   rd.readAsText(f)});
  var acts=el("div",{"class":"actions"},el("button",{type:"button",text:"Download backup (JSON)",onclick:backup}),el("button",{type:"button",text:"Download issues (CSV)",onclick:csv}));
  if(state.issues.some(function(i){return i.demo}))acts.appendChild(twoTap("Remove demo issues","Tap again to remove the demo issues",function(){commit(function(s){s.issues=s.issues.filter(function(i){return !i.demo})});render({focus:"handover"});say("Demo issues removed. Your own issues are kept.")}));
  acts.appendChild(twoTap("Reset to demo data","Tap again: back up, erase and reset",function(){backup();commit(function(s){var d=demo();Object.keys(s).forEach(function(k){delete s[k]});Object.keys(d).forEach(function(k){s[k]=d[k]});s.rev=0});clearDraft();render({focus:"handover"});say("Demo data restored. Your previous log was downloaded as a backup.")}));
- data.appendChild(acts);data.appendChild(field("Restore from a backup file",file));data.appendChild(confirmBox);
- root.appendChild(data);
+ acts.insertBefore(el("button",{type:"button",text:"Restore from a backup file",onclick:function(){file.click()}}),acts.children[2]||null);
+ data.appendChild(acts);data.appendChild(file);data.appendChild(confirmBox);
+ host.appendChild(data);
 }
 
 /* ---------- Capture ---------- */
@@ -529,9 +577,13 @@ function viewCapture(root){
 var filter="all",query="";
 function viewOpen(root){
  root.appendChild(el("h2",{text:"Open issues","data-fid":"open",tabindex:"-1"}));
- var sel=el("select");sel.appendChild(el("option",{value:"all",text:"All categories"}));Object.keys(CATS).forEach(function(k){sel.appendChild(el("option",{value:k,text:CATS[k]}))});sel.value=filter;
- sel.addEventListener("change",function(){filter=sel.value;render()});root.appendChild(field("Show",sel));
- var list=openList().filter(function(i){return filter==="all"||i.cat===filter});
+  function inF(i,f){return f==="all"||(f==="overdue"?overdue(i):f==="repeat"?repeats(i)>0:i.cat===f)}
+ var all=openList(),fb=el("div",{"class":"filters",role:"group","aria-label":"Show open issues"});
+ [["all","All"],["overdue","Overdue"],["repeat","Repeating"]].concat(Object.keys(CATS).map(function(k){return [k,CATS[k]]})).forEach(function(o){
+  var n=all.filter(function(i){return inF(i,o[0])}).length;if(!n&&o[0]!=="all"&&o[0]!==filter)return;
+  fb.appendChild(el("button",{type:"button","aria-pressed":String(filter===o[0]),onclick:function(){filter=o[0];render()}},o[1],el("span",{"class":"n",text:String(n)})))});
+ root.appendChild(fb);
+ var list=all.filter(function(i){return inF(i,filter)});
  if(!list.length)root.appendChild(el("p",{text:"No open issues here."}));
  list.forEach(function(i){
   var c=card(i);
@@ -539,7 +591,7 @@ function viewOpen(root){
   var leaveWrap=field("Why is this no longer a safety issue?",leave),notSWrap=check("This update is not a safety concern",notS);
   function syncU(){leaveWrap.hidden=!(isS(i)&&cat.value!=="S");notSWrap.hidden=!(cat.value!=="S"&&safetyWords(up.value).length)}
   cat.addEventListener("change",syncU);up.addEventListener("input",syncU);
-  var upd=el("details",{},el("summary",{text:"Update or change"}),field("Your name",who),field("Update",up),check("It happened again",rep),field("Category",cat),leaveWrap,notSWrap,field("Next action",action),field("Owner",owner),field("Due date",due));
+  var upd=el("details",{"class":"panel"},el("summary",{text:"Update or change"}),field("Your name",who),field("Update",up),check("It happened again",rep),field("Category",cat),leaveWrap,notSWrap,field("Next action",action),field("Owner",owner),field("Due date",due));
   upd.appendChild(el("div",{"class":"actions"},el("button",{"class":"primary",type:"button",text:"Save changes",onclick:function(){
    var p=need(who,"Add your name.").concat(need(action,"An open issue needs a next action."),need(owner,"An open issue needs an owner."),need(due,"An open issue needs a due date."));
    if(rep.checked&&!up.value.trim())p.push([up,"Describe what happened again."]);
@@ -552,9 +604,8 @@ function viewOpen(root){
    var v={cat:cat.value,owner:owner.value.trim(),action:action.value.trim(),due:due.value,by:who.value.trim(),rep:rep.checked};
    commit(function(s){var j=find(s,i.id);if(!j)return false;j.cat=v.cat;j.owner=v.owner;j.action=v.action;j.due=v.due;j.updates.push({at:now(),date:iso(),text:text,repeat:v.rep,by:v.by})});
    render({focus:"issue"+i.id});say("Issue #"+i.id+" updated.")}})));
-  c.appendChild(upd);
   var fix=area(""),closer=input(""),how=input(""),checker=input("");
-  var cls=el("details",{},el("summary",{text:"Close this issue"}),field("What fixed it?",fix),field("Closed by",closer));
+  var cls=el("details",{"class":"panel"},el("summary",{text:"Close this issue"}),field("What fixed it?",fix),field("Closed by",closer));
   if(isS(i)){cls.appendChild(el("p",{"class":"muted",text:"A safety issue needs a second person to check the fix worked."}));cls.appendChild(field("How was the fix checked?",how));cls.appendChild(field("Checked by (a different person)",checker))}
   cls.appendChild(el("div",{"class":"actions"},el("button",{"class":"primary",type:"button",text:"Close issue",onclick:function(){
    var p=need(fix,"Record what fixed it.").concat(need(closer,"Add who is closing it."));
@@ -564,31 +615,43 @@ function viewOpen(root){
    commit(function(s){var j=find(s,i.id);if(!j)return false;j.status="closed";j.fix=v.fix;j.closedBy=v.by;j.closedOn=iso();j.checkedBy=isS(j)?v.chk:"";j.checkHow=isS(j)?v.how:"";
     j.updates.push({at:now(),date:iso(),text:"Closed. Fix: "+v.fix+(isS(j)?". Checked by "+v.chk+": "+v.how:""),repeat:false,by:v.by})});
    render({focus:"open"});say("Issue #"+i.id+" closed. The fix is now searchable.")}})));
-  c.appendChild(cls);
-  var nxt=el("div",{"class":"actions"},el("button",{type:"button",text:repeats(i)?"It keeps coming back: find the root cause (5 Whys)":"Find the root cause (5 Whys)",onclick:function(){
+  var bU=el("button",{type:"button",text:"Update","aria-expanded":"false"}),bC=el("button",{type:"button",text:"Close","aria-expanded":"false"});
+  function tog(which){[[upd,bU],[cls,bC]].forEach(function(x){var on=x[0]===which&&!x[0].open;x[0].open=on;x[1].setAttribute("aria-expanded",String(on))});
+   if(which.open){var f=which.querySelector("input,textarea,select");if(f)f.focus()}}
+  bU.addEventListener("click",function(){tog(upd)});bC.addEventListener("click",function(){tog(cls)});
+  var row=el("div",{"class":"cardacts"},bU,bC);
+  var fw=el("button",{type:"button",text:"Find the root cause (5 Whys)",title:"It keeps coming back: send it to the 5 Whys",onclick:function(){
    var first=i.updates[0]||{},lastU=i.updates[i.updates.length-1]||{},n=repeats(i)+1;
    var size="Reported "+plural(n,"time")+(n>1?", from "+uk(first.date)+" to "+uk(lastU.date):", on "+uk(first.date))+"."+(isS(i)?" Safety issue"+(i.sev?", "+SEVS[i.sev].toLowerCase()+" risk":"")+(i.made?". Made safe: "+i.made:"")+".":"");
    var ok=HANDOFF.send("5-whys",{tool:"Shift handover log",ref:"issue #"+i.id,url:"handover-issue-tool.html"},{area:i.area,date:first.date||iso(),owner:i.owner,statement:i.note,size:size,ex:i.demo===true});
    if(!ok){say("This browser would not let the page pass the issue on. Nothing was sent.");return}
    commit(function(s){var j=find(s,i.id);if(j)j.updates.push({at:now(),date:iso(),text:"Sent to the 5 Whys tool to find the root cause",repeat:false,by:""})});
-   location.href="5-whys-tool.html"}}));
-  if(isS(i))nxt.appendChild(el("p",{"class":"muted",style:"flex-basis:100%;margin:0"},"Someone hurt, or a serious near miss? Record it in the ",el("a",{href:"incident-log.html",text:"incident tracker"})," and investigate it with a ",el("a",{href:"causal-tree-builder.html",text:"causal tree"}),"."));
-  c.appendChild(nxt);c.appendChild(history(i));root.appendChild(c)});
+   location.href="5-whys-tool.html"}});
+  if(repeats(i))row.appendChild(fw);
+  var hs=history(i);hs.classList.add("histwrap");row.appendChild(hs);
+  c.appendChild(row);c.appendChild(upd);c.appendChild(cls);
+  if(isS(i))c.appendChild(el("p",{"class":"muted",style:"margin:8px 0 0"},"Someone hurt, or a serious near miss? Record it in the ",el("a",{href:"incident-log.html",text:"incident tracker"})," and investigate it with a ",el("a",{href:"causal-tree-builder.html",text:"causal tree"}),"."));
+  root.appendChild(c)});
 }
 
 /* ---------- Fixes ---------- */
 function viewFixes(root){
  root.appendChild(el("h2",{text:"Fixed issues","data-fid":"fixes",tabindex:"-1"}));
- var q=input(query,"search"),who=input(""),out=el("div");root.appendChild(field("Search past issues and fixes",q));root.appendChild(field("Your name (needed to reopen)",who));root.appendChild(out);
+ var q=input(query,"search"),out=el("div");root.appendChild(field("Search past issues and fixes",q));root.appendChild(out);
  function show(){out.textContent="";query=q.value;var t=query.toLowerCase().trim();
   var list=state.issues.filter(function(i){return !isOpen(i)&&(issueText(i)+" "+(i.fix||"")+" "+CATS[i.cat]).toLowerCase().indexOf(t)>=0}).reverse();
   if(!list.length)out.appendChild(el("p",{text:"No closed issues found."}));
   list.forEach(function(i){out.appendChild(el("article",{"class":"card"},tags(i),el("h3",{text:i.note}),el("p",{text:"Fix: "+i.fix}),
    el("p",{"class":"muted",text:"Closed by "+i.closedBy+" on "+uk(i.closedOn)+"."+(i.checkedBy?" Checked by "+i.checkedBy+": "+i.checkHow+".":"")}),history(i),
-   el("div",{"class":"actions"},el("button",{type:"button",text:"It is back, reopen",onclick:function(){
-    if(bad(need(who,"Add your name to reopen an issue."),root))return;var b=who.value.trim();
+   reopenRow(i)))})}
+ function reopenRow(i){var wrap=el("div",{"class":"actions"}),who=input("");
+  var go=el("button",{type:"button",text:"It is back, reopen",onclick:function(){
+   if(!box.hidden){if(bad(need(who,"Add your name to reopen an issue."),wrap))return;var b=who.value.trim();
     commit(function(s){var j=find(s,i.id);if(!j)return false;j.status="open";j.due=iso(1);j.updates.push({at:now(),date:iso(),text:"Reopened. Earlier fix: "+j.fix,repeat:true,by:b})});
-    view="open";filter="all";render({focus:"issue"+i.id});say("Issue #"+i.id+" reopened and due tomorrow. Check the owner and action.")}}))))})}
+    view="open";filter="all";render({focus:"issue"+i.id});say("Issue #"+i.id+" reopened and due tomorrow. Check the owner and action.");return}
+   box.hidden=false;go.textContent="Reopen issue";go.className="primary";who.focus()}});
+  var box=el("div",{"class":"reopenbox",hidden:""},field("Your name",who));
+  wrap.appendChild(box);wrap.appendChild(go);return wrap}
  q.addEventListener("input",show);show();
 }
 
@@ -598,9 +661,14 @@ function render(opts){
  var root=$("view");root.textContent="";$("msg").textContent="";today=iso();
  document.querySelectorAll("nav[aria-label='Log views'] button").forEach(function(b){if(b.dataset.view===view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
  ({handover:viewHandover,capture:viewCapture,open:viewOpen,fixes:viewFixes})[view](root);
+ if(view!=="handover")renderData();
  var f=opts&&opts.focus&&root.querySelector('[data-fid="'+opts.focus+'"]');if(f)f.focus();
 }
-document.querySelectorAll("nav[aria-label='Log views'] button").forEach(function(b){b.addEventListener("click",function(){view=b.dataset.view;render();window.scrollTo(0,0)})});
+document.querySelectorAll("nav[aria-label='Log views'] button").forEach(function(b){b.addEventListener("click",function(){view=b.dataset.view;if(view==="open")filter="all";render();window.scrollTo(0,0)})});
+(function(){var K="handover-issue-log-ui",u={};try{u=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+ function put(k,v){u[k]=v;try{localStorage.setItem(K,JSON.stringify(u))}catch(e){}}
+ var d=$("dpNotice"),fm=$("fileMenu");if(u.dpClosed)d.open=false;
+ d.addEventListener("toggle",function(){put("dpClosed",!d.open)});})();
 $("latest").addEventListener("click",function(){stale=false;$("stale").hidden=true;render({focus:view})});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&iso()!==today&&view!=="capture")render()});
 render();
