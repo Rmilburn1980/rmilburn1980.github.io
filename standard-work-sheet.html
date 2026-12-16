@@ -43,7 +43,7 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible,nav button:focus-visi
 .btn.sec:hover{border-color:var(--accent)}
 .btn.danger{background:transparent;color:#ff8f8f;border:1px solid #ff8f8f}
 .btn.danger.armed{background:var(--crit);color:var(--ink);border-color:var(--crit)}
-.btn.small{padding:5px 10px;font-size:.78rem;min-height:32px}
+.btn.small{padding:6px 12px;font-size:.82rem;min-height:40px}
 .linkbtn{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;font-size:.8rem;padding:2px 0}
 .banner{background:var(--panel2);border:1px solid var(--med);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.88rem}
 .savebar{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;font-size:.85rem;color:var(--muted);margin:0 0 12px}
@@ -115,6 +115,32 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
 .keyl i.mn{background:var(--accent)}.keyl i.au{background:var(--b1)}.keyl i.wk{background:var(--high)}.keyl i.wt{border:2px dashed var(--muted);box-sizing:border-box}.keyl i.tk{background:none;border-top:3px dashed var(--crit);height:0}
 td.num,th.num{text-align:right}
 @media print{header{display:none!important}}
+#dpNotice summary{cursor:pointer;list-style-position:inside}
+#dpNotice[open] summary{margin-bottom:4px}
+.filemenu{margin:0 0 14px}
+.filemenu>summary{display:inline-flex;align-items:center;gap:10px;list-style:none;cursor:pointer;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600}
+.filemenu>summary::-webkit-details-marker{display:none}
+.filemenu>summary::after{content:"\25BE";font-size:13px}
+.filemenu[open]>summary::after{content:"\25B4"}
+.filemenu>summary .sm{font-weight:400}
+@media (max-width:560px){.filemenu>summary .sm{display:none}}
+.filemenu .card{margin:10px 0 0}
+.filemenu .toolbar{margin:10px 0 0}
+.cardhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px}
+.cardhead h2{margin:0!important}
+.card .f+h3{margin-top:18px}
+td .chip{margin-left:8px}
+.status .linkbtn{font-size:.85rem;margin-left:4px}
+.fl .linkbtn{margin-left:6px}
+.steplist{display:none;list-style:none;margin:0;padding:0}
+.steplist>li{border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:10px 12px;margin:0 0 10px}
+.steplist .st{font-weight:700;margin:0 0 4px}
+.steplist .st .chip{margin-left:8px}
+.steplist p{margin:2px 0;font-size:.86rem}
+.steplist .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ts{display:none}
+@media (max-width:640px){#rowsWrap{display:none}.steplist{display:block}}
+@media (max-width:480px){nav{padding:8px 6px 0}nav button{padding:10px 9px;font-size:.88rem}.tl{display:none}.ts{display:inline}}
 
 .tablewrap:focus-visible,.chartbox:focus-visible,.op-scroll:focus-visible,.scroll:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
 </style>
@@ -359,42 +385,52 @@ td.num,th.num{text-align:right}
 </header>
 <nav aria-label="Sections"><div class="tablist" role="tablist" aria-label="Sections">
   <button role="tab" aria-selected="true" data-tab="log">Steps</button>
-  <button role="tab" aria-selected="false" data-tab="dash">Combination chart</button>
-  <button role="tab" aria-selected="false" data-tab="checks">Checks</button>
+  <button role="tab" aria-selected="false" data-tab="dash"><span class="tl">Combination chart</span><span class="ts">Chart</span></button>
+  <button role="tab" aria-selected="false" data-tab="checks">Checks<span id="chkN"></span></button>
   <button role="tab" aria-selected="false" data-tab="guide">How it works</button>
 </div></nav>
 <main>
-<p class="savebar" id="saveNote" role="status"></p>
-<div id="dpNotice" role="note" style="background:#16263d;border:1px solid #facc15;border-radius:12px;padding:12px 16px;margin:0 0 14px;color:#e8eef7"><strong style="display:block;margin-bottom:4px">Data protection notice</strong><span style="font-size:.82rem;color:#a9b8cf">This tool records work-step times, which can be used to judge individual people. It stays in this browser and in files you save. Nothing is sent to this website. Name steps and roles, not people. Do not use it to rank or compare operators. Only use the tool with your employer's approval, on a company device, and save files only to your company's approved location. Clear data from this browser when you have finished.</span></div>
-<div class="banner" id="banner" hidden>Example data is loaded. Every step tagged Example is made up so you can see how the checks work. It is not a real record. Press Clear everything to start your own.</div>
+<details id="dpNotice" role="note" open style="background:#16263d;border:1px solid #facc15;border-radius:12px;padding:12px 16px;margin:0 0 14px;color:#e8eef7"><summary><strong>Data protection notice</strong></summary><span style="font-size:.82rem;color:#a9b8cf">This tool records work-step times, which can be used to judge individual people. It stays in this browser and in files you save. Nothing is sent to this website. Name steps and roles, not people. Do not use it to rank or compare operators. Only use the tool with your employer's approval, on a company device, and save files only to your company's approved location. Clear data from this browser when you have finished.</span></details>
+<p class="savebar" id="saveNote" role="status" hidden></p>
+<div class="banner" id="banner" hidden>Example data is loaded: every step tagged Example is made up. To start your own, use Clear everything in the File and data menu.</div>
 <div class="status st-empty" id="status" role="status" aria-live="polite"></div>
+<details class="filemenu" id="fileMenu"><summary>File and data <span class="sm">Save, load, CSV, print, example</span></summary>
+<div class="card"><p class="sm" style="margin:0">Saved in this browser only. Save a data file to keep a copy you can move or restore.</p>
 <div class="toolbar">
-  <button class="btn" id="btnAdd">Add a step</button>
-  <button class="btn sec" id="btnExample">Load example</button>
   <button class="btn sec" id="btnSave">Save data file</button>
   <button class="btn sec" id="btnLoad">Load data file</button>
   <button class="btn sec" id="btnCsv">Download CSV</button>
   <button class="btn sec" id="btnPrint">Print sheet</button>
+  <button class="btn sec" id="btnExample">Load example</button>
   <button class="btn danger" id="btnClear">Clear everything</button>
   <input type="file" id="file" accept="application/json,.json" style="position:absolute;left:-9999px" tabindex="-1" aria-label="Load data file">
-</div>
+</div></div></details>
 
 <section id="tab-log">
   <div class="card"><h2>The process and its takt</h2>
     <div class="f">
       <label>Process or operation<input type="text" id="gP" maxlength="40"></label>
       <label>Date timed<input type="date" id="gD"></label>
+    </div>
+    <h3>Takt</h3>
+    <div class="f">
       <label>Available time per shift, in minutes (after breaks and planned stops)<input type="number" id="gA" min="0" max="1440" step="any"></label>
       <label>Demand per shift, in units<input type="number" id="gQ" min="0" step="any"></label>
+    </div>
+    <p class="sm" id="taktOut" style="margin-top:10px"></p>
+    <h3>The cycle</h3>
+    <div class="f">
       <label>Walk back to the first step, in seconds<input type="number" id="gW" min="0" max="600" step="any"></label>
-      <label>Review date for this sheet<input type="date" id="gR"></label>
+    </div>
+    <h3>Sign-off</h3>
+    <div class="f">
       <label>Timed by (a role, not a name)<input type="text" id="gT" maxlength="40"></label>
       <label>Times checked by (a different role or person)<input type="text" id="gC" maxlength="40"></label>
       <label>Approved by (a role with the authority to approve)<input type="text" id="gX" maxlength="40"></label>
+      <label>Review date for this sheet<input type="date" id="gR"></label>
     </div>
-    <p class="sm" id="taktOut" style="margin-top:10px"></p>
   </div>
-  <div class="card"><h2>Steps, in the order the operator does them</h2><div class="tablewrap"><table id="rows"></table></div></div>
+  <div class="card"><div class="cardhead"><h2>Steps, in the order the operator does them</h2><button class="btn" id="btnAdd">Add a step</button></div><div class="tablewrap" id="rowsWrap"><table id="rows"></table></div><ul class="steplist" id="stepList" aria-label="Steps"></ul></div>
 </section>
 
 <section id="tab-dash" hidden>
@@ -405,7 +441,7 @@ td.num,th.num{text-align:right}
     <div class="tablewrap" style="margin-top:10px"><table id="yTable"></table></div></div>
 </section>
 
-<section id="tab-checks" hidden><div class="card"><h2>What the checks found</h2><div id="flagList"></div></div>
+<section id="tab-checks" hidden><div class="card"><h2>What the checks found</h2><div id="flagList" tabindex="-1"></div></div>
   <p class="disc">The checks look for gaps in the sheet: steps with no time, too few timings, no key point, no independent check of the times, no approval and no review date. They cannot tell whether the times are true, whether the method is safe, or whether the sequence is right.</p></section>
 
 <section id="tab-guide" class="guide" hidden>
@@ -431,7 +467,7 @@ td.num,th.num{text-align:right}
 </main>
 
 <dialog id="dlg" aria-labelledby="dlgT">
-  <div class="dh"><h2 id="dlgT">Step</h2><button class="btn sec small" id="dlgX" type="button">Close without saving</button></div>
+  <div class="dh"><h2 id="dlgT">Step</h2></div>
   <div class="db" id="dlgB"></div>
   <div class="df"><button class="btn" id="dlgOk" type="button">Save step</button><button class="btn sec" id="dlgAgain" type="button">Save and add another</button><button class="btn sec" id="dlgCancel" type="button">Cancel</button><span style="flex:1"></span><button class="btn danger small" id="dlgDel" type="button">Delete step</button></div>
 </dialog>
@@ -507,17 +543,17 @@ function analyse(){
   var gaps=[],notes=[],C=calc(),td=today();
   function g(id,m){gaps.push({id:id||0,msg:m});}
   function n(id,m){notes.push({id:id||0,msg:m});}
-  if(!D.product.trim())g(0,"No process or operation is named.");
-  if(!D.date)g(0,"The date the work was timed is not set.");else if(D.date>td)g(0,"The date timed is in the future.");
-  if(C.takt===null)g(0,"Available time or demand is not set, so there is no takt. The cycle cannot be judged against takt.");
-  if(!D.timedBy.trim())g(0,"Who timed the work is not recorded.");
-  if(!D.checkedBy.trim())g(0,"Nobody is recorded as having checked the times. They have not been independently checked.");
-  else if(D.timedBy.trim()&&norm(D.timedBy)===norm(D.checkedBy))g(0,"The times were checked by the same person or role that timed them. That is not an independent check.");
-  if(!D.approvedBy.trim())g(0,"The sheet has not been approved. Nobody is recorded as having approved it.");
-  else if(D.timedBy.trim()&&norm(D.approvedBy)===norm(D.timedBy))g(0,"The sheet was approved by the same person or role that timed it. That is not an independent approval.");
-  if(!D.review)g(0,"No review date is set. A standard that is never reviewed stops being the real method.");
-  else if(D.review<td)g(0,"The review date ("+fmt(D.review)+") has passed. The sheet is overdue for review.");
-  if(D.ret===null&&D.steps.length)g(0,"The walk back to the first step is not set. Enter 0 if there is none.");
+  if(!D.product.trim())g("gP","No process or operation is named.");
+  if(!D.date)g("gD","The date the work was timed is not set.");else if(D.date>td)g("gD","The date timed is in the future.");
+  if(C.takt===null)g("gA","Available time or demand is not set, so there is no takt. The cycle cannot be judged against takt.");
+  if(!D.timedBy.trim())g("gT","Who timed the work is not recorded.");
+  if(!D.checkedBy.trim())g("gC","Nobody is recorded as having checked the times. They have not been independently checked.");
+  else if(D.timedBy.trim()&&norm(D.timedBy)===norm(D.checkedBy))g("gC","The times were checked by the same person or role that timed them. That is not an independent check.");
+  if(!D.approvedBy.trim())g("gX","The sheet has not been approved. Nobody is recorded as having approved it.");
+  else if(D.timedBy.trim()&&norm(D.approvedBy)===norm(D.timedBy))g("gX","The sheet was approved by the same person or role that timed it. That is not an independent approval.");
+  if(!D.review)g("gR","No review date is set. A standard that is never reviewed stops being the real method.");
+  else if(D.review<td)g("gR","The review date ("+fmt(D.review)+") has passed. The sheet is overdue for review.");
+  if(D.ret===null&&D.steps.length)g("gW","The walk back to the first step is not set. Enter 0 if there is none.");
   if(!D.steps.length)return {gaps:gaps,notes:notes,C:C};
   var noKey=0;
   D.steps.forEach(function(e){
@@ -548,9 +584,7 @@ function touch(){dirty=true;renderSave();clearTimeout(saveT);saveT=setTimeout(sa
 window.addEventListener("pagehide",function(){if(dirty)saveNow();});
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&dirty)saveNow();});
 function renderSave(){var el=$("saveNote");
-  if(!storeOk){el.className="savebar dirty";el.textContent="This browser is not keeping your work. Use Save data file before you close the page.";}
-  else if(dirty){el.className="savebar dirty";el.textContent="Saving in this browser…";}
-  else{el.className="savebar";el.textContent="Saved in this browser only. Use Save data file to keep a copy you can move or restore.";}}
+  el.hidden=storeOk;if(!storeOk){el.className="savebar dirty";el.textContent="This browser is not keeping your work. Use Save data file in the File and data menu before you close the page.";}}
 function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();}
 function nextId(list){var m=0;list.forEach(function(i){if(i.id>m)m=i.id;});return m+1;}
 function kpi(n,l,c){return h("div",{class:"kpi "+(c||"")},h("div",{class:"n",text:String(n)}),h("div",{class:"l",text:l}));}
@@ -560,10 +594,10 @@ function renderAll(){
   var tk=takt();$("taktOut").textContent=tk===null?"Takt: not set. Enter available time and demand.":"Takt: "+s1(tk)+" seconds per unit ("+D.avail+" min × 60 ÷ "+D.demand+" units).";
   renderStatus();renderRows();renderDash();renderChecks();$("banner").hidden=!D.example;}
 function renderStatus(){
-  var A=analyse(),el=$("status");el.innerHTML="";
+  var A=analyse(),el=$("status");el.innerHTML="";$("chkN").textContent=D.steps.length&&A.gaps.length?" ("+A.gaps.length+")":"";
   if(!D.steps.length){el.className="status st-empty";add(el,h("strong",{text:"No steps yet."}),h("div",{class:"sm",text:"Add a step, or load the example."}));return;}
   var ov=A.C.over?" The cycle is over takt.":"";
-  if(A.gaps.length){el.className="status st-over";add(el,h("strong",{text:"Gaps found. Do not rely on this sheet until they are dealt with."}),h("div",{class:"sm",text:plural(A.gaps.length,"gap")+" and "+plural(A.notes.length,"note")+"."+ov+" Open Checks for the full list."}));}
+  if(A.gaps.length){el.className="status st-over";add(el,h("strong",{text:"Gaps found. Do not rely on this sheet until they are dealt with."}),h("div",{class:"sm"},plural(A.gaps.length,"gap")+" and "+plural(A.notes.length,"note")+"."+ov,h("button",{class:"linkbtn",type:"button",text:"See the checks \u203a",onclick:function(){showTab("checks");var f=$("flagList");if(f)f.focus();}})));}
   else{el.className="status st-ok";add(el,h("strong",{text:"No gaps found by these checks."}),h("div",{class:"sm",text:"This does not mean the times are true, the method is safe or the sheet is a good standard."+ov}));}
 }
 
@@ -579,7 +613,18 @@ function renderRows(){
       h("td",{text:e.wait?"Yes":"No"}),h("td",{class:"num",text:r?s1(r.walkStart):"left out"}),h("td",{text:e.key}),
       h("td",{},h("button",{class:"btn sec small",type:"button","aria-label":"Move "+slab(e)+" earlier",text:"Up",disabled:i===0?"":null,onclick:function(){moveStep(i,-1);}})," ",h("button",{class:"btn sec small",type:"button","aria-label":"Move "+slab(e)+" later",text:"Down",disabled:i===D.steps.length-1?"":null,onclick:function(){moveStep(i,1);}})," ",h("button",{class:"btn sec small",type:"button","data-k":"e"+e.id,text:"Edit",onclick:function(){openEl(e.id);}}))));});
   t.appendChild(tb);
+  var ul=$("stepList");ul.innerHTML="";
+  if(!D.steps.length)ul.appendChild(h("li",{text:"Nothing here yet."}));
+  D.steps.forEach(function(e,i){var r=by[e.id];
+    ul.appendChild(h("li",{},h("p",{class:"st"},(i+1)+". "+(e.name||"(unnamed step)"),e.ex?h("span",{class:"chip",text:"Example"}):null),
+      h("p",{text:"Walk "+(e.walk===null?"not set":s1(e.walk)+" s")+" \u00b7 Manual "+(e.manual===null?"not set":s1(e.manual)+" s")+" \u00b7 Auto "+(e.auto===null?"not set":s1(e.auto)+" s")+(e.wait?" \u00b7 Operator waits for the machine":"")}),
+      h("p",{class:"sm",text:r?"Starts at "+s1(r.walkStart)+" s":"Left out of the timeline: no manual time."}),
+      e.key?h("p",{},h("strong",{text:"Key point: "}),e.key):null,
+      h("div",{class:"acts"},h("button",{class:"btn sec",type:"button","data-k":"e"+e.id,text:"Edit",onclick:function(){openEl(e.id);}}),
+        h("button",{class:"btn sec",type:"button","aria-label":"Move "+slab(e)+" up",text:"Move up",disabled:i===0?"":null,onclick:function(){moveStep(i,-1);}}),
+        h("button",{class:"btn sec",type:"button","aria-label":"Move "+slab(e)+" down",text:"Move down",disabled:i===D.steps.length-1?"":null,onclick:function(){moveStep(i,1);}}))));});
 }
+function fixField(id){showTab("log");var f=$(id);if(f){f.focus();if(f.scrollIntoView)f.scrollIntoView({block:"center"});}}
 function moveStep(i,d){var j=i+d;if(j<0||j>=D.steps.length)return;var a=D.steps[i];D.steps[i]=D.steps[j];D.steps[j]=a;touch();renderAll();}
 [["gP","product",40],["gT","timedBy",40],["gC","checkedBy",40],["gX","approvedBy",40]].forEach(function(x){$(x[0]).addEventListener("change",function(){D[x[1]]=this.value.slice(0,x[2]);touch();renderAll();});});
 $("gD").addEventListener("change",function(){D.date=dOk(this.value);touch();renderAll();});
@@ -625,8 +670,8 @@ function renderDash(){
 function lb(t,c,full){return h("label",{class:full?"full":""},t,c);}
 function showDlg(){var d=$("dlg");if(typeof d.showModal==="function"){if(!d.open)d.showModal();}else d.setAttribute("open","");}
 function hideDlg(){var d=$("dlg");if(d.close)d.close();else d.removeAttribute("open");}
-function closeDlg(){var k=draft?"e"+draft.id:"";hideDlg();draft=null;draftNew=false;var b=k&&document.querySelector('[data-k="'+k+'"]');if(b)b.focus();else{var a=$("btnAdd");if(a)a.focus();}}
-$("dlgCancel").onclick=closeDlg;$("dlgX").onclick=closeDlg;
+function closeDlg(){var k=draft?"e"+draft.id:"";hideDlg();draft=null;draftNew=false;var b=k&&[].filter.call(document.querySelectorAll('[data-k="'+k+'"]'),function(x){return x.offsetParent!==null;})[0];if(b)b.focus();else{var a=$("btnAdd");if(a)a.focus();}}
+$("dlgCancel").onclick=closeDlg;
 $("dlg").addEventListener("cancel",function(){draft=null;draftNew=false;});
 function find(id){for(var i=0;i<D.steps.length;i++)if(D.steps[i].id===id)return D.steps[i];return null;}
 function openEl(id){var c=find(id);if(!c)return;draft=JSON.parse(JSON.stringify(c));draftNew=false;buildDlg();showDlg();}
@@ -640,6 +685,7 @@ function pull(){if(!draft)return;draft.name=val("sN").slice(0,60);draft.walk=num
 function buildDlg(){
   var b=$("dlgB"),d=draft;b.innerHTML="";$("dlgT").textContent=(draftNew?"New step":"Step")+(d.ex?" (Example)":"");
   var ys=h("select",{id:"sY"});ys.appendChild(h("option",{value:"0",text:"No, the operator carries on with the next step",selected:!d.wait}));ys.appendChild(h("option",{value:"1",text:"Yes, the operator waits until the machine finishes",selected:d.wait}));
+  b.appendChild(h("p",{class:"sm",style:"margin:0 0 10px",text:"Enter 0 for a time that does not apply. A blank manual time is a gap and leaves the step out. Use the time you observed, not an allowance."}));
   b.appendChild(h("div",{class:"f"},
     lb("Step, a task not a person",h("input",{type:"text",id:"sN",value:d.name,maxlength:"60"}),true),
     lb("Walk to this step, seconds",h("input",{type:"number",id:"sW",min:"0",step:"any",value:d.walk===null?"":String(d.walk)})),lb("Manual work, seconds",h("input",{type:"number",id:"sM",min:"0",step:"any",value:d.manual===null?"":String(d.manual)})),
@@ -647,7 +693,7 @@ function buildDlg(){
     lb("Does the operator wait for the machine?",ys,true),
     lb("Key point: safety or quality",h("input",{type:"text",id:"sQ",value:d.key,maxlength:"200"}),true),
     lb("Note",h("input",{type:"text",id:"sX",value:d.note,maxlength:"200"}),true)));
-  b.appendChild(h("p",{class:"sm",text:"Enter 0 for a time that does not apply. A blank manual time is a gap and leaves the step out. Use the time you observed, not an allowance."}));
+
   $("dlgDel").hidden=draftNew;$("dlgAgain").hidden=!draftNew;$("dlgDel").classList.remove("armed");$("dlgDel").textContent="Delete step";
 }
 function saveDraft(){if(!draft)return null;pull();var d=draft;if(draftNew)D.steps.push(d);else D.steps=D.steps.map(function(i){return i.id===d.id?d:i;});touch();return d;}
@@ -655,14 +701,15 @@ $("dlgOk").onclick=function(){saveDraft();hideDlg();draft=null;draftNew=false;re
 $("dlgAgain").onclick=function(){var d=saveDraft();if(!d)return;renderAll();draft=cleanStep({id:nextId(D.steps),name:""});draftNew=true;buildDlg();};
 $("dlgDel").onclick=function(){var b=$("dlgDel");
   if(armed==="del"){var id=draft.id;D.steps=D.steps.filter(function(i){return i.id!==id;});armed=null;touch();hideDlg();draft=null;renderAll();return;}
-  armed="del";b.textContent="Confirm: delete";b.classList.add("armed");clearTimeout(armT);armT=setTimeout(function(){armed=null;b.textContent="Delete step";b.classList.remove("armed");},4000);};
+  armed="del";b.textContent="Tap again to delete";b.classList.add("armed");clearTimeout(armT);armT=setTimeout(function(){armed=null;b.textContent="Delete step";b.classList.remove("armed");},4000);};
 
 function renderChecks(){
   var A=analyse(),fl=$("flagList");fl.innerHTML="";
   if(!D.steps.length){fl.appendChild(h("p",{class:"sm",text:"Nothing to check yet."}));return;}
   function grp(title,list,cls){if(!list.length)return;add(fl,h("h3",{text:title+" ("+list.length+")"}));var ul=h("ul",{class:"fl"});
     list.forEach(function(x){var li=h("li",{class:cls,text:x.msg+" "});
-      if(x.id)li.appendChild(h("button",{class:"linkbtn",type:"button",text:"Open it",onclick:function(){showTab("log");openEl(x.id);}}));ul.appendChild(li);});fl.appendChild(ul);}
+      if(typeof x.id==="string")li.appendChild(h("button",{class:"linkbtn",type:"button",text:"Fix it \u203a",onclick:function(){fixField(x.id);}}));
+      else if(x.id)li.appendChild(h("button",{class:"linkbtn",type:"button",text:"Open the step \u203a",onclick:function(){showTab("log");openEl(x.id);}}));ul.appendChild(li);});fl.appendChild(ul);}
   grp("Gaps",A.gaps,"g");grp("Notes",A.notes,"o");
   if(!A.gaps.length&&!A.notes.length)fl.appendChild(h("p",{class:"sm",text:"No gaps or notes. A competent person must still judge the sheet."}));
   add(fl,h("h3",{text:"Not checked by this tool"}),h("ul",{class:"fl"},h("li",{text:"Whether the times are true. Timings are as entered."}),h("li",{text:"Whether the sequence and method are safe and correct, or whether the operators were involved and trained."}),h("li",{text:"Whether each machine is ready again for the next cycle."})));
@@ -698,14 +745,21 @@ function showTab(t){uiSet("tab",t);["log","dash","checks","guide"].forEach(funct
   if(t==="dash")renderDash();if(t==="checks")renderChecks();}
 document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){showTab(b.getAttribute("data-tab"));});});
 $("btnClear").onclick=function(){var b=$("btnClear");
-  if(armed==="clear"){D=blank();armed=null;touch();renderAll();b.textContent="Clear everything";b.classList.remove("armed");return;}
-  if(!D.steps.length&&!D.product)return;armed="clear";b.textContent="Confirm: remove everything";b.classList.add("armed");clearTimeout(armT);armT=setTimeout(function(){armed=null;b.textContent="Clear everything";b.classList.remove("armed");},5000);};
-$("btnExample").onclick=function(){D=example();touch();renderAll();showTab("log");};
-$("btnSave").onclick=function(){download("standard-work-sheet.json",JSON.stringify({app:"standard-work-sheet",version:1,saved:new Date().toISOString(),data:D},null,2),"application/json");};
+  if(armed==="clear"){D=blank();armed=null;touch();renderAll();b.textContent="Clear everything";b.classList.remove("armed");$("fileMenu").open=false;showTab("log");return;}
+  if(!D.steps.length&&!D.product)return;armed="clear";b.textContent="Tap again to remove everything";b.classList.add("armed");clearTimeout(armT);armT=setTimeout(function(){armed=null;b.textContent="Clear everything";b.classList.remove("armed");},5000);};
+function hasOwn(){return !D.example&&(D.steps.length>0||!!D.product.trim());}
+function saveFile(){download("standard-work-sheet.json",JSON.stringify({app:"standard-work-sheet",version:1,saved:new Date().toISOString(),data:D},null,2),"application/json");}
+$("btnExample").onclick=function(){
+  if(hasOwn()){if(!confirm("Replace your sheet with the example? A copy of your sheet downloads first."))return;saveFile();}
+  D=example();touch();renderAll();$("fileMenu").open=false;showTab("log");};
+$("btnSave").onclick=saveFile;
 $("btnLoad").onclick=function(){$("file").click();};
 $("file").addEventListener("change",function(ev){var f=ev.target.files&&ev.target.files[0];if(!f)return;
   if(f.size>5000000){alert("That file is too large to be a standard work sheet data file.");ev.target.value="";return;}
-  var rd=new FileReader();rd.onload=function(){try{var d=JSON.parse(rd.result);if(!d||d.app!=="standard-work-sheet"||!d.data)throw 0;D=clean(d.data);touch();renderAll();}catch(e){alert("That file could not be read. It is not a standard work sheet data file.");}ev.target.value="";};rd.readAsText(f);});
+  var rd=new FileReader();rd.onload=function(){var d=null;try{d=JSON.parse(rd.result);if(!d||d.app!=="standard-work-sheet"||!d.data)d=null;}catch(e){d=null;}
+    if(!d){alert("That file could not be read. It is not a standard work sheet data file.");ev.target.value="";return;}
+    if(hasOwn()){if(!confirm("Replace your sheet with the one in this file? A copy of your current sheet downloads first."))return;saveFile();}
+    D=clean(d.data);touch();renderAll();$("fileMenu").open=false;ev.target.value="";};rd.readAsText(f);});
 
 function example(){
   var o=blank();o.example=true;o.product="Example Operation B";o.date=off(-5);o.avail=420;o.demand=280;o.ret=5;o.review=off(-10);o.timedBy="Example engineer";o.checkedBy="Example engineer";o.approvedBy="";
@@ -722,7 +776,7 @@ function example(){
 
 var sv=load();if(sv)D=sv;else{D=example();saveNow();}
 renderAll();renderSave();
-var ui=uiGet();showTab(["log","dash","checks","guide"].indexOf(ui.tab)>=0?ui.tab:"log");
+var ui=uiGet();(function(){var d=$("dpNotice");if(ui.dpClosed)d.open=false;d.addEventListener("toggle",function(){uiSet("dpClosed",!d.open);});})();showTab(["log","dash","checks","guide"].indexOf(ui.tab)>=0?ui.tab:"log");
 window.__sw={analyse:analyse,calc:calc,takt:takt,state:function(){return D;},clean:clean,set:function(x){D=clean(x);renderAll();}};
 })();
 </script>
