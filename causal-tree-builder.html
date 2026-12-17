@@ -32,18 +32,18 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.85rem;max-width:740px}
 .hub:hover{background:var(--accent);color:var(--accent-ink)}
 nav{display:flex;gap:4px;padding:10px 20px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 nav>.tablist{display:flex;gap:4px;flex-wrap:wrap}
-nav button{background:transparent;color:var(--muted);border:1px solid transparent;border-bottom:none;padding:10px 16px;border-radius:8px 8px 0 0;cursor:pointer;font-size:.92rem;font-weight:600}
+nav button{min-height:44px;background:transparent;color:var(--muted);border:1px solid transparent;border-bottom:none;padding:10px 16px;border-radius:8px 8px 0 0;cursor:pointer;font-size:.92rem;font-weight:600}
 nav button[aria-selected="true"]{background:var(--panel);color:var(--text);border-color:var(--line)}
 main{padding:20px;max-width:1180px;margin:0 auto}
 input,select,textarea{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:.9rem;max-width:100%}
 textarea{resize:vertical;min-height:44px}
+input:not([type=checkbox]):not([type=radio]),select{min-height:44px}
 input:focus,select:focus,textarea:focus,.btn:focus-visible,nav button:focus-visible,.rowbtn:focus-visible,summary:focus-visible,.linkbtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:.88rem;text-decoration:none;display:inline-block;min-height:38px}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:.88rem;text-decoration:none;display:inline-block;min-height:44px}
 .btn.sec{background:transparent;color:var(--text);border:1px solid var(--line)}
 .btn.sec:hover{border-color:var(--accent)}
 .btn.danger{background:transparent;color:#ff8f8f;border:1px solid #ff8f8f}
-.btn.danger.armed{background:var(--crit);color:var(--ink);border-color:var(--crit)}
-.btn.small{padding:5px 10px;font-size:.78rem;min-height:32px}
+.btn.small{padding:5px 12px;font-size:.8rem;min-height:44px}
 .linkbtn{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;font-size:.8rem;padding:2px 0}
 .banner{background:var(--panel2);border:1px solid var(--med);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.88rem}
 .savebar{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;font-size:.85rem;color:var(--muted);margin:0 0 12px}
@@ -92,6 +92,48 @@ ul.tree ul > li.n::before{content:"";position:absolute;left:-20px;top:26px;width
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:0 0 12px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .sw{display:inline-block;width:14px;height:14px;border-radius:3px}
+.nc>label.sm,.ac>label.sm{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted)}
+.nc>label.sm textarea,.ac>label.sm textarea{width:100%;overflow:hidden;line-height:1.4}
+.nf label.chk{flex-direction:row;align-items:center;gap:10px;min-height:44px;cursor:pointer;color:var(--text);font-size:.86rem}
+.nf label.chk input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--accent)}
+details.ck{margin:8px 0 0;border-top:1px solid var(--line)}
+details.ck>summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:44px;cursor:pointer;font-size:.86rem;font-weight:600;list-style:none}
+details.ck>summary::-webkit-details-marker{display:none}
+details.ck>summary::before{content:"\25B8";font-size:12px;color:var(--muted)}
+details.ck[open]>summary::before{content:"\25BE"}
+details.ck>summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+details.ck>summary .sm{font-weight:400}
+details.ck>summary .todo{color:#fcd9a8;font-weight:600}
+details.ck>.nf:first-of-type{margin-top:0}
+@keyframes ctflash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+.flash{animation:ctflash 1.4s ease-out}
+/* header, menu, undo bar, notice */
+.hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px;position:relative}
+@media (max-width:700px){.hdr-r{align-items:flex-start}}
+nav.hublinks{display:flex;flex-wrap:wrap;gap:8px;padding:0;border:0}
+.hublinks .hub{min-height:44px;display:inline-flex;align-items:center}
+.filemenu{position:relative;border:0;padding:0}
+.filemenu>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-weight:600;font-size:.88rem;cursor:pointer;list-style:none}
+.filemenu>summary::-webkit-details-marker{display:none}
+.filemenu>summary::after{content:"\25BE";font-size:12px}
+.filemenu[open]>summary::after{content:"\25B4"}
+.filemenu>summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fm-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:25;width:min(380px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.6);text-align:left}
+@media (max-width:700px){.filemenu{position:static}.fm-pop{right:auto;left:0}}
+.fm-pop .fh{margin:0;color:var(--muted);font-size:.78rem}
+.fm-pop .btn{text-align:left}
+.fm-pop hr{border:0;border-top:1px solid var(--line);margin:2px 0;width:100%}
+.msg{font-size:.88rem}.msg p{margin:4px 0 8px}.msg .err{color:#ff8f8f;font-weight:600}.msg .btns{display:flex;gap:8px;flex-wrap:wrap}
+.msg:empty{display:none}
+#undoBar:empty{display:none}
+#undoBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);padding:8px 10px 8px 16px;border:1px solid var(--accent);border-radius:12px;background:var(--panel2);box-shadow:0 12px 32px rgba(0,0,0,.6);font-size:.9rem}
+#undoBar span{flex:1 1 220px;max-width:560px}
+.dp{background:var(--panel);border:1px solid var(--med);border-radius:12px;margin:0 0 14px;color:var(--text)}
+.dp>summary{cursor:pointer;padding:11px 14px;min-height:44px;font-size:.88rem;list-style-position:inside}
+.dp>summary strong{margin-right:4px}
+.dp>div{padding:0 16px 12px;font-size:.84rem;color:var(--muted)}
+.hand .ask{margin:0 0 8px}
+#rmLogBox>summary{padding:12px 0;min-height:44px}
 /* actions */
 .ac{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px}
 .ac .nf{grid-template-columns:1fr 1fr}
@@ -108,7 +150,7 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
 @media print{
   :root{--bg:#fff;--panel:#fff;--panel2:#f2f2f2;--line:#888;--text:#000;--muted:#333;--accent:#000}
   html,body{background:#fff;color:#000}
-  header .hub,nav,.savebar,.banner,main,footer,#hub-link{display:none!important}
+  header .hub,nav,.savebar,.banner,main,footer,#hub-link,.filemenu,#undoBar,.dp{display:none!important}
   #report{display:block;padding:8px;color:#000}
   #report h1{font-size:1.3rem}#report h2{font-size:1.05rem;margin:16px 0 6px}
   #report ul{margin:4px 0 4px 18px;padding:0}#report li{margin:4px 0;font-size:.9rem}
@@ -354,7 +396,21 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
     <h1>Causal Tree Builder</h1>
     <p>Trace an incident back through its immediate, underlying and root causes as a tree of facts. A cause only counts once there is evidence for it, every branch has to reach a management system cause, and an action only closes when someone other than its owner has checked that it worked.</p>
   </div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></div>
+  <div class="hdr-r">
+    <nav class="hublinks" aria-label="Portfolio"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></nav>
+    <details class="filemenu" id="fileMenu"><summary>File and data</summary>
+      <div class="fm-pop">
+        <p class="fh">This investigation is saved only in this browser on this device. Save a data file to keep a copy, or to move it to another device.</p>
+        <button class="btn sec" id="btnSave" type="button">Save data file (JSON)</button>
+        <button class="btn sec" id="btnLoad" type="button">Load a data file</button>
+        <button class="btn sec" id="btnPrint" type="button">Print report</button>
+        <hr>
+        <button class="btn sec" id="btnExample" type="button">Load the example</button>
+        <input type="file" id="file" accept="application/json,.json" hidden>
+        <div class="msg" id="fMsg" role="status"></div>
+      </div>
+    </details>
+  </div>
 </header>
 <nav aria-label="Sections"><div class="tablist" role="tablist" aria-label="Sections">
   <button role="tab" aria-selected="true" data-tab="tree">Causal tree</button>
@@ -364,21 +420,16 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
 </div></nav>
 <main>
 <p class="savebar" id="saveNote" role="status"></p>
-<div id="dpNotice" role="note" style="background:#16263d;border:1px solid #facc15;border-radius:12px;padding:12px 16px;margin:0 0 14px;color:#e8eef7"><strong style="display:block;margin-bottom:4px">Data protection notice</strong><span style="font-size:.82rem;color:#a9b8cf">This tool can record personal information about named people: the lead investigator, the reviewer, action owners and checkers, and anyone described in the facts of an incident. It stays in this browser and in files you save. Nothing is sent to this website. Your employer is responsible for this data. Only use the tool with your employer's approval, on a company device, and save files only to your company's approved location. Do not email files or store them on personal devices. Injury and health details are special category data. Describe an injury only as far as the investigation needs, and keep medical detail in your occupational health or HR system. Do not record beliefs, union membership, or criminal or disciplinary information. Clear data from this browser when you have finished.</span></div>
-<div class="banner" id="banner" hidden>Example data is loaded. Everything tagged Example is made up so you can see how the checks work. It is not a real investigation. Press New investigation to start your own.</div>
+<details class="dp" id="dpNotice"><summary><strong>Data protection notice.</strong> Names and incident details stay in this browser and your files. Use the tool only with your employer's approval.</summary><div>This tool can record personal information about named people: the lead investigator, the reviewer, action owners and checkers, and anyone described in the facts of an incident. It stays in this browser and in files you save. Nothing is sent to this website. Your employer is responsible for this data. Only use the tool with your employer's approval, on a company device, and save files only to your company's approved location. Do not email files or store them on personal devices. Injury and health details are special category data. Describe an injury only as far as the investigation needs, and keep medical detail in your occupational health or HR system. Do not record beliefs, union membership, or criminal or disciplinary information. Clear data from this browser when you have finished.</div></details>
+<div class="banner" id="banner" hidden>Example data is loaded. Everything tagged Example is made up so you can see how the checks work. It is not a real investigation. Press New investigation to start your own. You can undo it.</div>
 <div class="status st-empty" id="status" role="status" aria-live="polite"></div>
 
 <section id="tab-tree">
   <p class="disc">A causal tree is a picture of how a series of facts led to an event. It shows what the evidence supports. It is not a finding of blame, and a competent person must judge the result. Check whether the event must be reported under your legal duties (for example RIDDOR in Great Britain).</p>
   <div class="toolbar">
-    <button class="btn" id="btnNew">New investigation</button>
-    <button class="btn sec" id="btnExample">Load example</button>
-    <button class="btn sec" id="btnSave">Save data file</button>
-    <button class="btn sec" id="btnLoad">Load data file</button>
-    <button class="btn sec" id="btnPrint">Print report</button>
-    <input type="file" id="file" accept="application/json,.json" style="position:absolute;left:-9999px" tabindex="-1" aria-label="Load data file">
+    <button class="btn sec" id="btnNew" type="button">New investigation</button>
   </div>
-  <div id="handoffBox" hidden style="border:1px solid #facc15;border-radius:12px;padding:12px 16px;margin:0 0 14px"></div>
+  <div id="handoffBox" class="hand" hidden style="border:1px solid #facc15;border-radius:12px;padding:12px 16px;margin:0 0 14px"></div>
   <div class="legend" aria-label="Key">
     <span><i class="sw" style="background:var(--lv-i)"></i>Immediate cause</span>
     <span><i class="sw" style="background:var(--lv-u)"></i>Underlying cause</span>
@@ -458,6 +509,7 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
 </section>
 </main>
 
+<div id="undoBar" role="status"></div>
 <div id="report" aria-hidden="true"></div>
 <footer>Decision support only, not a substitute for a competent person's investigation or for your legal duties. Causal Tree Builder. These tools run in your browser and send nothing to this website. The site is hosted on GitHub Pages, which logs visitor IP addresses for security. Your employer is responsible for how personal data recorded here is used, stored and deleted. Provided free and as is, without warranty, and not legal, health and safety or HR advice. Part of the portfolio hub.</footer>
 
@@ -476,7 +528,7 @@ var BLAME_SOFT=/\b(should have|failed to|failure to|at fault)\b/i;
 var PERSON=/\b(operators?|operatives?|he|she|they|him|her|them|his|staff|workers?|employees?|drivers?|fitters?|someone|somebody|people|person|team members?|supervisors?|engineers?|technicians?|managers?|crew|visitors?|contractors?|colleagues?)\b/i;
 function blameMatch(t){var m=t.match(BLAME_HARD);if(m)return m;return PERSON.test(t)?t.match(BLAME_SOFT):null;}
 var MAXN=300, MAXA=100;
-var S=blank(), tab="tree", saveTimer=null, dirty=false, storeOk=true, armed=null, armTimer=null;
+var S=blank(), tab="tree", saveTimer=null, dirty=false, storeOk=true, openCk={};
 
 function blank(){return {event:{title:"",date:"",place:"",sev:0,lead:"",reviewer:"",suff:"",reported:false,example:false},nodes:[],actions:[]};}
 function $(id){return document.getElementById(id);}
@@ -623,7 +675,7 @@ function renderSave(){
   var el=$("saveNote");
   if(!storeOk){el.className="savebar dirty";el.textContent="This browser is not keeping your work. Use Save data file before you close the page.";}
   else if(dirty){el.className="savebar dirty";el.textContent="Saving in this browser…";}
-  else{el.className="savebar";el.textContent="Saved in this browser only. Use Save data file to keep a copy you can move or restore.";}
+  else{el.className="savebar";el.textContent="Saved in this browser only. Use File and data, Save data file, to keep a copy you can move or restore.";}
 }
 window.addEventListener("pagehide",function(){if(dirty)saveNow();});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&dirty)saveNow();});
 function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();}
@@ -638,7 +690,9 @@ function rerender(){
   window.scrollTo(0,y);
   if(key){var n=document.querySelector('[data-k="'+key+'"]');if(n){n.focus();if(ss!==null&&typeof n.setSelectionRange==="function"){try{n.setSelectionRange(ss,se);}catch(e){}}}}
 }
-function renderAll(){renderStatus();renderTree();renderActions();renderChecks();$("banner").hidden=!S.event.example;}
+function renderAll(){renderStatus();renderTree();renderActions();renderChecks();$("banner").hidden=!S.event.example;growAll();}
+function grow(e){if(!e.offsetParent)return;e.style.height="auto";e.style.height=(e.scrollHeight+2)+"px";}
+function growAll(){document.querySelectorAll("textarea[data-k]").forEach(grow);}
 function sel(list,val,key,onch,blankLabel){
   var s=h("select",{"data-k":key,"aria-label":blankLabel,onchange:function(){onch(s.value);}});
   s.appendChild(h("option",{value:"",text:blankLabel}));
@@ -647,7 +701,7 @@ function sel(list,val,key,onch,blankLabel){
 }
 function field(label,ctrl,full){return h("label",{class:full?"full":""},label,ctrl);}
 function inp(type,val,key,onin,extra){var e=h("input",{type:type,value:val,"data-k":key});if(extra)for(var k in extra)e.setAttribute(k,extra[k]);e.addEventListener("input",function(){onin(e.value);});return e;}
-function ta(val,key,onin,rows){var e=h("textarea",{"data-k":key,rows:rows||2});e.value=val;e.addEventListener("input",function(){onin(e.value);});return e;}
+function ta(val,key,onin,rows){var e=h("textarea",{"data-k":key,rows:rows||2});e.value=val;e.addEventListener("input",function(){grow(e);onin(e.value);});return e;}
 
 function renderStatus(){
   var F=flags(),el=$("status"),n=F.gaps.length;
@@ -673,31 +727,35 @@ function nodeCard(n,F){
     h("span",{class:"chip "+evc[0],text:evc[1]}),
     n.ex?h("span",{class:"chip c-no",text:"Example"}):null));
   add(card,h("label",{class:"sm"},"Fact (what was seen, measured or recorded)",ta(n.text,"t"+n.id,function(v){n.text=v;touch();renderStatusLite();})));
+  var ch=kids(n.id);
+  var todo=[n.level,n.type,n.ev,n.nec].filter(function(v){return !v;}).length+(n.ev==="verified"&&!n.evNote.trim()?1:0)+(ch.length&&!n.suff?1:0);
+  var ck=h("details",{class:"ck","data-k":"ck"+n.id});
+  ck.open=(n.id in openCk)?openCk[n.id]:todo>0;openCk[n.id]=ck.open;
+  ck.addEventListener("toggle",function(){openCk[n.id]=ck.open;});
+  add(ck,h("summary",{},"Checks for this cause",h("span",{class:todo?"sm todo":"sm",text:todo?"("+todo+" to answer)":"(all answered)"})));
   var f=h("div",{class:"nf"});
   add(f,field("Level",sel(LEVELS,n.level,"l"+n.id,function(v){n.level=v;touch();rerender();},"Choose level")));
   add(f,field("Type",sel(TYPES,n.type,"y"+n.id,function(v){n.type=v;touch();rerender();},"Choose type")));
   add(f,field("How do you know?",sel(EVS,n.ev,"e"+n.id,function(v){n.ev=v;touch();rerender();},"Choose evidence status")));
   add(f,field("What was checked, and where is the record?",inp("text",n.evNote,"n"+n.id,function(v){n.evNote=v;touch();renderStatusLite();}),true));
   add(f,field("Would the fact above have happened without this one?",sel([["yes","No, it needed this (necessary)"],["no","Yes, it would have (not necessary)"]],n.nec,"c"+n.id,function(v){n.nec=v;touch();rerender();},"Not checked"),true));
-  add(card,f);
-  if(n.type==="action")add(card,h("p",{class:"hint",text:"Ask: why did this make sense to the person at the time? The answer is the next cause down."}));
-  var ch=kids(n.id);
+  add(ck,f);
   if(ch.length){
-    add(card,h("div",{class:"nf"},field("Are the causes below enough together to explain this fact?",sel([["yes","Yes, together they are enough"],["no","No, something is missing"],["unsure","Unsure"]],n.suff,"s"+n.id,function(v){n.suff=v;touch();rerender();},"Not checked"),true)));
+    add(ck,h("div",{class:"nf"},field("Are the causes below enough together to explain this fact?",sel([["yes","Yes, together they are enough"],["no","No, something is missing"],["unsure","Unsure"]],n.suff,"s"+n.id,function(v){n.suff=v;touch();rerender();},"Not checked"),true)));
   }
+  add(card,ck);
+  if(n.type==="action")add(card,h("p",{class:"hint",text:"Ask: why did this make sense to the person at the time? The answer is the next cause down."}));
   if(fl.length){var ul=h("ul",{class:"fl"});fl.forEach(function(x){ul.appendChild(h("li",{class:x.note?"o":"g",text:x.msg}));});card.appendChild(ul);}
   var act=h("div",{class:"na"});
   add(act,h("button",{class:"btn small",type:"button","data-k":"add"+n.id,text:"Add a cause (why?)",onclick:function(){addNode(n.id);}}));
   if(ch.length)add(act,h("button",{class:"btn sec small",type:"button","data-k":"col"+n.id,text:n.col?"Show "+plural(ch.length,"branch"):"Hide branches","aria-expanded":n.col?"false":"true",onclick:function(){n.col=!n.col;touch();rerender();}}));
   var cnt=countSub(n.id),acts=S.actions.filter(function(a){return subtreeHas(n.id,a.node);}).length;
-  var armedHere=armed==="n"+n.id;
-  add(act,h("button",{class:"btn danger small"+(armedHere?" armed":""),type:"button","data-k":"del"+n.id,text:armedHere?"Confirm: remove "+plural(cnt,"cause")+(acts?" and "+plural(acts,"action"):""):"Remove",onclick:function(){if(armedHere){removeNode(n.id);}else{arm("n"+n.id);}}}));
+  add(act,h("button",{class:"btn danger small",type:"button","data-k":"del"+n.id,text:cnt>1||acts?"Remove ("+plural(cnt,"cause")+(acts?", "+plural(acts,"action"):"")+")":"Remove",onclick:function(){removeNode(n.id);}}));
   card.appendChild(act);
   return card;
 }
 function countSub(id){var c=1;kids(id).forEach(function(k){c+=countSub(k.id);});return c;}
 function subtreeHas(root,nodeId){if(nodeId===null)return false;if(nodeId===root)return true;var n=byId(nodeId);var d=0;while(n&&d++<50){if(n.parent===root)return true;n=n.parent===null?null:byId(n.parent);}return false;}
-function arm(k){armed=k;clearTimeout(armTimer);armTimer=setTimeout(function(){armed=null;rerender();},5000);rerender();}
 function treeLevel(pid,F){
   var list=kids(pid);if(!list.length)return null;
   var ul=h("ul",{});
@@ -721,7 +779,7 @@ function renderTree(){
   add(f,field("Lead investigator",inp("text",e.lead,"el",function(v){e.lead=v;touch();renderStatusLite();})));
   add(f,field("Independent reviewer (not the lead)",inp("text",e.reviewer,"er",function(v){e.reviewer=v;touch();renderStatusLite();})));
   var rc=h("input",{type:"checkbox","data-k":"erc",checked:e.reported});rc.addEventListener("change",function(){e.reported=rc.checked;touch();rerender();});
-  add(f,h("label",{style:"flex-direction:row;align-items:center;gap:8px"},rc,"Reporting duties checked (for example RIDDOR)"));
+  add(f,h("label",{class:"chk"},rc,"Reporting duties checked (for example RIDDOR)"));
   add(ec,f);
   if(kids(null).length)add(ec,h("div",{class:"nf"},field("Are the causes below enough together to explain the event?",sel([["yes","Yes, together they are enough"],["no","No, something is missing"],["unsure","Unsure"]],e.suff,"esf",function(v){e.suff=v;touch();rerender();},"Not checked"),true)));
   if(fl.length){var ul=h("ul",{class:"fl"});fl.forEach(function(x){ul.appendChild(h("li",{class:x.note?"o":"g",text:x.msg}));});ec.appendChild(ul);}
@@ -743,10 +801,21 @@ function addNode(pid){
 }
 function removeNode(id){
   var gone={};(function walk(i){gone[i]=1;kids(i).forEach(function(k){walk(k.id);});})(id);
+  var rn=[],ra=[];
+  S.nodes.forEach(function(n,i){if(gone[n.id])rn.push([i,n]);});
+  S.actions.forEach(function(a,i){if(a.node&&gone[a.node])ra.push([i,a]);});
+  var top=byId(id),pid=top?top.parent:null;
   S.nodes=S.nodes.filter(function(n){return !gone[n.id];});
   S.actions=S.actions.filter(function(a){return !(a.node&&gone[a.node]);});
-  armed=null;touch();rerender();
+  touch();rerender();
+  showBar("Removed "+plural(rn.length,"cause")+(ra.length?" and "+plural(ra.length,"linked action"):"")+": \u201c"+short(top?top.text:"",50)+"\u201d","Undo",function(){
+    if(pid!==null&&!byId(pid)){showBar("That cause could not be put back, because the cause above it has gone too.");return;}
+    rn.forEach(function(x){if(!byId(x[1].id))S.nodes.splice(Math.min(x[0],S.nodes.length),0,x[1]);});
+    ra.forEach(function(x){if(S.actions.indexOf(x[1])<0)S.actions.splice(Math.min(x[0],S.actions.length),0,x[1]);});
+    touch();showTab("tree");rerender();focusEl("node-"+id,'[data-k="del'+id+'"]');
+  });
 }
+function focusEl(id,sel){setTimeout(function(){var c=$(id);if(!c)return;c.scrollIntoView({block:"center"});var b=sel?c.querySelector(sel):null;if(b)b.focus({preventScroll:true});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash");},20);}
 
 function renderActions(){
   var box=$("actions");box.innerHTML="";
@@ -770,8 +839,9 @@ function renderActions(){
     add(c,f);
     var mine=F.gaps.concat(F.notes).filter(function(x){return x.ref===k;});
     if(mine.length){var ul=h("ul",{class:"fl"});mine.forEach(function(x){ul.appendChild(h("li",{class:F.gaps.indexOf(x)>=0?"g":"o",text:x.msg.replace(/^Action: [^.]*\.\s*/,"")}));});c.appendChild(ul);}
-    var armedHere=armed==="a"+a.id;
-    add(c,h("div",{class:"na"},h("button",{class:"btn danger small"+(armedHere?" armed":""),type:"button","data-k":k+"x",text:armedHere?"Confirm: remove this action":"Remove",onclick:function(){if(armedHere){S.actions=S.actions.filter(function(z){return z!==a;});armed=null;touch();rerender();}else arm("a"+a.id);}})));
+    add(c,h("div",{class:"na"},h("button",{class:"btn danger small",type:"button","data-k":k+"x",text:"Remove",onclick:function(){
+      var i=S.actions.indexOf(a);S.actions=S.actions.filter(function(z){return z!==a;});touch();rerender();
+      showBar("Action removed: \u201c"+short(a.text,50)+"\u201d","Undo",function(){if(S.actions.indexOf(a)<0)S.actions.splice(Math.min(i,S.actions.length),0,a);touch();showTab("actions");rerender();focusEl("act-"+a.id,'[data-k="'+k+'x"]');});}})));
     box.appendChild(c);
   });
 }
@@ -809,7 +879,7 @@ function where(ref){
 function goTo(ref,id){
   var isAct=typeof ref==="string"&&ref.charAt(0)==="a";
   showTab(isAct?"actions":"tree");
-  setTimeout(function(){var el=$(id);if(el){el.scrollIntoView({block:"center"});var f=el.querySelector("textarea,input,select");if(f)f.focus();}},30);
+  setTimeout(function(){var el=$(id);if(el){var d=el.querySelector("details.ck");if(d&&!d.open){d.open=true;}growAll();el.scrollIntoView({block:"center"});var f=el.querySelector("textarea,input,select");if(f)f.focus();}},30);
 }
 
 /* ---------- report (print) ---------- */
@@ -843,27 +913,56 @@ function showTab(t){
   document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected",b.getAttribute("data-tab")===t?"true":"false");});
   if(t==="checks")renderChecks();
   if(t==="actions")renderActions();
+  growAll();
 }
-document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){showTab(b.getAttribute("data-tab"));});});
+document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){hideBar();showTab(b.getAttribute("data-tab"));});});
 $("btnAddAction").onclick=function(){if(S.actions.length>=MAXA)return;S.actions.push({id:nid(),node:null,text:"",owner:"",due:"",hoc:"",status:"open",verBy:"",verOn:"",ex:false});touch();rerender();setTimeout(function(){var l=S.actions[S.actions.length-1];var t=document.querySelector('[data-k="a'+l.id+'t"]');if(t)t.focus();},0);};
+/* in-page message bar with one optional action, replacing two-tap confirms */
+var barFn=null;
+function hideBar(){barFn=null;var u=$("undoBar");if(u)u.innerHTML="";}
+function showBar(text,label,fn){var u=$("undoBar");barFn=fn||null;u.innerHTML="";var sp=document.createElement("span");sp.textContent=text;u.appendChild(sp);var first=null;
+  if(label&&fn){var b=document.createElement("button");b.type="button";b.className="btn sec small";b.textContent=label;b.onclick=function(){var f=barFn;hideBar();if(f)f();};u.appendChild(b);first=b;}
+  var x=document.createElement("button");x.type="button";x.className="btn sec small";x.textContent="Dismiss";x.onclick=hideBar;u.appendChild(x);
+  (first||x).focus({preventScroll:true});}
+function hasWork(){return S.nodes.some(function(n){return !n.ex;})||S.actions.some(function(a){return !a.ex;})||(!S.event.example&&!!S.event.title.trim());}
+function isEmpty(){return !S.nodes.length&&!S.actions.length&&!S.event.title.trim();}
+/* replace the whole investigation, with Undo when something was there */
+function replaceS(next,doneText,focusSel){
+  var prev=isEmpty()?null:JSON.parse(JSON.stringify(S)),prevOpen=openCk;
+  S=next;openCk={};touch();rerender();showTab("tree");window.scrollTo(0,0);
+  if(prev)showBar(doneText,"Undo",function(){S=clean(prev);openCk=prevOpen;touch();rerender();showTab("tree");window.scrollTo(0,0);var b=$(focusSel||"btnNew");if(b)b.focus();});
+}
+function backup(){download("causal-tree-"+today()+".json",JSON.stringify({app:"causal-tree-builder",version:1,saved:new Date().toISOString(),data:S},null,2),"application/json");uiSet("fileSaved",Date.now());}
+function fsay(t,err){var m=$("fMsg");m.innerHTML="";var pp=document.createElement("p");pp.textContent=t;if(err){pp.className="err";pp.setAttribute("role","alert");}m.appendChild(pp);$("fileMenu").open=true;}
+function askInMenu(text,okLabel,fn){var m=$("fMsg");m.innerHTML="";$("fileMenu").open=true;
+  var pp=document.createElement("p");pp.textContent=text;var row=document.createElement("div");row.className="btns";
+  var ok=document.createElement("button");ok.type="button";ok.className="btn small";ok.textContent=okLabel;ok.onclick=function(){m.innerHTML="";fn();};
+  var no=document.createElement("button");no.type="button";no.className="btn sec small";no.textContent="Cancel";no.onclick=function(){m.innerHTML="";$("btnLoad").focus();};
+  row.appendChild(ok);row.appendChild(no);m.appendChild(pp);m.appendChild(row);ok.focus();}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("fileMenu").open){$("fileMenu").open=false;$("fileMenu").querySelector("summary").focus();}});
+document.addEventListener("click",function(e){if(!e.isTrusted||!e.target.isConnected)return;var m=$("fileMenu");if(m.open&&!m.contains(e.target))m.open=false;});
+(function(){var dp=$("dpNotice");dp.open=uiGet().dpOpen===true;dp.addEventListener("toggle",function(){uiSet("dpOpen",dp.open);});})();
 $("btnNew").onclick=function(){
-  var b=$("btnNew");
-  if(armed==="new"){S=blank();armed=null;touch();rerender();b.textContent="New investigation";b.classList.remove("danger","armed");return;}
-  if(!S.nodes.length&&!S.event.title.trim()&&!S.actions.length){S=blank();touch();rerender();return;}
-  armed="new";b.textContent="Confirm: clear everything";b.classList.add("danger","armed");
-  clearTimeout(armTimer);armTimer=setTimeout(function(){armed=null;b.textContent="New investigation";b.classList.remove("danger","armed");},5000);
+  if(isEmpty()){S=blank();touch();rerender();var t=document.querySelector('[data-k="et"]');if(t)t.focus();return;}
+  replaceS(blank(),"New investigation started. The previous one is cleared.","btnNew");
 };
-$("btnSave").onclick=function(){download("causal-tree.json",JSON.stringify({app:"causal-tree-builder",version:1,saved:new Date().toISOString(),data:S},null,2),"application/json");uiSet("fileSaved",Date.now());};
-$("btnLoad").onclick=function(){$("file").click();};
+$("btnSave").onclick=function(){backup();fsay("Data file downloaded. Keep it somewhere your company approves.");};
+$("btnLoad").onclick=function(){$("fMsg").innerHTML="";$("file").click();};
 $("file").addEventListener("change",function(ev){
-  var f=ev.target.files&&ev.target.files[0];if(!f)return;
-  if(f.size>2000000){alert("That file is too large to be a causal tree data file.");ev.target.value="";return;}
+  var f=ev.target.files&&ev.target.files[0];ev.target.value="";if(!f)return;
+  if(f.size>2000000){fsay("That file is too large to be a causal tree data file. Nothing was changed.",true);return;}
   var rd=new FileReader();
   rd.onload=function(){
-    try{var d=JSON.parse(rd.result);if(!d||d.app!=="causal-tree-builder"||!d.data)throw new Error("not ours");S=clean(d.data);armed=null;touch();rerender();}
-    catch(e){alert("That file could not be read. It is not a causal tree data file.");}
-    ev.target.value="";
+    var d=null;try{d=JSON.parse(rd.result);}catch(e){}
+    if(!d||typeof d!=="object"||d.app!=="causal-tree-builder"||!d.data||typeof d.data!=="object"){fsay("That file could not be read. It is not a causal tree data file. Nothing was changed.",true);return;}
+    var next=clean(d.data);
+    if(!next.nodes.length&&!next.actions.length&&!next.event.title.trim()){fsay("That file has no investigation in it. Nothing was changed.",true);return;}
+    var mine=hasWork(),what="\u201c"+short(next.event.title,60)+"\u201d ("+plural(next.nodes.length,"cause")+", "+plural(next.actions.length,"action")+")";
+    function go(){if(mine)backup();hideBar();S=next;openCk={};touch();rerender();showTab("tree");uiSet("fileSaved",Date.now());fsay("Loaded "+what+"."+(mine?" Your previous investigation downloaded as a data file first.":""));}
+    if(isEmpty()){go();return;}
+    askInMenu("Replace the investigation here with "+what+"?"+(mine?" Your current one downloads as a data file first.":""),"Replace",go);
   };
+  rd.onerror=function(){fsay("That file could not be read. Nothing was changed.",true);};
   rd.readAsText(f);
 });
 $("btnSend").onclick=function(){
@@ -909,9 +1008,9 @@ $("btnRisk").onclick=function(){
     note.textContent="Sent "+plural(roots.length,"root cause")+" to the risk register. Sending again updates them, and replaces anything you changed on them there. They are unsigned and their scores are provisional, so score and sign them off in the register.";
   }catch(e){note.textContent="This browser would not let the page write to the risk register. Nothing was sent.";}
 };
-$("btnPrint").onclick=function(){buildReport();window.print();};
+$("btnPrint").onclick=function(){$("fileMenu").open=false;buildReport();window.print();};
 window.addEventListener("beforeprint",buildReport);
-$("btnExample").onclick=function(){S=example();armed=null;touch();rerender();showTab("tree");window.scrollTo(0,0);};
+$("btnExample").onclick=function(){$("fileMenu").open=false;$("fMsg").innerHTML="";replaceS(example(),"Example loaded. Your previous investigation is cleared.","btnNew");};
 
 function example(){
   var o=blank();
@@ -949,11 +1048,17 @@ function showHandoff(){
   add(box,h("p",{style:"margin:0 0 6px"},h("strong",{text:"Sent from the "+x.from.tool+", "+x.from.ref+". "}),"\u201c"+short(String(d.title||""),160)+"\u201d"+(list.length>1?" ("+(list.length-1)+" more waiting)":"")));
   add(box,h("p",{class:"sm",style:"margin:0 0 8px",text:busy?"Using it starts a new investigation. Your current one downloads as a data file first.":"Using it fills in the event. Nothing is filled in until you choose."}));
   var row=h("div",{class:"toolbar",style:"margin:0"});
-  add(row,h("button",{class:"btn",type:"button",text:"Start a causal tree from this",onclick:function(){
-    if(busy&&!confirm("Start a new investigation from "+x.from.ref+"? Your current one downloads as a data file first, then it is replaced."))return;
-    if(busy)$("btnSave").click();
+  function start(){
+    if(busy)backup();hideBar();openCk={};
     S=clean({event:{title:d.title,date:d.date,place:d.place,sev:d.sev,example:d.example===true},nodes:[],actions:[],source:{tool:x.from.tool,ref:x.from.ref,url:x.from.url}});
-    HANDOFF.drop(x.id);touch();rerender();showTab("tree");showHandoff();var t=document.querySelector('[data-k="et"]');if(t)t.focus();}}),
+    HANDOFF.drop(x.id);touch();rerender();showTab("tree");showHandoff();var t=document.querySelector('[data-k="et"]');if(t)t.focus();}
+  add(row,h("button",{class:"btn",type:"button",text:"Start a causal tree from this",onclick:function(){
+    if(!busy){start();return;}
+    row.innerHTML="";
+    add(row,h("p",{class:"ask",style:"flex-basis:100%",text:"Start a new investigation from "+x.from.ref+"? Your current one downloads as a data file first, then it is replaced."}),
+      h("button",{class:"btn",type:"button",text:"Download mine and start",onclick:start}),
+      h("button",{class:"btn sec",type:"button",text:"Cancel",onclick:function(){showHandoff();var b=$("handoffBox").querySelector("button");if(b)b.focus();}}));
+    row.querySelector("button").focus();}}),
     h("button",{class:"btn sec",type:"button",text:"Not now",onclick:function(){later[x.id]=1;showHandoff();}}),
     h("button",{class:"btn sec",type:"button",text:"Discard it",onclick:function(){HANDOFF.drop(x.id);showHandoff();}}));
   add(box,row);
