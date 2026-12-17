@@ -28,22 +28,23 @@ a{color:var(--accent)}
 header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 header h1{font-size:1.25rem;margin:0}
 header p{margin:2px 0 0;color:var(--muted);font-size:.85rem;max-width:780px}
-.hub{display:inline-block;padding:8px 14px;border:1px solid var(--accent);border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem}
+.hub{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--accent);border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem}
 .hub:hover{background:var(--accent);color:var(--accent-ink)}
 nav{display:flex;gap:4px;padding:10px 20px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 nav>.tablist{display:flex;gap:4px;flex-wrap:wrap}
-nav button{background:transparent;color:var(--muted);border:1px solid transparent;border-bottom:none;padding:10px 16px;border-radius:8px 8px 0 0;cursor:pointer;font-size:.92rem;font-weight:600}
+nav button{background:transparent;color:var(--muted);border:1px solid transparent;border-bottom:none;min-height:44px;padding:10px 16px;border-radius:8px 8px 0 0;cursor:pointer;font-size:.92rem;font-weight:600}
 nav button[aria-selected="true"]{background:var(--panel);color:var(--text);border-color:var(--line)}
 main{padding:20px;max-width:1180px;margin:0 auto}
+input,select{min-height:44px}
 input,select,textarea{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:.9rem;max-width:100%}
 textarea{resize:vertical;min-height:60px}
-input:focus,select:focus,textarea:focus,.btn:focus-visible,nav button:focus-visible,summary:focus-visible,.linkbtn:focus-visible,.inc:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:.88rem;text-decoration:none;display:inline-block;min-height:38px}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,nav button:focus-visible,summary:focus-visible,.linkbtn:focus-visible,.inc:focus-visible,a:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:.88rem;text-decoration:none;display:inline-block;min-height:44px}
 .btn.sec{background:transparent;color:var(--text);border:1px solid var(--line)}
 .btn.sec:hover{border-color:var(--accent)}
 .btn.danger{background:transparent;color:#ff8f8f;border:1px solid #ff8f8f}
 .btn.danger.armed{background:var(--crit);color:var(--ink);border-color:var(--crit)}
-.btn.small{padding:5px 10px;font-size:.78rem;min-height:32px}
+.btn.small{padding:8px 12px;font-size:.82rem;min-height:44px}
 .linkbtn{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;font-size:.8rem;padding:2px 0}
 .banner{background:var(--panel2);border:1px solid var(--med);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.88rem}
 .savebar{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;font-size:.85rem;color:var(--muted);margin:0 0 12px}
@@ -94,7 +95,9 @@ dialog legend{font-weight:700;font-size:.9rem;padding:0 6px}
 .ac{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 10px}
 .guide p,.guide li{font-size:.9rem}
 footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
-@media (max-width:560px){main{padding:14px}dialog .db{padding:12px}}
+@media (max-width:560px){main{padding:14px}dialog .db{padding:12px}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kpi{padding:8px 10px}.kpi .n{font-size:1.1rem;overflow-wrap:anywhere}.kpi .l{font-size:.74rem}
+  .hdr-r{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}.hub{font-size:.82rem;padding:8px 11px}}
 #report{display:none}
 @media print{
   :root{--bg:#fff;--panel:#fff;--panel2:#f2f2f2;--line:#888;--text:#000;--muted:#333;--accent:#000}
@@ -109,7 +112,31 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
 .scroll{overflow-x:auto}
 .f label span.sm{display:block}
 
-.tablewrap:focus-visible,.chartbox:focus-visible,.op-scroll:focus-visible,.scroll:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+.tablewrap:focus-visible,.chartbox:focus-visible,.op-scroll:focus-visible,.scroll:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+/* header: portfolio links and the File and data menu */
+header{position:relative}
+.hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+nav.hublinks{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:0;border:0}
+.filemenu{position:relative}
+.filemenu>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-weight:700;font-size:.88rem;cursor:pointer;list-style:none}
+.filemenu>summary::-webkit-details-marker{display:none}
+.filemenu>summary::after{content:"\25BE";font-size:12px}
+.filemenu[open]>summary::after{content:"\25B4"}
+.fm-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:25;width:min(380px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.6);text-align:left}
+.fm-pop .fh{margin:0;color:var(--muted);font-size:.8rem;max-width:none}
+.fm-pop>.btn{text-align:left;width:100%}
+.fm-pop hr{border:0;border-top:1px solid var(--line);margin:2px 0;width:100%}
+.msg{font-size:.86rem}.msg p{margin:4px 0 8px;color:var(--text);max-width:none}.msg .err{color:#ff8f8f;font-weight:600}.msg .btns{display:flex;gap:8px;flex-wrap:wrap}
+.msg:empty{display:none}
+@media (max-width:700px){.hdr-r{align-items:flex-start}nav.hublinks{justify-content:flex-start}.filemenu{position:static}.fm-pop{right:auto;left:20px}}
+#undoBar:empty{display:none}
+#undoBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);padding:8px 10px 8px 16px;border:1px solid var(--accent);border-radius:12px;background:var(--panel2);box-shadow:0 12px 32px rgba(0,0,0,.6);font-size:.9rem}
+#undoBar span{flex:1 1 220px;max-width:560px}
+.jump{display:inline-flex;align-items:center;min-height:44px;font-size:.85rem;font-weight:600}
+.chartcap{margin:6px 0 0}
+#rmLogBox summary{min-height:44px;display:flex;align-items:center}
+#rmLogBox button,#rmLogBox input,[id^=rmGuard] button,#rmDlg button{min-height:44px!important}
+@media print{.filemenu,#undoBar{display:none!important}}
 </style>
 <link rel="stylesheet" href="https://rmilburn1980.github.io/theme.css">
 <!-- rm-dialogs: in-page message and confirm boxes, so they still work where a browser blocks native pop-ups -->
@@ -348,7 +375,23 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
     <h1>SPC Control Chart Tool</h1>
     <p>Paste your measurements in the order they were taken. The tool draws the control charts, works the limits out from a baseline you choose, marks every signal with the rule that fired, and shows what is weak about the data. Capability figures are only shown when the baseline is stable and long enough.</p>
   </div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></div>
+  <div class="hdr-r">
+    <nav class="hublinks" aria-label="Portfolio"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></nav>
+    <details class="filemenu" id="fileMenu"><summary>File and data</summary>
+      <div class="fm-pop">
+        <p class="fh">This chart is saved only in this browser on this device. Save a data file to keep a copy, or to move it to another device.</p>
+        <button class="btn sec" id="btnSave" type="button">Save data file (JSON)</button>
+        <button class="btn sec" id="btnLoad" type="button">Load a data file</button>
+        <button class="btn sec" id="btnCsv" type="button">Download CSV</button>
+        <button class="btn sec" id="btnPrint" type="button">Print report</button>
+        <hr>
+        <button class="btn sec" id="btnExample" type="button">Load the example</button>
+        <button class="btn danger" id="btnClear" type="button">Clear everything</button>
+        <input type="file" id="file" accept="application/json,.json" hidden>
+        <div class="msg" id="fMsg" role="status"></div>
+      </div>
+    </details>
+  </div>
 </header>
 <nav aria-label="Sections"><div class="tablist" role="tablist" aria-label="Sections">
   <button role="tab" aria-selected="true" data-tab="chart">Chart</button>
@@ -357,21 +400,19 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
 </div></nav>
 <main>
 <p class="savebar" id="saveNote" role="status"></p>
-<div class="banner" id="banner" hidden>Example data is loaded. The measurements are made up so you can see how the signals and checks work. They are not from a real process. Press Clear data to start your own.</div>
+<div class="banner" id="banner" hidden>Example data is loaded. The measurements are made up so you can see how the signals and checks work. They are not from a real process. To start your own, choose Clear everything in the File and data menu.</div>
 <div class="banner" id="handoffBox" hidden></div>
 <div class="status st-empty" id="status" role="status" aria-live="polite"></div>
-<div class="toolbar">
-  <button class="btn sec" id="btnExample">Load example</button>
-  <button class="btn sec" id="btnSave">Save data file</button>
-  <button class="btn sec" id="btnLoad">Load data file</button>
-  <button class="btn sec" id="btnCsv">Download CSV</button>
-  <button class="btn sec" id="btnPrint">Print report</button>
-  <button class="btn danger" id="btnClear">Clear data</button>
-  <input type="file" id="file" accept="application/json,.json" style="position:absolute;left:-9999px" tabindex="-1" aria-label="Load data file">
-</div>
+<div id="undoBar" role="status"></div>
 
 <section id="tab-chart">
-  <div class="card"><h2>Data and settings</h2>
+  <div class="kpis" id="kpis"></div>
+  <p class="disc" id="chartNote"></p>
+  <div class="card resc"><h2 id="h1">Chart</h2><div class="scroll" id="c1"></div></div>
+  <div class="card resc"><h2 id="h2">Range chart</h2><div class="scroll" id="c2"></div></div>
+  <div class="card resc"><h2>Signals</h2><div class="tablewrap"><table id="sigTable"></table></div><div id="sigNext"></div></div>
+  <div class="card resc" id="capCard"><h2>Capability</h2><div id="capBox"></div></div>
+  <div class="card" id="dataCard"><h2>Data and settings</h2>
     <div class="f">
       <label>Chart type
         <select id="sMode"><option value="imr">Individuals and moving range (one value per point)</option><option value="xbar">X-bar and range (a group of values per point)</option></select></label>
@@ -387,12 +428,6 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
       <label class="full">Note (who measured, the gauge, the date range)<textarea id="sNote" maxlength="400" rows="2"></textarea></label>
     </div>
   </div>
-  <div class="kpis" id="kpis"></div>
-  <p class="disc" id="chartNote"></p>
-  <div class="card"><h2 id="h1">Chart</h2><div class="scroll" id="c1"></div></div>
-  <div class="card"><h2 id="h2">Range chart</h2><div class="scroll" id="c2"></div></div>
-  <div class="card"><h2>Signals</h2><div class="tablewrap"><table id="sigTable"></table></div><div id="sigNext"></div></div>
-  <div class="card"><h2>Capability</h2><div id="capBox"></div></div>
 </section>
 
 <section id="tab-checks" hidden><div class="card"><h2>What the checks found</h2><div id="flagList"></div></div>
@@ -443,7 +478,7 @@ var A2={2:1.880,3:1.023,4:0.729,5:0.577,6:0.483,7:0.419,8:0.373,9:0.337,10:0.308
 var D3={2:0,3:0,4:0,5:0,6:0,7:0.076,8:0.136,9:0.184,10:0.223};
 var D4={2:3.267,3:2.574,4:2.282,5:2.114,6:2.004,7:1.924,8:1.864,9:1.816,10:1.777};
 var d2={2:1.128,3:1.693,4:2.059,5:2.326,6:2.534,7:2.704,8:2.847,9:2.970,10:3.078};
-var S=blank(),dirty=false,storeOk=true,saveT=null,armed=null,armT=null;
+var S=blank(),dirty=false,storeOk=true,saveT=null;
 function blank(){return {example:false,mode:"imr",name:"",unit:"",base:0,lsl:"",usl:"",data:"",excl:"",exclWhy:"",note:""};}
 function $(id){return document.getElementById(id);}
 function str(v,n){return typeof v==="string"?v.slice(0,n):"";}
@@ -560,46 +595,59 @@ function touch(){dirty=true;renderSave();clearTimeout(saveT);saveT=setTimeout(sa
 window.addEventListener("pagehide",function(){if(dirty)saveNow();});
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&dirty)saveNow();});
 function renderSave(){var el=$("saveNote");
-  if(!storeOk){el.className="savebar dirty";el.textContent="This browser is not keeping your work. Use Save data file before you close the page.";}
+  if(!storeOk){el.className="savebar dirty";el.textContent="This browser is not keeping your work. Use Save data file in the File and data menu before you close the page.";}
   else if(dirty){el.className="savebar dirty";el.textContent="Saving in this browser…";}
-  else{el.className="savebar";el.textContent="Saved in this browser only. Use Save data file to keep a copy you can move or restore.";}}
+  else{el.className="savebar";el.textContent="Saved in this browser only. Use Save data file in the File and data menu to keep a copy you can move or restore.";}}
 function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();}
 
 /* ---------- drawing ---------- */
 var LIGHT={ink:"#111",mut:"#444",grid:"#bbb",pt:"#1f5f8b",sig:"#b00020",lim:"#b00020",cl:"#111",zone:"#999",spec:"#7a3e00",bg:"none"};
 var DARK={ink:"#e8eef7",mut:"#a9b8cf",grid:"#2c4466",pt:"#3aa7c7",sig:"#ff8f8f",lim:"#fb923c",cl:"#e8eef7",zone:"#4a6a94",spec:"#c4b5fd",bg:"none"};
 function chart(o,T){
-  var W=720,H=270,L=58,Rm=84,Tp=18,Bt=34,pw=W-L-Rm,ph=H-Tp-Bt,N=o.vals.length,i;
+  /* Wide boxes draw at 720 and scale up. Narrow boxes (phones) draw at their own width, so text stays 11px or more and nothing scrolls sideways. */
+  var nw=o.W&&o.W<640,W=nw?Math.max(240,Math.round(o.W)):720,H=nw?240:270,Tp=18,Bt=nw?22:34,N=o.vals.length,i;
   var all=[];o.vals.forEach(function(v){if(v!==null)all.push(v);});[o.ucl,o.lcl,o.cl].forEach(function(v){if(v!==null&&v!==undefined)all.push(v);});
   if(o.spec)o.spec.forEach(function(v){if(v!==""&&v!==null)all.push(v);});
   var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all);if(hi===lo){hi+=1;lo-=1;}var pad=(hi-lo)*.08;lo-=pad;hi+=pad;
+  var yl=[lo+(hi-lo)*.02,(lo+hi)/2,hi-(hi-lo)*.02].map(function(v){return f(v,o.dp);}),wide=0;yl.forEach(function(t){wide=Math.max(wide,t.length);});
+  var L=nw?Math.round(10+wide*6.6):58,Rm=nw?6:84,pw=W-L-Rm,ph=H-Tp-Bt;
   function X(k){return L+(N<=1?pw/2:pw*k/(N-1));}function Y(v){return Tp+ph*(1-(v-lo)/(hi-lo));}
-  var s=svg("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":o.label,style:"width:100%;min-width:560px;height:auto;display:block"});
-  function line(v,stroke,dash,lab,w){if(v===null||v===undefined)return;var y=Y(v);add1(s,svg("line",{x1:L,x2:W-Rm,y1:y,y2:y,stroke:stroke,"stroke-width":w||1.5,"stroke-dasharray":dash||""}));if(lab)add1(s,svg("text",{x:W-Rm+5,y:y+4,"font-size":11,fill:T.ink},lab+" "+f(v,o.dp)));}
+  var s=svg("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":o.label,style:"width:100%;"+(nw?"":"min-width:560px;")+"height:auto;display:block"});
+  var halo=T.halo||"#16263d",labs=[];
+  function line(v,stroke,dash,lab,w){if(v===null||v===undefined)return;var y=Y(v);add1(s,svg("line",{x1:L,x2:W-Rm,y1:y,y2:y,stroke:stroke,"stroke-width":w||1.5,"stroke-dasharray":dash||""}));
+    if(lab){if(nw)labs.push(svg("text",{x:L+4,y:(lab==="LCL"||lab==="LSL")?y+14:y-5,"font-size":11,"font-weight":"700",fill:T.ink,stroke:halo,"stroke-width":3,"paint-order":"stroke"},lab+" "+f(v,o.dp)));
+      else add1(s,svg("text",{x:W-Rm+5,y:y+4,"font-size":11,fill:T.ink},lab+" "+f(v,o.dp)));}}
   if(o.sig>0&&!o.noZones){[1,-1].forEach(function(sd){[1,2].forEach(function(k){var v=o.cl+sd*k*o.sig;if(v<hi&&v>lo)add1(s,svg("line",{x1:L,x2:W-Rm,y1:Y(v),y2:Y(v),stroke:T.zone,"stroke-width":1,"stroke-dasharray":"2 4"}));});});}
   if(o.spec){if(o.spec[0]!==""&&o.spec[0]>lo&&o.spec[0]<hi)line(o.spec[0],T.spec,"8 3 2 3","LSL",1.5);if(o.spec[1]!==""&&o.spec[1]<hi&&o.spec[1]>lo)line(o.spec[1],T.spec,"8 3 2 3","USL",1.5);}
   line(o.ucl,T.lim,"6 4","UCL",1.8);line(o.lcl,T.lim,"6 4","LCL",1.8);line(o.cl,T.cl,"","CL",1.8);
-  if(o.B&&o.B<N&&o.B>0){var bx=(X(o.B-1)+X(o.B))/2;add1(s,svg("line",{x1:bx,x2:bx,y1:Tp,y2:Tp+ph,stroke:T.mut,"stroke-width":1,"stroke-dasharray":"3 3"}));add1(s,svg("text",{x:bx-4,y:Tp+10,"font-size":10,"text-anchor":"end",fill:T.mut},"baseline"));add1(s,svg("text",{x:bx+4,y:Tp+10,"font-size":10,fill:T.mut},"monitoring"));}
+  if(o.B&&o.B<N&&o.B>0){var bx=(X(o.B-1)+X(o.B))/2;add1(s,svg("line",{x1:bx,x2:bx,y1:Tp,y2:Tp+ph,stroke:T.mut,"stroke-width":1,"stroke-dasharray":"3 3"}));var bf=nw?11:10;if(!nw||bx-L>60)add1(s,svg("text",{x:bx-4,y:Tp+10,"font-size":bf,"text-anchor":"end",fill:T.mut},"baseline"));if(!nw||W-Rm-bx>74)add1(s,svg("text",{x:bx+4,y:Tp+10,"font-size":bf,fill:T.mut},"monitoring"));}
   var d="",pen=false;o.vals.forEach(function(v,k){if(v===null){pen=false;return;}d+=(pen?"L":"M")+X(k).toFixed(1)+" "+Y(v).toFixed(1)+" ";pen=true;});
   add1(s,svg("path",{d:d,fill:"none",stroke:T.pt,"stroke-width":1.5}));
+  var ds=nw?5:7,lastLab=-99;o.hidLab=0;
   o.vals.forEach(function(v,k){if(v===null)return;var x=X(k),y=Y(v),sg=o.signals[k];
-    if(sg){add1(s,svg("path",{d:"M"+x+" "+(y-7)+" L"+(x+7)+" "+y+" L"+x+" "+(y+7)+" L"+(x-7)+" "+y+" Z",fill:T.sig,stroke:T.ink,"stroke-width":.8}));
-      add1(s,svg("text",{x:x,y:y>Tp+22?y-11:y+21,"text-anchor":"middle","font-size":11,"font-weight":"700",fill:T.sig},String(k+1+(o.off||0))));}
+    if(sg){add1(s,svg("path",{d:"M"+x+" "+(y-ds)+" L"+(x+ds)+" "+y+" L"+x+" "+(y+ds)+" L"+(x-ds)+" "+y+" Z",fill:T.sig,stroke:T.ink,"stroke-width":.8}));
+      if(!nw||x-lastLab>=20){lastLab=x;add1(s,svg("text",{x:nw?Math.min(x,W-3-String(k+1).length*3.5):x,y:y>Tp+22?y-(ds+4):y+(ds+14),"text-anchor":"middle","font-size":11,"font-weight":"700",fill:T.sig,stroke:nw?halo:"none","stroke-width":nw?3:0,"paint-order":"stroke"},String(k+1+(o.off||0))));}
+      else o.hidLab++;}
     else if(o.excl&&o.excl[k])add1(s,svg("circle",{cx:x,cy:y,r:4,fill:"none",stroke:T.pt,"stroke-width":2}));
-    else add1(s,svg("circle",{cx:x,cy:y,r:3.2,fill:T.pt}));});
-  var step=Math.max(1,Math.ceil(N/20));for(i=0;i<N;i+=step)add1(s,svg("text",{x:X(i),y:H-Bt+16,"text-anchor":"middle","font-size":11,fill:T.mut},String(i+1+(o.off||0))));
-  add1(s,svg("text",{x:L,y:H-4,"font-size":11,fill:T.mut},"Point number. Diamonds are signals. Hollow circles were left out of the limits."));
-  [lo+(hi-lo)*.02,(lo+hi)/2,hi-(hi-lo)*.02].forEach(function(v){add1(s,svg("text",{x:L-6,y:Y(v)+4,"text-anchor":"end","font-size":11,fill:T.mut},f(v,o.dp)));});
+    else add1(s,svg("circle",{cx:x,cy:y,r:nw?2.6:3.2,fill:T.pt}));});
+  labs.forEach(function(t){add1(s,t);});
+  var step=Math.max(1,Math.ceil(N/(nw?Math.max(4,Math.floor(pw/30)):20)));for(i=0;i<N;i+=step)add1(s,svg("text",{x:nw?Math.min(X(i),W-2-String(i+1).length*3.5):X(i),y:H-Bt+16,"text-anchor":"middle","font-size":11,fill:T.mut},String(i+1+(o.off||0))));
+  if(!nw)add1(s,svg("text",{x:L,y:H-4,"font-size":11,fill:T.mut},"Point number. Diamonds are signals. Hollow circles were left out of the limits."));
+  yl.forEach(function(t,k){var v=[lo+(hi-lo)*.02,(lo+hi)/2,hi-(hi-lo)*.02][k];add1(s,svg("text",{x:L-6,y:Y(v)+4,"text-anchor":"end","font-size":11,fill:T.mut},t));});
   return s;}
+/* width to draw at: the box's own width on a phone, otherwise 720 scaled to fit */
+function drawW(el){var w=el&&el.clientWidth;return w&&w<640?w:720;}
+function capFor(el,o){if(!(o.W&&o.W<640))return;el.appendChild(h("p",{class:"sm chartcap",text:"Point number along the bottom. Diamonds are signals"+(o.excl?" and hollow circles were left out of the limits":"")+"."+(o.hidLab?" Some signal numbers are not shown, to fit. The Signals table lists every one.":"")}));}
 function dpOf(R){var r=R.ucl-R.lcl;return r>=100?1:r>=10?2:r>=1?3:r>=.1?4:5;}
-function drawCharts(R,T,e1,e2,h1,h2){
-  e1.innerHTML="";e2.innerHTML="";var imr=SV.mode==="imr",nm=(SV.name.trim()||"measurement")+(SV.unit?" ("+SV.unit+")":""),dp=dpOf(R);
+function drawCharts(R,T,e1,e2,h1,h2,W){
+  e1.innerHTML="";e2.innerHTML="";T=Object.assign({},T);if(W){var cd=e1.closest&&e1.closest(".card");if(cd){var bg=getComputedStyle(cd).backgroundColor;if(bg&&bg!=="rgba(0, 0, 0, 0)")T.halo=bg;}}var imr=SV.mode==="imr",nm=(SV.name.trim()||"measurement")+(SV.unit?" ("+SV.unit+")":""),dp=dpOf(R);
   var xs=R.P.pts.map(function(p){return p.x;}),rs=R.P.pts.map(function(p){return p.r===undefined?null:p.r;});
   h1.textContent=imr?"Individuals chart":"X-bar chart (group means)";h2.textContent=imr?"Moving range chart":"Range chart";
-  add(e1,chart({vals:xs,cl:R.cl,ucl:R.ucl,lcl:R.lcl,sig:R.sig,signals:R.sx,B:R.B,excl:R.excl,dp:dp,spec:imr?[R.lsl,R.usl]:null,
-    label:(imr?"Individuals":"X-bar")+" control chart of "+nm+" with "+plural(Object.keys(R.sx).length,"signal")+"."},T));
-  add(e2,chart({vals:rs,cl:R.rbar,ucl:R.rU,lcl:R.rL>0?R.rL:null,sig:(R.rU-R.rbar)/3,noZones:true,signals:R.sr,B:R.B,excl:null,dp:dp,
-    label:(imr?"Moving range":"Range")+" chart of "+nm+" with "+plural(Object.keys(R.sr).length,"signal")+"."},T));}
+  var o1={W:W,vals:xs,cl:R.cl,ucl:R.ucl,lcl:R.lcl,sig:R.sig,signals:R.sx,B:R.B,excl:R.excl,dp:dp,spec:imr?[R.lsl,R.usl]:null,
+    label:(imr?"Individuals":"X-bar")+" control chart of "+nm+" with "+plural(Object.keys(R.sx).length,"signal")+"."};
+  var o2={W:W,vals:rs,cl:R.rbar,ucl:R.rU,lcl:R.rL>0?R.rL:null,sig:(R.rU-R.rbar)/3,noZones:true,signals:R.sr,B:R.B,excl:null,dp:dp,
+    label:(imr?"Moving range":"Range")+" chart of "+nm+" with "+plural(Object.keys(R.sr).length,"signal")+"."};
+  add(e1,chart(o1,T));capFor(e1,o1);add(e2,chart(o2,T));capFor(e2,o2);e1.dataset.w=e2.dataset.w=String(W||720);}
 
 /* ---------- rendering ---------- */
 function ruleText(r){return {1:"Beyond a control limit",2:"Nine in a row on one side of the centre",3:"Six in a row rising or falling",5:"Two of three beyond 2 sigma",6:"Four of five beyond 1 sigma"}[r];}
@@ -617,18 +665,17 @@ var later={};
 function showHandoff(){
   var box=$("handoffBox"),list=HANDOFF.forMe("spc").filter(function(x){return !later[x.id];});
   box.textContent="";box.hidden=!list.length;if(!list.length)return;
-  var x=list[list.length-1],d=x.data||{},has=!!(SV.data.trim()&&!SV.example);
+  var x=list[list.length-1],d=x.data||{},has=hasOwnWork();
   function p(t){var e=document.createElement("p");e.style.margin="0 0 8px";if(t)e.textContent=t;return e;}
   function btn(t,cls,fn){var b=document.createElement("button");b.type="button";b.className="btn small"+(cls?" "+cls:"");b.textContent=t;b.onclick=fn;return b;}
   var a=p(),s=document.createElement("strong");s.textContent="Sent from the "+str(x.from.tool,60)+", "+str(x.from.ref,80)+". ";a.appendChild(s);
   a.appendChild(document.createTextNode('Track: "'+str(d.measure,200)+'"'+(d.target?". Target: "+str(d.target,120):"")+(list.length>1?" ("+(list.length-1)+" more waiting)":"")));box.appendChild(a);
-  box.appendChild(p(has?"Starting a chart from it clears the current data and settings. Your current data downloads as a backup first.":"Starting a chart from it fills in what is measured and a note. Then paste the measurements, starting with the readings from before the fix."));
+  box.appendChild(p(has?"Starting a chart from it clears the current data and settings. Your current data downloads as a backup first, and you can undo it.":"Starting a chart from it fills in what is measured and a note. Then paste the measurements, starting with the readings from before the fix."));
   var row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
   row.appendChild(btn("Start a chart from this","",function(){
-    if(has&&!confirm("Start a new chart from the "+str(x.from.tool,60)+"? Your current data downloads as a backup first, then it is cleared."))return;
-    if(has)download("spc-chart-backup-"+today()+".json",JSON.stringify({app:"spc-control-chart",version:1,saved:new Date().toISOString(),data:SV},null,1),"application/json");
-    S=blank();S.name=str(d.measure,80);S.note=("From the "+str(x.from.tool,60)+"."+(d.statement?" Problem: "+str(d.statement,150):"")+(d.root?" Root cause: "+str(d.root,120):"")+(d.target?" Target: "+str(d.target,80):"")).slice(0,400);SV=S;
-    HANDOFF.drop(x.id);syncInputs();touch();renderAll();showHandoff();showTab("chart");$("sData").focus();}));
+    var mine=hasOwnWork();if(mine)backup("spc-chart-backup-");
+    var nb=blank();nb.name=str(d.measure,80);nb.note=("From the "+str(x.from.tool,60)+"."+(d.statement?" Problem: "+str(d.statement,150):"")+(d.root?" Root cause: "+str(d.root,120):"")+(d.target?" Target: "+str(d.target,80):"")).slice(0,400);
+    HANDOFF.drop(x.id);showTab("chart");replaceS(nb,"Chart started from the "+str(x.from.tool,60)+"."+(mine?" Your own data downloaded as a backup first.":""));showHandoff();$("dataCard").scrollIntoView({block:"start"});$("sData").focus({preventScroll:true});}));
   row.appendChild(btn("Not now","sec",function(){later[x.id]=1;showHandoff();}));
   row.appendChild(btn("Discard it","sec",function(){HANDOFF.drop(x.id);showHandoff();}));
   box.appendChild(row);
@@ -636,9 +683,10 @@ function showHandoff(){
 window.addEventListener("storage",function(e){if(e.key===HANDOFF.KEY)showHandoff();});
 function renderAll(){last=analyse(SV);renderStatus();renderChart();renderChecks();$("banner").hidden=!SV.example;}
 function renderStatus(){var A=last,el=$("status");el.innerHTML="";
-  if(A.empty){el.className="status st-empty";add(el,h("strong",{text:"No data yet."}),h("div",{class:"sm",text:"Paste measurements below, or load the example."}));return;}
-  if(A.gaps.length){el.className="status st-over";add(el,h("strong",{text:"Gaps found. Do not rely on these limits yet."}),h("div",{class:"sm",text:plural(A.gaps.length,"gap")+" and "+plural(A.notes.length,"note")+". "+(A.ok?plural(A.nSig,"point")+" with a signal. ":"")+"Open Checks for the full list."}));}
-  else{el.className="status st-ok";add(el,h("strong",{text:"No gaps found by these checks."}),h("div",{class:"sm",text:"This does not mean the process is in control or the data is right. "+(A.ok?plural(A.nSig,"point")+" with a signal. ":"")+plural(A.notes.length,"note")+"."}));}}
+  var jump=h("a",{href:"#dataCard",class:"jump",text:"Edit the data and settings",onclick:function(e){e.preventDefault();$("dataCard").scrollIntoView({behavior:"smooth",block:"start"});$("sData").focus({preventScroll:true});}});
+  if(A.empty){el.className="status st-empty";add(el,h("strong",{text:"No data yet."}),h("div",{class:"sm",text:"Paste measurements into Data and settings below, or load the example from the File and data menu."}),jump);return;}
+  if(A.gaps.length){el.className="status st-over";add(el,h("strong",{text:"Gaps found. Do not rely on these limits yet."}),h("div",{class:"sm",text:plural(A.gaps.length,"gap")+" and "+plural(A.notes.length,"note")+". "+(A.ok?plural(A.nSig,"point")+" with a signal. ":"")+"Open Checks for the full list."}),jump);}
+  else{el.className="status st-ok";add(el,h("strong",{text:"No gaps found by these checks."}),h("div",{class:"sm",text:"This does not mean the process is in control or the data is right. "+(A.ok?plural(A.nSig,"point")+" with a signal. ":"")+plural(A.notes.length,"note")+"."}),jump);}}
 /* next step: signals go to the 5 Whys, which asks before using them */
 function renderSigNext(A){
   var box=$("sigNext");box.textContent="";if(!A||!A.ok||!A.nSig)return;
@@ -650,18 +698,19 @@ function renderSigNext(A){
     var ok=HANDOFF.send("5-whys",{tool:"SPC control chart",ref:str(name,60)+", "+plural(A.nSig,SV.mode==="imr"?"point":"group")+" with a signal",url:"spc-control-chart.html"},
       {area:"",date:today(),owner:"",statement:("The "+(SV.mode==="imr"?"individuals":"X-bar")+" chart of "+str(name,80)+" shows a signal at "+(SV.mode==="imr"?"point":"group")+(list.length===1?" ":"s ")+pl+".").slice(0,1000),
        size:("Centre line "+f(A.cl,dp)+u+", limits "+f(A.lcl,dp)+" to "+f(A.ucl,dp)+u+", worked out from the first "+A.B+" "+(SV.mode==="imr"?"points":"groups")+".").slice(0,400),ex:SV.example===true});
-    if(ok)location.href="5-whys-tool.html";else alert("This browser would not let the page pass the signal on. Nothing was sent.");};
+    if(ok)location.href="5-whys-tool.html";else{var m=box.querySelector(".sendfail")||box.appendChild(h("p",{class:"sm sendfail",role:"alert"}));m.textContent="This browser would not let the page pass the signal on. Nothing was sent.";}};
   box.appendChild(b);
 }
 function renderChart(){
   var A=last,k=$("kpis");k.innerHTML="";var imr=SV.mode==="imr";
   $("fmtHint").textContent=imr?" One value per point. Separate values with a new line, a space or a comma.":" One group per line, the same number of values in each (2 to 10), separated by spaces or commas.";
   renderSigNext(A);
+  document.querySelectorAll(".resc").forEach(function(c){c.hidden=!A.ok;});
   if(!A.ok){$("c1").innerHTML="";$("c2").innerHTML="";$("sigTable").innerHTML="";$("capBox").innerHTML="";$("chartNote").textContent=A.empty?"":"No chart could be drawn. See Checks.";$("h1").textContent="Chart";$("h2").textContent="Range chart";return;}
   var dp=dpOf(A),u=SV.unit?" "+SV.unit:"";
   add(k,kpi(String(A.N),imr?"Points":"Groups of "+A.n),kpi(f(A.cl,dp),"Centre line"+u),kpi(f(A.ucl,dp),"Upper limit"+u),kpi(f(A.lcl,dp),"Lower limit"+u),kpi(String(A.nSig),"Points with a signal",A.nSig?"warn":"ok"),kpi(String(A.nb),"Baseline points used"));
   $("chartNote").textContent="Limits are worked out from the first "+A.B+" "+(imr?"points":"groups")+(Object.keys(A.excl).length?", leaving out "+Object.keys(A.excl).length+" you chose":"")+". Signals are a prompt to look for a cause, not proof of one.";
-  drawCharts(A,DARK,$("c1"),$("c2"),$("h1"),$("h2"));
+  drawCharts(A,DARK,$("c1"),$("c2"),$("h1"),$("h2"),drawW($("c1")));
   var rows=[],i,seen={};Object.keys(A.sx).map(Number).concat(Object.keys(A.sr).map(Number)).sort(function(a,b){return a-b;}).forEach(function(i){if(seen[i])return;seen[i]=1;
     var p=A.P.pts[i],rs=[];(A.sx[i]||[]).forEach(function(r){rs.push((imr?"Individuals":"X-bar")+" rule "+r+": "+ruleText(r));});(A.sr[i]||[]).forEach(function(r){rs.push((imr?"Moving range":"Range")+" rule "+r+": "+ruleText(r));});
     rows.push([String(i+1),f(p.x,dp),rs.join(". "),i<A.B?"Baseline":"Monitoring"]);});
@@ -689,20 +738,46 @@ function example(){
   function nrm(){var u=0,v=0;while(u===0)u=rnd();while(v===0)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
   var lines=[],g,k;for(g=0;g<40;g++){var row=[];var shift=g>=26?0.06:0;for(k=0;k<5;k++)row.push((10+shift+0.05*nrm()).toFixed(3));lines.push(row.join(" "));}
   return clean({example:true,mode:"xbar",name:"Example: bracket hole position",unit:"mm",base:24,lsl:9.85,usl:10.15,data:lines.join("\n"),excl:"",exclWhy:"",note:"Made-up data. The process mean steps up by 0.06 from group 27."});}
-$("btnExample").onclick=function(){if(SV.data.trim()&&!SV.example&&!confirm("Replace your data with the example? Your data will be removed from this browser unless you saved a file."))return;S=example();SV=S;syncInputs();touch();renderAll();};
-$("btnSave").onclick=function(){download("spc-chart-"+today()+".json",JSON.stringify({app:"spc-control-chart",version:1,saved:new Date().toISOString(),data:SV},null,1),"application/json");};
-$("btnLoad").onclick=function(){$("file").click();};
-$("file").onchange=function(e){var fl=e.target.files[0];e.target.value="";if(!fl)return;if(fl.size>5e6){alert("That file is too large.");return;}
-  var rd=new FileReader();rd.onload=function(){try{var o=JSON.parse(rd.result);if(!o||o.app!=="spc-control-chart"||!o.data)throw 0;S=clean(o.data);SV=S;syncInputs();touch();renderAll();}catch(x){alert("That is not an SPC Control Chart data file.");}};rd.readAsText(fl);};
-$("btnClear").onclick=function(){var b=$("btnClear");if(armed!=="clr"){armed="clr";b.textContent="Press again to clear everything";b.classList.add("armed");clearTimeout(armT);armT=setTimeout(function(){armed=null;b.textContent="Clear data";b.classList.remove("armed");},4000);return;}
-  armed=null;S=blank();SV=S;b.textContent="Clear data";b.classList.remove("armed");syncInputs();touch();renderAll();};
+/* replacing the data: act at once and offer Undo; the user's own data is backed up first where it says so */
+function isEmpty(){var b=blank(),k;for(k in b){if(k!=="example"&&k!=="mode"&&String(SV[k]===undefined?"":SV[k])!==String(b[k]))return false;}return true;}
+function hasOwnWork(){return !SV.example&&!isEmpty();}
+function backup(pre){download((pre||"spc-chart-")+today()+".json",JSON.stringify({app:"spc-control-chart",version:1,saved:new Date().toISOString(),data:SV},null,1),"application/json");}
+var barFn=null;
+function hideBar(){barFn=null;$("undoBar").innerHTML="";}
+function showBar(text,label,fn){var u=$("undoBar");barFn=fn||null;u.innerHTML="";u.appendChild(h("span",{text:text}));var first=null;
+  if(label&&fn){first=h("button",{class:"btn sec small",type:"button",text:label,onclick:function(){var g=barFn;hideBar();if(g)g();}});u.appendChild(first);}
+  var x=h("button",{class:"btn sec small",type:"button",text:"Dismiss",onclick:hideBar});u.appendChild(x);(first||x).focus({preventScroll:true});}
+function replaceS(next,doneText){var prev=isEmpty()?null:JSON.parse(JSON.stringify(SV));
+  hideBar();S=next;SV=S;syncInputs();touch();renderAll();
+  if(prev)showBar(doneText,"Undo",function(){S=clean(prev);SV=S;syncInputs();touch();renderAll();});else showBar(doneText);}
+function fsay(t,err){var m=$("fMsg");m.innerHTML="";var p=h("p",{text:t});if(err){p.className="err";p.setAttribute("role","alert");}m.appendChild(p);$("fileMenu").open=true;}
+function askInMenu(text,okLabel,fn,back){var m=$("fMsg");m.innerHTML="";$("fileMenu").open=true;
+  var ok=h("button",{class:"btn small",type:"button",text:okLabel,onclick:function(){m.innerHTML="";fn();}});
+  var no=h("button",{class:"btn sec small",type:"button",text:"Cancel",onclick:function(){m.innerHTML="";if(back)back.focus();}});
+  m.appendChild(h("p",{text:text}));m.appendChild(h("div",{class:"btns"},ok,no));ok.focus();}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("fileMenu").open){$("fileMenu").open=false;$("fileMenu").querySelector("summary").focus();}});
+document.addEventListener("click",function(e){if(!e.isTrusted||!e.target.isConnected)return;var m=$("fileMenu");if(m.open&&!m.contains(e.target))m.open=false;},true);
+$("fileMenu").addEventListener("toggle",function(){if(!$("fileMenu").open)$("fMsg").innerHTML="";});
+$("btnExample").onclick=function(){
+  function go(mine){if(mine)backup();$("fileMenu").open=false;showTab("chart");replaceS(example(),"Example loaded."+(mine?" Your own data downloaded as a data file first.":""));}
+  if(hasOwnWork())askInMenu("Replace your data with the example? Your own data downloads as a data file first, and you can undo this.","Load the example",function(){go(true);},$("btnExample"));else go(false);};
+$("btnSave").onclick=function(){backup();fsay("Data file downloaded. Keep it somewhere safe: it is the only copy outside this browser.");};
+$("btnLoad").onclick=function(){$("fMsg").innerHTML="";$("file").click();};
+$("file").onchange=function(e){var fl=e.target.files[0];e.target.value="";if(!fl)return;if(fl.size>5e6){fsay("That file is too large to be an SPC Control Chart data file. Nothing was changed.",true);return;}
+  var rd=new FileReader();rd.onerror=function(){fsay("That file could not be read. Nothing was changed.",true);};
+  rd.onload=function(){var nd=null;try{var o=JSON.parse(rd.result);if(o&&o.app==="spc-control-chart"&&o.data&&typeof o.data==="object")nd=clean(o.data);}catch(x){nd=null;}
+    if(!nd){fsay("That is not an SPC Control Chart data file. Nothing was changed.",true);return;}
+    function go(mine){if(mine)backup();$("fileMenu").open=false;showTab("chart");replaceS(nd,"Data file loaded."+(mine?" Your own data downloaded as a data file first.":""));}
+    if(hasOwnWork())askInMenu("Load this file in place of your data? Your own data downloads as a data file first, and you can undo this.","Load the file",function(){go(true);},$("btnLoad"));else go(false);};
+  rd.readAsText(fl);};
+$("btnClear").onclick=function(){if(isEmpty()){fsay("There is nothing to clear.");return;}$("fileMenu").open=false;replaceS(blank(),"Everything cleared: the data and the settings.");};
 function csvCell(v){v=String(v===null||v===undefined?"":v);if(/^[=+\-@\t\r]/.test(v)&&!/^-?\d+(\.\d+)?$/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';}
-$("btnCsv").onclick=function(){var A=last;if(!A||!A.ok){alert("There is no chart to export yet.");return;}var imr=SV.mode==="imr";
+$("btnCsv").onclick=function(){var A=last;if(!A||!A.ok){fsay("There is no chart to export yet.");return;}var imr=SV.mode==="imr";
   var rows=[["Point","Values",imr?"Value":"Group mean",imr?"Moving range":"Range","Signal rules (centre chart)","Signal rules (range chart)","In baseline","Left out of limits"]];
   A.P.pts.forEach(function(p,i){rows.push([i+1,p.vals.join(" "),p.x,p.r===undefined||p.r===null?"":p.r,(A.sx[i]||[]).join(" "),(A.sr[i]||[]).join(" "),i<A.B?"yes":"no",A.excl[i]?"yes":"no"]);});
   rows.push([]);rows.push(["Centre line",A.cl]);rows.push(["Upper limit",A.ucl]);rows.push(["Lower limit",A.lcl]);rows.push(["Range centre",A.rbar]);rows.push(["Range upper limit",A.rU]);
   download("spc-chart-"+today()+".csv",rows.map(function(r){return r.map(csvCell).join(",");}).join("\r\n"),"text/csv");};
-$("btnPrint").onclick=function(){var A=last,R=$("report");R.innerHTML="";if(!A||!A.ok){alert("There is no chart to print yet.");return;}
+$("btnPrint").onclick=function(){var A=last,R=$("report");R.innerHTML="";if(!A||!A.ok){fsay("There is no chart to print yet.");return;}$("fileMenu").open=false;
   var imr=SV.mode==="imr";add(R,h("h1",{text:"SPC Control Chart"}),h("p",{text:"Printed "+today()+". "+(SV.name||"Measurement")+(SV.unit?" ("+SV.unit+")":"")+(SV.example?". EXAMPLE DATA, NOT A REAL PROCESS.":"")}));
   add(R,h("p",{class:"gapx",text:A.gaps.length?"Gaps found ("+A.gaps.length+"). Do not rely on these limits yet.":"No gaps found by these checks. This does not mean the process is in control."}));
   var dp=dpOf(A),a=h("div"),b=h("div"),t1=h("h2"),t2=h("h2");drawCharts(A,LIGHT,a,b,t1,t2);add(R,t1,a,t2,b);
@@ -713,7 +788,9 @@ $("btnPrint").onclick=function(){var A=last,R=$("report");R.innerHTML="";if(!A||
 
 function showTab(t){["chart","checks","guide"].forEach(function(x){$("tab-"+x).hidden=x!==t;});
   document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected",b.getAttribute("data-tab")===t?"true":"false");});uiSet("tab",t);}
-document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){showTab(b.getAttribute("data-tab"));};});
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){showTab(b.getAttribute("data-tab"));redraw();};});
+function redraw(){var c=$("c1");if(!last||!last.ok||!c.clientWidth)return;if(String(drawW(c))!==c.dataset.w)drawCharts(last,DARK,c,$("c2"),$("h1"),$("h2"),drawW(c));}
+if(window.ResizeObserver)new ResizeObserver(function(){redraw();}).observe($("tab-chart"));else window.addEventListener("resize",redraw);
 
 var sv=load();if(sv){S=sv;}else{S=example();SV=S;saveNow();}SV=S;
 syncInputs();bindAll();renderAll();renderSave();showHandoff();
