@@ -55,7 +55,7 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var
 .ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;font-weight:600;margin:8px 4px 0}
 .verdict{margin-top:12px;padding:12px 14px;border-radius:10px;font-weight:600;font-size:.92rem;border:1px solid var(--line);background:var(--panel2)}
 .verdict.stop{border-color:var(--low)} .verdict.hit{border-color:var(--crit)}
-.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px;margin-bottom:16px}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:12px;margin-bottom:16px}
 .layer{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .layer.failed{border-color:var(--crit)} .layer.held{border-color:var(--low)}
 .layer .top{display:flex;align-items:center;gap:10px}
@@ -136,6 +136,58 @@ table.lk{width:100%;border-collapse:collapse;font-size:.85rem}
 .logl li{border-top:1px solid var(--line);padding:6px 0;color:var(--text)}
 .logl .meta{color:var(--muted);font-size:.78rem}
 .disc{margin:10px 0 0;color:var(--text);font-size:.82rem;border-top:1px solid var(--line);padding-top:8px}
+.hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+@media (max-width:700px){.hdr-r{align-items:flex-start}}
+.hublinks{display:flex;flex-wrap:wrap;gap:8px}
+.hublinks .hub{min-height:44px;display:inline-flex;align-items:center}
+.tools{position:relative}
+.tools select#scn{min-width:0;max-width:340px;flex:0 1 auto}
+.filemenu{position:relative;border:0;padding:0}
+.filemenu>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-weight:600;font-size:.88rem;cursor:pointer;list-style:none}
+.filemenu>summary::-webkit-details-marker{display:none}
+.filemenu>summary::after{content:"\25BE";font-size:12px}
+.filemenu[open]>summary::after{content:"\25B4"}
+.fm-pop{position:absolute;left:0;top:calc(100% + 6px);z-index:25;width:min(380px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+@media (max-width:700px){.filemenu{position:static}}
+.fm-pop .fh{margin:0;color:var(--muted);font-size:.78rem}
+.fm-pop .btn{text-align:left}
+.msg:empty{display:none}
+.msg{font-size:.88rem}.msg p{margin:4px 0 8px}.msg .err{color:#ff8f8f;font-weight:600}
+.msg .btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn.danger{background:transparent;color:#ff8f8f;border:1px solid #ff8f8f}
+.btn.danger.armed{background:var(--crit);color:var(--ink);border-color:var(--crit)}
+#undoBar:empty{display:none}
+#undoBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;max-width:calc(100vw - 24px);padding:8px 10px 8px 16px;border:1px solid var(--accent);border-radius:12px;background:var(--panel2);box-shadow:0 12px 32px rgba(0,0,0,.6);font-size:.9rem}
+.strip{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 16px;background:rgba(11,18,32,.96);border-bottom:1px solid var(--line);font-size:.86rem;transform:translateY(-110%);transition:transform .2s ease-out;visibility:hidden}
+.strip.show{transform:none;visibility:visible}
+.strip .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:.78rem;color:var(--ink)}
+.strip .t-over{background:var(--crit)}.strip .t-weak{background:var(--high)}.strip .t-ok{background:var(--low)}.strip .t-inc,.strip .t-none{background:#a9b8cf}
+.strip b{font-weight:700}
+.strip .go{margin-left:auto;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 12px;min-height:44px;font:inherit;font-size:.82rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.strip{transition:none}}
+@media (max-width:600px){.strip{font-size:.8rem;gap:2px 10px;padding:4px 12px}.strip .long{display:none}.strip .wk{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.strip .go{margin-left:0}}
+.stagewrap{position:relative}
+.slabels{position:relative;height:52px;margin:6px 0 0}
+.slabels button{position:absolute;top:0;transform:translateX(-50%);width:13%;min-height:44px;padding:4px 2px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font:inherit;font-size:.78rem;line-height:1.2;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.slabels button:hover{border-color:var(--accent)}
+.slabels button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.slabels .nm{font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slabels .pc{color:var(--muted)}
+.slabels .sh{display:none}
+@media (max-width:600px){.slabels .nm,.slabels .pc{display:none}.slabels .sh{display:block;font-weight:700;font-size:.8rem;line-height:1.25;text-align:center}.slabels .sh small{display:block;font-weight:400;color:var(--muted);font-size:.72rem}}
+.layer{scroll-margin-top:72px}
+.layer.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 3px transparent}}
+body.simple .kpi.adv{display:none}
+.btn,.btn.small{min-height:44px}
+input,select{min-height:44px}
+.sw{min-height:44px}
+details>summary{padding:12px 0;min-height:44px;box-sizing:border-box}
+.startcard>summary{padding:12px 0}
+.modebar button,.lnav .chip{min-height:44px}
+#rmLogBox>summary{padding:12px 0;min-height:44px;box-sizing:border-box}
+@media (min-width:760px){#evCard .evform,#acctCard .evform{grid-template-columns:200px 180px 1fr auto;align-items:end}#acctCard .evform{grid-template-columns:180px 1fr auto}}
+@media print{.strip,#undoBar,.filemenu,.hublinks{display:none!important}}
 </style>
 <link rel="stylesheet" href="https://rmilburn1980.github.io/theme.css">
 <!-- rm-dialogs: in-page message and confirm boxes, so they still work where a browser blocks native pop-ups -->
@@ -336,8 +388,11 @@ table.lk{width:100%;border-collapse:collapse;font-size:.85rem}
     <h1>Swiss Cheese Model Dashboard</h1>
     <p>Enter your own audit, inspection and near miss counts for each layer of defence. The tool works out each layer's failure chance and the combined chance that harm gets through. Nothing here is fixed, every figure comes from what you type.</p>
   </div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></div>
+  <div class="hdr-r">
+    <nav class="hublinks" aria-label="Portfolio"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></nav>
+  </div>
 </header>
+<div class="strip" id="strip" role="status" aria-live="off" aria-hidden="true"></div>
 <main>
   <details class="card startcard" id="start" open>
     <summary>Start here: how to use this dashboard</summary>
@@ -346,7 +401,7 @@ table.lk{width:100%;border-collapse:collapse;font-size:.85rem}
       <li>Work through the five layers of defence. Press <b>One layer at a time</b> if you want to be guided. For each layer enter how many checks you made and how many failed. A layer with no data is counted as always failing.</li>
       <li>Add evidence for your numbers, such as an audit, a near miss or a photo.</li>
       <li>Read the status box. It is deliberately cautious. If it says action needed, it means the evidence does not yet show the risk is under control.</li>
-      <li>Press <b>Save data file</b> before you leave. Your entries live only in this browser.</li>
+      <li>Open <b>File and data</b> and download a backup before you leave. Your entries live only in this browser.</li>
     </ol>
     <details style="margin-top:10px"><summary>Words used here</summary>
       <dl>
@@ -362,15 +417,22 @@ table.lk{width:100%;border-collapse:collapse;font-size:.85rem}
   <div class="tools">
     <label for="scn">Scenario</label>
     <select id="scn" aria-label="Scenario"></select>
-    <button class="btn" id="new">New scenario</button>
-    <button class="btn sec" id="dup">Duplicate</button>
-    <button class="btn sec" id="del">Delete</button>
-    <button class="btn sec" id="csv">Export CSV</button>
-    <button class="btn sec" id="json">Save data file</button>
-    <button class="btn sec" id="load">Load data file</button>
-    <button class="btn sec" id="print">Print or save as PDF</button>
-    <input type="file" id="file" accept="application/json,.json" class="sr" tabindex="-1" aria-label="Load data file">
+    <button class="btn" id="new" type="button">New scenario</button>
+    <button class="btn sec" id="dup" type="button">Duplicate</button>
+    <button class="btn danger" id="del" type="button">Delete</button>
+    <details class="filemenu" id="fileMenu"><summary>File and data</summary>
+      <div class="fm-pop">
+        <p class="fh">Scenarios are saved only in this browser on this device. Download a backup to keep a copy or move it to another device.</p>
+        <button class="btn sec" id="json" type="button">Download backup (JSON)</button>
+        <button class="btn sec" id="load" type="button">Restore from a backup file</button>
+        <button class="btn sec" id="csv" type="button">Export CSV</button>
+        <button class="btn sec" id="print" type="button">Print or save as PDF</button>
+        <input type="file" id="file" accept="application/json,.json" hidden>
+        <div class="msg" id="fMsg" role="status"></div>
+      </div>
+    </details>
   </div>
+  <div id="undoBar" role="status"></div>
   <p class="savebar" id="saveNote" role="status"></p>
   <div class="banner" id="damagedBox" role="alert" hidden>The saved dashboard data on this device could not be read, so it has not been loaded and the example has not been put over it. A copy of the unreadable data is kept on this device. <button class="btn sec small" id="dmgGet" type="button">Download the unreadable copy</button> <button class="btn sec small" id="dmgOk" type="button">Dismiss</button></div>
   <div class="banner" id="stale" role="alert" hidden>This dashboard was changed in another tab. Your newest changes here have not been saved, so nothing in the other tab is lost. <button class="btn sec small" id="staleLoad" type="button">Show the latest</button> <button class="btn sec small" id="staleKeep" type="button">Keep my version</button></div>
@@ -396,6 +458,28 @@ table.lk{width:100%;border-collapse:collapse;font-size:.85rem}
     <p class="note">Choose severity from the worst outcome that could credibly happen, not the usual one. Set your target from your organisation's own risk criteria, the tool does not choose it for you.</p>
   </div>
 
+  <div id="linkbox" class="status st-none" hidden></div>
+  <div id="status" class="status st-inc"></div>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card">
+    <h2>The layers of defence</h2>
+    <p class="sub">Aligned holes show the layers that failed in the rolled conflict. A solid layer stops the hazard.</p>
+    <div class="stage"><svg id="svg" viewBox="0 0 760 300" role="img" aria-label="Five slices of Swiss cheese with a hazard trajectory"></svg><div class="slabels" id="slabels" aria-label="Layers: tap one to go to it"></div></div>
+    <div class="ends"><span>Hazard</span><span>Harm</span></div>
+    <div class="verdict" id="verdict"></div>
+    <div class="tools" style="margin:12px 0 0"><button class="btn" id="roll">Roll one conflict</button></div>
+  </div>
+
+  <div class="modebar" id="modebar" role="group" aria-label="How much detail to show">
+    <span class="lbl">View</span>
+    <button type="button" data-mode="simple" aria-pressed="true">Simple</button>
+    <button type="button" data-mode="full" aria-pressed="false">Full detail</button>
+    <button type="button" data-guide="1" aria-pressed="false">One layer at a time</button>
+  </div>
+  <div class="lnav" id="lnav" hidden></div>
+  <div class="layers" id="layers"></div>
+
   <div class="card" id="acctCard">
     <h2>Ownership, review and change log</h2>
     <div class="acct">
@@ -412,27 +496,6 @@ table.lk{width:100%;border-collapse:collapse;font-size:.85rem}
     </details>
   </div>
 
-  <div id="linkbox" class="status st-none" hidden></div>
-  <div id="status" class="status st-inc"></div>
-  <div class="kpis" id="kpis"></div>
-
-  <div class="card">
-    <h2>The layers of defence</h2>
-    <p class="sub">Aligned holes show the layers that failed in the rolled conflict. A solid layer stops the hazard.</p>
-    <div class="stage"><svg id="svg" viewBox="0 0 760 300" role="img" aria-label="Five slices of Swiss cheese with a hazard trajectory"></svg></div>
-    <div class="ends"><span>Hazard</span><span>Harm</span></div>
-    <div class="verdict" id="verdict"></div>
-    <div class="tools" style="margin:12px 0 0"><button class="btn" id="roll">Roll one conflict</button></div>
-  </div>
-
-  <div class="modebar" id="modebar" role="group" aria-label="How much detail to show">
-    <span class="lbl">View</span>
-    <button type="button" data-mode="simple" aria-pressed="true">Simple</button>
-    <button type="button" data-mode="full" aria-pressed="false">Full detail</button>
-    <button type="button" data-guide="1" aria-pressed="false">One layer at a time</button>
-  </div>
-  <div class="lnav" id="lnav" hidden></div>
-  <div class="layers" id="layers"></div>
 
   <div class="card">
     <h2>How much does this rely on layers failing independently?</h2>
@@ -608,15 +671,15 @@ var UIK="rmilburn-swiss-cheese-ui";
 function uiGet(){try{var o=JSON.parse(localStorage.getItem(UIK));return (o&&typeof o==="object")?o:{};}catch(e){return {};}}
 function uiSet(k,v){try{var o=uiGet();o[k]=v;localStorage.setItem(UIK,JSON.stringify(o));}catch(e){}}
 function stampTxt(ms){var d=new Date(ms);return d.toLocaleDateString("en-GB")+" at "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});}
-function markEdit(){uiSet("edit",Date.now());renderSave();}
+function markEdit(){uiSet("edit",Date.now());renderSave();hideUndo();}
 function markFile(){uiSet("fileSaved",Date.now());renderSave();}
 function renderSave(){
   var el=document.getElementById("saveNote");if(!el)return;
   var o=uiGet(),fs=+o.fileSaved||0,ed=+o.edit||0,t,dirty=false;
-  if(!fs&&!ed){t="Your data stays only in this browser. Use Save data file to keep a copy you can move or restore.";}
-  else if(!fs){t="You have not saved a data file yet. Your entries live only in this browser and can be lost if its data is cleared. Press Save data file.";dirty=true;}
-  else if(ed>fs){t="Changes since your last data file save on "+stampTxt(fs)+". Press Save data file.";dirty=true;}
-  else{t="Data file last saved on "+stampTxt(fs)+". No changes since.";}
+  if(!fs&&!ed){t="Your data stays only in this browser. Download a backup from File and data to keep a copy you can move or restore.";}
+  else if(!fs){t="You have not downloaded a backup yet. Your entries live only in this browser and can be lost if its data is cleared. Open File and data and download a backup.";dirty=true;}
+  else if(ed>fs){t="Changes since your last backup on "+stampTxt(fs)+". Download a new backup from File and data.";dirty=true;}
+  else{t="Backup last downloaded on "+stampTxt(fs)+". No changes since.";}
   el.textContent=t;el.className="savebar"+(dirty?" dirty":"");
 }
 var ui=(function(){var o=uiGet();return {simple:o.mode!=="full",guide:!!o.guide,k:0};})();
@@ -653,13 +716,14 @@ function drawSvg(){
     s+='<polygon points="'+x+',56 '+(x+48)+',34 '+(x+48)+',254 '+x+',276" fill="#f5c542" stroke="#b8891a" stroke-width="2"/>';
     s+='<ellipse cx="'+(x+24)+'" cy="'+hy+'" rx="11" ry="24" fill="#0f1b2d" stroke="#b8891a" stroke-width="2"/>';
     s+='<ellipse cx="'+(x+24)+'" cy="'+(hy<ty?215:85)+'" rx="6" ry="12" fill="#0f1b2d" stroke="#b8891a" stroke-width="1.5"/>';
-    s+='<text x="'+(x+24)+'" y="258" text-anchor="middle" font-size="24" font-weight="800" fill="#0b1220" font-family="system-ui,Arial,sans-serif">'+(i+1)+'</text>';
+    s+='<text x="'+(x+24)+'" y="260" text-anchor="middle" font-size="30" font-weight="800" fill="#0b1220" font-family="system-ui,Arial,sans-serif">'+(i+1)+'</text>';
   }
   if(roll){
     s+='<path id="traj" d="M84 '+ty+' L'+stopX+' '+ty+'" stroke="#ef4444" stroke-width="5" fill="none" stroke-linecap="round" pathLength="1"'+(hit?' marker-end="url(#ah)"':'')+'/>';
     if(!hit)s+='<rect x="'+(stopX-2)+'" y="'+(ty-30)+'" width="6" height="60" rx="2" fill="#22c55e" stroke="#0b1220" stroke-width="1.5"/>';
   }
   $("svg").innerHTML=s;
+  $("slabels").innerHTML=cur().layers.map(function(L,k){var e=effP(L);return '<button type="button" data-goto="'+k+'" style="left:'+((174+k*105)/760*100).toFixed(2)+'%" aria-label="Layer '+(k+1)+', '+esc(L.name)+', '+(e.p===null?'no data':'fails '+pct(e.p))+'. Go to this layer"><span class="nm">'+(k+1)+' '+esc(L.name)+'</span><span class="pc">'+(e.p===null?'No data':'Fails '+pct(e.p))+'</span><span class="sh" aria-hidden="true"><small>'+(k+1)+'</small>'+(e.p===null?'None':Math.round(e.p*100)+'%')+'</span></button>';}).join("");
   var t=$("traj");
   if(t&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     t.style.strokeDasharray="1";t.style.strokeDashoffset="1";t.getBoundingClientRect();
@@ -808,16 +872,28 @@ function kpisOnly(){
   var fold=(c>0&&b>0)?b/c:1;
   var lat=s.layers.filter(function(L){return L.kind==='latent';}).length,act=s.layers.filter(function(L){return L.kind==='active';}).length;
   var evy=conflicts(s)===null?null:conflicts(s)*blend(vals(true),linkD(s)),cub=blend(vals(true),linkD(s));
+  var tgt=s.target,over=(evy!==null&&tgt!=="")?(evy>tgt):null;
+  var w=weakest();
   $("kpis").innerHTML=
-   '<div class="kpi warn"><div class="n">'+pct(c)+'</div><div class="l">Best estimate every layer is down at once, per real conflict (layers independent)</div></div>'+
-   '<div class="kpi crit"><div class="n">'+pct(cub)+'</div><div class="l">Cautious estimate per real conflict, layers '+linkTxt(s)+' linked ('+pct(cu)+' if fully independent)</div></div>'+
-   '<div class="kpi crit"><div class="n">'+(evy===null?'Set times per year':fmtE(evy))+'</div><div class="l">Potential harm events a year, cautious, layers '+linkTxt(s)+' linked</div></div>'+
-   '<div class="kpi ok"><div class="n">'+(fold>=100?fold.toFixed(0):fold.toFixed(1))+'x</div><div class="l">Reduction from evidenced controls, on the best estimate ('+ctl+' layer'+(ctl===1?'':'s')+')</div></div>'+
-   '<div class="kpi"><div class="n">'+withData+' of 5</div><div class="l">Layers with data</div></div>'+
-   '<div class="kpi"><div class="n">'+ev+'</div><div class="l">Evidence items logged</div></div>'+
-   '<div class="kpi"><div class="n">'+minChecks()+'</div><div class="l">Fewest checks on any layer ('+tier(minChecks())+' evidence)</div></div>'+
-   '<div class="kpi"><div class="n">'+(oldestEv()?fmtD(oldestEv()):'None')+'</div><div class="l">Oldest latest evidence across layers'+(s.layers.some(function(L){return !L.evidence.length;})?' (some layers have none)':'')+'</div></div>'+
-   '<div class="kpi"><div class="n">'+lat+' latent, '+act+' active</div><div class="l">Holes classified (latent failures are the system level fixes)</div></div>';
+   '<div class="kpi'+(over===true?' crit':over===false?' ok':'')+'"><div class="n">'+(evy===null?'Set times per year':fmtE(evy))+'</div><div class="l">Potential harm events a year, cautious, layers '+linkTxt(s)+' linked'+(tgt!==""?'. Your target: '+fmtE(tgt)+(over?' (above it)':' (within it)'):'. No target set')+'</div></div>'+
+   '<div class="kpi'+(cub>=0.01?' crit':'')+'"><div class="n">'+pct(cub)+'</div><div class="l">Cautious estimate every layer is down at once, per real conflict, layers '+linkTxt(s)+' linked ('+pct(cu)+' if fully independent)</div></div>'+
+   '<div class="kpi'+(w.p===null||w.p>=0.35?' crit':w.p>=0.15?' warn':'')+'"><div class="n">'+(w.p===null?'No data':pct(w.p))+'</div><div class="l">Weakest layer: '+(w.k+1)+' '+esc(s.layers[w.k].name)+(w.p===null?', counted as always failing':', failure chance used')+'</div></div>'+
+   '<div class="kpi'+(withData<5?' warn':'')+'"><div class="n">'+withData+' of 5</div><div class="l">Layers with data. '+ev+' evidence item'+(ev===1?'':'s')+' logged</div></div>'+
+   '<div class="kpi adv"><div class="n">'+pct(c)+'</div><div class="l">Best estimate every layer is down at once, per real conflict (layers independent)</div></div>'+
+   '<div class="kpi adv'+(fold>1.05?' ok':'')+'"><div class="n">'+(fold>=100?fold.toFixed(0):fold.toFixed(1))+'x</div><div class="l">'+(ctl?'Reduction from evidenced controls, on the best estimate ('+ctl+' layer'+(ctl===1?'':'s')+')':'Reduction from evidenced controls. None yet: no control has checks made since it went in')+'</div></div>'+
+   '<div class="kpi adv"><div class="n">'+minChecks()+'</div><div class="l">Fewest checks on any layer ('+tier(minChecks())+' evidence)</div></div>'+
+   '<div class="kpi adv"><div class="n">'+(oldestEv()?fmtD(oldestEv()):'None')+'</div><div class="l">Oldest latest evidence across layers'+(s.layers.some(function(L){return !L.evidence.length;})?' (some layers have none)':'')+'</div></div>'+
+   '<div class="kpi adv"><div class="n">'+lat+' latent, '+act+' active</div><div class="l">Holes classified (latent failures are the system level fixes)</div></div>';
+  renderStrip(evy,tgt,w);
+}
+function weakest(){var k0=0,p0=-1;cur().layers.forEach(function(L,k){var p=effP(L).p,v=p===null?2:p;if(v>p0){p0=v;k0=k;}});var e=effP(cur().layers[k0]).p;return {k:k0,p:e};}
+var STRIPW={over:"Action needed",weak:"Under target, weak evidence",ok:"Under your target",inc:"Not assessed yet",none:"No target set"};
+function renderStrip(evy,tgt,w){
+  var r=status(),s=cur(),el=$("strip");
+  el.innerHTML='<span class="tag t-'+r.level+'">'+esc(STRIPW[r.level]||"")+'</span>'+
+    '<span>'+(evy===null?'Set times per year':'<b>'+esc(fmtE(evy))+'</b> <span class="long">potential harm events </span>a year'+(tgt!==""?', target <b>'+esc(fmtE(tgt))+'</b>':''))+'</span>'+
+    '<span class="wk">Weakest: '+(w.k+1)+' '+esc(s.layers[w.k].name)+', '+(w.p===null?'no data':'fails '+esc(pct(w.p)))+'</span>'+
+    '<button type="button" class="go" data-tostatus="1">See why</button>';
 }
 function renderKpis(){kpisOnly();renderStatus();renderLinked();renderLkNote();}
 function updateCards(){
@@ -895,6 +971,7 @@ function renderLayers(){
 }
 function layerHasData(L){return !!layerUse(L);}
 function renderModes(){
+  document.body.classList.toggle("simple",ui.simple);
   var b=document.querySelectorAll("#modebar button");
   [].forEach.call(b,function(x){
     if(x.dataset.mode)x.setAttribute("aria-pressed",String((x.dataset.mode==="simple")===ui.simple));
@@ -903,7 +980,7 @@ function renderModes(){
   var n=$("lnav");n.hidden=!ui.guide;if(!ui.guide){n.innerHTML="";return;}
   var L=cur().layers,done=L.filter(layerHasData).length,h="";
   L.forEach(function(l,k){h+='<button type="button" class="chip'+(layerHasData(l)?' done':'')+'" data-go="'+k+'"'+(k===ui.k?' aria-current="true"':'')+'>'+(k+1)+' '+esc(l.name)+(layerHasData(l)?' (data)':'')+'</button>';});
-  h+='<span class="msg">Layer '+(ui.k+1)+' of 5. '+done+' of 5 layers have data. '+(ui.k<4?'Use the numbered buttons to move between layers.':'That is the last layer. Check the status at the top, add evidence, then press Save data file.')+'</span>';
+  h+='<span class="msg">Layer '+(ui.k+1)+' of 5. '+done+' of 5 layers have data. '+(ui.k<4?'Use the numbered buttons to move between layers.':'That is the last layer. Check the status, add evidence, then download a backup from File and data.')+'</span>';
   n.innerHTML=h;
 }
 function renderTop(){
@@ -938,7 +1015,7 @@ function renderAll(){renderTop();renderAcct();renderEvents();renderLink();render
 function reset(){roll=null;$("mcOut").textContent="No simulation run yet.";}
 
 /* events */
-$("scn").onchange=function(){st.i=+$("scn").value;reset();save(true);renderAll();};
+$("scn").onchange=function(){hideUndo();st.i=+$("scn").value;reset();save(true);renderAll();};
 $("sName").oninput=function(){cur().name=$("sName").value;cur().example=false;$("banner").hidden=true;save();
   var o=$("scn").options[st.i];if(o)o.textContent=cur().name||"Untitled";};
 $("sSev").innerHTML=SEV.map(function(o){return '<option value="'+o[0]+'">'+esc(o[1])+'</option>';}).join("");
@@ -964,16 +1041,27 @@ $("evAdd").onclick=function(){
   cur().events.push({type:$("evType").value,date:/^\d{4}-\d{2}-\d{2}$/.test(d)?d:today(),note:n.slice(0,200)});$("evNote").value="";
   cur().example=false;save();renderEvents();renderLayers();renderKpis();
 };
-$("evList").addEventListener("click",function(e){var t=e.target;if(t.dataset.evrm===undefined)return;cur().events.splice(+t.dataset.evrm,1);save();renderEvents();renderLayers();renderKpis();});
+$("evList").addEventListener("click",function(e){var t=e.target;if(t.dataset.evrm===undefined)return;var sc=cur(),ix=+t.dataset.evrm,gone=sc.events.splice(ix,1)[0];save();renderEvents();renderLayers();renderKpis();
+  if(gone)showUndo("Removed the logged event \u201c"+gone.note.slice(0,60)+"\u201d.",function(){sc.events.splice(Math.min(ix,sc.events.length),0,gone);save();renderEvents();renderLayers();renderKpis();$("evNote").focus();});});
 $("print").onclick=function(){window.print();};
 $("sHaz").oninput=function(){cur().hazard=$("sHaz").value;save();};
-$("new").onclick=function(){st.scenarios.push(blankScenario());st.i=st.scenarios.length-1;reset();save();renderAll();$("sName").focus();$("sName").select();};
-$("dup").onclick=function(){var c=JSON.parse(JSON.stringify(cur()));c.name=(c.name||"Scenario")+" copy";c.example=false;c.riskId="";c.riskName="";c.modified=today();st.scenarios.push(c);st.i=st.scenarios.length-1;reset();save();renderAll();};
+$("new").onclick=function(){hideUndo();st.scenarios.push(blankScenario());st.i=st.scenarios.length-1;reset();save();renderAll();$("sName").focus();$("sName").select();};
+$("dup").onclick=function(){hideUndo();var c=JSON.parse(JSON.stringify(cur()));c.name=(c.name||"Scenario")+" copy";c.example=false;c.riskId="";c.riskName="";c.modified=today();st.scenarios.push(c);st.i=st.scenarios.length-1;reset();save();renderAll();};
 $("del").onclick=function(){
-  if(!confirm("Delete this scenario and its evidence log?"))return;
-  st.scenarios.splice(st.i,1);if(!st.scenarios.length)st.scenarios.push(blankScenario());
-  st.i=Math.max(0,Math.min(st.i,st.scenarios.length-1));reset();save(true);renderAll();
+  var ix=st.i,gone=st.scenarios.splice(ix,1)[0],added=false;if(!st.scenarios.length){st.scenarios.push(blankScenario());added=true;}
+  st.i=Math.max(0,Math.min(ix,st.scenarios.length-1));reset();save(true);renderAll();
+  showUndo("Deleted the scenario \u201c"+(gone.name||"Untitled")+"\u201d and its evidence log.",function(){
+    if(added&&st.scenarios.length===1&&!layerHasAny(st.scenarios[0]))st.scenarios=[];
+    st.scenarios.splice(Math.min(ix,st.scenarios.length),0,gone);st.i=st.scenarios.indexOf(gone);reset();save(true);renderAll();$("scn").focus();});
 };
+function layerHasAny(sc){return sc.hazard||sc.expo!==""||sc.layers.some(function(L){return L.checks!==""||L.hole||L.evidence.length;});}
+var undoFn=null;
+function hideUndo(){undoFn=null;var u=$("undoBar");if(u)u.innerHTML="";}
+function showUndo(text,fn){var u=$("undoBar");undoFn=fn;u.innerHTML="";var sp=document.createElement("span");sp.textContent=text;
+  var b=document.createElement("button");b.type="button";b.className="btn sec small";b.textContent="Undo";
+  b.onclick=function(){var f=undoFn;hideUndo();if(f)f();};
+  var x=document.createElement("button");x.type="button";x.className="btn sec small";x.textContent="Dismiss";x.onclick=hideUndo;
+  u.appendChild(sp);u.appendChild(b);u.appendChild(x);b.focus({preventScroll:true});}
 $("layers").addEventListener("input",function(e){
   var t=e.target,card=t.closest(".layer");if(!card||!t.dataset.f||t.type==="checkbox")return;
   var L=cur().layers[+card.dataset.k],f=t.dataset.f;
@@ -997,8 +1085,10 @@ $("layers").addEventListener("click",function(e){
     var d=document.querySelectorAll(".layer")[+t.dataset.add].querySelector("details");if(d)d.open=true;
   }
   if(t.dataset.rm){
-    var p=t.dataset.rm.split(":");cur().layers[+p[0]].evidence.splice(+p[1],1);save();renderLayers();renderKpis();
+    var p=t.dataset.rm.split(":"),LL=cur().layers[+p[0]],gone=LL.evidence.splice(+p[1],1)[0];save();renderLayers();renderKpis();drawSvg();
     var d2=document.querySelectorAll(".layer")[+p[0]].querySelector("details");if(d2)d2.open=true;
+    if(gone)showUndo("Removed the evidence item \u201c"+gone.note.slice(0,60)+"\u201d from layer "+(+p[0]+1)+".",function(){LL.evidence.splice(Math.min(+p[1],LL.evidence.length),0,gone);save();renderLayers();renderKpis();drawSvg();
+      var d3=document.querySelectorAll(".layer")[+p[0]].querySelector("details");if(d3){d3.open=true;d3.querySelector("summary").focus();}});
   }
 });
 $("roll").onclick=function(){roll=cur().layers.map(function(L){return Math.random()<rollP(L);});renderLayers();drawSvg();setVerdict();};
@@ -1011,15 +1101,25 @@ $("mc").onclick=function(){
 function download(name,text,type){
   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();
 }
-$("json").onclick=function(){download("swiss-cheese-data.json",JSON.stringify(st,null,1),"application/json");markFile();};
-$("load").onclick=function(){$("file").click();};
+function backup(){download("swiss-cheese-backup-"+today()+".json",JSON.stringify(st,null,1),"application/json");markFile();}
+$("json").onclick=function(){backup();fsay("Backup downloaded. Keep it somewhere your company approves.");};
+function fsay(t,err){var m=$("fMsg");m.innerHTML="";var pp=document.createElement("p");pp.textContent=t;if(err){pp.className="err";pp.setAttribute("role","alert");}m.appendChild(pp);$("fileMenu").open=true;}
+function askInMenu(text,okLabel,fn){var m=$("fMsg");m.innerHTML="";$("fileMenu").open=true;
+  var pp=document.createElement("p");pp.textContent=text;var row=document.createElement("div");row.className="btns";
+  var ok=document.createElement("button");ok.type="button";ok.className="btn small";ok.textContent=okLabel;ok.onclick=function(){m.innerHTML="";fn();};
+  var no=document.createElement("button");no.type="button";no.className="btn sec small";no.textContent="Cancel";no.onclick=function(){m.innerHTML="";};
+  row.appendChild(ok);row.appendChild(no);m.appendChild(pp);m.appendChild(row);ok.focus();}
+$("load").onclick=function(){$("fMsg").innerHTML="";$("file").click();};
 $("file").onchange=function(){
   var f=$("file").files[0];if(!f)return;
+  if(f.size>5000000){$("file").value="";fsay("That file is too large to be a backup from this dashboard. Nothing was changed.",true);return;}
   var r=new FileReader();
   r.onload=function(){
-    try{var s=sanitize(JSON.parse(r.result));if(!s)throw 0;st=s;known=storedRev();reset();save(true);renderAll();markFile();}
-    catch(e){alert("That file is not a valid data file from this dashboard.");}
-    $("file").value="";
+    $("file").value="";var s=null;try{s=sanitize(JSON.parse(r.result));}catch(e){}
+    if(!s){fsay("That file is not a backup from this dashboard. Nothing was changed.",true);return;}
+    var n=st.scenarios.length,mine=st.scenarios.some(function(x){return !x.example;});
+    askInMenu("Replace what is here ("+n+" scenario"+(n===1?"":"s")+") with this file ("+s.scenarios.length+" scenario"+(s.scenarios.length===1?"":"s")+")?"+(mine?" A backup of what you have now downloads first.":""),"Replace",function(){
+      if(mine)backup();hideUndo();st=s;known=storedRev();reset();save(true);renderAll();markFile();fsay("Backup restored: "+st.scenarios.length+" scenario"+(st.scenarios.length===1?"":"s")+".");});
   };
   r.readAsText(f);
 };
@@ -1035,7 +1135,8 @@ $("csv").onclick=function(){
 };
 $("linkbox").addEventListener("click",function(e){
   if(e.target.id==="unlink"){
-    if(!confirm("Unlink this analysis from the risk register? The register will no longer show these results."))return;
+    var b=e.target;
+    if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Tap again to unlink. The register will no longer show these results";b.className="btn danger armed small";setTimeout(function(){if(b.isConnected){delete b.dataset.armed;b.textContent="Unlink";b.className="btn sec small";}},5000);return;}
     cur().riskId="";cur().riskName="";save();renderAll();
   }
 });
@@ -1062,6 +1163,16 @@ $("modebar").addEventListener("click",function(e){
 });
 $("lnav").addEventListener("click",function(e){var t=e.target.closest("button");if(!t||t.dataset.go===undefined)return;ui.k=+t.dataset.go;renderLayers();window.scrollTo({top:$("lnav").getBoundingClientRect().top+window.pageYOffset-10});});
 (function(){var o=uiGet(),d=$("start");if(o.startClosed)d.open=false;d.addEventListener("toggle",function(){uiSet("startClosed",!d.open);});})();
+$("slabels").addEventListener("click",function(e){var t=e.target.closest("button[data-goto]");if(!t)return;goLayer(+t.dataset.goto);});
+function goLayer(k){if(ui.guide){ui.k=k;renderLayers();}var c=document.querySelectorAll(".layer")[k];if(!c)return;
+  c.scrollIntoView({block:"start"});var f=c.querySelector('[data-f=checks]')||c.querySelector("input");if(f)f.focus({preventScroll:true});
+  c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash");}
+$("strip").addEventListener("click",function(e){if(e.target.closest("[data-tostatus]")){$("status").scrollIntoView({block:"start"});$("status").setAttribute("tabindex","-1");$("status").focus({preventScroll:true});}});
+(function(){var raf=0,stripEl=$("strip");function chk(){raf=0;var r=$("status").getBoundingClientRect(),k=$("kpis").getBoundingClientRect(),vis=r.bottom>0&&r.top<innerHeight||k.bottom>0&&k.top<innerHeight;
+  var show=!vis&&window.scrollY>320;stripEl.classList.toggle("show",show);stripEl.setAttribute("aria-hidden",show?"false":"true");}
+  window.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(chk);},{passive:true});window.addEventListener("resize",function(){if(!raf)raf=requestAnimationFrame(chk);});chk();})();
+document.addEventListener("click",function(e){if(!e.isTrusted||!e.target.isConnected)return;var m=$("fileMenu");if(m.open&&!m.contains(e.target))m.open=false;});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("fileMenu").open){$("fileMenu").open=false;$("fileMenu").querySelector("summary").focus();}});
 renderSave();
 renderAll();
 save(true);
