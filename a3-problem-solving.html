@@ -30,7 +30,7 @@ header h1{font-size:1.25rem;margin:0}
 header p{margin:2px 0 0;color:var(--muted);font-size:.85rem;max-width:780px}
 .hub{display:inline-block;padding:8px 14px;border:1px solid var(--accent);border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem}
 .hub:hover{background:var(--accent);color:var(--accent-ink)}
-nav{display:flex;gap:4px;padding:10px 20px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav.tabs{display:flex;gap:4px;padding:10px 20px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 nav>.tablist{display:flex;gap:4px;flex-wrap:wrap}
 nav button{background:transparent;color:var(--muted);border:1px solid transparent;border-bottom:none;padding:10px 16px;border-radius:8px 8px 0 0;cursor:pointer;font-size:.92rem;font-weight:600}
 nav button[aria-selected="true"]{background:var(--panel);color:var(--text);border-color:var(--line)}
@@ -99,7 +99,7 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
 @media print{
   :root{--bg:#fff;--panel:#fff;--panel2:#f2f2f2;--line:#888;--text:#000;--muted:#333;--accent:#000}
   html,body{background:#fff;color:#000}
-  header .hub,nav,.savebar,.banner,main,footer,#hub-link-host,dialog{display:none!important}
+  header .hub,nav,.savebar,.banner,.dp,main,footer,#hub-link-host,dialog{display:none!important}
   #report{display:block;padding:8px;color:#000}
   #report h1{font-size:1.3rem}#report h2{font-size:1.05rem;margin:14px 0 6px}
   #report table{font-size:.75rem;width:100%}#report th,#report td{border:1px solid #888;padding:3px 5px;background:#fff;color:#000}
@@ -129,6 +129,47 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
 #report .bx p{margin:2px 0;font-size:.85rem;white-space:pre-wrap}
 #report .mt{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.85rem;margin:4px 0 8px}
 @page{size:A3 landscape;margin:10mm}
+.hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+@media (max-width:700px){.hdr-r{align-items:flex-start}}
+.hublinks{display:flex;flex-wrap:wrap;gap:8px}
+.hublinks .hub{min-height:44px;display:inline-flex;align-items:center}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.filemenu{position:relative}
+.filemenu>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-weight:600;cursor:pointer;list-style:none}
+.filemenu>summary::-webkit-details-marker{display:none}
+.filemenu>summary::after{content:"\25BE";font-size:12px}
+.filemenu[open]>summary::after{content:"\25B4"}
+.fm-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:15;width:min(380px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+@media (max-width:700px){.actions{position:relative}.filemenu{position:static}.fm-pop{left:0;right:auto}}
+.fm-pop .fh{margin:0;color:var(--muted);font-size:.78rem}
+.fm-pop .btn{text-align:left}
+.msg:empty{display:none}
+.msg{font-size:.88rem}.msg p{margin:4px 0 8px}.msg .err{color:#ff8f8f;font-weight:600}
+.msg .btns{display:flex;flex-wrap:wrap;gap:8px}
+#addMsg{max-width:420px;background:var(--panel);border:1px solid var(--med);border-radius:10px;padding:10px 12px}
+#undoBar:empty{display:none}
+#undoBar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.dp{background:var(--panel);border:1px solid var(--med);border-radius:12px;margin:0 0 14px;color:var(--text)}
+.dp>summary{cursor:pointer;padding:11px 14px;min-height:44px;font-size:.88rem;list-style-position:inside}
+.dp>summary strong{margin-right:4px}
+.dp>div{padding:0 16px 12px;font-size:.86rem;color:var(--muted)}
+.edtitle{flex-basis:100%;font-weight:700;font-size:1rem;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gapsum{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:.88rem;color:var(--accent);font-weight:600}
+.fl li button.jump{background:none;border:0;padding:10px 0;min-height:44px;color:inherit;font:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+.fl li button.jump:hover{text-decoration-color:currentColor}
+.fl li button.jump:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.box h2 .btag{margin-left:auto;font-size:.72rem}
+.box h2:focus{outline:2px solid var(--accent);outline-offset:4px}
+.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--high)}100%{box-shadow:0 0 0 3px transparent}}
+nav button{min-height:44px}
+.btn,.btn.small{min-height:44px}
+.btn.small{padding:8px 12px;font-size:.82rem}
+input,select{min-height:44px}
+.linkbtn{padding:10px 4px;display:inline-block;min-height:44px}
+#rmLogBox>summary{padding:12px 0;min-height:44px;box-sizing:border-box}
+.box .pair{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+@media (max-width:560px){.box .three.goal{grid-template-columns:1fr 1fr}.box .three.goal>label:last-child{grid-column:1/-1}}
 @media print{header{display:none!important}}
 </style>
 <link rel="stylesheet" href="https://rmilburn1980.github.io/theme.css">
@@ -368,9 +409,28 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
     <h1>A3 Problem Solving Sheet</h1>
     <p>Work a problem through on one page: why it matters, what is happening now, the goal, the root cause, the countermeasures and how you will know they worked. A sheet is only closed when the result has been measured, the new way is standardised, and someone other than its owner has signed it off.</p>
   </div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></div>
+  <div class="hdr-r">
+    <nav class="hublinks" aria-label="Portfolio"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></nav>
+    <div class="actions">
+      <button class="btn" id="btnAdd" type="button">New sheet</button>
+      <details class="filemenu" id="fileMenu"><summary>File and data</summary>
+        <div class="fm-pop">
+          <p class="fh">Sheets are saved only in this browser on this device. Download a backup to keep a copy or move it to another device.</p>
+          <button class="btn sec" id="btnSave" type="button">Download backup (JSON)</button>
+          <button class="btn sec" id="btnLoad" type="button">Restore from a backup file</button>
+          <button class="btn sec" id="btnCsv" type="button">Export CSV</button>
+          <button class="btn sec" id="btnTrack" type="button">Send countermeasures to the tracker</button>
+          <button class="btn sec" id="btnExample" type="button">Load the example</button>
+          <button class="btn danger" id="btnClear" type="button">Start again with no sheets</button>
+          <input type="file" id="file" accept="application/json,.json" hidden>
+          <div class="msg" id="fMsg" role="status"></div>
+        </div>
+      </details>
+    </div>
+    <div class="msg" id="addMsg" role="status"></div>
+  </div>
 </header>
-<nav aria-label="Sections"><div class="tablist" role="tablist" aria-label="Sections">
+<nav class="tabs" aria-label="Sections"><div class="tablist" role="tablist" aria-label="Sections">
   <button role="tab" aria-selected="true" data-tab="sheets">Sheets</button>
   <button role="tab" aria-selected="false" data-tab="edit">Sheet</button>
   <button role="tab" aria-selected="false" data-tab="checks">Checks</button>
@@ -378,26 +438,18 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
 </div></nav>
 <main>
 <p class="savebar" id="saveNote" role="status"></p>
-<div id="dpNotice" role="note" style="background:#16263d;border:1px solid #facc15;border-radius:12px;padding:12px 16px;margin:0 0 14px;color:#e8eef7"><strong style="display:block;margin-bottom:4px">Data protection notice</strong><span style="font-size:.82rem;color:#a9b8cf">This tool records the names or roles of people who own and check problems and actions. It stays in this browser and in files you save. Nothing is sent to this website. If you enter names, your employer is responsible for that data. Use initials or roles where you can. Describe what happened and what the process allowed, not who was to blame, and keep health detail and anything about an individual's conduct out of it. Only use the tool with your employer's approval, on a company device, and save files only to your company's approved location. Clear data from this browser when you have finished.</span></div>
-<div class="banner" id="banner" hidden>Example data is loaded. Every sheet tagged Example is made up so you can see how the checks work. It is not a real record. Press Clear everything to start your own.</div>
+<details class="dp" id="dpNotice"><summary><strong>Data protection notice.</strong> Names stay in this browser and your files. Use initials or roles, and only with your employer's approval.</summary><div>This tool records the names or roles of people who own and check problems and actions. It stays in this browser and in files you save. Nothing is sent to this website. If you enter names, your employer is responsible for that data. Use initials or roles where you can. Describe what happened and what the process allowed, not who was to blame, and keep health detail and anything about an individual's conduct out of it. Only use the tool with your employer's approval, on a company device, and save files only to your company's approved location. Clear data from this browser when you have finished.</div></details>
+
+<section id="tab-sheets">
+<div class="banner" id="banner" hidden>Example data is loaded. Every sheet tagged Example is made up so you can see how the checks work. It is not a real record. Press New sheet to clear it and start your own.</div>
 <div class="status st-empty" id="status" role="status" aria-live="polite"></div>
-<div class="toolbar">
-  <button class="btn" id="btnAdd">New sheet</button>
-  <button class="btn sec" id="btnExample">Load example</button>
-  <button class="btn sec" id="btnSave">Save data file</button>
-  <button class="btn sec" id="btnLoad">Load data file</button>
-  <button class="btn sec" id="btnCsv">Download CSV</button>
-  <button class="btn sec" id="btnTrack">Send countermeasures to the tracker</button>
-  <button class="btn danger" id="btnClear">Clear everything</button>
-  <input type="file" id="file" accept="application/json,.json" style="position:absolute;left:-9999px" tabindex="-1" aria-label="Load data file">
-</div>
-<p class="sm" id="sendNote" role="status"></p>
+<div id="undoBar" role="status"></div>
 <p class="sm">Next steps: start the root cause in the <a href="5-whys-tool.html">5 Whys tool</a> and copy it in with the button on a sheet, follow each countermeasure to a checked close in the <a href="corrective-action-tracker.html">Corrective action tracker</a>, prove the result held with a <a href="spc-control-chart.html">SPC control chart</a>, and lock in the new method with a <a href="standard-work-sheet.html">Standard work sheet</a>.</p>
 
-<section id="tab-sheets"><div class="list" id="list"></div></section>
+<div class="list" id="list"></div></section>
 
 <section id="tab-edit" hidden>
-  <div class="edbar toolbar"><button class="btn sec small" id="edBack" type="button">Back to sheets</button><button class="btn small" id="edPrint" type="button">Print this sheet</button><button class="btn sec small" id="edImport" type="button">Copy from the 5 Whys tool</button><span style="flex:1"></span><button class="btn danger small" id="edDel" type="button">Delete sheet</button></div>
+  <div class="edbar toolbar"><p class="edtitle" id="edTitle"></p><button class="btn sec small" id="edBack" type="button">Back to sheets</button><button class="btn small" id="edPrint" type="button">Print this sheet</button><button class="btn sec small" id="edImport" type="button">Copy from the 5 Whys tool</button><span style="flex:1"></span><button class="btn danger small" id="edDel" type="button">Delete sheet</button></div>
   <p class="sm" id="impNote" role="status"></p>
   <div class="status st-empty" id="edStatus" role="status" aria-live="polite"></div>
   <div id="ed"></div>
@@ -454,7 +506,7 @@ var PERSON=/\b(operators?|operatives?|he|she|they|him|her|them|his|staff|workers
 var BLAME={test:function(t){t=String(t||"");return BLAME_HARD.test(t)||(BLAME_SOFT.test(t)&&PERSON.test(t));}};
 var SOLN=/\b(needs? to|should|must|install\w*|buy|purchase\w*|train(ing)?|implement\w*|introduce\w*|add a|fit a|we need)\b/i;
 var MAXS=100,MAXW=8,MAXC=12;
-var D=blank(),dirty=false,storeOk=true,saveT=null,edT=null,armed=null,armT=null,curId=0;
+var D=blank(),dirty=false,storeOk=true,saveT=null,edT=null,armed=null,armT=null,curId=0,fp="",lastDel=null;
 function blank(){return {example:false,sheets:[]};}
 function $(id){return document.getElementById(id);}
 function str(v,n){return typeof v==="string"?v.slice(0,n):"";}
@@ -509,62 +561,62 @@ function verified(c){return c.status==="done"&&c.verBy.trim()&&norm(c.verBy)!==n
 
 /* ---------- checks ---------- */
 function sheetCheck(s){
-  var gaps=[],notes=[],td=today();
-  function g(m){gaps.push(m);}function n(m){notes.push(m);}
+  var gaps=[],notes=[],gf=[],nf=[],td=today();
+  function g(m,f){gaps.push(m);gf.push(f||"");}function n(m,f){notes.push(m);nf.push(f||"");}
   var cl=s.status==="closed";
-  if(!s.title.trim())g("The sheet has no title.");
-  if(!s.owner.trim())g("The sheet has no owner.");
-  if(!s.date)g("The start date is not set.");
-  if(!s.background.trim())g("Box 1: say why this problem matters.");
-  if(!s.current.trim())g("Box 2: describe the current condition, with what, where, since when and how big.");
-  [["Box 1",s.background],["Box 2",s.current],["Box 4",s.root]].concat(s.whys.map(function(w,i){return ["Box 4, why "+(i+1),w.text];})).concat([["Box 4 root cause note",s.rcEv]]).forEach(function(p){
-    if(p[1]&&BLAME.test(p[1]))g(p[0]+" uses wording that judges a person. Say what the process or equipment allowed to happen instead.");});
-  if(s.current&&SOLN.test(s.current))n("Box 2 reads like it contains a solution. Keep the current condition to facts and measures.");
-  if(!s.mName.trim())g("Box 3: name the measure the goal is about.");
-  if(s.mBase===null)g("Box 3: the baseline is not set.");
-  if(s.mTarget===null)g("Box 3: the target is not set.");
-  if(s.mBase!==null&&s.mTarget!==null&&(s.mDir==="lower"?s.mTarget>=s.mBase:s.mTarget<=s.mBase))g("Box 3: the target is not better than the baseline, given that "+(s.mDir==="lower"?"lower":"higher")+" is better.");
-  if(!s.goal.trim())g("Box 3: write the goal in words.");
+  if(!s.title.trim())g("The sheet has no title.","title");
+  if(!s.owner.trim())g("The sheet has no owner.","owner");
+  if(!s.date)g("The start date is not set.","date");
+  if(!s.background.trim())g("Box 1: say why this problem matters.","background");
+  if(!s.current.trim())g("Box 2: describe the current condition, with what, where, since when and how big.","current");
+  [["Box 1",s.background,"background"],["Box 2",s.current,"current"],["Box 4",s.root,"root"]].concat(s.whys.map(function(w,i){return ["Box 4, why "+(i+1),w.text,"w"+i];})).concat([["Box 4 root cause note",s.rcEv,"rcEv"]]).forEach(function(p){
+    if(p[1]&&BLAME.test(p[1]))g(p[0]+" uses wording that judges a person. Say what the process or equipment allowed to happen instead.",p[2]);});
+  if(s.current&&SOLN.test(s.current))n("Box 2 reads like it contains a solution. Keep the current condition to facts and measures.","current");
+  if(!s.mName.trim())g("Box 3: name the measure the goal is about.","mName");
+  if(s.mBase===null)g("Box 3: the baseline is not set.","mBase");
+  if(s.mTarget===null)g("Box 3: the target is not set.","mTarget");
+  if(s.mBase!==null&&s.mTarget!==null&&(s.mDir==="lower"?s.mTarget>=s.mBase:s.mTarget<=s.mBase))g("Box 3: the target is not better than the baseline, given that "+(s.mDir==="lower"?"lower":"higher")+" is better.","mTarget");
+  if(!s.goal.trim())g("Box 3: write the goal in words.","goal");
   var ws=s.whys.filter(function(w){return w.text.trim();});
-  if(s.root.trim()&&ws.length<3)n("Box 4: only "+plural(ws.length,"why")+" recorded. Stopping early often leaves a symptom, not the cause.");
+  if(s.root.trim()&&ws.length<3)n("Box 4: only "+plural(ws.length,"why")+" recorded. Stopping early often leaves a symptom, not the cause.","addW");
   var weak=ws.filter(function(w){return !w.basis||w.basis==="assumed";}).length;
-  if(weak){var m4="Box 4: "+weak+" of "+plural(ws.length,"why")+(weak===1?" rests":" rest")+" on an assumption or "+(weak===1?"has":"have")+" no basis stated.";if(cl)g(m4);else n(m4);}
-  if(!s.root.trim())g("Box 4: the root cause is not written.");
-  if(s.root.trim()&&s.rcOk==="yes"&&!s.rcEv.trim())g("Box 4: the root cause is marked confirmed with no note of how it was confirmed.");
-  if(s.cms.length&&s.rcOk!=="yes")g("Box 5: countermeasures are planned but the root cause is not confirmed. Test the cause first.");
-  if(s.root.trim()&&!s.cms.length)g("Box 5: no countermeasures yet.");
+  if(weak){var m4="Box 4: "+weak+" of "+plural(ws.length,"why")+(weak===1?" rests":" rest")+" on an assumption or "+(weak===1?"has":"have")+" no basis stated.";var wi=s.whys.findIndex(function(w){return w.text.trim()&&(!w.basis||w.basis==="assumed");});if(cl)g(m4,"wb"+wi);else n(m4,"wb"+wi);}
+  if(!s.root.trim())g("Box 4: the root cause is not written.","root");
+  if(s.root.trim()&&s.rcOk==="yes"&&!s.rcEv.trim())g("Box 4: the root cause is marked confirmed with no note of how it was confirmed.","rcEv");
+  if(s.cms.length&&s.rcOk!=="yes")g("Box 5: countermeasures are planned but the root cause is not confirmed. Test the cause first.","rcOk");
+  if(s.root.trim()&&!s.cms.length)g("Box 5: no countermeasures yet.","addC");
   var lastVer="";
-  s.cms.forEach(function(c,j){var l="Countermeasure "+(j+1);
-    if(!c.text.trim())g(l+" has no wording.");
-    if(!c.owner.trim())g(l+" has no owner.");
-    if(!c.due)g(l+" has no due date.");else if(c.status!=="done"&&c.due<td)g(l+" is overdue (due "+fmt(c.due)+").");
-    if(!c.kind)n(l+": say what kind it is.");
+  s.cms.forEach(function(c,j){var l="Countermeasure "+(j+1),k="c"+c.id+".";
+    if(!c.text.trim())g(l+" has no wording.",k+"text");
+    if(!c.owner.trim())g(l+" has no owner.",k+"owner");
+    if(!c.due)g(l+" has no due date.",k+"due");else if(c.status!=="done"&&c.due<td)g(l+" is overdue (due "+fmt(c.due)+").",k+"status");
+    if(!c.kind)n(l+": say what kind it is.",k+"kind");
     if(c.status==="done"){
-      if(!c.verBy.trim())g(l+" is marked done with nobody named as having checked it worked.");
-      else if(norm(c.verBy)===norm(c.owner))g(l+" is marked done, but its owner checked their own work.");
-      if(!c.verOn)g(l+" is marked done with no date for the check.");else if(c.verOn>td)g(l+" has a check date in the future.");
+      if(!c.verBy.trim())g(l+" is marked done with nobody named as having checked it worked.",k+"verBy");
+      else if(norm(c.verBy)===norm(c.owner))g(l+" is marked done, but its owner checked their own work.",k+"verBy");
+      if(!c.verOn)g(l+" is marked done with no date for the check.",k+"verOn");else if(c.verOn>td)g(l+" has a check date in the future.",k+"verOn");
       if(c.verOn&&c.verOn>lastVer)lastVer=c.verOn;
     }});
-  if(s.cms.length&&s.cms.every(function(c){return c.kind==="procedure"||c.kind==="reminder"||!c.kind;}))n("Box 5: every countermeasure relies on people remembering or following instructions. Look for one that changes the process or equipment.");
-  if(s.cms.length&&!s.checkDate)g("Box 6: no date set for measuring the result.");
-  if(s.checkDate&&s.result===null&&s.checkDate<td)g("Box 6: the result check was due on "+fmt(s.checkDate)+" and no result is recorded.");
-  if(s.result!==null&&!s.resultOn)g("Box 6: the result has no date.");
-  if(s.resultOn&&s.resultOn>td)g("Box 6: the result date is in the future.");
-  if(s.result!==null&&s.resultOn&&lastVer&&s.resultOn<lastVer)g("Box 6: the result is dated before the last countermeasure was checked, so it cannot show their effect.");
-  if(s.result!==null&&reached(s)===false&&!s.outcome.trim()&&!cl)n("Box 6: the target was not reached. Say what that means and what happens next.");
+  if(s.cms.length&&s.cms.every(function(c){return c.kind==="procedure"||c.kind==="reminder"||!c.kind;}))n("Box 5: every countermeasure relies on people remembering or following instructions. Look for one that changes the process or equipment.","c"+s.cms[0].id+".kind");
+  if(s.cms.length&&!s.checkDate)g("Box 6: no date set for measuring the result.","checkDate");
+  if(s.checkDate&&s.result===null&&s.checkDate<td)g("Box 6: the result check was due on "+fmt(s.checkDate)+" and no result is recorded.","result");
+  if(s.result!==null&&!s.resultOn)g("Box 6: the result has no date.","resultOn");
+  if(s.resultOn&&s.resultOn>td)g("Box 6: the result date is in the future.","resultOn");
+  if(s.result!==null&&s.resultOn&&lastVer&&s.resultOn<lastVer)g("Box 6: the result is dated before the last countermeasure was checked, so it cannot show their effect.","resultOn");
+  if(s.result!==null&&reached(s)===false&&!s.outcome.trim()&&!cl)n("Box 6: the target was not reached. Say what that means and what happens next.","outcome");
   if(cl){
-    if(s.result===null)g("Closed with no result measured.");
-    else if(reached(s)===false&&!s.outcome.trim())g("Closed with the target missed and no explanation in box 6.");
-    if(s.rcOk!=="yes")g("Closed with the root cause not confirmed.");
-    if(s.cms.some(function(c){return !verified(c);}))g("Closed with countermeasures that are open or not independently checked.");
-    if(s.standard!=="yes")g("Closed but the change is not marked as standardised in box 7.");
-    else if(!s.stdNote.trim())g("Box 7: say what standard, procedure or instruction was changed.");
-    if(!s.learnt.trim())n("Box 7: nothing recorded as learnt.");
-    if(!s.closedBy.trim())g("Closed with nobody named as having signed it off.");
-    else if(norm(s.closedBy)===norm(s.owner))g("Closed, but signed off by the sheet's own owner.");
-    if(!s.closedOn)g("Closed with no sign-off date.");
+    if(s.result===null)g("Closed with no result measured.","result");
+    else if(reached(s)===false&&!s.outcome.trim())g("Closed with the target missed and no explanation in box 6.","outcome");
+    if(s.rcOk!=="yes")g("Closed with the root cause not confirmed.","rcOk");
+    var uv=s.cms.filter(function(c){return !verified(c);})[0];if(uv)g("Closed with countermeasures that are open or not independently checked.","c"+uv.id+".status");
+    if(s.standard!=="yes")g("Closed but the change is not marked as standardised in box 7.","standard");
+    else if(!s.stdNote.trim())g("Box 7: say what standard, procedure or instruction was changed.","stdNote");
+    if(!s.learnt.trim())n("Box 7: nothing recorded as learnt.","learnt");
+    if(!s.closedBy.trim())g("Closed with nobody named as having signed it off.","closedBy");
+    else if(norm(s.closedBy)===norm(s.owner))g("Closed, but signed off by the sheet's own owner.","closedBy");
+    if(!s.closedOn)g("Closed with no sign-off date.","closedOn");
   }
-  return {gaps:gaps,notes:notes};
+  return {gaps:gaps,notes:notes,gf:gf,nf:nf};
 }
 function analyse(){
   var gaps=[],notes=[];
@@ -577,13 +629,13 @@ function uiGet(){try{var o=JSON.parse(localStorage.getItem(UIK));return o&&typeo
 function uiSet(k,v){try{var o=uiGet();o[k]=v;localStorage.setItem(UIK,JSON.stringify(o));}catch(e){}}
 function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==="object")return clean(d);}catch(e){}return null;}
 function saveNow(){try{localStorage.setItem(KEY,JSON.stringify(D));storeOk=true;}catch(e){storeOk=false;}dirty=false;renderSave();}
-function touch(){dirty=true;renderSave();clearTimeout(saveT);saveT=setTimeout(saveNow,400);}
+function touch(keep){if(!keep)hideUndo();dirty=true;renderSave();clearTimeout(saveT);saveT=setTimeout(saveNow,400);}
 window.addEventListener("pagehide",function(){if(dirty)saveNow();});
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&dirty)saveNow();});
 function renderSave(){var el=$("saveNote");
-  if(!storeOk){el.className="savebar dirty";el.textContent="This browser is not keeping your work. Use Save data file before you close the page.";}
+  if(!storeOk){el.className="savebar dirty";el.textContent="This browser is not keeping your work. Download a backup from File and data before you close the page.";}
   else if(dirty){el.className="savebar dirty";el.textContent="Saving in this browser…";}
-  else{el.className="savebar";el.textContent="Saved in this browser only. Use Save data file to keep a copy you can move or restore.";}}
+  else{el.className="savebar";el.textContent="Saved in this browser only. Download a backup from File and data to keep a copy you can move or restore.";}}
 function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();}
 function nextNo(){var m=0;D.sheets.forEach(function(i){if(i.no>m)m=i.no;});return m+1;}
 function nextId(){var m=0;D.sheets.forEach(function(i){if(i.id>m)m=i.id;});return m+1;}
@@ -611,20 +663,33 @@ function renderList(){
 
 /* ---------- editor ---------- */
 function edTouch(){touch();clearTimeout(edT);edT=setTimeout(function(){renderEdStatus();renderStatus();renderList();renderChecks();},300);}
-function T(label,s,key,max,rows,full){var el=rows?h("textarea",{maxlength:String(max),rows:String(rows)}):h("input",{type:"text",maxlength:String(max)});el.value=s[key];el.addEventListener("input",function(){s[key]=el.value.slice(0,max);edTouch();});return h("label",{class:full?"full":""},label,el);}
-function DT(label,s,key){var el=h("input",{type:"date",value:s[key]});el.addEventListener("change",function(){s[key]=dOk(el.value);edTouch();});return h("label",{},label,el);}
-function NM(label,s,key){var el=h("input",{type:"number",step:"any",inputmode:"decimal",value:s[key]===null?"":String(s[key])});el.addEventListener("input",function(){s[key]=num(el.value);edTouch();if(key==="result"||key==="mBase"||key==="mTarget")renderProg();});return h("label",{},label,el);}
-function SL(label,s,key,list,blankLabel,after){var el=h("select",{});if(blankLabel!==null)el.appendChild(h("option",{value:"",text:blankLabel}));list.forEach(function(o){var op=h("option",{value:o[0],text:o[1]});if(o[0]===s[key])op.selected=true;el.appendChild(op);});
+function T(label,s,key,max,rows,full){var el=rows?h("textarea",{maxlength:String(max),rows:String(rows),"data-f":fp+key}):h("input",{type:"text",maxlength:String(max),"data-f":fp+key});el.value=s[key];el.addEventListener("input",function(){s[key]=el.value.slice(0,max);edTouch();});return h("label",{class:full?"full":""},label,el);}
+function DT(label,s,key){var el=h("input",{type:"date",value:s[key],"data-f":fp+key});el.addEventListener("change",function(){s[key]=dOk(el.value);edTouch();});return h("label",{},label,el);}
+function NM(label,s,key){var el=h("input",{type:"number",step:"any",inputmode:"decimal",value:s[key]===null?"":String(s[key]),"data-f":fp+key});el.addEventListener("input",function(){s[key]=num(el.value);edTouch();if(key==="result"||key==="mBase"||key==="mTarget")renderProg();});return h("label",{},label,el);}
+function SL(label,s,key,list,blankLabel,after){var el=h("select",{"data-f":fp+key});if(blankLabel!==null)el.appendChild(h("option",{value:"",text:blankLabel}));list.forEach(function(o){var op=h("option",{value:o[0],text:o[1]});if(o[0]===s[key])op.selected=true;el.appendChild(op);});
   el.addEventListener("change",function(){s[key]=el.value;edTouch();if(after)after();});return h("label",{},label,el);}
 function armBtn(text,key,fn,cls){var b=h("button",{class:"btn danger small "+(cls||""),type:"button",text:text});
-  b.onclick=function(){if(armed===key){armed=null;clearTimeout(armT);fn();return;}armed=key;b.textContent="Confirm: "+text.toLowerCase();b.classList.add("armed");clearTimeout(armT);armT=setTimeout(function(){armed=null;b.textContent=text;b.classList.remove("armed");},4000);};return b;}
-function box(no,title,kids){return h("div",{class:"box"},h("h2",{},h("span",{class:"no",text:String(no)}),title),kids);}
+  b.onclick=function(){if(armed===key){armed=null;clearTimeout(armT);b.textContent=text;b.classList.remove("armed");fn();return;}armed=key;b.textContent="Confirm: "+text.toLowerCase();b.classList.add("armed");clearTimeout(armT);armT=setTimeout(function(){armed=null;b.textContent=text;b.classList.remove("armed");},4000);};return b;}
+function box(no,title,kids){return h("div",{class:"box",id:"box"+no},h("h2",{tabindex:"-1"},h("span",{class:"no",text:String(no)}),title,h("span",{class:"btag",id:"btag"+no})),kids);}
+var BOXF={title:0,owner:0,sponsor:0,date:0,area:0,status:0,background:1,current:2,mName:3,mUnit:3,mDir:3,mBase:3,mTarget:3,goalDate:3,goal:3,root:4,rcOk:4,rcEv:4,addW:4,addC:5,checkDate:6,result:6,resultOn:6,outcome:6,standard:7,stdNote:7,learnt:7,closedBy:7,closedOn:7};
+function boxOf(f){if(f in BOXF)return BOXF[f];if(/^wb?-?\d+$/.test(f))return 4;if(/^c\d+\./.test(f))return 5;return -1;}
+function jump(f){var ed=$("ed"),el=f?ed.querySelector('[data-f="'+f+'"]'):null,bx;
+  if(!el&&(bx=boxOf(f))>0)el=$("box"+bx)&&$("box"+bx).querySelector("h2");
+  if(!el)return;el.scrollIntoView({block:"center"});try{el.focus({preventScroll:true});}catch(e){el.focus();}
+  var tgt=el.closest("label")||el.closest(".box")||el;tgt.classList.remove("flash");void tgt.offsetWidth;tgt.classList.add("flash");}
 function renderEdStatus(){
   var s=sById(curId),el=$("edStatus");if(!s)return;el.innerHTML="";var c=sheetCheck(s);
-  if(c.gaps.length){el.className="status st-over";add(el,h("strong",{text:"Gaps found on this sheet. Do not treat it as complete."}),h("div",{class:"sm",text:plural(c.gaps.length,"gap")+" and "+plural(c.notes.length,"note")+"."}));
-    var ul=h("ul",{class:"fl"});c.gaps.forEach(function(m){ul.appendChild(h("li",{class:"g",text:m}));});c.notes.forEach(function(m){ul.appendChild(h("li",{class:"o",text:"Note: "+m}));});el.appendChild(ul);}
+  $("edTitle").textContent=ref(s)+" · "+short(s.title,90);
+  var cnt={};c.gf.forEach(function(f){var b=boxOf(f);cnt[b]=(cnt[b]||0)+1;});
+  for(var b=1;b<=7;b++){var t=$("btag"+b);if(t){t.className="btag"+(cnt[b]?" chip g":"");t.textContent=cnt[b]?plural(cnt[b],"gap"):"";}}
+  function list(){var ul=h("ul",{class:"fl"});
+    c.gaps.forEach(function(m,i){ul.appendChild(h("li",{class:"g"},h("button",{class:"jump",type:"button",text:m,onclick:function(){jump(c.gf[i]);}})));});
+    c.notes.forEach(function(m,i){ul.appendChild(h("li",{class:"o"},h("button",{class:"jump",type:"button",text:"Note: "+m,onclick:function(){jump(c.nf[i]);}})));});return ul;}
+  function det(){var d=h("details",{class:"gaplist"},h("summary",{class:"gapsum",text:"Show what to fix (each item jumps to its box)"}),list());d.open=uiGet().gapsOpen===true;
+    d.addEventListener("toggle",function(){uiSet("gapsOpen",d.open);});return d;}
+  if(c.gaps.length){el.className="status st-over";add(el,h("strong",{text:"Gaps found on this sheet. Do not treat it as complete."}),h("div",{class:"sm",text:plural(c.gaps.length,"gap")+" and "+plural(c.notes.length,"note")+". The boxes with gaps are tagged."}),det());}
   else{el.className="status st-ok";add(el,h("strong",{text:"No gaps found by these checks."}),h("div",{class:"sm",text:"This does not mean the root cause is right or the problem is solved."}));
-    if(c.notes.length){var u2=h("ul",{class:"fl"});c.notes.forEach(function(m){u2.appendChild(h("li",{class:"o",text:"Note: "+m}));});el.appendChild(u2);}}
+    if(c.notes.length)el.appendChild(det());}
 }
 function renderProg(){
   var s=sById(curId),el=$("prog");if(!s||!el)return;var p=progress(s),r=reached(s);
@@ -637,27 +702,27 @@ function buildEd(){
   /* box 1-3 */
   var b1=box(1,"Background",T("Why does this matter now? Customers, safety, cost, delivery.",s,"background",600,3));
   var b2=box(2,"Current condition",T("What is happening, where, since when, and how big? Facts and measures only.",s,"current",800,5));
-  var b3=box(3,"Goal",[h("div",{class:"two"},T("Measure",s,"mName",80,0),T("Unit",s,"mUnit",12,0)),
+  var b3=box(3,"Goal",[h("div",{class:"pair"},T("Measure",s,"mName",80,0),T("Unit",s,"mUnit",12,0)),
     SL("Better when",s,"mDir",[["lower","Lower"],["higher","Higher"]],null,function(){renderProg();}),
-    h("div",{class:"three"},NM("Baseline",s,"mBase"),NM("Target",s,"mTarget"),DT("Target date",s,"goalDate")),T("The goal in words",s,"goal",300,2)]);
+    h("div",{class:"three goal"},NM("Baseline",s,"mBase"),NM("Target",s,"mTarget"),DT("Target date",s,"goalDate")),T("The goal in words",s,"goal",300,2)]);
   /* box 4 */
   var wl=h("div",{});
   s.whys.forEach(function(w,i){
-    var ta=h("textarea",{maxlength:"300",rows:"2","aria-label":"Why "+(i+1)});ta.value=w.text;ta.addEventListener("input",function(){w.text=ta.value.slice(0,300);edTouch();});
-    var bs=h("select",{"aria-label":"How do you know, why "+(i+1)});bs.appendChild(h("option",{value:"",text:"How do you know?"}));BASIS.forEach(function(o){var op=h("option",{value:o[0],text:o[1]});if(o[0]===w.basis)op.selected=true;bs.appendChild(op);});bs.addEventListener("change",function(){w.basis=bs.value;edTouch();});
+    var ta=h("textarea",{maxlength:"300",rows:"2","aria-label":"Why "+(i+1),"data-f":"w"+i});ta.value=w.text;ta.addEventListener("input",function(){w.text=ta.value.slice(0,300);edTouch();});
+    var bs=h("select",{"aria-label":"How do you know, why "+(i+1),"data-f":"wb"+i});bs.appendChild(h("option",{value:"",text:"How do you know?"}));BASIS.forEach(function(o){var op=h("option",{value:o[0],text:o[1]});if(o[0]===w.basis)op.selected=true;bs.appendChild(op);});bs.addEventListener("change",function(){w.basis=bs.value;edTouch();});
     wl.appendChild(h("div",{class:"why"},h("div",{class:"n",text:"Why "+(i+1)}),h("div",{},ta,h("div",{class:"toolbar",style:"margin:6px 0 0"},bs,s.whys.length>1?armBtn("Remove","w"+i,function(){s.whys.splice(i,1);edTouch();buildEd();}):null))));});
-  var addW=h("button",{class:"btn sec small",type:"button",text:"Add a why",onclick:function(){if(s.whys.length<MAXW){s.whys.push({text:"",basis:""});edTouch();buildEd();}}});if(s.whys.length>=MAXW)addW.disabled=true;
+  var addW=h("button",{class:"btn sec small",type:"button",text:"Add a why","data-f":"addW",onclick:function(){if(s.whys.length<MAXW){s.whys.push({text:"",basis:""});edTouch();buildEd();}}});if(s.whys.length>=MAXW)addW.disabled=true;
   var b4=box(4,"Root cause analysis",[wl,addW,h("div",{style:"height:10px"}),T("Root cause",s,"root",300,2),SL("Has the root cause been confirmed, for example by a test, a trial or checking it at the work place?",s,"rcOk",[["yes","Yes"],["no","No, not yet"]],"Not answered"),T("How was it confirmed?",s,"rcEv",300,2)]);
   /* box 5 */
   var cl=h("div",{});
-  s.cms.forEach(function(c,j){
+  s.cms.forEach(function(c,j){fp="c"+c.id+".";
     cl.appendChild(h("div",{class:"ac"},h("strong",{text:"Countermeasure "+(j+1)}),
       T("What will be done, and what will be different afterwards?",c,"text",300,2),
       h("div",{class:"two"},T("Owner",c,"owner",60,0),DT("Due",c,"due")),
       h("div",{class:"two"},SL("Kind",c,"kind",KINDS,"Choose"),SL("Status",c,"status",[["open","Open"],["done","Done"]],null)),
       h("div",{class:"two"},T("Checked by (someone other than the owner)",c,"verBy",60,0),DT("Check date",c,"verOn")),
-      armBtn("Remove","c"+c.id,function(){s.cms=s.cms.filter(function(z){return z.id!==c.id;});edTouch();buildEd();})));});
-  var addC=h("button",{class:"btn sec small",type:"button",text:"Add a countermeasure",onclick:function(){if(s.cms.length<MAXC){var m=0;s.cms.forEach(function(c){if(c.id>m)m=c.id;});s.cms.push({id:m+1,text:"",owner:"",due:"",kind:"",status:"open",verBy:"",verOn:""});edTouch();buildEd();}}});if(s.cms.length>=MAXC)addC.disabled=true;
+      armBtn("Remove","c"+c.id,function(){s.cms=s.cms.filter(function(z){return z.id!==c.id;});edTouch();buildEd();})));fp="";});
+  var addC=h("button",{class:"btn sec small",type:"button",text:"Add a countermeasure","data-f":"addC",onclick:function(){if(s.cms.length<MAXC){var m=0;s.cms.forEach(function(c){if(c.id>m)m=c.id;});s.cms.push({id:m+1,text:"",owner:"",due:"",kind:"",status:"open",verBy:"",verOn:""});edTouch();buildEd();}}});if(s.cms.length>=MAXC)addC.disabled=true;
   var b5=box(5,"Countermeasures",[cl,addC,h("p",{class:"sm",text:"Done means the change is in place and someone else has looked and confirmed it is working. The check is the evidence, not the tick."})]);
   /* box 6, 7 */
   var b6=box(6,"Follow-up and results",[h("div",{class:"two"},DT("Date the result will be measured",s,"checkDate"),DT("Date the result was measured",s,"resultOn")),NM("Result",s,"result"),h("div",{class:"prog",id:"prog",role:"status"}),T("What did the result tell you? If the target was missed, what happens next?",s,"outcome",400,3)]);
@@ -668,13 +733,26 @@ function buildEd(){
   ed.appendChild(h("div",{class:"a3"},left,right));
   renderProg();renderEdStatus();window.scrollTo(0,y);
 }
-function openSheet(id){curId=id;uiSet("sheet",id);$("impNote").textContent="";buildEd();showTab("edit");window.scrollTo(0,0);}
+function openSheet(id){curId=id;uiSet("sheet",id);hideUndo();$("impNote").textContent="";buildEd();showTab("edit");window.scrollTo(0,0);}
 $("edBack").onclick=function(){showTab("sheets");var b=document.querySelector('[data-k="s'+curId+'"]');if(b)b.focus();};
-$("edDel").replaceWith((function(){var b=armBtn("Delete sheet","dsheet",function(){D.sheets=D.sheets.filter(function(s){return s.id!==curId;});curId=0;touch();renderAll();showTab("sheets");});b.id="edDel";return b;})());
+$("edDel").replaceWith((function(){var b=armBtn("Delete sheet","dsheet",function(){
+  var ix=-1;D.sheets.forEach(function(x,i){if(x.id===curId)ix=i;});if(ix<0)return;var gone=D.sheets.splice(ix,1)[0];curId=0;touch();renderAll();showTab("sheets");
+  lastDel={s:gone,ix:ix};var u=$("undoBar");u.innerHTML="";
+  add(u,h("span",{text:"Deleted "+ref(gone)+" "+short(gone.title,60)+"."}),h("button",{class:"btn sec small",type:"button",text:"Undo",onclick:undoDel}));
+  window.scrollTo(0,0);u.querySelector("button").focus();});b.id="edDel";return b;})());
+function hideUndo(){lastDel=null;var u=$("undoBar");if(u)u.innerHTML="";}
+function undoDel(){if(!lastDel)return;var d=lastDel;D.sheets.splice(Math.min(d.ix,D.sheets.length),0,d.s);touch();renderAll();
+  var b=document.querySelector('[data-k="s'+d.s.id+'"]');if(b)b.focus();}
+function newSheet(){
+  var s=cleanSheet({id:nextId(),no:nextNo(),date:today(),whys:[{},{},{}],cms:[]});D.sheets.push(s);touch();renderAll();openSheet(s.id);}
 $("btnAdd").onclick=function(){
-  if(D.sheets.length>=MAXS)return;
-  if(D.example){if(!confirm("The example is still loaded. Clear it first so your sheets are not mixed with made-up ones?"))return;D=blank();touch();}
-  var s=cleanSheet({id:nextId(),no:nextNo(),date:today(),whys:[{},{},{}],cms:[]});D.sheets.push(s);touch();renderAll();openSheet(s.id);};
+  var m=$("addMsg");m.innerHTML="";
+  if(D.sheets.length>=MAXS){m.appendChild(h("p",{text:"There are already "+MAXS+" sheets, the most this tool keeps. Delete one first."}));return;}
+  if(!D.example){newSheet();return;}
+  add(m,h("p",{text:"The example sheets are still loaded. They will be cleared so your sheets are not mixed with made-up ones."}),
+    h("div",{class:"btns"},h("button",{class:"btn small",type:"button",text:"Clear the example and start",onclick:function(){m.innerHTML="";D=blank();curId=0;touch();newSheet();}}),
+      h("button",{class:"btn sec small",type:"button",text:"Cancel",onclick:function(){m.innerHTML="";$("btnAdd").focus();}})));
+  m.querySelector("button").focus();};
 $("edImport").onclick=function(){
   var s=sById(curId),note=$("impNote");if(!s)return;var o=null;
   try{o=JSON.parse(localStorage.getItem(W5));}catch(e){}
@@ -708,9 +786,10 @@ $("btnCsv").onclick=function(){
   var rows=D.sheets.map(function(s){var r=reached(s);return [ref(s),s.title,s.owner,s.date,s.status,s.mName,s.mUnit,s.mDir,s.mBase===null?"":s.mBase,s.mTarget===null?"":s.mTarget,s.result===null?"":s.result,s.resultOn,r===null?"":(r?"Yes":"No"),s.root,s.rcOk,s.cms.length,s.standard,s.closedBy,sheetCheck(s).gaps.length,s.ex?"Example":""];});
   download("a3-sheets.csv",[head].concat(rows).map(function(r){return r.map(csvq).join(",");}).join("\r\n"),"text/csv");};
 $("btnTrack").onclick=function(){
-  var note=$("sendNote"),list=[];
-  D.sheets.forEach(function(s){s.cms.forEach(function(c){if(c.text.trim())list.push({s:s,c:c});});});
-  if(!list.length){note.textContent="There are no countermeasures with wording to send.";return;}
+  var list=[];D.sheets.forEach(function(s){s.cms.forEach(function(c){if(c.text.trim())list.push({s:s,c:c});});});
+  if(!list.length){fsay("There are no countermeasures with wording to send.");return;}
+  askInMenu("Send "+plural(list.length,"countermeasure")+" to the corrective action tracker? Ones sent before are updated, and anything changed on them there is replaced.","Send",function(){sendTrack(list);});};
+function sendTrack(list){var note={};
   var cur={actions:[]};try{var d=JSON.parse(localStorage.getItem(TK));if(d&&Array.isArray(d.actions))cur=d;}catch(e){}
   var ids={};list.forEach(function(x){ids[TBASE+x.s.id*1000+x.c.id]=1;});
   var kept=cur.actions.filter(function(z){return !(z&&ids[z.id]);});
@@ -722,7 +801,8 @@ $("btnTrack").onclick=function(){
   try{localStorage.setItem(TK,JSON.stringify({actions:kept,timescales:cur.timescales}));
     note.textContent="Sent "+plural(list.length,"countermeasure")+" to the tracker. Sending again updates them, and replaces anything changed on them there. Checks are not carried across, so each one needs its own check in the tracker.";
   }catch(e){note.textContent="This browser would not let the page write to the tracker. Nothing was sent.";}
-};
+  $("fileMenu").open=true;fsay(note.textContent);
+}
 function P(t){return h("p",{text:t&&t.trim()?t:"(not filled in)"});}
 function buildReport(){
   var r=$("report");r.innerHTML="";var s=sById(curId);
@@ -752,15 +832,36 @@ function showTab(t){uiSet("tab",t);["sheets","edit","checks","guide"].forEach(fu
   if(t==="edit"&&!sById(curId)){$("ed").innerHTML="";$("edStatus").innerHTML="";add($("ed"),h("p",{class:"sm",text:"Pick a sheet from the Sheets tab, or start a new one."}));}
   if(t==="checks")renderChecks();}
 document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){showTab(b.getAttribute("data-tab"));});});
+function fsay(t,err){var m=$("fMsg");m.innerHTML="";m.appendChild(h("p",{class:err?"err":"",role:err?"alert":null,text:t}));$("fileMenu").open=true;}
+function askInMenu(text,okLabel,fn){var m=$("fMsg");m.innerHTML="";$("fileMenu").open=true;
+  var ok=h("button",{class:"btn small",type:"button",text:okLabel,onclick:function(){m.innerHTML="";fn();}});
+  add(m,h("p",{text:text}),h("div",{class:"btns"},ok,h("button",{class:"btn sec small",type:"button",text:"Cancel",onclick:function(){m.innerHTML="";}})));ok.focus();}
+function backup(){download("a3-sheets-backup-"+today()+".json",JSON.stringify({app:"a3-sheets",version:1,saved:new Date().toISOString(),data:D},null,2),"application/json");}
+function realCount(){return D.example?0:D.sheets.length;}
+var clrArm=null;
 $("btnClear").onclick=function(){var b=$("btnClear");
-  if(armed==="clear"){D=blank();curId=0;armed=null;touch();renderAll();showTab("sheets");b.textContent="Clear everything";b.classList.remove("armed");return;}
-  if(!D.sheets.length)return;armed="clear";b.textContent="Confirm: remove everything";b.classList.add("armed");clearTimeout(armT);armT=setTimeout(function(){armed=null;b.textContent="Clear everything";b.classList.remove("armed");},5000);};
-$("btnExample").onclick=function(){D=example();curId=0;touch();renderAll();showTab("sheets");};
-$("btnSave").onclick=function(){download("a3-sheets.json",JSON.stringify({app:"a3-sheets",version:1,saved:new Date().toISOString(),data:D},null,2),"application/json");};
-$("btnLoad").onclick=function(){$("file").click();};
+  if(!D.sheets.length){fsay("There are no sheets to remove.");return;}
+  if(!clrArm){b.textContent="Tap again to remove every sheet";b.classList.add("armed");clrArm=setTimeout(function(){clrArm=null;b.textContent="Start again with no sheets";b.classList.remove("armed");},5000);return;}
+  clearTimeout(clrArm);clrArm=null;b.textContent="Start again with no sheets";b.classList.remove("armed");
+  var had=realCount();if(had)backup();D=blank();curId=0;touch();renderAll();showTab("sheets");
+  fsay(had?"Every sheet was removed. A backup was downloaded first.":"The example was removed.");};
+$("btnExample").onclick=function(){var n=realCount();
+  function go(){if(n)backup();D=example();curId=0;touch();renderAll();showTab("sheets");$("fileMenu").open=false;}
+  if(!n){go();return;}
+  askInMenu("Replace your "+plural(n,"sheet")+" with the example? A backup of your sheets downloads first.","Replace with the example",go);};
+$("btnSave").onclick=function(){backup();fsay("Backup downloaded. Keep it somewhere your company approves.");};
+$("btnLoad").onclick=function(){$("fMsg").innerHTML="";$("file").click();};
 $("file").addEventListener("change",function(ev){var f=ev.target.files&&ev.target.files[0];if(!f)return;
-  if(f.size>3000000){alert("That file is too large to be an A3 data file.");ev.target.value="";return;}
-  var rd=new FileReader();rd.onload=function(){try{var d=JSON.parse(rd.result);if(!d||d.app!=="a3-sheets"||!d.data)throw 0;D=clean(d.data);curId=0;touch();renderAll();showTab("sheets");}catch(e){alert("That file could not be read. It is not an A3 sheets data file.");}ev.target.value="";};rd.readAsText(f);});
+  if(f.size>3000000){ev.target.value="";fsay("That file is too large to be a backup from this tool. Nothing was changed.",true);return;}
+  var rd=new FileReader();rd.onload=function(){ev.target.value="";var d=null;try{d=JSON.parse(rd.result);}catch(e){}
+    if(!d||d.app!=="a3-sheets"||!d.data||typeof d.data!=="object"||!Array.isArray(d.data.sheets)){fsay("That file is not a backup from this tool. Nothing was changed.",true);return;}
+    var nd=clean(d.data),n=realCount();
+    askInMenu("Replace what is here ("+plural(D.sheets.length,"sheet")+") with this file ("+plural(nd.sheets.length,"sheet")+")?"+(n?" A backup of what you have now downloads first.":""),"Replace",function(){
+      if(n)backup();D=nd;curId=0;touch();renderAll();showTab("sheets");fsay("Backup restored: "+plural(D.sheets.length,"sheet")+".");});};
+  rd.readAsText(f);});
+document.addEventListener("click",function(e){if(!e.isTrusted||!e.target.isConnected)return;var m=$("fileMenu");if(m.open&&!m.contains(e.target))m.open=false;});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("fileMenu").open){$("fileMenu").open=false;$("fileMenu").querySelector("summary").focus();}});
+(function(){var dp=$("dpNotice");dp.open=uiGet().dpOpen===true;dp.addEventListener("toggle",function(){uiSet("dpOpen",dp.open);});})();
 
 function example(){
   var o=blank();o.example=true;
