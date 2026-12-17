@@ -44,13 +44,14 @@ body {
 }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 a { color: var(--teal); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Header */
 .top { padding: 28px 0 8px; }
-.back { font-size: 14px; }
-.toplinks { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+nav.hublinks { display: flex; flex-wrap: wrap; gap: 8px; }
+.hublinks .hub { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--teal); font-size: 14px; font-weight: 600; text-decoration: none; }
+.hublinks .hub:hover { border-color: var(--teal); }
 .see-also { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
 h1 {
   font-family: var(--font-head);
@@ -68,7 +69,7 @@ h1 {
   margin: 24px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -118,7 +119,7 @@ h3 {
   background: transparent;
   border: 0;
   padding: 8px 14px;
-  min-height: 40px;
+  min-height: 44px;
   cursor: pointer;
 }
 .seg button + button { border-left: 1px solid var(--border); }
@@ -166,7 +167,7 @@ table.matrix { border-collapse: separate; border-spacing: 0; width: 100%; min-wi
 button.cell {
   display: block;
   width: 100%;
-  height: 38px;
+  height: 44px;
   border: 0;
   border-left: 3px solid var(--dim);
   border-radius: 4px;
@@ -271,6 +272,7 @@ footer { margin: 36px 0 40px; color: var(--muted); font-size: 14px; }
   .facts { grid-template-columns: repeat(2, 1fr); }
   .facts li:nth-child(3) { border-left: 0; }
   .facts li:nth-child(n+3) { border-top: 1px solid var(--border); }
+  .facts li:nth-child(5) { grid-column: 1 / -1; border-left: 0; }
 }
 @media (max-width: 560px) {
   .wrap { padding: 0 14px; }
@@ -278,6 +280,7 @@ footer { margin: 36px 0 40px; color: var(--muted); font-size: 14px; }
   .facts { grid-template-columns: 1fr; }
   .facts li { border-left: 0; border-top: 1px solid var(--border); }
   .facts li:first-child { border-top: 0; }
+  .facts li:nth-child(5) { grid-column: auto; }
   .evidence { grid-template-columns: 1fr; }
   .cycle { grid-template-columns: 1fr; }
   .evidence li, .evidence li:nth-child(even) { padding: 14px 0; border-left: 0; }
@@ -289,7 +292,7 @@ footer { margin: 36px 0 40px; color: var(--muted); font-size: 14px; }
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="toplinks"><a class="back" href="index.html">Back to portfolio hub</a><a class="back" href="sqcdp-dashboard/board.html">SQCDP production board</a></div>
+    <nav class="hublinks" aria-label="Portfolio"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></nav>
     <h1>Skills matrix and cross-training</h1>
     <p class="lede">How my team of 29 grew process coverage on a caravan production line, how I fully developed 11 people before I took over the whole line, and how cross-training put three or more trained operators on almost every critical SOP.</p>
     <ul class="facts">
@@ -308,7 +311,7 @@ footer { margin: 36px 0 40px; color: var(--muted); font-size: 14px; }
   <section id="matrix" aria-labelledby="matrix-h">
     <div class="panel">
       <h2 id="matrix-h">How the matrix tracks a team: illustrative example</h2>
-      <p class="note">Each radar shows one operator's share of assigned processes at Operating in each area, against the team average. Dot colours mark the coverage bands. Switch to the matrix for counts. The operators, areas and counts here are illustrative, to show how the matrix works part-way through cross-training; they are not the 11 people I fully developed.</p>
+      <p class="note">Each radar shows one operator's share of assigned processes at Operating in each area, against the team average. Dot colours mark the coverage bands. The matrix shows the same data as counts, and is the view a phone opens on. The operators, areas and counts here are illustrative, to show how the matrix works part-way through cross-training; they are not the 11 people I fully developed.</p>
       <div class="controls">
         <div class="seg" role="group" aria-label="Choose view">
           <button type="button" id="view-radar" aria-pressed="true">Radar per operator</button>
@@ -346,7 +349,7 @@ footer { margin: 36px 0 40px; color: var(--muted); font-size: 14px; }
     <div class="charts">
       <figure class="panel" style="margin:0">
         <h3>Skills coverage over two years</h3>
-        <p class="note">Share of assigned processes at Operating status at the first measurement and two years later, from the competency matrix. Only these two points are measured; the straight line between them is not a measured trend.</p>
+        <p class="note">Share of assigned processes at Operating status at the first measurement and two years later, from the competency matrix. Only these two points are measured, so they are shown as two bars, not as a trend line.</p>
         <div class="chart-host" id="chart-coverage"></div>
       </figure>
       <figure class="panel" style="margin:0">
@@ -385,8 +388,11 @@ footer { margin: 36px 0 40px; color: var(--muted); font-size: 14px; }
 </main>
 
 <footer>
-  <div class="wrap">Richard Milburn, operations and continuous improvement. Coverage and 3x3 figures are from my competency matrix, not independently audited. The operator-level example is illustrative.</div>
-<br>Portfolio evidence prepared by Richard Milburn. It is not an audit report, a certification or advice.Names are anonymised and person-level detail is illustrative.</footer>
+  <div class="wrap">
+    <p style="margin:0 0 8px">Richard Milburn, operations and continuous improvement. Coverage and 3x3 figures are from my competency matrix, not independently audited. The operator-level example is illustrative: the names are placeholders and the counts are not real people's.</p>
+    <p style="margin:0">Portfolio evidence prepared by Richard Milburn. It is not an audit report, a certification or advice.</p>
+  </div>
+</footer>
 
 <script>
 /* Edit the figures here. Totals must stay consistent with your CV and interview evidence. */
@@ -1095,19 +1101,41 @@ function lineChart(host, cfg) {
   });
 }
 
+// Two measured points, drawn as a before and after pair so nothing implies a trend between them
+function barPair(host, cfg) {
+  const W = Math.max(280, Math.floor(host.clientWidth));
+  const H = cfg.height || 300;
+  host.innerHTML = '';
+  const svg = el('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': cfg.label }, host);
+  const m = { l: 44, r: 12, t: 34, b: 34 };
+  const pw = W - m.l - m.r, ph = H - m.t - m.b, n = cfg.values.length;
+  const Y = v => m.t + ((cfg.yMax - v) / cfg.yMax) * ph;
+  cfg.yTicks.forEach(t => {
+    el('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: 'grid' }, svg);
+    const tx = el('text', { x: m.l - 8, y: Y(t), class: 'axis', 'text-anchor': 'end', 'dominant-baseline': 'central' }, svg);
+    tx.textContent = t + '%';
+  });
+  const slot = pw / n, bw = Math.min(120, slot * 0.5);
+  cfg.values.forEach((v, i) => {
+    const cx = m.l + slot * i + slot / 2;
+    const last = i === n - 1;
+    el('rect', { x: (cx - bw / 2).toFixed(1), y: Y(v).toFixed(1), width: bw.toFixed(1), height: (Y(0) - Y(v)).toFixed(1), rx: 3,
+      fill: last ? '#00D9C0' : 'rgba(0,217,192,0.30)', stroke: '#00D9C0', 'stroke-width': 1.5, class: 'marker' }, svg);
+    const dl = el('text', { x: cx, y: Y(v) - 10, class: 'dlabel', 'text-anchor': 'middle' }, svg);
+    dl.textContent = v + '%';
+    const xl = el('text', { x: cx, y: H - 10, class: 'axis', 'text-anchor': 'middle' }, svg);
+    xl.textContent = cfg.labels[i];
+  });
+}
+
 const swatch = (color, dash) =>
   `<svg viewBox="0 0 30 10" aria-hidden="true"><line x1="1" y1="5" x2="29" y2="5" stroke="${color}" stroke-width="3" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/></svg>`;
 
 function drawCharts() {
   const cv = DATA.coverage;
-  lineChart($('#chart-coverage'), {
-    label: `Skills coverage rose from ${cv.values[0]}% to ${cv.values[cv.values.length - 1]}% over two years`,
-    xLabels: cv.labels, yMin: 0, yMax: 100, yTicks: [0, 25, 50, 75, 100], area: true, height: 300,
-    series: [{ name: 'Coverage', values: cv.values, color: '#00D9C0' }],
-    labels: [
-      { s: 0, i: 0, text: cv.values[0] + '%', pos: 'below', anchor: 'start' },
-      { s: 0, i: cv.values.length - 1, text: cv.values[cv.values.length - 1] + '%', pos: 'above', anchor: 'end' }
-    ]
+  barPair($('#chart-coverage'), {
+    label: `Skills coverage was ${cv.values[0]}% at the first measurement and ${cv.values[cv.values.length - 1]}% two years later`,
+    labels: cv.labels, values: cv.values, yMax: 100, yTicks: [0, 25, 50, 75, 100], height: 300
   });
 
   const cr = DATA.cross;
@@ -1131,7 +1159,8 @@ function drawCharts() {
 }
 
 renderAll();
-setView('radar');
+// Eleven radars stack one per row on a phone, so narrow screens open on the matrix
+setView(window.matchMedia('(max-width: 699px)').matches ? 'matrix' : 'radar');
 drawCharts();
 let raf = 0;
 const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(drawCharts); });
