@@ -19,9 +19,9 @@
 *{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Special Gothic",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.wrap{max-width:1000px;margin:0 auto;padding:16px 16px 32px}
+.wrap{max-width:1240px;margin:0 auto;padding:16px 16px 32px}
 a{color:var(--accent)}
-.hub{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--panel)}
+.hub{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--panel)}
 body{background-image:radial-gradient(900px 520px at 88% -6%,rgba(124,58,237,.34),transparent 70%),radial-gradient(800px 500px at -10% 8%,rgba(34,211,238,.14),transparent 70%);background-repeat:no-repeat}
 h1{margin:14px 0 4px;font-size:1.8rem;line-height:1.35;text-transform:uppercase}
 h2{margin:0 0 6px;font-size:1.25rem;line-height:1.3}
@@ -70,6 +70,54 @@ th{color:var(--muted);font-weight:500}
  .bar{grid-template-columns:1fr;gap:4px}
  .kpis{grid-template-columns:1fr 1fr}
 }
+
+header.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-start;justify-content:space-between;margin:6px 0 14px}
+header.top h1{margin:8px 0 4px}
+header.top .lede{margin:0}
+.hublinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.filemenu{margin:0 0 12px}
+.filemenu>summary{display:inline-flex;align-items:center;gap:10px;list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600}
+.filemenu>summary::-webkit-details-marker{display:none}
+.filemenu>summary::after{content:"\25BE"}
+.filemenu[open]>summary::after{content:"\25B4"}
+.filemenu>summary span{font-weight:400;color:var(--muted);font-size:.85rem}
+@media (max-width:480px){.filemenu>summary span{display:none}}
+.filemenu .fm{margin:10px 0 0}
+button.danger{background:transparent;color:var(--bad);border-color:var(--bad)}
+details.note>summary{cursor:pointer;font-weight:600;padding:10px 0;margin:-8px 0}
+.strip{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin:0 0 12px;font-size:.92rem;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.strip .k{color:var(--muted)}
+.strip .lk{min-height:40px;padding:0 6px;background:none;border:0;color:var(--accent);text-decoration:underline}
+input,textarea{scroll-margin-top:80px}
+input[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.err button{margin-left:8px;min-height:40px}
+#undo:not(:empty){display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.reshead{margin:0 0 8px}
+.stHead{display:none}
+@media (min-width:641px){
+ .stHead{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 96px;gap:10px;color:var(--muted);font-size:.85rem;padding:10px 0 2px;border-top:1px solid var(--line)}
+ .station{grid-template-columns:2fr 1fr 1fr 1fr 96px;padding:5px 0;border-top:0}
+ .station .lt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .station input{margin-top:0}
+}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--muted);margin:0 0 6px}
+.legend i{display:inline-block;width:22px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .l1{background:#a78bfa}
+.legend .l2,.bar.drum .fill{background:repeating-linear-gradient(135deg,var(--bad) 0 6px,#b8566a 6px 10px)}
+.legend .l3{width:3px;height:16px;border-radius:0;background:var(--warn);vertical-align:-3px}
+.btag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--bad);color:#2a0710;font-size:.7rem;font-weight:800;letter-spacing:.04em;vertical-align:2px}
+.bar.drum .btag{color:#2a0710}
+.steps{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.step textarea{min-height:48px}
+details.card>summary{padding:11px 0;cursor:pointer}
+#rmLogBox>summary{padding:11px 0}
+@media (min-width:1000px){
+ .layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+ .strip{display:none}
+ .colOut .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .colOut .bar{grid-template-columns:minmax(0,140px) minmax(0,1fr) 72px}
+}
+@media (min-width:1000px) and (min-height:760px){.colOut{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
 </style>
 <link rel="stylesheet" href="https://rmilburn1980.github.io/theme.css">
 <style>
@@ -227,11 +275,21 @@ th{color:var(--muted);font-weight:500}
 </head>
 <body>
 <main class="wrap">
-<div style="display:flex;flex-wrap:wrap;gap:8px"><a class="hub" href="https://rmilburn1980.github.io/index.html">&larr; Portfolio Hub</a><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a></div>
-<h1>TOC Bottleneck Simulator</h1>
-<p class="muted">Theory of Constraints: find the step that limits output, then manage the line around it.</p>
-<div class="note" id="example"><span id="exText">Example figures for illustration. Replace them with your own.</span><button id="own" type="button" hidden>These are now my own figures</button></div>
+<header class="top">
+<div><h1>TOC Bottleneck Simulator</h1>
+<p class="muted lede">Theory of Constraints: find the step that limits output, then manage the line around it.</p></div>
+<nav class="hublinks" aria-label="Portfolio"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></nav>
+</header>
+<details class="filemenu" id="fileMenu"><summary>File and data <span>Backup, CSV, restore, reset</span></summary>
+<div class="card fm"><p class="muted" style="margin:0">Your figures and actions are saved in this browser only. Download a backup to keep a copy or move it to another device.</p>
+<div class="row" style="margin-top:10px"><button type="button" id="fBackup">Download backup (JSON)</button><button type="button" id="fCsv">Download as CSV</button><button type="button" id="fRestore">Restore from a backup file</button><button type="button" class="danger" id="reset">Reset to example figures</button></div>
+<input type="file" id="fFile" accept="application/json,.json" hidden>
+<div id="fMsg"></div></div></details>
+<details class="note" id="example" open><summary id="exSum">Example figures</summary><p id="exText" style="margin:6px 0 0">Example figures for illustration. Replace them with your own.</p><button id="own" type="button" hidden>These are now my own figures</button></details>
+<div class="strip" id="strip" aria-live="polite"></div>
 
+<div class="layout">
+<div class="colIn">
 <section class="card">
 <h2>1. Your line</h2>
 <div class="row">
@@ -239,30 +297,39 @@ th{color:var(--muted);font-weight:500}
 <label>Customer demand per shift (units)<input id="demand" type="number" min="1" inputmode="numeric"></label>
 </div>
 <p class="muted" style="margin-top:12px">List stations in process order. Uptime is the share of the shift a station is able to work. "In parallel" is the number of identical operators or machines.</p>
+<div class="stHead" aria-hidden="true"><span>Station</span><span>Cycle (s)</span><span>Uptime %</span><span>In parallel</span><span></span></div>
 <div id="stations"></div>
-<div class="row"><button id="add" type="button">Add station</button><button id="reset" type="button">Reset to example</button></div>
+<div id="undo" role="status"></div>
+<div class="row"><button id="add" type="button">Add station</button></div>
 <p class="err" id="err" role="alert"></p>
 </section>
 
-<div id="out">
 <section class="card">
 <h2>2. Drum-Buffer-Rope</h2>
 <div class="row">
 <label><span id="relLabel"></span><input id="release" type="range" min="50" max="150" step="1"></label>
+<button type="button" id="r100">Set to 100%</button>
+</div>
+<div class="row" style="margin-top:8px">
 <label>Buffer ahead of the bottleneck (units)<input id="buffer" type="number" min="0" inputmode="numeric"></label>
 <label>One upstream stoppage per shift (minutes)<input id="stop" type="number" min="0" inputmode="decimal"></label>
 </div>
 <p id="dbrText" style="margin-top:12px" aria-live="polite"></p>
 <p class="muted">Rope: 100% releases work at the bottleneck's pace. Above 100% builds up work in progress. Below 100% leaves the bottleneck short of work.</p>
 </section>
+</div>
 
+<div class="colOut">
+<h2 class="reshead">Results</h2>
+<div class="kpis" id="kpis"></div>
 <section class="card">
 <h2>3. Station load</h2>
-<p class="muted">Effective seconds per unit (cycle time adjusted for uptime and parallel resource). The yellow marker is takt time: <span id="taktText"></span>. The bottleneck is shown in pink and labelled.</p>
+<p class="muted">Effective seconds per unit: cycle time adjusted for uptime and parallel resource. Takt time is <span id="taktText"></span>.</p>
+<div class="legend" aria-hidden="true"><span><i class="l1"></i>Station</span><span><i class="l2"></i>Bottleneck (striped)</span><span><i class="l3"></i>Takt time</span></div>
 <div id="chart"></div>
 </section>
-
-<div class="kpis" id="kpis"></div>
+</div>
+</div>
 
 <section class="card">
 <h2>4. The 5 Focusing Steps</h2>
@@ -288,7 +355,6 @@ th{color:var(--muted);font-weight:500}
 <p>Released work = bottleneck capacity &times; release percentage. A buffer covers a stoppage for buffer units &times; bottleneck effective time. Any stoppage longer than that cover is lost bottleneck time. The model treats the stoppage as happening immediately upstream of the bottleneck, early in the shift before any extra released work has queued in front of it. Below 100% release, the bottleneck is already short of work, so a stoppage only costs output once it eats into what was released.</p>
 <p>Work in progress = starting buffer + work released but not completed. Flow time uses Little's Law: work in progress at shift end &divide; output rate, so it estimates how long work released at the end of the shift will take to come out. It is not an average across the shift. This is a simplified steady flow model with a full buffer at the start. It does not model random variation, travel time or work inside each station.</p>
 </details>
-</div>
 
 <div id="print"></div>
 <p class="rm-disc" role="note">Learning and decision support only. Check results against real process data before making changes. If you enter names, use roles or initials and follow your company's data rules.</p>
@@ -310,12 +376,12 @@ function f(v,d){return Number(v).toLocaleString("en-GB",{maximumFractionDigits:d
 
 function calc(s){
  var mins=num(s.mins),dem=num(s.demand),rel=num(s.release),buf=num(s.buffer),stop=num(s.stop);
- if(!(mins>0)||!(dem>0))return{error:"Enter working minutes and demand above zero."};
- if(!(buf>=0)||!(stop>=0)||stop>mins)return{error:"Buffer and stoppage must be zero or more, and the stoppage cannot exceed the shift."};
+ if(!(mins>0)||!(dem>0))return{error:"Enter working minutes and demand above zero.",field:!(mins>0)?"mins":"demand"};
+ if(!(buf>=0)||!(stop>=0)||stop>mins)return{error:"Buffer and stoppage must be zero or more, and the stoppage cannot exceed the shift.",field:!(buf>=0)?"buffer":"stop"};
  var secs=mins*60,st=[];
  for(var i=0;i<s.stations.length;i++){
   var x=s.stations[i],c=num(x.c),u=num(x.u),p=num(x.p);
-  if(!(c>0)||!(u>0&&u<=100)||!(p>=1&&p%1===0))return{error:"Station "+(i+1)+": cycle time must be above zero, uptime 1 to 100, and parallel a whole number of 1 or more."};
+  if(!(c>0)||!(u>0&&u<=100)||!(p>=1&&p%1===0))return{error:"Station "+(i+1)+": cycle time must be above zero, uptime 1 to 100, and parallel a whole number of 1 or more.",field:"st"+i+(!(c>0)?"c":!(u>0&&u<=100)?"u":"p")};
   var eff=c/(u/100)/p;
   st.push({n:String(x.n).trim()||"Station "+(i+1),eff:eff,cap:secs/eff});
  }
@@ -333,19 +399,19 @@ function rows(r){
  if(!r||r.error)return null;
  var whole=Math.floor(r.out+1e-6);
  return[["Bottleneck",r.ties.join(", ")],
- ["Bottleneck effective time",f(r.drum.eff,1)+" s"],
- ["Takt time",f(r.takt,1)+" s"],
- ["Output per shift",f(whole)+" units"],
+ ["Bottleneck effective time",f(r.drum.eff,1)+" s",r.drum.eff,-1," s",1],
+ ["Takt time",f(r.takt,1)+" s",r.takt,0," s",1],
+ ["Output per shift",f(whole)+" units",whole,1," units",0],
  ["Against demand",r.meet?"Meets demand of "+f(r.dem):"Short by "+f(Math.ceil(r.dem-whole))+" of "+f(r.dem)],
- ["Work in progress at shift end",f(r.wip)+" units"],
- ["Flow time for work at shift end",r.ft===null?"No output":f(r.ft)+" min"],
+ ["Work in progress at shift end",f(r.wip)+" units",r.wip,-1," units",0],
+ ["Flow time for work at shift end",r.ft===null?"No output":f(r.ft)+" min",r.ft,-1," min",0],
  ["Release setting",f(r.rel)+"% of bottleneck pace"],
  ["Buffer and stoppage",f(r.buf)+" units, "+f(r.stop)+" min stop"]];
 }
 var STEPS=[["Identify","Find the step that limits output."],["Exploit","Get more from the bottleneck with what you have: raise its uptime, cut changeovers, check quality before it."],["Subordinate","Pace everything else to the bottleneck using the release setting and buffer."],["Elevate","If it still limits output, add capacity such as another operator or machine."],["Repeat","Check where the bottleneck is now and start again."]];
 
-function field(label,value,type,cls,onInput){
- var l=el("label",label,cls),i=document.createElement("input");
+function field(label,value,type,cls,onInput,id){
+ var l=el("label",undefined,cls),i=document.createElement("input");l.appendChild(el("span",label,"lt"));if(id)i.id=id;
  i.type=type;i.value=value;if(type==="number"){i.min=0;i.step="any";i.inputMode="decimal"}
  i.addEventListener("input",function(){onInput(i.value);changed()});l.appendChild(i);return l;
 }
@@ -353,12 +419,12 @@ function buildStations(){
  var box=$("stations");box.textContent="";
  S.stations.forEach(function(x,i){
   var d=el("div",undefined,"station");
-  d.appendChild(field("Station "+(i+1),x.n,"text","name",function(v){x.n=v}));
-  d.appendChild(field("Cycle (s)",x.c,"number","",function(v){x.c=v}));
-  d.appendChild(field("Uptime %",x.u,"number","",function(v){x.u=v}));
-  d.appendChild(field("In parallel",x.p,"number","",function(v){x.p=v}));
+  d.appendChild(field("Station "+(i+1),x.n,"text","name",function(v){x.n=v},"st"+i+"n"));
+  d.appendChild(field("Cycle (s)",x.c,"number","",function(v){x.c=v},"st"+i+"c"));
+  d.appendChild(field("Uptime %",x.u,"number","",function(v){x.u=v},"st"+i+"u"));
+  d.appendChild(field("In parallel",x.p,"number","",function(v){x.p=v},"st"+i+"p"));
   var b=el("button","Remove");b.type="button";b.setAttribute("aria-label","Remove station "+(i+1));b.disabled=S.stations.length<3;
-  b.addEventListener("click",function(){S.stations.splice(i,1);buildStations();changed()});
+  b.addEventListener("click",function(){var gone=S.stations.splice(i,1)[0];buildStations();changed();showUndo(i,gone)});
   d.appendChild(b);box.appendChild(d);
  });
 }
@@ -368,23 +434,43 @@ function buildSteps(){
   var d=el("div",undefined,"step");d.appendChild(el("h3",(i+1)+". "+s[0]));d.appendChild(el("p",s[1],"muted"));
   var now=el("p");now.id="now"+i;d.appendChild(now);
   var l=el("label","Your action"),t=document.createElement("textarea");t.value=S.notes[i]||"";
-  t.addEventListener("input",function(){S.notes[i]=t.value;save();render()});l.appendChild(t);d.appendChild(l);box.appendChild(d);
+  t.rows=2;t.addEventListener("input",function(){S.notes[i]=t.value;save();render();fit(t)});l.appendChild(t);d.appendChild(l);box.appendChild(d);fit(t);
  });
 }
 function syncTop(){["mins","demand","release","buffer","stop"].forEach(function(k){$(k).value=S[k]})}
+function fit(t){t.style.height="auto";t.style.height=Math.max(48,t.scrollHeight+2)+"px"}
+function change(b,a){
+ if(typeof a[2]==="number"&&typeof b[2]==="number"){var dl=a[2]-b[2],dp=a[5]||0;if(Math.abs(dl)<(dp?0.05:0.5))return["No change",""];
+  var t=(dl>0?"+":"\u2212")+f(Math.abs(dl),dp)+a[4];if(!a[3])return[t,""];var good=dl*a[3]>0;return[t+(good?", better":", worse"),good?"good":"bad"]}
+ if(a[0]==="Bottleneck")return b[1]===a[1]?["Same",""]:["Moved",""];
+ return b[1]===a[1]?["No change",""]:["Changed",""];
+}
 function table(target,before,after){
  target.textContent="";
- var h=el("tr");["Measure",S.baseEx?"Before (example)":"Before","Now"].forEach(function(t){h.appendChild(el("th",t))});target.appendChild(h);
- after.forEach(function(row,i){var tr=el("tr");tr.appendChild(el("th",row[0]));tr.appendChild(el("td",before?before[i][1]:"Not saved"));tr.appendChild(el("td",row[1]));target.appendChild(tr)});
+ var h=el("tr");["Measure",S.baseEx?"Before (example)":"Before","Now"].concat(before?["Change"]:[]).forEach(function(t){h.appendChild(el("th",t))});target.appendChild(h);
+ after.forEach(function(row,i){var tr=el("tr");tr.appendChild(el("th",row[0]));tr.appendChild(el("td",before?before[i][1]:"Not saved"));tr.appendChild(el("td",row[1]));
+  if(before){var c=change(before[i],row);tr.appendChild(el("td",c[0],c[1]||undefined))}target.appendChild(tr)});
+}
+function drawStrip(r){var s=$("strip");s.textContent="";
+ if(r.error){s.appendChild(el("span","Results paused: correct the figures."));if(r.field&&$(r.field)){var g=el("button","Fix it \u203a","lk");g.type="button";g.onclick=function(){$(r.field).focus()};s.appendChild(g)}return}
+ var whole=Math.floor(r.out+1e-6);
+ function item(k,v,cls){var x=el("span");x.appendChild(el("span",k+" ","k"));x.appendChild(el("b",v,cls));s.appendChild(x)}
+ item("Bottleneck",r.ties.join(", "),"bad");
+ item("Output",f(whole)+" of "+f(r.dem)+(r.meet?", meets demand":", short by "+f(Math.ceil(r.dem-whole))),r.meet?"good":"bad");
+ item("Takt",f(r.takt,1)+" s");
 }
 var summary="";
 function render(){
  var r=calc(S);
  $("relLabel").textContent="Rope: release rate "+S.release+"%";
  var ownData=!!S.edited&&!!S.own;$("example").hidden=ownData;$("own").hidden=!S.edited||ownData;
+ $("exSum").textContent=S.edited?"Started from example figures":"Example figures";
  $("exText").textContent=S.edited?"Started from the example figures. Check every figure is your own before you use the summary.":"Example figures for illustration. Replace them with your own.";
  var exLabel=ownData?"":(S.edited?"Started from example figures. ":"Example figures for illustration. ");
- $("err").textContent=r.error||"";
+ document.querySelectorAll("[aria-invalid]").forEach(function(x){x.removeAttribute("aria-invalid")});
+ var eb=$("err");eb.textContent=r.error||"";
+ if(r.error&&r.field&&$(r.field)){$(r.field).setAttribute("aria-invalid","true");var go=el("button","Go to the field");go.type="button";go.onclick=function(){$(r.field).focus()};eb.appendChild(go)}
+ drawStrip(r);
  var ok=!r.error;
  ["chart","kpis"].forEach(function(id){$(id).textContent=""});
  $("printBtn").disabled=$("copy").disabled=$("base").disabled=!ok;
@@ -392,15 +478,15 @@ function render(){
   STEPS.forEach(function(_,i){$("now"+i).textContent=""});return}
  var max=Math.max(r.takt,r.drum.eff)*1.08;
  r.st.forEach(function(a,i){
-  var row=el("div",undefined,"bar"+(i===r.d?" drum":""));row.appendChild(el("span",a.n));
+  var row=el("div",undefined,"bar"+(i===r.d?" drum":""));var nm=el("span",a.n);if(i===r.d)nm.appendChild(el("span","BOTTLENECK","btag"));row.appendChild(nm);
   var t=el("div",undefined,"track"),fl=el("div",undefined,"fill"),m=el("div",undefined,"takt");
   fl.style.width=(a.eff/max*100)+"%";m.style.left=(r.takt/max*100)+"%";t.appendChild(fl);t.appendChild(m);t.setAttribute("aria-hidden","true");row.appendChild(t);
-  row.appendChild(el("span",f(a.eff,1)+" s"+(i===r.d?", bottleneck":"")));$("chart").appendChild(row);
+  row.appendChild(el("span",f(a.eff,1)+" s"));$("chart").appendChild(row);
  });
  $("taktText").textContent=f(r.takt,1)+" seconds";
  var R=rows(r);
- [[R[0][0],R[0][1],f(r.drum.cap)+" units per shift capacity","bad"],
-  ["Output per shift",f(Math.floor(r.out+1e-6)),R[4][1],r.meet?"good":"bad"],
+ [["Output per shift",f(Math.floor(r.out+1e-6)),R[4][1],r.meet?"good":"bad"],
+  [R[0][0],R[0][1],f(r.drum.cap)+" units per shift capacity","bad"],
   ["Takt time",R[2][1],r.drum.eff>r.takt?"Bottleneck is slower than takt":"Bottleneck is within takt",r.drum.eff>r.takt?"bad":"good"],
   ["Work in progress",f(r.wip),"units at shift end",""],
   ["Flow time",R[6][1],"for work released at shift end (Little's Law)",""],
@@ -429,16 +515,19 @@ function render(){
  STEPS.forEach(function(s,i){var t=(S.notes[i]||"").trim()||"No action recorded";p.appendChild(el("p",(i+1)+". "+s[0]+": "+t));lines.push((i+1)+". "+s[0]+": "+t)});
  summary=lines.join("\n");
 }
-function changed(){S.edited=true;$("copied").textContent="";save();render()}
+function changed(){S.edited=true;$("copied").textContent="";$("undo").textContent="";save();render()}
 ["mins","demand","release","buffer","stop"].forEach(function(k){$(k).addEventListener("input",function(){S[k]=$(k).value;changed()})});
 $("own").addEventListener("click",function(){S.own=true;save();render()});
 $("add").addEventListener("click",function(){S.stations.push({n:"New station",c:60,u:95,p:1});buildStations();changed()});
-$("base").addEventListener("click",function(){S.baseEx=false;S.base=JSON.parse(JSON.stringify({mins:S.mins,demand:S.demand,release:S.release,buffer:S.buffer,stop:S.stop,stations:S.stations}));save();render()});
+var baseArm=null,BASEL="Save current figures as \"before\"";
+$("base").addEventListener("click",function(){var b=$("base");
+ if(S.base&&!S.baseEx&&!baseArm){b.textContent="Tap again to replace the saved \"before\"";baseArm=setTimeout(function(){baseArm=null;b.textContent=BASEL},5000);return}
+ clearTimeout(baseArm);baseArm=null;b.textContent=BASEL;S.baseEx=false;S.base=JSON.parse(JSON.stringify({mins:S.mins,demand:S.demand,release:S.release,buffer:S.buffer,stop:S.stop,stations:S.stations}));save();render()});
 var armed=null;
 $("reset").addEventListener("click",function(){
  var b=$("reset");
- if(!armed){b.textContent="Tap again to reset everything";armed=setTimeout(function(){armed=null;b.textContent="Reset to example"},4000);return}
- clearTimeout(armed);armed=null;b.textContent="Reset to example";S=example();first();save();
+ if(!armed){b.textContent="Tap again to reset everything";armed=setTimeout(function(){armed=null;b.textContent="Reset to example figures"},5000);return}
+ clearTimeout(armed);armed=null;b.textContent="Reset to example figures";if(S.edited)backup();S=example();first();save();$("fileMenu").open=false;$("fMsg").textContent="";$("undo").textContent="";
 });
 $("copy").addEventListener("click",function(){
  function done(m){$("copied").textContent=m}
@@ -446,6 +535,34 @@ $("copy").addEventListener("click",function(){
 });
 if(window.self!==window.top)$("printBtn").hidden=true;
 $("printBtn").addEventListener("click",function(){window.print()});
+function showUndo(i,gone){var u=$("undo");u.textContent="";u.appendChild(el("span","Removed "+(String(gone.n).trim()||"station "+(i+1))+"."));
+ var b=el("button","Undo");b.type="button";b.onclick=function(){S.stations.splice(Math.min(i,S.stations.length),0,gone);buildStations();changed();var x=$("st"+i+"n");if(x)x.focus()};u.appendChild(b);b.focus()}
+$("r100").addEventListener("click",function(){S.release=100;$("release").value=100;changed()});
+var UIK="rm-toc-sim-ui";function ui(){try{return JSON.parse(localStorage.getItem(UIK))||{}}catch(e){return{}}}
+if(ui().exClosed)$("example").open=false;
+$("example").addEventListener("toggle",function(){var u=ui();u.exClosed=!$("example").open;try{localStorage.setItem(UIK,JSON.stringify(u))}catch(e){}});
+function stamp(){return new Date().toISOString().slice(0,10)}
+function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)}
+function backup(){download("toc-simulator-backup-"+stamp()+".json",JSON.stringify(S,null,1),"application/json")}
+function csvq(v){v=v==null?"":String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+function okData(d){return !!(d&&typeof d==="object"&&Array.isArray(d.stations)&&d.stations.length>=1&&d.stations.length<=40&&d.stations.every(function(x){return x&&typeof x==="object"&&"n" in x&&"c" in x&&"u" in x&&"p" in x})&&Array.isArray(d.notes)&&"mins" in d&&"demand" in d)}
+$("fBackup").addEventListener("click",backup);
+$("fCsv").addEventListener("click",function(){var r=calc(S),L=[["Station","Cycle (s)","Uptime %","In parallel","Effective seconds per unit","Capacity per shift"]];
+ S.stations.forEach(function(x,i){var e=r.error?null:r.st[i];L.push([x.n,x.c,x.u,x.p,e?Math.round(e.eff*10)/10:"",e?Math.floor(e.cap):""])});
+ L.push([]);L.push(["Working minutes per shift",S.mins]);L.push(["Customer demand per shift",S.demand]);L.push(["Release %",S.release]);L.push(["Buffer (units)",S.buffer]);L.push(["Stoppage (minutes)",S.stop]);
+ var R=rows(r),B=S.base?rows(calc(S.base)):null;
+ if(R){L.push([]);L.push(["Measure",S.baseEx?"Before (example)":"Before","Now"]);R.forEach(function(x,i){L.push([x[0],B?B[i][1]:"",x[1]])})}
+ L.push([]);L.push(["Focusing step","Your action"]);STEPS.forEach(function(st,i){L.push([(i+1)+". "+st[0],S.notes[i]||""])});
+ download("toc-simulator-"+stamp()+".csv",L.map(function(row){return row.map(csvq).join(",")}).join("\r\n"),"text/csv")});
+$("fRestore").addEventListener("click",function(){$("fFile").click()});
+$("fFile").addEventListener("change",function(){var fl=this.files[0],m=$("fMsg");m.textContent="";if(!fl)return;var rd=new FileReader();
+ rd.onload=function(){$("fFile").value="";var d=null;try{d=JSON.parse(String(rd.result))}catch(e){}
+  if(!okData(d)){var p=el("p","That file is not a backup from this simulator. Nothing was changed.","err");p.setAttribute("role","alert");m.appendChild(p);return}
+  m.appendChild(el("p","Replace your figures and actions with this file ("+d.stations.length+" stations)? A backup of what you have now downloads first."));
+  var row=el("div",undefined,"row"),ok=el("button","Replace","primary"),no=el("button","Cancel");ok.type=no.type="button";
+  ok.onclick=function(){backup();while(d.notes.length<5)d.notes.push("");S=d;first();save();m.textContent="";$("undo").textContent="";$("fileMenu").open=false};
+  no.onclick=function(){m.textContent=""};row.appendChild(ok);row.appendChild(no);m.appendChild(row);ok.focus()};
+ rd.readAsText(fl)});
 function first(){
  if(!S.base){S.baseEx=true;S.base=JSON.parse(JSON.stringify({mins:S.mins,demand:S.demand,release:S.release,buffer:S.buffer,stop:S.stop,stations:S.stations}))}
  syncTop();buildStations();buildSteps();render();
