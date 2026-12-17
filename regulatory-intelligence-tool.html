@@ -36,7 +36,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--rm-body
 a{color:var(--accent)}
 .wrap{max-width:1000px;margin:0 auto;padding:16px 16px 48px}
 header.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:8px}
-.hub{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:8px;color:var(--accent);text-decoration:none;font-size:15px;background:var(--panel)}
+.hub{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;color:var(--accent);text-decoration:none;font-size:15px;background:var(--panel)}
 .hub:hover{border-color:var(--accent)}
 h1{margin:12px 0 4px;font-size:1.7rem;line-height:1.2;font-family:var(--rm-display,inherit)}
 .sub{margin:0 0 16px;color:var(--muted);max-width:70ch}
@@ -47,7 +47,7 @@ details.help summary{cursor:pointer;font-weight:600;padding:12px 16px;background
 details.help[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
 details.help .body{padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--radius) var(--radius)}
 details.help ul{margin:6px 0 12px;padding-left:20px}
-button{font:inherit;font-size:15px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer}
+button{font:inherit;font-size:15px;min-height:44px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer}
 button:hover{border-color:var(--accent)}
 button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
 button.danger:hover{border-color:var(--bad);color:var(--bad)}
@@ -78,11 +78,27 @@ button:focus-visible,summary:focus-visible,a:focus-visible,.q-opt:focus-within{o
 .q-block .qt .code{display:block;font-size:.72rem;letter-spacing:1px;color:var(--accent);font-weight:700;margin-bottom:2px}
 .q-block .qt em{color:var(--muted);font-size:.85rem}
 .q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
-.q-opt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.9rem;line-height:1.4;color:var(--text);cursor:pointer;background:var(--panel2);margin:0}
+.q-opt{display:flex;gap:8px;align-items:flex-start;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:10px 10px;font-size:.9rem;line-height:1.4;color:var(--text);cursor:pointer;background:var(--panel2);margin:0}
 .q-opt:hover{border-color:var(--accent)}
 .q-opt input{accent-color:var(--accent);margin-top:3px;flex-shrink:0;cursor:pointer;width:auto}
 .q-opt.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--panel2))}
-.progress{color:var(--muted);font-size:.85rem;margin:0 0 6px}
+.progress{color:var(--muted);font-size:.85rem;margin:0}
+.prog-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 6px}
+.q-block.missing{border-left:3px solid var(--warn);padding-left:12px;background:color-mix(in srgb,var(--warn) 6%,transparent)}
+.q-block.missing .qt .code::after{content:" \00B7 Not answered";color:var(--warn)}
+@keyframes riflash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+.flash{animation:riflash 1.4s ease-out;border-radius:8px}
+.lvl-card .more{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:.8rem;font-weight:600;color:var(--accent)}
+.lvl-card .more::after{content:"\25BE";font-size:11px}
+.lvl-card.open .more::after{content:"\25B4"}
+.lvl-card .you{display:inline-block;margin:0 0 6px;padding:2px 8px;border-radius:999px;background:var(--warn);color:#1a1200;font-size:.7rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.res-msg{font-size:.88rem;margin:8px 0 0}.res-msg:empty{display:none}
+.res-msg textarea{width:100%;min-height:160px;margin-top:6px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:13px/1.45 ui-monospace,monospace}
+.printonly{display:none}
+#undoBar:empty{display:none}
+#undoBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);padding:8px 10px 8px 16px;border:1px solid var(--accent);border-radius:12px;background:var(--panel2);box-shadow:0 12px 32px rgba(0,0,0,.6);font-size:.9rem}
+#undoBar span{flex:1 1 220px;max-width:560px}
+#rmLogBox>summary{padding:12px 0;min-height:44px}
 
 /* result */
 .score-card{border-top:3px solid var(--warn)}
@@ -107,7 +123,14 @@ button:focus-visible,summary:focus-visible,a:focus-visible,.q-opt:focus-within{o
   @page{size:A4 landscape;margin:10mm}
   :root{--bg:#fff;--panel:#fff;--panel2:#fff;--line:#999;--text:#000;--muted:#333;--accent:#0a6b60;--accent-ink:#fff}
   body{background:#fff;color:#000;font-size:10pt}
-  .noprint,.rm-disc,header.top,details.help,.btnrow{display:none!important}
+  .noprint,.rm-disc,header.top,details.help,.btnrow,#undoBar{display:none!important}
+  body:not(.print-result) #scoreCard{display:none!important}
+  body.print-result #onePager{display:none!important}
+  body.print-result .printonly{display:block!important}
+  #scoreCard{border:none;padding:0;margin:0}
+  #scoreCard .res-msg{display:none!important}
+  .ans-list{margin:4px 0 0;padding-left:18px;font-size:9pt}
+  .ans-list li{margin:2px 0}
   #onePager{border:none;padding:0;margin:0}
   #onePager h2{color:#000;font-size:11pt;letter-spacing:0}
   .op-table{min-width:0;font-size:9.5pt}
@@ -354,7 +377,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible,.q-opt:focus-within{o
 <body>
 <div class="wrap" role="main">
   <header role="none" class="top noprint">
-    <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="hub" href="https://rmilburn1980.github.io/index.html">&larr; Portfolio Hub</a><a class="hub" href="https://rmilburn1980.github.io/ehs-dashboard/">EHS Readiness Dashboard</a><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a></div>
+    <nav class="hublinks" aria-label="Portfolio" style="display:flex;flex-wrap:wrap;gap:8px"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/ehs-dashboard/">EHS Readiness Dashboard</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></nav>
   </header>
 
   <div class="noprint">
@@ -377,15 +400,20 @@ button:focus-visible,summary:focus-visible,a:focus-visible,.q-opt:focus-within{o
 
     <div class="card">
       <h2>Score a workplace: 10 questions</h2>
-      <p class="progress" id="progress" role="status" aria-live="polite"></p>
+      <div class="prog-row"><p class="progress" id="progress" role="status" aria-live="polite"></p><button type="button" id="progNext" data-next>Go to the next unanswered question</button><button type="button" id="progRes" hidden>See the result</button></div>
       <div id="qList"></div>
       <div class="btnrow" style="margin:12px 0 0"><button class="danger" id="resetBtn" type="button">Reset answers</button></div>
     </div>
 
-    <div class="card score-card" id="scoreCard">
-      <h2>Result</h2>
-      <div id="scoreBody" aria-live="polite"></div>
-    </div>
+  </div>
+
+  <div class="card score-card" id="scoreCard" tabindex="-1">
+    <div class="printonly"><h1 style="font-size:16pt;margin:0 0 4px">Regulatory intelligence maturity: self-assessment result</h1><p class="meta" id="printDate" style="margin:0 0 10px"></p></div>
+    <h2>Result</h2>
+    <div id="scoreBody" aria-live="polite"></div>
+    <div class="btnrow noprint" id="resActions" style="margin:14px 0 0" hidden><button class="primary" id="printRes" type="button">Print my result</button><button id="copyRes" type="button">Copy result</button><button id="seeLvl" type="button">See this level in the model</button></div>
+    <div class="res-msg noprint" id="resMsg" role="status"></div>
+    <div class="printonly"><div class="tag" style="margin-top:12px">Answers</div><ol class="ans-list" id="ansList"></ol></div>
   </div>
 
   <div class="card" id="onePager">
@@ -461,11 +489,13 @@ button:focus-visible,summary:focus-visible,a:focus-visible,.q-opt:focus-within{o
     var open = {};
     strip.querySelectorAll('.lvl-card.open').forEach(function(c){ open[c.dataset.n] = true; });
     strip.innerHTML = LEVELS.map(function(l){
-      return '<div class="lvl-card'+(current===l.n?' current':'')+(open[l.n]?' open':'')+'" data-n="'+l.n+'">'+
+      return '<div class="lvl-card'+(current===l.n?' current':'')+(open[l.n]?' open':'')+'" data-n="'+l.n+'" id="lvl'+l.n+'">'+
         '<button type="button" class="lvl-head" aria-expanded="'+(open[l.n]?'true':'false')+'" aria-controls="lvd'+l.n+'">'+
+          (current===l.n?'<span class="you">Your result</span><br>':'')+
           '<span class="ln">LEVEL '+l.n+'</span>'+
           '<span class="lt">'+l.name+'</span>'+
           '<span class="lq">"'+l.q+'"</span>'+
+          '<span class="more">'+(open[l.n]?'Hide details':'What it looks like')+'</span>'+
         '</button>'+
         '<div class="lvl-detail" id="lvd'+l.n+'">'+
           '<p>'+l.looks+'</p>'+
@@ -478,13 +508,14 @@ button:focus-visible,summary:focus-visible,a:focus-visible,.q-opt:focus-within{o
         var card = h.parentElement;
         var isOpen = card.classList.toggle('open');
         h.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        h.querySelector('.more').textContent = isOpen ? 'Hide details' : 'What it looks like';
       });
     });
   }
 
   function renderQuestions(){
     $('qList').innerHTML = QUESTIONS.map(function(q,i){
-      return '<div class="q-block"><div class="qt" id="qt'+i+'"><span class="code">Q'+(i+1)+'</span>'+q.t+(q.hint?' <em>'+q.hint+'</em>':'')+'</div>'+
+      return '<div class="q-block" id="qb'+i+'"><div class="qt" id="qt'+i+'"><span class="code">Q'+(i+1)+'</span>'+q.t+(q.hint?' <em>'+q.hint+'</em>':'')+'</div>'+
         '<div class="q-opts" role="radiogroup" aria-labelledby="qt'+i+'">'+
         q.o.map(function(txt,j){
           var sel = state['q'+i]===j+1;
@@ -509,9 +540,15 @@ button:focus-visible,summary:focus-visible,a:focus-visible,.q-opt:focus-within{o
   function renderResult(){
     var body = $('scoreBody');
     var answered = QUESTIONS.filter(function(_,i){ return state['q'+i]; }).length;
-    $('progress').textContent = answered + ' of 10 answered';
+    var left = QUESTIONS.length - answered;
+    $('progress').textContent = left ? answered + ' of 10 answered. ' + left + ' to go.' : 'All 10 answered. Your result is below.';
+    $('progNext').hidden = !left || answered===0; $('progRes').hidden = !!left;
+    $('resetBtn').disabled = answered===0;
+    markSkipped();
+    $('resMsg').innerHTML = '';
     if(answered < QUESTIONS.length){
-      body.innerHTML = '<p class="score-note">Answer all 10 questions to see a level.</p>';
+      body.innerHTML = '<p class="score-note">Answer all 10 questions to see a level. ' + left + ' to go.</p><div class="btnrow" style="margin:0"><button type="button" data-next>Go to the next unanswered question</button></div>';
+      $('resActions').hidden = true; current = null;
       renderStrip(null);
       return;
     }
@@ -535,8 +572,61 @@ button:focus-visible,summary:focus-visible,a:focus-visible,.q-opt:focus-within{o
       '<div class="tag" style="margin-top:12px">Next moves</div><ul class="list">'+lvl.moves.map(function(h){return '<li>'+h+'</li>';}).join('')+'</ul>'+
       (gaps.length ? '<p class="meta" style="margin:12px 0 0">Lowest scoring areas: '+gaps.map(function(g){return g.short;}).join(', ')+'</p>' : '')+
       '<p class="meta" style="margin:8px 0 0">Score bands (my own): L1 10 to 15, L2 16 to 21, L3 22 to 28, L4 29 to 34, L5 35 to 40. Not applicable answers are left out and the total scaled to 40. Applicability decided by one person\'s judgement caps the result at Level 2.</p>';
+    $('resActions').hidden = false; current = {lvl:lvl, total:total, raw:raw, na:na, capped:capped, band:band, gaps:gaps};
+    $('seeLvl').textContent = 'See Level '+lvl.n+' in the model';
+    $('ansList').innerHTML = QUESTIONS.map(function(q,i){ var v=state['q'+i]; return '<li><strong>'+q.short+':</strong> '+(v==='na'?q.na:q.o[v-1])+'</li>'; }).join('');
     renderStrip(lvl.n);
   }
+  var current = null;
+  function markSkipped(){
+    var last = -1; QUESTIONS.forEach(function(_,i){ if(state['q'+i]) last = i; });
+    QUESTIONS.forEach(function(_,i){ var b=$('qb'+i); if(b) b.classList.toggle('missing', !state['q'+i] && i<last); });
+  }
+  function flash(el){ el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+  function goNext(){
+    var i = -1; QUESTIONS.some(function(_,k){ if(!state['q'+k]){ i=k; return true; } return false; });
+    if(i<0){ goResult(); return; }
+    var b = $('qb'+i); b.scrollIntoView({block:'center'}); var r = b.querySelector('input'); if(r) r.focus({preventScroll:true}); flash(b);
+  }
+  function goResult(){ var c=$('scoreCard'); c.scrollIntoView({block:'start'}); c.focus({preventScroll:true}); }
+  document.addEventListener('click', function(e){ var t=e.target.closest && e.target.closest('[data-next]'); if(t) goNext(); });
+  $('progRes').addEventListener('click', goResult);
+  function resultText(){
+    var c = current, l = c.lvl, d = new Date();
+    var lines = ['Regulatory intelligence maturity: self-assessment result ('+d.toLocaleDateString('en-GB')+')',
+      'Score: '+c.total+' / 40. Level '+l.n+': '+l.name+'.'];
+    if(c.na) lines.push(c.na+' question'+(c.na>1?'s':'')+' marked not applicable, so the score is scaled from '+c.raw+'.');
+    if(c.capped) lines.push('The total points to Level '+c.band.lvl+', but applicability decided by one person\'s judgement holds the result at Level 2.');
+    lines.push('', l.looks, '', 'What typically holds a workplace here:');
+    l.holds.forEach(function(h){ lines.push('- '+h); });
+    lines.push('', 'Next moves:'); l.moves.forEach(function(h){ lines.push('- '+h); });
+    if(c.gaps.length) lines.push('', 'Lowest scoring areas: '+c.gaps.map(function(g){return g.short;}).join(', ')+'.');
+    lines.push('', 'Answers:');
+    QUESTIONS.forEach(function(q,i){ var v=state['q'+i]; lines.push('Q'+(i+1)+' '+q.short+': '+(v==='na'?q.na:q.o[v-1])); });
+    lines.push('', 'Self-assessment using a level model summarised from Enhesa\'s EHS regulatory intelligence maturity model. Not an audit, a certification or advice.');
+    return lines.join('\n');
+  }
+  function resSay(t){ var m=$('resMsg'); m.innerHTML=''; var p=document.createElement('p'); p.style.margin='0'; p.textContent=t; m.appendChild(p); return m; }
+  $('copyRes').addEventListener('click', function(){
+    var txt = resultText();
+    function manual(){ var m=resSay('This browser would not copy it. Select the text below and copy it yourself.'); var ta=document.createElement('textarea'); ta.readOnly=true; ta.value=txt; ta.setAttribute('aria-label','Result text'); m.appendChild(ta); ta.focus(); ta.select(); }
+    try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ resSay('Result copied. Paste it into a note, email or report.'); }, manual); } else manual(); }catch(e){ manual(); }
+  });
+  $('printRes').addEventListener('click', function(){
+    $('printDate').textContent = 'Printed '+new Date().toLocaleDateString('en-GB')+'. A self-assessment, not an audit, a certification or advice.';
+    document.body.classList.add('print-result'); window.print();
+  });
+  window.addEventListener('afterprint', function(){ document.body.classList.remove('print-result'); });
+  $('seeLvl').addEventListener('click', function(){
+    if(!current) return; var n=current.lvl.n, card=$('lvl'+n), h=card.querySelector('.lvl-head');
+    if(!card.classList.contains('open')) h.click();
+    card.scrollIntoView({block:'center'}); h.focus({preventScroll:true}); flash(card);
+  });
+  var barFn = null;
+  function hideBar(){ barFn=null; $('undoBar').innerHTML=''; }
+  function showBar(text,label,fn){ var u=$('undoBar'); barFn=fn||null; u.innerHTML=''; var sp=document.createElement('span'); sp.textContent=text; u.appendChild(sp); var first=null;
+    if(label&&fn){ var b=document.createElement('button'); b.type='button'; b.textContent=label; b.onclick=function(){ var f=barFn; hideBar(); if(f) f(); }; u.appendChild(b); first=b; }
+    var x=document.createElement('button'); x.type='button'; x.textContent='Dismiss'; x.onclick=hideBar; u.appendChild(x); (first||x).focus({preventScroll:true}); }
 
   function renderOnePager(){
     $('opTable').innerHTML =
@@ -548,11 +638,14 @@ button:focus-visible,summary:focus-visible,a:focus-visible,.q-opt:focus-within{o
   }
 
   $('resetBtn').addEventListener('click', function(){
-    if(confirm('Reset all answers? This cannot be undone.')){
-      state = {}; save(); renderQuestions(); renderResult();
-    }
+    var prev = JSON.parse(JSON.stringify(state)), n = Object.keys(prev).length;
+    if(!n) return;
+    state = {}; save(); renderQuestions(); renderResult();
+    showBar('Answers reset ('+n+' cleared).', 'Undo', function(){
+      state = prev; save(); renderQuestions(); renderResult(); $('resetBtn').focus();
+    });
   });
-  $('printBtn').addEventListener('click', function(){ window.print(); });
+  $('printBtn').addEventListener('click', function(){ document.body.classList.remove('print-result'); window.print(); });
 
   renderQuestions();
   renderResult();
@@ -560,6 +653,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible,.q-opt:focus-within{o
 })();
 </script>
 <style>.rm-disc{max-width:900px;margin:24px auto;padding:0 16px 24px;font:13px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#c9c8e6;text-align:center}@media print{.rm-disc{color:#000!important}}</style>
+<div id="undoBar" role="status"></div>
 <footer><p class="rm-disc" role="note">Decision support only. It does not replace a competent person's judgement, a formal assessment or your own legal duties, and nothing here is a certification, audit result or proof of compliance. Provided free and as is, without warranty. Your answers stay in this browser and are not sent anywhere.</p></footer>
 <script>
 /* Keyboard access to sideways-scrolling tables and charts: a box that scrolls
