@@ -36,11 +36,12 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-ap
 a{color:var(--accent)}
 .wrap{max-width:1000px;margin:0 auto;padding:16px 16px 48px}
 header.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:8px}
-.hub{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:8px;color:var(--accent);text-decoration:none;font-size:15px;background:var(--panel)}
+.hub{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;color:var(--accent);text-decoration:none;font-size:15px;background:var(--panel)}
 .hub:hover{border-color:var(--accent)}
 h1{margin:12px 0 4px;font-size:1.7rem;line-height:1.2}
 .sub{margin:0 0 16px;color:var(--muted)}
 h2{font-size:.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0 0 14px}
+.card>h2{font-size:1.05rem;letter-spacing:.6px;color:var(--text)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px}
 details.help{margin-bottom:16px}
 details.help summary{cursor:pointer;font-weight:600;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);list-style:none}
@@ -49,18 +50,19 @@ details.help .body{padding:12px 16px;background:var(--panel);border:1px solid va
 details.help ul{margin:6px 0 12px;padding-left:20px}
 label{display:block;font-size:.85rem;color:var(--muted);margin:0 0 4px}
 input,select,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;font-size:16px}
-textarea{resize:vertical;min-height:44px;overflow:hidden}
-input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+textarea{resize:vertical;min-height:44px;overflow:hidden;display:block}
+input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+input,select{min-height:44px}
 .grid{display:grid;gap:12px}
 .g2{grid-template-columns:1fr 1fr}
 .g3{grid-template-columns:1fr 1fr 1fr}
 .full{grid-column:1/-1}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-button{font:inherit;font-size:15px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer}
+button{font:inherit;font-size:15px;min-height:44px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer}
 button:hover{border-color:var(--accent)}
 button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
 button.danger:hover{border-color:var(--bad);color:var(--bad)}
-button.small{padding:5px 10px;font-size:14px}
+button.small{padding:8px 12px;font-size:14px}
 .why{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
 .why.root{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .whyhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
@@ -68,8 +70,9 @@ button.small{padding:5px 10px;font-size:14px}
 .q{color:var(--muted);font-size:.9rem;margin:0 0 8px;overflow-wrap:anywhere}
 .because{text-align:center;color:var(--muted);font-size:.85rem;margin:6px 0}
 .because::before{content:"\2193  because"}
-.rootpick{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--text);margin:0;cursor:pointer}
-.rootpick input{width:auto;accent-color:var(--accent);transform:scale(1.2)}
+.rootpick{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px 0 4px;font-size:.9rem;color:var(--text);margin:0;cursor:pointer;border-radius:8px}
+.rootpick:hover{background:rgba(255,255,255,.05)}
+.rootpick input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--accent)}
 .warn{border:1px solid var(--warn);background:#2B2210;color:var(--warn);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:.95rem}
 .handoff{border:1px solid var(--warn);background:#2B2210;border-radius:var(--radius);padding:12px 14px;margin:0 0 16px}
 .handoff p{margin:0 0 8px}
@@ -94,25 +97,43 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
 .foot{color:var(--muted);font-size:.85rem;margin-top:24px}
 .saved{color:var(--muted);font-size:.85rem;align-self:center}
 .printonly{display:none}
-.confirm-overlay{position:fixed;inset:0;background:rgba(4,8,16,.65);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
-.confirm-overlay[hidden]{display:none}
-.confirm-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;max-width:380px;width:100%}
-.confirm-box p{margin:0 0 18px;font-size:.95rem;line-height:1.4}
-.confirm-actions{display:flex;justify-content:flex-end;gap:10px}
+/* header: portfolio links, saved status and the File and data menu */
+header.top{position:relative}
+nav.hublinks{display:flex;flex-wrap:wrap;gap:8px}
+.hdr-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.filemenu{position:relative}
+.filemenu>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-weight:600;font-size:15px;cursor:pointer;list-style:none}
+.filemenu>summary::-webkit-details-marker{display:none}
+.filemenu>summary::after{content:"\25BE";font-size:12px}
+.filemenu[open]>summary::after{content:"\25B4"}
+.fm-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:25;width:min(380px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.6);text-align:left}
+.fm-pop .fh{margin:0;color:var(--muted);font-size:.85rem}
+.fm-pop>button{width:100%;text-align:left}
+.fm-pop hr{border:0;border-top:1px solid var(--line);margin:2px 0;width:100%}
+.msg{font-size:.9rem}.msg p{margin:4px 0 8px}.msg .err{color:#ff8f8f;font-weight:600}.msg .btns{display:flex;gap:8px;flex-wrap:wrap}
+.msg:empty{display:none}
+#undoBar:empty{display:none}
+#undoBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);padding:8px 10px 8px 16px;border:1px solid var(--accent);border-radius:12px;background:var(--panel2);box-shadow:0 12px 32px rgba(0,0,0,.6);font-size:.95rem}
+#undoBar span{flex:1 1 220px;max-width:560px}
+#rmLogBox summary{min-height:44px;display:flex;align-items:center}
+#rmLogBox button,#rmLogBox input,[id^=rmGuard] button{min-height:44px!important}
+@media (max-width:720px){.filemenu{position:static}.fm-pop{right:auto;left:0}.hub{font-size:14px;padding:8px 11px}}
 @media (max-width:720px){
   .g2,.g3,.check{grid-template-columns:1fr}
   table.actions,table.actions tbody,table.actions tr,table.actions td{display:block;width:100%;min-width:0}
   table.actions th:nth-child(n){width:auto}
   table.actions thead{display:none}
-  table.actions tr{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
-  table.actions td{padding:0 0 8px}
+  table.actions tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0 10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+  table.actions td{padding:0 0 8px;min-width:0}
+  table.actions td:first-child,table.actions td:last-child{grid-column:1/-1}
+  table.actions td:last-child{padding:0}
   table.actions td::before{content:attr(data-l);display:block;font-size:.8rem;color:var(--muted);margin-bottom:2px}
 }
 @media print{
   @page{size:A4;margin:12mm}
   :root{--bg:#fff;--panel:#fff;--panel2:#fff;--line:#999;--text:#000;--muted:#333;--accent:#0a6b60;--accent-ink:#fff;--warn:#000;--bad:#000;--good:#000}
   body{font-size:11pt;background:#fff;color:#000}
-  .noprint,details.help,.btnrow,.saved,.foot,.hub,.because,.warn,.ok,.checklistcard,button,.confirm-overlay{display:none!important}
+  .noprint,details.help,.btnrow,.saved,.foot,.hub,.because,.warn,.ok,.checklistcard,button,.filemenu,#undoBar{display:none!important}
   .printonly{display:block}
   .card,.why{break-inside:avoid;border:1px solid #999;box-shadow:none;margin-bottom:8px;padding:8px}
   input,select,textarea{border:1px solid #bbb;background:#fff;color:#000;font-size:10pt;padding:3px 5px}
@@ -271,8 +292,23 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
 <body>
 <div class="wrap" role="main">
   <header role="none" class="top noprint">
-    <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="hub" href="https://rmilburn1980.github.io/index.html">&larr; Portfolio Hub</a><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a></div>
-    <span class="saved" id="saved" role="status" aria-live="polite"></span>
+    <nav class="hublinks" aria-label="Portfolio"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></nav>
+    <div class="hdr-r">
+      <span class="saved" id="saved" role="status" aria-live="polite"></span>
+      <details class="filemenu" id="fileMenu"><summary>File and data</summary>
+        <div class="fm-pop">
+          <p class="fh">This analysis is saved only in this browser on this device. Export a backup to keep a copy, or to move it to another device.</p>
+          <button id="btnExport" type="button">Export backup (JSON)</button>
+          <button id="btnImport" type="button">Import a backup</button>
+          <button id="btnPrint" type="button">Print or save as PDF</button>
+          <hr>
+          <button id="btnExample" type="button">Load the example</button>
+          <button class="danger" id="btnClear" type="button">Clear everything</button>
+          <input type="file" id="fileIn" accept="application/json,.json" hidden>
+          <div class="msg" id="fMsg" role="status"></div>
+        </div>
+      </details>
+    </div>
   </header>
 
   <h1>5 Whys Root Cause Tool</h1>
@@ -294,14 +330,6 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
     </div>
   </details>
 
-  <div class="btnrow noprint">
-    <button class="primary" id="btnExample" type="button">Load example</button>
-    <button id="btnPrint" type="button">Print or save as PDF</button>
-    <button id="btnExport" type="button">Export backup</button>
-    <button id="btnImport" type="button">Import backup</button>
-    <button class="danger" id="btnClear" type="button">Clear all</button>
-    <input type="file" id="fileIn" accept="application/json,.json" hidden>
-  </div>
   <div id="handoffBox" class="handoff noprint" hidden></div>
 
   <section class="card">
@@ -362,7 +390,7 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
     </table>
     </div>
     <div class="btnrow noprint" style="margin-top:8px;margin-bottom:0"><button id="btnAddAct" type="button">+ Add action</button><button id="btnSendAct" type="button">Send actions to the corrective action tracker</button></div>
-    <p class="sub noprint" id="sendNote" role="status" style="margin:8px 0 0"></p>
+    <div class="sub noprint msg" id="sendNote" role="status" style="margin:8px 0 0"></div>
   </section>
 
   <section class="card">
@@ -403,18 +431,10 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
   </section>
 
   <p class="foot">5 Whys Root Cause Tool &middot; Continuous Improvement toolkit.<br>
-  Data saves automatically in this browser only. It will not appear on another device or browser. Use Export backup and Import backup to move an analysis between them. The example is based on a real stoppage on Line 8. The action dates and the check date were not recorded at the time, so the completeness check shows them as gaps.</p>
+  Data saves automatically in this browser only. It will not appear on another device or browser. Use Export backup and Import a backup in the File and data menu to move an analysis between them. The example is based on a real stoppage on Line 8. The action dates and the check date were not recorded at the time, so the completeness check shows them as gaps.</p>
 </div>
 
-<div class="confirm-overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmMsg" hidden>
-  <div class="confirm-box">
-    <p id="confirmMsg"></p>
-    <div class="confirm-actions">
-      <button type="button" id="confirmCancel">Cancel</button>
-      <button type="button" class="primary" id="confirmOk">Confirm</button>
-    </div>
-  </div>
-</div>
+<div id="undoBar" class="noprint" role="status"></div>
 
 <script>
 (function(){
@@ -452,26 +472,60 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
     },250);
   }
   function load(){
-    try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.whys&&o.problem){S=o;if(!(S.aid>=1&&S.aid<=999))S.aid=newAid();}}}catch(e){}
+    try{var raw=localStorage.getItem(KEY);if(raw){var c=clean(JSON.parse(raw));if(c)S=c.s;}}catch(e){}
   }
-  function autosize(el){el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px';}
+  /* Check a saved or imported analysis in full before anything on the page changes. Returns null if it is not one. */
+  var REV=['','yes','unsure','no'],EFF=['','effective','partial','ineffective'],EVS=['','gemba','data','assumed'];
+  function str(v,n){return typeof v==='string'?v.slice(0,n):(typeof v==='number'&&isFinite(v)?String(v).slice(0,n):'');}
+  function day(v){return typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:'';}
+  function obj(v){return v&&typeof v==='object'&&!Array.isArray(v);}
+  function clean(o){
+    if(obj(o)&&o.app==='5-whys-tool'&&obj(o.data))o=o.data;
+    if(!obj(o)||!obj(o.problem)||!Array.isArray(o.whys))return null;
+    var b=blank(),bad=0,p=o.problem,v=obj(o.verify)?o.verify:{};
+    b.problem={area:str(p.area,200),date:day(p.date),owner:str(p.owner,100),statement:str(p.statement,2000),size:str(p.size,600)};
+    var W=[];o.whys.forEach(function(w,i){if(i>=8||!obj(w)){bad++;return;}W.push({why:str(w.why,1000),evidence:str(w.evidence,1000),status:EVS.indexOf(w.status)>-1?w.status:''});});
+    while(W.length<2)W.push(mkWhy());
+    b.whys=W;
+    b.rootIdx=(typeof o.rootIdx==='number'&&o.rootIdx%1===0&&o.rootIdx>=0&&o.rootIdx<W.length)?o.rootIdx:-1;
+    b.rootText=str(o.rootText,1000);
+    var cats=[].map.call($('category').options,function(x){return x.value;});
+    b.category=cats.indexOf(o.category)>-1?o.category:'';
+    b.reverse=REV.indexOf(o.reverse)>-1?o.reverse:'';
+    var A=[];(Array.isArray(o.actions)?o.actions:[]).forEach(function(a,i){if(i>=50||!obj(a)){bad++;return;}
+      A.push({text:str(a.text,600),type:TYPES.indexOf(a.type)>-1?a.type:'Corrective',owner:str(a.owner,100),due:day(a.due),status:ASTAT.indexOf(a.status)>-1?a.status:'Open'});});
+    b.actions=A.length?A:[mkAct()];
+    b.verify={measure:str(v.measure,600),target:str(v.target,200),checkDate:day(v.checkDate),result:str(v.result,1000),effective:EFF.indexOf(v.effective)>-1?v.effective:''};
+    b.aid=(typeof o.aid==='number'&&o.aid>=1&&o.aid<=999)?Math.floor(o.aid):newAid();
+    b.ex=o.ex===true;b.source=cleanSrc(o.source);
+    return {s:b,bad:bad};
+  }
+  function isBlank(){var p=S.problem,v=S.verify;
+    return !(p.area||p.date||p.owner||p.statement||p.size||S.rootText||S.category||S.reverse||v.measure||v.target||v.checkDate||v.result||v.effective)&&
+      !S.whys.some(function(w){return w.why||w.evidence||w.status;})&&!S.actions.some(function(a){return a.text||a.owner||a.due;});}
+  function hasOwnWork(){return !S.ex&&!isBlank();}
+  /* in-page bar with Undo, in place of confirm boxes */
+  var barFn=null;
+  function hideBar(){barFn=null;$('undoBar').innerHTML='';}
+  function showBar(text,label,fn){var u=$('undoBar');barFn=fn||null;u.innerHTML='';u.appendChild(el('span',{text:text}));var first=null;
+    if(label&&fn){first=el('button',{type:'button',class:'small',text:label});first.onclick=function(){var f=barFn;hideBar();if(f)f();};u.appendChild(first);}
+    var x=el('button',{type:'button',class:'small',text:'Dismiss'});x.onclick=hideBar;u.appendChild(x);(first||x).focus({preventScroll:true});}
+  function replaceS(next,doneText){var prev=isBlank()?null:JSON.parse(JSON.stringify(S));
+    hideBar();S=next;fullRender();save();
+    if(prev)showBar(doneText,'Undo',function(){var c=clean(prev);if(c){S=c.s;fullRender();save();}});else showBar(doneText);}
+  function fsay(t,err){var m=$('fMsg');m.innerHTML='';var p=el('p',{text:t});if(err){p.className='err';p.setAttribute('role','alert');}m.appendChild(p);$('fileMenu').open=true;}
+  function askHere(box,text,okLabel,fn,back){box.innerHTML='';
+    var ok=el('button',{type:'button',class:'small primary',text:okLabel}),no=el('button',{type:'button',class:'small',text:'Cancel'});
+    ok.onclick=function(){box.innerHTML='';fn();};no.onclick=function(){box.innerHTML='';if(back)back.focus();};
+    box.appendChild(el('p',{text:text}));box.appendChild(el('div',{class:'btns',style:'display:flex;gap:8px;flex-wrap:wrap'},[ok,no]));ok.focus();}
+  function askInMenu(text,okLabel,fn,back){$('fileMenu').open=true;askHere($('fMsg'),text,okLabel,fn,back);}
+  function autosize(el){if(!el.getAttribute('rows'))el.setAttribute('rows','1');el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px';}
   function autosizeAll(){var t=document.querySelectorAll('textarea');for(var i=0;i<t.length;i++)autosize(t[i]);}
   function el(tag,attrs,kids){
     var e=document.createElement(tag);
     if(attrs)for(var k in attrs){if(k==='text')e.textContent=attrs[k];else if(k==='class')e.className=attrs[k];else e.setAttribute(k,attrs[k]);}
     if(kids)kids.forEach(function(c){if(c)e.appendChild(c);});
     return e;
-  }
-  function askConfirm(msg,onOk,noCancel){
-    var ov=$('confirmOverlay'),ok=$('confirmOk'),cancel=$('confirmCancel');
-    $('confirmMsg').textContent=msg;
-    cancel.hidden=!!noCancel;ok.textContent=noCancel?'OK':'Confirm';
-    ov.hidden=false;ok.focus();
-    function done(){ov.hidden=true;ok.onclick=null;cancel.onclick=null;document.removeEventListener('keydown',esc);}
-    function esc(e){if(e.key==='Escape')done();}
-    document.addEventListener('keydown',esc);
-    ok.onclick=function(){done();if(onOk)onOk();};
-    cancel.onclick=done;
   }
   function trunc(s,n){s=(s||'').trim();return s.length>n?s.slice(0,n-1)+'...':s;}
 
@@ -512,9 +566,16 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
       if(S.whys.length>2){
         var rm=el('button',{type:'button',class:'small danger',text:'Remove','aria-label':'Remove why '+(i+1)});
         rm.onclick=function(){
+          var gone=S.whys[i],wasRoot=S.rootIdx===i;
           S.whys.splice(i,1);
           if(S.rootIdx===i)S.rootIdx=-1;else if(S.rootIdx>i)S.rootIdx--;
           renderWhys();derive();save();
+          showBar('Why '+(i+1)+' removed.','Undo',function(){
+            if(S.whys.length>=8){showBar('There are already 8 whys, so it could not be put back.');return;}
+            var at=Math.min(i,S.whys.length);S.whys.splice(at,0,gone);
+            if(wasRoot)S.rootIdx=at;else if(S.rootIdx>=at)S.rootIdx++;
+            renderWhys();derive();save();var t=$('why_'+at);if(t)t.focus();
+          });
         };
         right.appendChild(rm);
       }
@@ -568,7 +629,10 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
       var rmTd=el('td',{class:'noprint'});
       if(S.actions.length>1){
         var rm=el('button',{type:'button',class:'small danger',text:'Remove','aria-label':'Remove action '+(i+1)});
-        rm.onclick=function(){S.actions.splice(i,1);renderActs();derive();save();};
+        rm.onclick=function(){
+          var gone=S.actions[i];S.actions.splice(i,1);renderActs();derive();save();
+          showBar('Action '+(i+1)+' removed.','Undo',function(){var at=Math.min(i,S.actions.length);S.actions.splice(at,0,gone);renderActs();derive();save();});
+        };
         rmTd.appendChild(rm);
       }
       tr.appendChild(rmTd);
@@ -648,7 +712,7 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
 
   /* ---------- example ---------- */
   function example(){
-    S={
+    return {
       problem:{area:'Line 8, front panels',date:'',owner:'',
         statement:'The line ran out of front panels. The build is sequenced and the front panel can only be fitted in its own bay, so the whole line stopped until panels arrived the next day.',
         size:'Half a day lost, 4 units held up, 46 people affected across the whole line'},
@@ -670,7 +734,6 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
       verify:{measure:'Recurrence of running out of front panels because damaged stock was still on the MRB system',target:'No recurrence',checkDate:'',result:'It did not happen again. The check date and the period checked were not recorded at the time.',effective:'effective'},
       aid:newAid(),ex:true,source:null
     };
-    fullRender();save();
   }
 
   function fullRender(){bindStatic();renderWhys();renderActs();derive();autosizeAll();if($('srcLine'))showSource();}
@@ -679,22 +742,26 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
   $('btnAddWhy').onclick=function(){if(S.whys.length<8){S.whys.push(mkWhy());renderWhys();derive();save();}};
   $('btnAddAct').onclick=function(){S.actions.push(mkAct());renderActs();derive();save();};
   $('btnExample').onclick=function(){
-    var has=S.problem.statement.trim()||S.whys.some(function(w){return w.why.trim();});
-    if(has){askConfirm('Replace your current analysis with the example? Export a backup first if you want to keep it.',example);}
-    else{example();}
+    function go(mine){if(mine)exportBackup();$('fileMenu').open=false;replaceS(example(),'Example loaded.'+(mine?' Your own analysis downloaded as a backup first.':''));}
+    if(hasOwnWork())askInMenu('Replace your analysis with the example? Your own analysis downloads as a backup first, and you can undo this.','Load the example',function(){go(true);},$('btnExample'));
+    else go(false);
   };
   $('btnClear').onclick=function(){
-    askConfirm('Clear the whole analysis? This cannot be undone. Export a backup first if you want to keep it.',function(){S=blank();fullRender();save();});
+    if(isBlank()){fsay('There is nothing to clear.');return;}
+    $('fileMenu').open=false;replaceS(blank(),'Analysis cleared.');
   };
-  $('btnPrint').onclick=function(){autosizeAll();window.print();};
+  $('btnPrint').onclick=function(){$('fileMenu').open=false;autosizeAll();window.print();};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('fileMenu').open){$('fileMenu').open=false;$('fileMenu').querySelector('summary').focus();}});
+  document.addEventListener('click',function(e){if(!e.isTrusted||!e.target.isConnected)return;var m=$('fileMenu');if(m.open&&!m.contains(e.target))m.open=false;},true);
+  $('fileMenu').addEventListener('toggle',function(){if(!$('fileMenu').open)$('fMsg').innerHTML='';});
   window.addEventListener('beforeprint',autosizeAll);
   function exportBackup(){
-    var blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+    var blob=new Blob([JSON.stringify({app:'5-whys-tool',version:2,saved:new Date().toISOString(),data:S},null,2)],{type:'application/json'});
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download='5-whys-backup.json';document.body.appendChild(a);a.click();
+    a.download='5-whys-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
   }
-  $('btnExport').onclick=exportBackup;
+  $('btnExport').onclick=function(){exportBackup();fsay('Backup downloaded. Keep it somewhere safe: it is the only copy outside this browser.');};
 
   /* ---------- links to other tools ---------- */
 /* Hand-offs between portfolio tools: a short queue in this browser only. A person always chooses whether to use one. */
@@ -720,16 +787,16 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
     box.textContent='';box.hidden=!list.length;if(!list.length)return;
     var x=list[list.length-1],d=x.data;
     box.appendChild(el('p',{},[el('strong',{text:'Sent from the '+x.from.tool+', '+x.from.ref+'. '}),document.createTextNode('"'+trunc(d.statement,160)+'"'+(list.length>1?' ('+(list.length-1)+' more waiting)':''))]));
-    box.appendChild(el('p',{class:'sub',text:hasWork()?'Using it starts a new analysis. Your current one downloads as a backup first.':'Using it fills in the problem statement. Nothing is filled in until you choose.'}));
+    box.appendChild(el('p',{class:'sub',text:hasOwnWork()?'Using it starts a new analysis. Your current one downloads as a backup first, and you can undo it.':'Using it fills in the problem statement. Nothing is filled in until you choose.'}));
     var use=el('button',{type:'button',class:'primary',text:'Start a 5 Whys from this'}),not=el('button',{type:'button',text:'Not now'}),bin=el('button',{type:'button',text:'Discard it'});
     use.onclick=function(){
       function go(){
-        if(hasWork())exportBackup();
+        if(hasOwnWork())exportBackup();
         var b=blank();b.problem.area=String(d.area||'').slice(0,200);b.problem.date=/^\d{4}-\d{2}-\d{2}$/.test(d.date||'')?d.date:'';b.problem.owner=String(d.owner||'').slice(0,100);
         b.problem.statement=String(d.statement||'').slice(0,1000);b.problem.size=String(d.size||'').slice(0,400);b.ex=d.ex===true;b.source=cleanSrc({tool:x.from.tool,ref:x.from.ref,url:x.from.url,made:x.made});
-        S=b;HANDOFF.drop(x.id);fullRender();save();showHandoff();$('p_statement')&&$('p_statement').focus();
+        var mine=hasOwnWork();HANDOFF.drop(x.id);replaceS(b,'Started from '+x.from.ref+'.'+(mine?' Your own analysis downloaded as a backup first.':''));showHandoff();
       }
-      if(hasWork())askConfirm('Start a new 5 Whys from '+x.from.ref+'? Your current analysis downloads as a backup first, then it is replaced.',go);else go();
+      go();
     };
     not.onclick=function(){later[x.id]=1;showHandoff();};
     bin.onclick=function(){HANDOFF.drop(x.id);showHandoff();};
@@ -739,7 +806,7 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
     var note=$('sendNote'),TK='rmilburn-action-tracker-v1',BASE=6000000+S.aid*1000;
     var list=S.actions.map(function(a,i){return {a:a,i:i};}).filter(function(x){return x.a.text.trim();}).slice(0,999);
     if(!list.length){note.textContent='There are no actions with wording to send.';return;}
-    askConfirm('Send '+list.length+' action'+(list.length===1?'':'s')+' to the corrective action tracker? Sending again updates them there.',function(){
+    askHere(note,'Send '+list.length+' action'+(list.length===1?'':'s')+' to the corrective action tracker? Sending again updates them there.','Send',function(){
       var cur={actions:[]};try{var dd=JSON.parse(localStorage.getItem(TK));if(dd&&Array.isArray(dd.actions))cur=dd;}catch(e){}
       var kept=cur.actions.filter(function(z){return !(z&&z.id>=BASE&&z.id<BASE+1000);});
       var src=S.source?' Started from '+S.source.ref+' in the '+S.source.tool+'.':'';
@@ -752,7 +819,7 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
         note.textContent='Sent '+list.length+' action'+(list.length===1?'':'s')+' to the tracker. Checks are not carried across, so each one needs its own check there.';
         note.appendChild(document.createTextNode(' '));note.appendChild(el('a',{href:'corrective-action-tracker.html',text:'Open the tracker'}));
       }catch(e){note.textContent='This browser would not let the page write to the tracker. Nothing was sent.';}
-    });
+    },$('btnSendAct'));
   };
   /* Send on to SPC and TWI. The other tool asks before it uses anything. */
   function fromRef(){var t=trunc(S.problem.statement,60);return t?'"'+t+'"':'an analysis';}
@@ -767,24 +834,19 @@ table.actions td{padding:0 6px 8px 0;vertical-align:top}
   };
   window.addEventListener('storage',function(e){if(e.key===HANDOFF.KEY)showHandoff();});
 
-  $('btnImport').onclick=function(){$('fileIn').click();};
+  $('btnImport').onclick=function(){$('fMsg').innerHTML='';$('fileIn').click();};
   $('fileIn').onchange=function(e){
-    var f=e.target.files[0];if(!f)return;
+    var f=e.target.files[0];e.target.value='';if(!f)return;
+    if(f.size>2000000){fsay('That file is too big to be a 5 Whys backup. Nothing was changed.',true);return;}
     var r=new FileReader();
+    r.onerror=function(){fsay('That file could not be read. Nothing was changed.',true);};
     r.onload=function(){
-      try{
-        var o=JSON.parse(r.result);
-        if(!o||!Array.isArray(o.whys)||!o.problem)throw new Error('bad');
-        var b=blank();
-        S={problem:Object.assign(b.problem,o.problem),whys:o.whys.slice(0,8).map(function(w){return Object.assign(mkWhy(),w);}),
-           rootIdx:typeof o.rootIdx==='number'?o.rootIdx:-1,rootText:o.rootText||'',category:o.category||'',reverse:o.reverse||'',
-           actions:(Array.isArray(o.actions)&&o.actions.length?o.actions:[mkAct()]).map(function(a){return Object.assign(mkAct(),a);}),
-           verify:Object.assign(b.verify,o.verify||{}),aid:(o.aid>=1&&o.aid<=999)?o.aid:newAid(),ex:o.ex===true,source:cleanSrc(o.source)};
-        if(S.whys.length<2)S.whys=[mkWhy(),mkWhy()];
-        if(S.rootIdx>=S.whys.length)S.rootIdx=-1;
-        fullRender();save();
-      }catch(err){askConfirm('That file is not a valid 5 Whys backup.',null,true);}
-      e.target.value='';
+      var c=null;try{c=clean(JSON.parse(r.result));}catch(err){c=null;}
+      if(!c){fsay('That file is not a 5 Whys backup. Nothing was changed.',true);return;}
+      var skip=c.bad?' '+c.bad+' unusable entr'+(c.bad===1?'y was':'ies were')+' left out.':'';
+      function go(mine){if(mine)exportBackup();$('fileMenu').open=false;replaceS(c.s,'Backup loaded.'+skip+(mine?' Your own analysis downloaded as a backup first.':''));}
+      if(hasOwnWork())askInMenu('Load this backup in place of your analysis? Your own analysis downloads as a backup first, and you can undo this.'+skip,'Load the backup',function(){go(true);},$('btnImport'));
+      else go(false);
     };
     r.readAsText(f);
   };
