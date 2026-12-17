@@ -28,13 +28,21 @@ h3{font-size:17px;margin:14px 0 6px}
 p{margin:8px 0}
 a{color:var(--cyan)}
 .muted{color:var(--muted);font-size:15px}
-.hub{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);text-decoration:none;margin:0 0 12px}
+.hub{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);text-decoration:none}
+nav.hublinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .label{display:inline-block;border:1px solid var(--amber);color:var(--amber);border-radius:99px;padding:2px 12px;font-size:14px;margin:0 0 8px}
 .lead{font-size:19px;color:var(--text)}
-nav.days{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-nav.days a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);text-decoration:none;color:var(--text);font-size:15px}
+nav.days{position:sticky;top:0;z-index:5;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;margin:16px -16px;padding:8px 16px;background:var(--bg);border-bottom:1px solid transparent;scrollbar-width:none}
+nav.days::-webkit-scrollbar{display:none}
+nav.days.stuck{border-bottom-color:var(--line)}
+nav.days a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);text-decoration:none;color:var(--text);font-size:15px;white-space:nowrap}
+nav.days a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:600}
+.nextp{text-align:right;margin:12px 0 0}
+.nextp a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 2px;font-size:15px}
+.hnote{color:var(--muted);font-size:14px;margin:6px 0 0}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.day{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,#a99bff);border-radius:16px;padding:16px 18px;margin:18px 0;scroll-margin-top:12px}
+.day,.close{scroll-margin-top:76px}
+.day{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,#a99bff);border-radius:16px;padding:16px 18px;margin:18px 0}
 .kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--c,#a99bff);font-weight:600;margin:0}
 .tool{display:inline-flex;align-items:center;min-height:44px;margin:10px 10px 0 0;padding:8px 14px;border-radius:10px;background:var(--accent);color:var(--ink);font-weight:600;text-decoration:none;border:0;font:inherit;font-size:16px;cursor:pointer}
 .tool.sec{background:transparent;color:var(--cyan);border:1px solid var(--line)}
@@ -67,18 +75,18 @@ summary{cursor:pointer;color:var(--accent);padding:8px 0;min-height:44px;display
 ul.points{margin:6px 0;padding-left:22px}
 ul.points li{margin:0 0 6px}
 .rm-disc{font-size:13px;color:var(--muted);text-align:center;margin:28px 0 0}
-@media print{html,body{background:#fff;color:#000}.hub,nav.days,.tool,.msg{display:none}.day,.show,.close{border-color:#999;background:#fff;break-inside:avoid}.muted,.kicker,.tag,a{color:#000}}
+@media print{html,body{background:#fff;color:#000}.hub,nav.days,.tool,.msg,.hnote,.nextp{display:none}.day,.show,.close{border-color:#999;background:#fff;break-inside:avoid}.muted,.kicker,.tag,a{color:#000}}
 </style>
 </head>
 <body>
 <main>
-<nav aria-label="Portfolio"><a class="hub" href="https://rmilburn1980.github.io/">&larr; Portfolio hub</a></nav>
+<nav class="hublinks" aria-label="Portfolio"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></nav>
 <span class="label">Worked example. The line, people and figures are made up.</span>
 <h1>A week on Line 1</h1>
 <p class="lead">On Monday, first pass yield drops. By Friday the cause is fixed at the root, the people are retrained, and the chart is being watched to prove it holds. This is how I would run that week, step by step, with the tools I built.</p>
-<p class="muted">About two minutes to read. Each day says what happened, what the tool showed, and the decision. Open any tool to try it; they start with matching demo data.</p>
+<p class="muted">About two minutes to read. Each day says what happened, what the tool showed, and the decision. Buttons that say &ldquo;with this&rdquo; open the tool with this week&rsquo;s problem ready to use, and the tool asks before it fills anything in. The other buttons open each tool with its own example.</p>
 <nav class="days" aria-label="Days of the week">
-<a href="#mon">Monday: the signal</a><a href="#tue">Tuesday: it comes back</a><a href="#wed">Wednesday: the cause</a><a href="#thu">Thursday: the fix</a><a href="#fri">Friday: the proof</a><a href="#next">Next fortnight</a>
+<a href="#mon">Monday</a><a href="#tue">Tuesday</a><a href="#wed">Wednesday</a><a href="#thu">Thursday</a><a href="#fri">Friday</a><a href="#next">Next fortnight</a>
 </nav>
 
 <section class="day" id="mon" style="--c:#ff9a9a" aria-labelledby="mon-h">
@@ -96,6 +104,7 @@ ul.points li{margin:0 0 6px}
 </div>
 <p class="decide"><b>Decision:</b> contain first. Every nearside seal gets a torch check before the water test, owned by the Bay 5 key operative, so no gap reaches a customer while we find the cause. The issue goes on the handover log so nights know.</p>
 <a class="tool" href="leader-standard-work.html">Open Leader standard work</a><a class="tool sec" href="daily-management-board.html">Open the Daily management board</a>
+<p class="nextp"><a href="#tue">Next: Tuesday, it comes back <span aria-hidden="true">&darr;</span></a></p>
 </section>
 
 <section class="day" id="tue" style="--c:#ffd27a" aria-labelledby="tue-h">
@@ -108,8 +117,10 @@ ul.points li{margin:0 0 6px}
 <p class="muted" style="margin:4px 0 0">Action: torch check every nearside seal before the water test. Owner: key operative, Bay 5. Latest, night shift: "Two more at the lower corner, both caught by the torch check."</p>
 </div>
 <p class="decide"><b>Decision:</b> a fault that keeps coming back needs its cause found, not more checking. I send it from the handover log to the 5 Whys, so the problem statement arrives already written.</p>
-<a class="tool" href="handover-issue-tool.html">Open the Shift handover issue log</a><button type="button" class="tool sec" id="send5w">Send this problem to the 5 Whys</button>
-<p class="msg" id="sendmsg" role="status"></p>
+<a class="tool" href="handover-issue-tool.html">Open the Shift handover issue log</a><button type="button" class="tool sec" data-send="5-whys">Open the 5 Whys with this problem</button>
+<p class="hnote">The 5 Whys opens in this tab with the problem statement ready to use. It asks before it fills anything in.</p>
+<p class="msg" role="status"></p>
+<p class="nextp"><a href="#wed">Next: Wednesday, the cause <span aria-hidden="true">&darr;</span></a></p>
 </section>
 
 <section class="day" id="wed" style="--c:#a99bff" aria-labelledby="wed-h">
@@ -127,7 +138,10 @@ ul.points li{margin:0 0 6px}
 <p style="margin:8px 0 0"><b>Root cause:</b> no standard method for fitting the seal, so training depended on who taught you.</p>
 </div>
 <p class="decide"><b>Decision:</b> three actions, each with an owner, a date and a check by someone else. Write the job breakdown (me, Thursday). Retrain the three fitters (me, by next Friday). Keep the torch check until two clean weeks (Bay 5 key operative). The quality lead checks each one before it closes.</p>
-<a class="tool" href="5-whys-tool.html">Open the 5 Whys</a><a class="tool sec" href="corrective-action-tracker.html">Open the Corrective action tracker</a>
+<button type="button" class="tool" data-send="5-whys">Open the 5 Whys with this problem</button><a class="tool sec" href="corrective-action-tracker.html">Open the Corrective action tracker</a>
+<p class="hnote">The 5 Whys opens in this tab with the problem statement ready to use. It asks before it fills anything in.</p>
+<p class="msg" role="status"></p>
+<p class="nextp"><a href="#thu">Next: Thursday, the fix <span aria-hidden="true">&darr;</span></a></p>
 </section>
 
 <section class="day" id="thu" style="--c:#8fe3b0" aria-labelledby="thu-h">
@@ -145,7 +159,10 @@ ul.points li{margin:0 0 6px}
 </table>
 </div>
 <p class="decide"><b>Decision:</b> train two fitters today with the four TWI steps, the third on Monday. Each gets a named person to go to for help and a follow-up check in a week. Nobody signs themselves off.</p>
-<a class="tool" href="twi-job-instruction.html">Open the TWI Job Instruction builder</a>
+<button type="button" class="tool" data-send="twi">Open the TWI builder with this root cause</button>
+<p class="hnote">The TWI Job Instruction builder opens in this tab with the area and root cause ready to start a breakdown. It asks before it adds anything.</p>
+<p class="msg" role="status"></p>
+<p class="nextp"><a href="#fri">Next: Friday, the proof <span aria-hidden="true">&darr;</span></a></p>
 </section>
 
 <section class="day" id="fri" style="--c:#7fe0f0" aria-labelledby="fri-h">
@@ -158,7 +175,10 @@ ul.points li{margin:0 0 6px}
 <p class="muted" id="limits" style="margin:6px 0 0"></p>
 </div>
 <p class="decide"><b>Decision:</b> the torch check stays until two clean weeks. The quality lead will check the actions before they close, not me. A follow-up on each retrained fitter is booked for next week.</p>
-<a class="tool" href="spc-control-chart.html">Open the SPC control chart</a><a class="tool sec" href="leader-standard-work.html">Open Leader standard work</a>
+<button type="button" class="tool" data-send="spc">Open the SPC chart with this measure</button><button type="button" class="tool sec" id="copyFig">Copy the 20 daily figures</button><a class="tool sec" href="leader-standard-work.html">Open Leader standard work</a>
+<p class="hnote">The SPC chart opens in this tab with the measure and target ready to use, and asks before it fills anything in. It does not bring the figures: copy them first, paste them into its data box, and set the baseline to 15 points to match the limits here.</p>
+<p class="msg" role="status"></p>
+<p class="nextp"><a href="#next">Next: the following fortnight <span aria-hidden="true">&darr;</span></a></p>
 </section>
 
 <section class="close" id="next" aria-labelledby="next-h">
@@ -200,15 +220,49 @@ for(var w=0;w<4;w++)s("text",{x:(x(w*5)+x(w*5+4))/2,y:248,"text-anchor":"middle"
 document.getElementById("limits").textContent="Limits from the first three weeks (individuals chart): average "+f1(mean)+"%, lower limit "+f1(lcl)+"%, upper limit "+f1(ucl)+"%. Red points are outside the limits.";
 var t=document.getElementById("fig"),hr=document.createElement("tr");["Week","Day","First pass yield","Outside the limits?"].forEach(function(h){var th=document.createElement("th");th.scope="col";th.textContent=h;hr.appendChild(th)});var th0=document.createElement("thead");th0.appendChild(hr);t.appendChild(th0);
 var tb=document.createElement("tbody");D.forEach(function(v,i){var tr=document.createElement("tr");[String(Math.floor(i/5)+1),DAYS[i%5],v+"%",v<lcl?"Yes, below":v>ucl?"Yes, above":"No"].forEach(function(c){var td=document.createElement("td");td.textContent=c;tr.appendChild(td)});tb.appendChild(tr)});t.appendChild(tb);
-/* Tuesday: pass the problem to the 5 Whys, which asks before using it. */
-var btn=document.getElementById("send5w"),msg=document.getElementById("sendmsg");
-btn.addEventListener("click",function(){
- var KEY="rm-handoff-v1",q=[];try{q=JSON.parse(localStorage.getItem(KEY))||[];if(!Array.isArray(q))q=[]}catch(e){q=[]}
- q=q.filter(function(h){return !(h&&h.to==="5-whys"&&h.from&&h.from.ref==="Tuesday's problem")});
- q.push({id:"h"+Date.now().toString(36),to:"5-whys",made:new Date().toISOString(),from:{tool:"Week on Line 1 example",ref:"Tuesday's problem",url:"week-on-line-1.html"},
-  data:{area:"Line 1, Bay 5",date:"",owner:"Cell leader",statement:"Window seal leaving a gap at the lower nearside corner. Reported on day shift on Monday and again on nights, all caught by the torch check before the water test.",size:"Six vans reworked on Monday, two more on Monday night. First pass yield 81% against a 92% target.",ex:true}});
- try{localStorage.setItem(KEY,JSON.stringify(q.slice(-20)));location.href="5-whys-tool.html"}catch(e){msg.textContent="This browser would not let the page pass the problem on. Open the 5 Whys and type it in instead."}
+/* Hand-offs: pass this week's problem to another tool, which shows what arrived and asks before using it. */
+var FROM={tool:"Week on Line 1 example",url:"week-on-line-1.html"};
+var STATEMENT="Window seal leaving a gap at the lower nearside corner. Reported on day shift on Monday and again on nights, all caught by the torch check before the water test.";
+var ROOT="No standard method for fitting the nearside window seal, so training depended on who taught you.";
+var SENDS={
+ "5-whys":{ref:"Tuesday's problem",url:"5-whys-tool.html",data:{area:"Line 1, Bay 5",date:"",owner:"Cell leader",statement:STATEMENT,size:"Six vans reworked on Monday, two more on Monday night. First pass yield 81% against a 92% target.",ex:true}},
+ "twi":{ref:"Wednesday's root cause",url:"twi-job-instruction.html",data:{area:"Line 1, Bay 5",statement:STATEMENT,root:ROOT}},
+ "spc":{ref:"Friday's review",url:"spc-control-chart.html",data:{measure:"Daily first pass yield, Line 1 (%)",target:"92%",statement:STATEMENT,root:ROOT}}
+};
+function send(to){
+ var o=SENDS[to],KEY="rm-handoff-v1",q=[];
+ try{q=JSON.parse(localStorage.getItem(KEY))||[];if(!Array.isArray(q))q=[]}catch(e){q=[]}
+ q=q.filter(function(h){return !(h&&h.to===to&&h.from&&h.from.tool===FROM.tool&&h.from.ref===o.ref)});
+ q.push({id:"h"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),to:to,made:new Date().toISOString(),from:{tool:FROM.tool,ref:o.ref,url:FROM.url},data:o.data});
+ try{localStorage.setItem(KEY,JSON.stringify(q.slice(-20)));return true}catch(e){return false}
+}
+function sayIn(el,t){var m=el.closest("section").querySelector(".msg");if(m)m.textContent=t}
+Array.prototype.forEach.call(document.querySelectorAll("[data-send]"),function(b){
+ b.addEventListener("click",function(){var to=b.getAttribute("data-send");
+  if(send(to))location.href=SENDS[to].url;
+  else sayIn(b,"This browser would not let the page pass the problem on. Nothing was sent. Open the tool and type it in instead.");});
 });
+/* Friday: copy the daily figures for pasting into the SPC chart. */
+var copyBtn=document.getElementById("copyFig"),FIGS=D.join(" ");
+function copied(ok){sayIn(copyBtn,ok?"Copied the 20 daily figures. Paste them into the SPC chart's data box.":"Copying is blocked in this browser. Select these and copy them: "+FIGS)}
+copyBtn.addEventListener("click",function(){
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(FIGS).then(function(){copied(true)},function(){copied(fallback())})}else copied(fallback());
+});
+function fallback(){var ta=document.createElement("textarea");ta.value=FIGS;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:-9999px";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);copyBtn.focus();return ok}
+/* Day bar: stays at the top while reading, and marks the day on screen. */
+var nav=document.querySelector("nav.days"),links=nav.querySelectorAll("a"),secs=Array.prototype.map.call(links,function(a){return document.getElementById(a.getAttribute("href").slice(1))}),cur=-1,tick=false;
+function mark(){tick=false;
+ var top=nav.getBoundingClientRect().top;nav.classList.toggle("stuck",top<=0&&window.scrollY>0);
+ var line=nav.offsetHeight+Math.min(160,window.innerHeight*0.3),n=-1;
+ secs.forEach(function(sec,i){if(sec.getBoundingClientRect().top<=line)n=i});
+ if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)n=secs.length-1;
+ if(n===cur)return;cur=n;
+ Array.prototype.forEach.call(links,function(a,i){if(i===n)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+ if(n>=0){var a=links[n],l=a.offsetLeft,r=l+a.offsetWidth;if(l<nav.scrollLeft+16)nav.scrollLeft=l-16;else if(r>nav.scrollLeft+nav.clientWidth-16)nav.scrollLeft=r-nav.clientWidth+16}
+}
+window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(mark)}},{passive:true});
+window.addEventListener("resize",mark);
+mark();
 })();
 </script>
 </body>
