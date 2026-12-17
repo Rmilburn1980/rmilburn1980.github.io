@@ -22,11 +22,11 @@
   --text:#F1F5F9; --muted:#8B9CB5;
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:60px}
+html{scroll-padding-top:150px}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:15px;line-height:1.45}
 a{color:var(--teal)}
 .wrap{max-width:1240px;margin:0 auto;padding:16px}
-header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:8px}
+header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
 h1{font-size:1.6rem;margin:6px 0 0;font-weight:650;line-height:1.2}
 .sub{color:var(--muted);margin:4px 0 0;font-size:.92rem;max-width:70ch}
 .back{font-size:.9rem}
@@ -73,9 +73,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .col h3{margin:0;font-size:1rem;font-weight:650}
 .colnote{color:var(--muted);font-size:.8rem;margin:2px 0 8px}
 .item{display:flex;gap:6px;align-items:flex-start;margin-bottom:6px}
-.item textarea{flex:1;min-width:0;resize:none;overflow:hidden;line-height:1.3;min-height:34px}
-.num{flex:none;width:20px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--teal);font-weight:700;font-variant-numeric:tabular-nums}
-.mini{flex:none;width:30px;height:34px;padding:0;text-align:center;color:var(--muted)}
+.item textarea{flex:1;min-width:0;resize:none;overflow:hidden;line-height:1.3;min-height:44px;padding:11px 9px}
+.num{flex:none;width:20px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--teal);font-weight:700;font-variant-numeric:tabular-nums}
+.mini{flex:none;width:40px;height:44px;padding:0;text-align:center;color:var(--muted)}
 .mini:hover:not(:disabled){color:var(--text)}
 button.add{width:100%;border-style:dashed;color:var(--teal);margin-top:2px}
 .hint{font-size:.82rem;color:var(--muted);margin:8px 0 0}
@@ -169,6 +169,50 @@ input.bad{border-color:var(--red)}
 .menu-pop{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:8px;display:flex;flex-direction:column;gap:10px;max-width:440px}
 .menu-pop .grp{display:flex;gap:8px;align-items:center}
 .menu-pop select{flex:1;min-width:0}
+button,.menu summary{min-height:44px}
+input[type=text],input[type=number],input[type=date],select{min-height:44px}
+label.chk{min-height:44px}
+.guide summary{padding:12px}
+.hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+@media (max-width:700px){.hdr-r{align-items:flex-start}}
+.hublinks{display:flex;flex-wrap:wrap;gap:8px}
+.hublinks:not(:has(a:not([hidden]))){display:none}
+.hub{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--teal);border-radius:8px;color:var(--teal);text-decoration:none;font-weight:600;font-size:.92rem}
+.hub:hover{background:var(--teal);color:var(--bg)}
+.savestate{color:var(--muted);font-size:.85rem}
+.menu summary{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.menu summary::after{content:"\25BE";font-size:.8rem}
+.menu[open] summary::after{content:"\25B4"}
+.menu-pop .grp>button{flex:1}
+.menu[open]{flex:none}
+.menu-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:20;width:min(440px,calc(100vw - 32px));max-width:none;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+@media (max-width:700px){.toolbar{position:relative}.menu{position:static}.menu-pop{left:0;right:auto}}
+button.danger{background:transparent;color:var(--red);border-color:var(--red)}
+.stickybar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:2px 0 6px;margin:4px 0 12px}
+.stickybar .jump{position:static;border:0;padding:0;margin:0;background:none}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
+.sumline{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;margin:0;font-size:.88rem}
+.sumline:empty{display:none}
+.sumline .k{color:var(--muted)}
+.sumline b.bad{color:var(--red)}
+#rmLogBox>summary{padding:11px 0}
+.vsm-actions>a{display:inline-flex;align-items:center;min-height:44px}
+#status{margin:4px 0 0;font-size:.9rem;color:var(--text);outline:none}
+.linklike{min-height:44px;padding:0 8px}
+.frow1{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px 10px;align-items:end;margin-bottom:8px}
+@media (max-width:560px){.frow1{grid-template-columns:1fr 1fr}.frow1>div:first-child{grid-column:1/-1}}
+.fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:700px){.fields{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1150px){.fields.d8{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.fld{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.fld label.f{min-height:2.6em;display:flex;align-items:flex-end}
+label.f.key{color:var(--text);font-weight:600}
+.stags{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 8px 32px}
+.stags:empty{display:none}
+.tag{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
+.tag.red{background:var(--red);color:#1a0006}
+.tag.pink{background:var(--pink);color:#2a0016}
+#mapNote:empty{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="https://rmilburn1980.github.io/theme.css">
@@ -316,47 +360,49 @@ input.bad{border-color:var(--red)}
 
 <header role="none" class="top">
   <div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="back" id="hubLink" href="https://rmilburn1980.github.io/" hidden>Back to portfolio hub</a><a class="back" id="boardLink" href="sqcdp-dashboard/board.html" hidden>SQCDP production board</a></div>
     <h1>SIPOC and Value Stream Map</h1>
     <p class="sub">Scope any process with a SIPOC, then map the current state and see where time is lost. Works for manufacturing and for office or service processes.</p>
   </div>
-  <div class="toolbar" role="group" aria-label="File actions">
-    <button id="btnSave" type="button">Save file</button>
-    <button id="btnOpen" type="button">Open file</button>
-    <button id="btnPrint" type="button" class="primary">Print or save as PDF</button>
-    <details class="menu" id="moreMenu">
-      <summary>More options</summary>
-      <div class="menu-pop">
-        <div>
-          <label class="f" for="exampleSel">Load an example</label>
-          <div class="grp">
-            <select id="exampleSel">
-              <option value="mfg">Manufacturing line</option>
-              <option value="inv">Invoice to payment</option>
-              <option value="tkt">Support ticket</option>
-            </select>
-            <button id="btnExample" type="button">Load</button>
+  <div class="hdr-r">
+    <nav class="hublinks" aria-label="Portfolio"><a class="hub" id="boardLink" href="sqcdp-dashboard/board.html" hidden>SQCDP production board</a><a class="hub" id="hubLink" href="https://rmilburn1980.github.io/" hidden>Back to portfolio hub</a></nav>
+    <div class="toolbar" role="group" aria-label="File actions">
+      <button id="btnPrint" type="button" class="primary">Print or save as PDF</button>
+      <details class="menu" id="moreMenu">
+        <summary>File and data</summary>
+        <div class="menu-pop">
+          <div class="grp"><button id="btnSave" type="button">Save file</button><button id="btnOpen" type="button">Open file</button></div>
+          <p class="fh" style="margin:0">Save file downloads a copy of everything here. Open file loads it again, on this or another device.</p>
+          <div>
+            <label class="f" for="exampleSel">Load an example</label>
+            <div class="grp">
+              <select id="exampleSel">
+                <option value="mfg">Manufacturing line</option>
+                <option value="inv">Invoice to payment</option>
+                <option value="tkt">Support ticket</option>
+              </select>
+              <button id="btnExample" type="button">Load</button>
+            </div>
           </div>
+          <button id="btnGuide" type="button">Show the start guide</button>
+          <button id="btnClear" type="button" class="danger">Clear all entries</button>
+          <input type="file" id="fileIn" accept="application/json,.json" hidden>
         </div>
-        <button id="btnGuide" type="button">Show the start guide</button>
-        <button id="btnClear" type="button">Clear all entries</button>
-      </div>
-    </details>
-    <input type="file" id="fileIn" accept="application/json,.json" hidden>
+      </details>
+    </div>
+    <span id="saveState" class="savestate"></span>
   </div>
 </header>
 
-<div class="statusrow">
-  <p id="status" role="status" aria-live="polite" style="margin:0"><span id="statusText"></span><button type="button" id="btnUndo" class="linklike" hidden>Undo</button></p>
-  <span id="saveState"></span>
+<div class="stickybar" id="stickyBar">
+  <nav class="jump" aria-label="Jump to a section">
+    <a href="#projTile">1 Project</a>
+    <a href="#sipocTile">2 SIPOC</a>
+    <a href="#vsmTile">3 Steps</a>
+    <a href="#resultsTile">4 Results</a>
+  </nav>
+  <p class="sumline" id="sumLine"></p>
+  <p id="status" role="status" aria-live="polite" tabindex="-1" hidden><span id="statusText"></span><button type="button" id="btnUndo" class="linklike" hidden>Undo</button></p>
 </div>
-
-<nav class="jump" aria-label="Jump to a section">
-  <a href="#projTile">1 Project</a>
-  <a href="#sipocTile">2 SIPOC</a>
-  <a href="#vsmTile">3 Steps</a>
-  <a href="#resultsTile">4 Results</a>
-</nav>
 
 <section class="tile welcome" id="welcome" aria-labelledby="welTitle">
   <h2 id="welTitle">Start here</h2>
@@ -416,13 +462,15 @@ input.bad{border-color:var(--red)}
     <summary>What do these terms mean?</summary>
     <div class="gbody"><dl>
       <dt>Cycle time</dt><dd>How often one finished item leaves a step. If 6 items leave every hour, the cycle time is 10 minutes.</dd>
-      <dt>Wait before step</dt><dd>How long an item sits waiting before the step starts.</dd>
+      <dt>Step type</dt><dd>Value-Add counts toward value-added time. Business-Value-Add and Non-Value-Add count as none.</dd>
+      <dt>People on this step</dt><dd>How many people work on it at once.</dd>
+      <dt>Wait before step</dt><dd>How long an item sits waiting before the step starts. With a steady flow it is about the queue times takt, which "Fill waits from queue size" works out for you.</dd>
       <dt>Queue before step</dt><dd>How many items are waiting there.</dd>
       <dt>Takt time</dt><dd>The pace the customer needs. Available time divided by demand. A step with a longer cycle time than takt cannot keep up.</dd>
       <dt>Changeover or setup</dt><dd>Time lost switching between products or jobs.</dd>
       <dt>Uptime or availability</dt><dd>The share of time the step is ready to work, as a percentage.</dd>
       <dt>First pass yield</dt><dd>The percentage of items done right first time, with no rework.</dd>
-      <dt>Value-added time</dt><dd>The part of the cycle time the customer would pay for. Leave it blank to count the whole cycle time.</dd>
+      <dt>Value-added time</dt><dd>The part of the cycle time the customer would pay for. Leave it blank to count the whole cycle time. It is ignored when the step type is Business-Value-Add or Non-Value-Add.</dd>
     </dl></div>
   </details>
   <div class="meta" id="vsmSettings">
@@ -442,7 +490,7 @@ input.bad{border-color:var(--red)}
   <div class="vsm-actions">
     <button type="button" id="btnFromSipoc">Use steps from SIPOC</button>
     <button type="button" id="btnAddStep" class="primary">Add process step</button>
-    <button type="button" id="btnFillWait">Fill waits from queue size</button>
+    <button type="button" id="btnFillWait" title="Sets each wait to queue size times takt">Fill waits from queue size</button>
     <label class="chk"><input type="checkbox" id="detailChk"> Show detailed fields</label>
   </div>
   <div id="steps"></div>
@@ -468,6 +516,7 @@ input.bad{border-color:var(--red)}
     </div>
   </div>
   <div class="mapbox" id="mapBox" tabindex="0" aria-label="Value stream map, scrolls sideways when wide"></div>
+  <p class="hint" id="mapNote"></p>
   <div class="legend">
     <span><i class="sw"></i>Process step</span>
     <span><i class="sw red"></i>Cycle time is above takt</span>
@@ -584,11 +633,11 @@ function fmt1(n){if(n==null||isNaN(n))return 'n/a';return String(Math.round(n*10
 function fmtDate(iso){if(!iso)return '';var d=new Date(iso+'T00:00:00');return isNaN(d)?iso:d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
 var undoState=null;
 function snapshot(){undoState=JSON.stringify(state)}
-function setStatus(m,canUndo){$('#statusText').textContent=m;$('#btnUndo').hidden=!canUndo}
+function setStatus(m,canUndo){$('#statusText').textContent=m;$('#btnUndo').hidden=!canUndo;$('#status').hidden=!m}
 function doUndo(){
   if(!undoState)return;
   state=normalise(JSON.parse(undoState));undoState=null;
-  renderAll();persist();setStatus('Undone.',false);
+  renderAll();persist();setStatus('Undone.',false);$('#status').focus();
 }
 var saveT;
 function persist(){
@@ -723,7 +772,7 @@ function renderSipoc(){
   }).join('');
   autosizeAll();updateProcHint();
 }
-function autosize(t){t.style.height='auto';t.style.height=Math.max(34,t.scrollHeight+2)+'px'}
+function autosize(t){t.style.height='auto';t.style.height=Math.max(44,t.scrollHeight+2)+'px'}
 function autosizeAll(){document.querySelectorAll('#sipocCols textarea').forEach(autosize)}
 function focusItem(k,i){var ta=document.querySelector('#sipocCols textarea[data-k="'+k+'"][data-i="'+i+'"]');if(ta){ta.focus();var l=ta.value.length;ta.setSelectionRange(l,l)}}
 function updateProcHint(){
@@ -767,14 +816,12 @@ function stepHtml(s,i,len){
   var list=FIELDS.filter(function(f){return f.basic||state.detail});
   var fields=list.map(function(f){
     var id='s'+i+'-'+f.k, bad=badMsg(f,s[f.k]);
-    return '<div><label class="f" for="'+id+'" data-lab="'+f.k+'">'+esc(fieldLabel(f))+'</label>'+
-      '<input type="number" id="'+id+'" data-i="'+i+'" data-f="'+f.k+'" inputmode="decimal" min="0" step="any"'+(f.max?' max="'+f.max+'"':'')+' value="'+esc(s[f.k])+'"'+(bad?' class="bad" aria-invalid="true"':'')+((f.k==='va'&&(s.type==='NVA'||s.type==='BVA'))?' disabled':'')+' title="'+esc(f.hint)+'">'+
-      (i===0?'<small class="fh">'+esc(f.hint)+'</small>':'')+'</div>';
+    return '<div class="fld"><label class="f'+((f.k==='ct'||f.k==='wait')?' key':'')+'" for="'+id+'" data-lab="'+f.k+'">'+esc(fieldLabel(f))+'</label>'+
+      '<input type="number" id="'+id+'" data-i="'+i+'" data-f="'+f.k+'" inputmode="decimal" min="0" step="any"'+(f.max?' max="'+f.max+'"':'')+' value="'+esc(s[f.k])+'"'+(bad?' class="bad" aria-invalid="true"':'')+((f.k==='va'&&(s.type==='NVA'||s.type==='BVA'))?' disabled':'')+' title="'+esc(f.hint)+'"></div>';
   }).join('');
   var tid='s'+i+'-type', oid='s'+i+'-owner', wid='s'+i+'-waste';
-  var typeSel='<div class="span2"><label class="f" for="'+tid+'">Step type</label><select id="'+tid+'" data-i="'+i+'" data-f="type">'+
-    [['','Not set'],['VA','Value-Add'],['BVA','Business-Value-Add'],['NVA','Non-Value-Add']].map(function(o){return '<option value="'+o[0]+'"'+(s.type===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'+
-    (i===0?'<small class="fh">Value-Add counts toward value-added time. The other two count as none.</small>':'')+'</div>';
+  var typeSel='<div><label class="f" for="'+tid+'">Step type</label><select id="'+tid+'" data-i="'+i+'" data-f="type">'+
+    [['','Not set'],['VA','Value-Add'],['BVA','Business-Value-Add'],['NVA','Non-Value-Add']].map(function(o){return '<option value="'+o[0]+'"'+(s.type===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>';
   var ownerIn='<div><label class="f" for="'+oid+'">Step owner</label><input type="text" id="'+oid+'" data-i="'+i+'" data-f="owner" maxlength="60" placeholder="Who owns it" value="'+esc(s.owner)+'"></div>';
   var wasteIn='<div class="wf"><label class="chk" for="'+wid+'"><input type="checkbox" id="'+wid+'" data-i="'+i+'" data-f="waste"'+(s.waste?' checked':'')+'> Flag for improvement</label></div>';
   return '<div class="step" data-step="'+i+'">'+
@@ -783,7 +830,9 @@ function stepHtml(s,i,len){
     '<button type="button" class="mini" data-act="sup" data-i="'+i+'" aria-label="Move step '+(i+1)+' up"'+(i===0?' disabled':'')+'>&#8593;</button>'+
     '<button type="button" class="mini" data-act="sdn" data-i="'+i+'" aria-label="Move step '+(i+1)+' down"'+(i===len-1?' disabled':'')+'>&#8595;</button>'+
     '<button type="button" class="mini" data-act="sdel" data-i="'+i+'" aria-label="Remove step '+(i+1)+'">&#215;</button></div>'+
-    '<div class="fields">'+typeSel+ownerIn+wasteIn+fields+'</div></div>';
+    '<div class="stags" id="stags'+i+'"></div>'+
+    '<div class="frow1">'+typeSel+ownerIn+wasteIn+'</div>'+
+    '<div class="fields'+(state.detail?' d8':'')+'">'+fields+'</div></div>';
 }
 function renderVsmForm(){
   var v=state.vsm;
@@ -808,12 +857,16 @@ function renderKpis(k){
   $('#kpis').innerHTML=tiles.map(function(t){
     return '<div class="kpi '+t.c+'"><div class="label">'+t.l+'</div><div class="value">'+esc(t.v)+'</div><div class="note">'+esc(t.n)+'</div></div>';
   }).join('');
+  $('#sumLine').innerHTML=(n&&k.lead>0)?'<span><span class="k">Lead time</span> <b>'+esc(tiles[0].v)+'</b></span><span><span class="k">Cycle efficiency</span> <b>'+esc(tiles[2].v)+'</b></span><span><span class="k">Steps over takt</span> <b'+(overCls==='bad'?' class="bad"':'')+'>'+esc(tiles[4].v)+'</b></span>':'';
   $('#insights').innerHTML=insights(k).map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
   $('#taktOut').textContent=isNaN(k.takt)?'not set':fmt(k.takt)+' '+u;
   document.querySelectorAll('#steps .step').forEach(function(el,i){
     var s=state.vsm.steps[i];
     el.classList.toggle('over',!isNaN(k.takt)&&num(s.ct)>k.takt);
     el.classList.toggle('flag',!!s.waste);
+    var tg=document.getElementById('stags'+i);
+    if(tg){var th='';if(!isNaN(k.takt)&&num(s.ct)>k.takt)th+='<span class="tag red">Slower than takt: '+esc(fmt(num(s.ct)))+' against '+esc(fmt(k.takt))+' '+esc(u)+'</span>';
+      if(s.waste)th+='<span class="tag pink">Flagged for improvement</span>';tg.innerHTML=th}
   });
 }
 
@@ -856,7 +909,7 @@ function buildMapString(pal){
     var sy=16,bh=58,bw=150,supX=LM,cusX=W-LM-bw,ctlW=190,ctlX=Math.round(W/2-ctlW/2),ctlR=ctlX+ctlW,supR=supX+bw;
     var topBox=function(x,w,label,name,stroke){
       p.push('<rect x="'+x+'" y="'+sy+'" width="'+w+'" height="'+bh+'" rx="4" fill="'+C.bg+'" stroke="'+stroke+'" stroke-width="2"/>');
-      p.push(tx(x+w/2,sy+22,label,{size:11,fill:C.muted,anchor:'middle',bg:C.bg,maxw:w-16,box:[x,sy,w,bh].join(',')}));
+      p.push(tx(x+w/2,sy+22,label,{size:12,fill:C.muted,anchor:'middle',bg:C.bg,maxw:w-16,box:[x,sy,w,bh].join(',')}));
       p.push(tx(x+w/2,sy+44,name,{size:13,weight:600,anchor:'middle',bg:C.bg,maxw:w-16,box:[x,sy,w,bh].join(',')}));
     };
     topBox(supX,bw,'Supplier',v.supplier||'Not set',C.line);
@@ -865,11 +918,11 @@ function buildMapString(pal){
     var ly=45;
     p.push('<line x1="'+(cusX-2)+'" y1="'+ly+'" x2="'+(ctlR+8)+'" y2="'+ly+'" stroke="'+C.muted+'" stroke-width="1.5"/>');
     p.push('<polygon points="'+(ctlR+8)+','+(ly-4)+' '+(ctlR+8)+','+(ly+4)+' '+ctlR+','+ly+'" fill="'+C.muted+'"/>');
-    p.push(tx((cusX+ctlR)/2,ly-8,'Orders',{size:11,fill:C.muted,anchor:'middle',maxw:140}));
-    if(num(v.demand)>0)p.push(tx((cusX+ctlR)/2,ly+17,fmt(num(v.demand))+' '+itemLabel(num(v.demand))+' per day',{size:11,fill:C.muted,anchor:'middle',maxw:140}));
+    p.push(tx((cusX+ctlR)/2,ly-8,'Orders',{size:12,fill:C.muted,anchor:'middle',maxw:140}));
+    if(num(v.demand)>0)p.push(tx((cusX+ctlR)/2,ly+17,fmt(num(v.demand))+' '+itemLabel(num(v.demand))+' per day',{size:12,fill:C.muted,anchor:'middle',maxw:140}));
     p.push('<line x1="'+(ctlX-2)+'" y1="'+ly+'" x2="'+(supR+8)+'" y2="'+ly+'" stroke="'+C.muted+'" stroke-width="1.5"/>');
     p.push('<polygon points="'+(supR+8)+','+(ly-4)+' '+(supR+8)+','+(ly+4)+' '+supR+','+ly+'" fill="'+C.muted+'"/>');
-    p.push(tx((ctlX+supR)/2,ly-8,'Schedule',{size:11,fill:C.muted,anchor:'middle',maxw:140}));
+    p.push(tx((ctlX+supR)/2,ly-8,'Schedule',{size:12,fill:C.muted,anchor:'middle',maxw:140}));
     var cx0=LM+GAP/2;
     p.push('<line x1="'+cx0+'" y1="'+(sy+bh+2)+'" x2="'+cx0+'" y2="112" stroke="'+C.muted+'" stroke-width="1.5"/>');
     p.push('<polygon points="'+(cx0-4)+',112 '+(cx0+4)+',112 '+cx0+',120" fill="'+C.muted+'"/>');
@@ -894,8 +947,8 @@ function buildMapString(pal){
       p.push('<line x1="'+(gs+2)+'" y1="158" x2="'+(bs-8)+'" y2="158" stroke="'+C.muted+'" stroke-width="1.5"/>');
       p.push('<polygon points="'+(bs-8)+',154 '+(bs-8)+',162 '+bs+',158" fill="'+C.muted+'"/>');
       var q=num(s.qty), w=num(s.wait);
-      if(!isNaN(q))p.push(tx(cx,180,fmt(q)+' '+itemLabel(q),{size:11,anchor:'middle',maxw:GAP-8}));
-      if(!isNaN(w))p.push(tx(cx,198,'Wait '+fmt(w)+' '+u,{size:11,anchor:'middle',maxw:GAP-8}));
+      if(!isNaN(q))p.push(tx(cx,180,fmt(q)+' '+itemLabel(q),{size:12,anchor:'middle',maxw:GAP-8}));
+      if(!isNaN(w))p.push(tx(cx,198,'Wait '+fmt(w)+' '+u,{size:12,anchor:'middle',maxw:GAP-8}));
       p.push('<rect x="'+bs+'" y="'+py+'" width="'+BW+'" height="'+ph+'" rx="4" fill="'+C.bg+'" stroke="'+col+'" stroke-width="2"/>');
       var lines=wrapLines((i+1)+'. '+(s.name.trim()||'Unnamed step'),21,2), box=[bs,py,BW,ph].join(',');
       if(lines.length===1)p.push(tx(bs+BW/2,py+30,lines[0],{size:13,weight:600,anchor:'middle',bg:C.bg,maxw:BW-16,box:box}));
@@ -905,32 +958,32 @@ function buildMapString(pal){
       if(s.type&&TL[s.type]){
         var tcol=TC[s.type];
         p.push('<rect x="'+bs+'" y="'+(py-24)+'" width="'+(s.waste?BW-72:BW)+'" height="20" rx="3" fill="'+C.bg+'" stroke="'+tcol+'" stroke-width="1.5"/>');
-        p.push(tx(bs+(s.waste?BW-72:BW)/2,py-10,TL[s.type],{size:11,weight:600,fill:tcol,anchor:'middle',bg:C.bg,maxw:(s.waste?BW-72:BW)-12,box:[bs,py-24,(s.waste?BW-72:BW),20].join(',')}));
+        p.push(tx(bs+(s.waste?BW-72:BW)/2,py-10,TL[s.type],{size:12,weight:600,fill:tcol,anchor:'middle',bg:C.bg,maxw:(s.waste?BW-72:BW)-12,box:[bs,py-24,(s.waste?BW-72:BW),20].join(',')}));
       }
       if(s.waste){
         p.push('<rect x="'+(be-68)+'" y="'+(py-24)+'" width="68" height="20" rx="3" fill="'+C.bg+'" stroke="'+C.pink+'" stroke-width="1.5"/>');
-        p.push(tx(be-34,py-10,'Target',{size:11,weight:600,fill:C.pink,anchor:'middle',bg:C.bg,maxw:56,box:[be-68,py-24,68,20].join(',')}));
+        p.push(tx(be-34,py-10,'Target',{size:12,weight:600,fill:C.pink,anchor:'middle',bg:C.bg,maxw:56,box:[be-68,py-24,68,20].join(',')}));
       }
       p.push('<rect x="'+bs+'" y="'+dy+'" width="'+BW+'" height="'+dh+'" fill="'+C.card+'" stroke="'+col+'" stroke-width="2"/>');
-      if((s.owner||'').trim())p.push(tx(bs+BW/2,dy+dh+16,'Owner: '+s.owner.trim(),{size:11,fill:C.muted,anchor:'middle',maxw:BW-8}));
+      if((s.owner||'').trim())p.push(tx(bs+BW/2,dy+dh+16,'Owner: '+s.owner.trim(),{size:12,fill:C.muted,anchor:'middle',maxw:BW-8}));
       if(metrics.length>1)p.push('<line x1="'+(bs+85)+'" y1="'+(dy+6)+'" x2="'+(bs+85)+'" y2="'+(dy+dh-6)+'" stroke="'+C.line+'" stroke-width="1"/>');
       var dbox=[bs,dy,BW,dh].join(',');
       metrics.forEach(function(m,j){
         var col2=j%2, row=(j-col2)/2, val=m.get(s);
         var t=isNaN(val)?m.l+' n/a':m.l+' '+fmt(val)+m.unit;
-        p.push(tx(bs+8+col2*85,dy+20+row*19,t,{size:11,maxw:69,box:dbox}));
+        p.push(tx(bs+8+col2*85,dy+20+row*19,t,{size:12,maxw:69,box:dbox}));
       });
       d+=' H'+bs+' V'+lo+' H'+be;
       if(i<n-1)d+=' V'+hi;
-      if(!isNaN(w)&&w>0)p.push(tx(cx,hi-7,fmt(w)+' '+u,{size:11,weight:600,fill:C.gold,anchor:'middle',maxw:GAP-8}));
-      if(!isNaN(c))p.push(tx(bs+BW/2,lo+17,fmt(c)+' '+u,{size:11,weight:600,fill:C.teal,anchor:'middle',maxw:BW-16}));
+      if(!isNaN(w)&&w>0)p.push(tx(cx,hi-7,fmt(w)+' '+u,{size:12,weight:600,fill:C.gold,anchor:'middle',maxw:GAP-8}));
+      if(!isNaN(c))p.push(tx(bs+BW/2,lo+17,fmt(c)+' '+u,{size:12,weight:600,fill:C.teal,anchor:'middle',maxw:BW-16}));
     });
     p.push('<path d="'+d+'" fill="none" stroke="'+C.teal+'" stroke-width="2"/>');
 
     var endX=LM+n*(GAP+BW), tx2=W-LM-bw/2;
     p.push('<path d="M'+(endX+2)+',158 H'+tx2+' V86" fill="none" stroke="'+C.muted+'" stroke-width="1.5"/>');
     p.push('<polygon points="'+(tx2-5)+',86 '+(tx2+5)+',86 '+tx2+',76" fill="'+C.muted+'"/>');
-    p.push(tx(endX+GAP/2+2,180,'To customer',{size:11,fill:C.muted,anchor:'middle',maxw:GAP-8}));
+    p.push(tx(endX+GAP/2+2,180,'To customer',{size:12,fill:C.muted,anchor:'middle',maxw:GAP-8}));
 
     var TB=330,TH=54;
     p.push('<rect x="'+LM+'" y="'+TB+'" width="'+(W-2*LM)+'" height="'+TH+'" rx="4" fill="'+C.bg+'" stroke="'+C.line+'" stroke-width="1"/>');
@@ -943,7 +996,7 @@ function buildMapString(pal){
     var tbox=[LM,TB,W-2*LM,TH].join(',');
     stats.forEach(function(s,j){
       var x=LM+16+j*240;
-      p.push(tx(x,TB+20,s[0],{size:11,fill:C.muted,bg:C.bg,maxw:215,box:tbox}));
+      p.push(tx(x,TB+20,s[0],{size:12,fill:C.muted,bg:C.bg,maxw:215,box:tbox}));
       p.push(tx(x,TB+43,s[1],{size:18,weight:700,bg:C.bg,maxw:215,box:tbox}));
     });
 
@@ -970,8 +1023,11 @@ function drawVSM(){
 function applyFit(){
   var svg=$('#mapBox svg');if(!svg)return;
   var vb=svg.viewBox.baseVal;
-  if($('#fitW').checked){svg.style.width='100%';svg.style.height='auto'}
+  var box=$('#mapBox'),MIN=0.92;
+  if($('#fitW').checked&&(box.clientWidth-2)/vb.width>=MIN){svg.style.width='100%';svg.style.height='auto'}
+  else if($('#fitW').checked){svg.style.width=Math.round(vb.width*MIN)+'px';svg.style.height=Math.round(vb.height*MIN)+'px'}
   else{svg.style.width=vb.width+'px';svg.style.height=vb.height+'px'}
+  $('#mapNote').textContent=box.scrollWidth>box.clientWidth+1?'The map is wider than the screen at a size you can read. Scroll sideways in the map to see all of it.':'';
 }
 
 /* print report */
@@ -1061,7 +1117,7 @@ $('#sipocCols').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b||b.disabled)return;
   var k=b.dataset.k,i=+b.dataset.i,act=b.dataset.act,arr=state.sipoc[k];
   if(act==='add'){arr.push('');renderSipoc();focusItem(k,arr.length-1)}
-  else if(act==='del'){snapshot();arr.splice(i,1);renderSipoc();setStatus('Item removed.',true)}
+  else if(act==='del'){snapshot();arr.splice(i,1);renderSipoc();setStatus('Item removed.',true);$('#btnUndo').focus()}
   else if(act==='up'||act==='dn'){var j=act==='up'?i-1:i+1;if(j<0||j>=arr.length)return;var tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;renderSipoc()}
   else return;
   persist();
@@ -1091,7 +1147,7 @@ $('#steps').addEventListener('input',function(e){
 $('#steps').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b||b.disabled)return;
   var i=+b.dataset.i,arr=state.vsm.steps,act=b.dataset.act;
-  if(act==='sdel'){snapshot();arr.splice(i,1);renderVsmForm();refresh();persist();setStatus('Step removed.',true);return}
+  if(act==='sdel'){snapshot();var gone=(arr[i].name||'').trim();arr.splice(i,1);renderVsmForm();refresh();persist();setStatus((gone?'Removed '+gone+'.':'Step removed.'),true);$('#btnUndo').focus();return}
   else if(act==='sup'||act==='sdn'){var j=act==='sup'?i-1:i+1;if(j<0||j>=arr.length)return;var tmp=arr[i];arr[i]=arr[j];arr[j]=tmp}
   else return;
   renderVsmForm();refresh();persist();
@@ -1170,7 +1226,9 @@ $('#btnClear').addEventListener('click',function(){
 $('#btnPrint').addEventListener('click',function(){buildReport();window.print()});
 window.addEventListener('beforeprint',buildReport);
 document.addEventListener('click',function(e){var m=$('#moreMenu');if(m.open&&!m.contains(e.target))m.open=false});
-window.addEventListener('resize',function(){autosizeAll()});
+window.addEventListener('resize',function(){autosizeAll();applyFit()});
+/* a new edit ends the chance to undo, so Undo never throws away later typing */
+document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('#moreMenu'))return;if($('#statusText').textContent){undoState=null;setStatus('',false)}},true);
 
 renderAll();
 })();
