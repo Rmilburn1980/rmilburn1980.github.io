@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculation Validation Record</title>
-<meta name="description" content="Each calculation in the portfolio tools tested against worked examples with known answers. The checks run the tools' own code in your browser, without touching your saved data.">
+<meta name="description" content="The core calculations in six portfolio tools tested against worked examples with known answers. The checks run the tools' own code in your browser, without touching your saved data.">
 <meta property="og:title" content="Calculation Validation Record">
-<meta property="og:description" content="Each calculation in the portfolio tools tested against worked examples with known answers.">
+<meta property="og:description" content="The core calculations in six portfolio tools tested against worked examples with known answers.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rmilburn1980.github.io/validation.html">
 <meta property="og:image" content="https://rmilburn1980.github.io/og-image.png">
@@ -20,7 +20,8 @@
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 main{max-width:1040px;margin:0 auto;padding:20px 16px 56px}
 a{color:var(--cyan)}
-.hub{display:inline-block;padding:8px 14px;border:1px solid var(--cyan);border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;margin-bottom:14px}
+.hub{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--cyan);border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem}
+nav.hublinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 h1{font-size:1.7rem;margin:0 0 6px}
 h2{font-size:1.2rem;margin:0 0 4px}
 .muted{color:var(--muted)}
@@ -29,7 +30,7 @@ h2{font-size:1.2rem;margin:0 0 4px}
 .sum{border-left:6px solid var(--muted)}
 .sum.pass{border-left-color:var(--green)}.sum.fail{border-left-color:var(--red)}
 .sum strong{font-size:1.1rem}
-button{font:600 15px system-ui,sans-serif;padding:9px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--ink);cursor:pointer;min-height:42px}
+button{font:600 15px system-ui,sans-serif;padding:9px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--ink);cursor:pointer;min-height:44px}
 button:disabled{opacity:.6;cursor:wait}
 button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .meta{font-size:.85rem;color:var(--muted);margin:6px 0 0}
@@ -38,10 +39,28 @@ table{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}
 th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
 th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 tr:last-child td{border-bottom:0}
-td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+td.res-c{white-space:nowrap}
 .res{display:inline-block;font-weight:700;font-size:.8rem;padding:2px 10px;border-radius:999px;white-space:nowrap}
 .r-pass{background:#163527;color:var(--green)}.r-fail{background:#3d1a1d;color:var(--red)}.r-wait{background:#25205a;color:var(--muted)}
-.clause{font-size:.8rem;color:var(--muted)}
+.clause{font-size:.8rem;color:var(--muted);margin:2px 0 0}
+.clause a{display:inline-flex;align-items:center;min-height:44px}
+section.card{scroll-margin-top:12px}
+ul.pertool{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:0 18px}
+ul.pertool a{display:flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;color:var(--text)}
+ul.pertool a span{text-decoration:underline;text-decoration-color:var(--line)}
+ul.pertool .res{flex:none}
+@media (max-width:700px){
+ .tw{overflow:visible;border:0;margin-top:6px}
+ table{min-width:0}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ tbody,tr,td{display:block}
+ tr{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+ td{border:0;padding:4px 0}
+ td[data-l]::before{content:attr(data-l);display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+ td.res-c{order:-1;padding:0 0 4px}
+ tr:last-child td{border-bottom:0}
+}
 ul.lim{margin:6px 0 0;padding-left:20px;color:var(--muted)}
 #frames{position:absolute;left:-9999px;top:0;width:900px;height:700px;overflow:hidden}
 #frames iframe{width:900px;height:700px;border:0}
@@ -51,13 +70,14 @@ ul.lim{margin:6px 0 0;padding-left:20px;color:var(--muted)}
 </head>
 <body>
 <main>
-<a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a>
+<nav class="hublinks" aria-label="Portfolio"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></nav>
 <h1>Calculation validation record</h1>
-<p class="lead">Each calculation in the tools is tested against worked examples with known answers. The expected answers were worked out by hand, separately from the tools. Pressing the button runs the tools' own code in your browser, using temporary storage, so your saved data is not read or changed.</p>
+<p class="lead">The core calculations in six of the tools are tested against worked examples with known answers: 25 checks in all. Other tools are not covered yet; they are listed at the end. The expected answers were worked out by hand, separately from the tools. Pressing the button runs the tools' own code in your browser, using temporary storage, so your saved data is not read or changed.</p>
 
-<div class="card sum" id="summary" role="status" aria-live="polite">
-  <strong id="sumHead">Checking the tools now…</strong>
-  <p class="meta" id="sumMeta">Each tool is opened out of sight in turn and its calculation is called with the inputs below.</p>
+<div class="card sum" id="summary">
+  <div role="status" aria-live="polite"><strong id="sumHead">Checking the tools now…</strong>
+  <p class="meta" id="sumMeta">Each tool is opened out of sight in turn and its calculation is called with the inputs below.</p></div>
+  <ul class="pertool" id="perTool" aria-label="Results by tool"></ul>
   <p style="margin:10px 0 0"><button type="button" id="run">Run the checks again</button></p>
 </div>
 
@@ -69,6 +89,11 @@ ul.lim{margin:6px 0 0;padding-left:20px;color:var(--muted)}
     <li>It tests the calculations, not whether the numbers people type in are true.</li>
     <li>The expected answers come from the published methods: Wilson score intervals, I-MR and X-bar R constants (2.66, 3.267, A2 0.577, D4 2.114 for groups of five), the OEE definition, and the RIDDOR 2013 reporting rules as published by HSE. A change to RIDDOR or to a method means these cases need reviewing.</li>
     <li>It is my own validation, not an independent one. A site using the tools would repeat it with its own reviewer and keep the signed result.</li>
+  </ul>
+  <h2 style="margin-top:14px">Not covered yet</h2>
+  <ul class="lim">
+    <li>Only the six tools above are tested here. Other tools also calculate and are not checked by this record yet, including the Risk assessment dashboard (likelihood × severity scores), the QEC ergonomics dashboard (exposure scores), the SMED simulator and the TOC simulator (takt and capacity).</li>
+    <li>Tools that only record and list information, such as registers and logs, have no calculation to test, but their own checks for missing or impossible entries are not tested here either.</li>
   </ul>
 </div>
 <div id="frames" aria-hidden="true"></div>
@@ -85,9 +110,13 @@ function addDays(s,k){var p=s.split("-").map(Number),d=new Date(p[0],p[1]-1,p[2]
 var DAY="2026-11-02";
 function run(o){var r={id:1,date:DAY,line:"Test line",shift:"Early",planned:480,rate:60,total:360,good:342,recBy:"",chkBy:"",note:"",stops:[{id:1,min:60,reason:"breakdown",note:""}]};for(var k in o)r[k]=o[k];return r;}
 function inc(o){var r={cls:"injury",date:DAY,person:"worker",workRel:"yes",death:"no",spec:"no",specList:[],nonw:"",dop:"no",disease:"",daysOff:"0",stillOff:false};for(var k in o)r[k]=o[k];return r;}
-function riddorCase(name,o,hand,expSt,expDue){return {name:name,input:hand[0],hand:hand[1],expect:expSt+(expDue!==null?", due "+expDue:""),
+var ST={report:"Report",record:"Record, do not report",watch:"Watch",none:"Not reportable"};
+function word(st){return ST[st]||String(st);}
+function uk(d){var p=String(d).split("-").map(Number);return p.length===3?new Date(p[0],p[1]-1,p[2]).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):String(d);}
+function riddorCase(name,o,hand,expSt,expDue){return {name:name,input:hand[0],hand:hand[1],expect:word(expSt)+(expDue!==null?", due "+uk(expDue):""),
   run:function(w){var c=w.__il.clean({incidents:[Object.assign({id:1,no:1},inc(o))]}),r=w.__il.riddor(c.incidents[0]);return r;},
-  ok:function(r){return r.st===expSt&&(expDue===null||r.due===expDue);},show:function(r){return r.st+(r.due?", due "+r.due:"")+(r.cats.length?" ("+r.cats.join(", ")+")":"");}};}
+  ok:function(r){return r.st===expSt&&(expDue===null||r.due===expDue);},show:function(r){return word(r.st)+(r.due?", due "+uk(r.due):"")+(r.cats.length?" ("+r.cats.join(", ")+")":"");}};}
+var JUDGE={miss:"Missed",met:"Met",unplanned:"Unplanned",noact:"No actual"};function judged(j){return JUDGE[j]||String(j);}
 var SPCD="92 93 91 94 92 93 92 94 93 91 92 94 93 92 93 81 84 86 90 93";
 var CAPD="92 93 91 94 92 93 92 94 93 91 92 94 93 92 93 92 91 93 94 92";
 var SUITES=[
@@ -151,21 +180,23 @@ var SUITES=[
   ok:function(c){return near(c.takt,50)&&near(c.eff,90)&&c.minSt===3&&c.out===504&&c.slow==="S1";},show:function(c){return "Takt "+n(c.takt,1)+" s, efficiency "+n(c.eff,1)+"%, "+c.minSt+" stations, "+c.out+" a shift, slowest "+c.slow;}}
 ]},
 {tool:"Schedule adherence",page:"schedule-adherence.html",hook:"__sa",clause:"ISO 9001 clauses 8.1 and 9.1",cases:[
- {name:"Short of plan, no tolerance",input:"Planned 100, made 95, tolerance 0%",hand:"95 is below 100.",expect:"Missed",run:function(w){w.__sa.set(w.__sa.clean({tol:0,rows:[]}));return w.__sa.judge({planned:100,actual:95});},ok:function(j){return j==="miss";},show:String},
- {name:"Within a 5% tolerance",input:"Planned 100, made 95, tolerance 5%",hand:"95 is not below 100 × 0.95 = 95.",expect:"Met",run:function(w){w.__sa.set(w.__sa.clean({tol:5,rows:[]}));return w.__sa.judge({planned:100,actual:95});},ok:function(j){return j==="met";},show:String},
- {name:"Nothing planned, but built",input:"Planned 0, made 10",hand:"Building when nothing was planned is unplanned production, not a hit.",expect:"Unplanned",run:function(w){return w.__sa.judge({planned:0,actual:10});},ok:function(j){return j==="unplanned";},show:String},
- {name:"No actual recorded",input:"Planned 100, actual left blank",hand:"It cannot be judged, so it is left out.",expect:"No actual",run:function(w){return w.__sa.judge({planned:100,actual:null});},ok:function(j){return j==="noact";},show:String}
+ {name:"Short of plan, no tolerance",input:"Planned 100, made 95, tolerance 0%",hand:"95 is below 100.",expect:"Missed",run:function(w){w.__sa.set(w.__sa.clean({tol:0,rows:[]}));return w.__sa.judge({planned:100,actual:95});},ok:function(j){return j==="miss";},show:judged},
+ {name:"Within a 5% tolerance",input:"Planned 100, made 95, tolerance 5%",hand:"95 is not below 100 × 0.95 = 95.",expect:"Met",run:function(w){w.__sa.set(w.__sa.clean({tol:5,rows:[]}));return w.__sa.judge({planned:100,actual:95});},ok:function(j){return j==="met";},show:judged},
+ {name:"Nothing planned, but built",input:"Planned 0, made 10",hand:"Building when nothing was planned is unplanned production, not a hit.",expect:"Unplanned",run:function(w){return w.__sa.judge({planned:0,actual:10});},ok:function(j){return j==="unplanned";},show:judged},
+ {name:"No actual recorded",input:"Planned 100, actual left blank",hand:"It cannot be judged, so it is left out.",expect:"No actual",run:function(w){return w.__sa.judge({planned:100,actual:null});},ok:function(j){return j==="noact";},show:judged}
 ]}
 ];
 var STUB='<script>(function(){var m={};var s={getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}};try{Object.defineProperty(window,"localStorage",{value:s,configurable:true});Object.defineProperty(window,"sessionStorage",{value:s,configurable:true})}catch(e){}window.alert=function(){};window.confirm=function(){return false};})();<\/script>';
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function draw(){
   $("suites").innerHTML=SUITES.map(function(s,i){
-    return '<section class="card"><h2>'+esc(s.tool)+'</h2><p class="clause">'+esc(s.clause)+'. <a href="'+esc(s.page)+'">Open the tool</a></p>'+
+    return '<section class="card" id="suite'+i+'"><h2>'+esc(s.tool)+'</h2><p class="clause">'+esc(s.clause)+'. <a href="'+esc(s.page)+'">Open the tool</a></p>'+
     '<div class="tw" tabindex="0" role="region" aria-label="'+esc(s.tool)+' checks"><table><thead><tr><th scope="col">Check</th><th scope="col">Worked by hand</th><th scope="col">Expected</th><th scope="col">The tool gave</th><th scope="col">Result</th></tr></thead><tbody>'+
-    s.cases.map(function(c,j){return '<tr><td><strong>'+esc(c.name)+'</strong><br><span class="muted">'+esc(c.input)+'</span></td><td>'+esc(c.hand)+'</td><td class="num">'+esc(c.expect)+'</td><td class="num" id="g'+i+'_'+j+'">Not run yet</td><td><span class="res r-wait" id="r'+i+'_'+j+'">Waiting</span></td></tr>';}).join("")+
+    s.cases.map(function(c,j){return '<tr><td><strong>'+esc(c.name)+'</strong><br><span class="muted">'+esc(c.input)+'</span></td><td data-l="Worked by hand">'+esc(c.hand)+'</td><td class="num" data-l="Expected">'+esc(c.expect)+'</td><td class="num" data-l="The tool gave" id="g'+i+'_'+j+'">Not run yet</td><td class="res-c"><span class="res r-wait" id="r'+i+'_'+j+'">Waiting</span></td></tr>';}).join("")+
     '</tbody></table></div></section>';}).join("");
+  $("perTool").innerHTML=SUITES.map(function(s,i){return '<li><a href="#suite'+i+'"><span class="res r-wait" id="pt'+i+'">Waiting</span><span>'+esc(s.tool)+'</span></a></li>';}).join("");
 }
+function perTool(i,p,t){var e=$("pt"+i);e.textContent=p+" of "+t+" pass";e.className="res "+(p===t?"r-pass":"r-fail");}
 function load(page){
   return fetch(page,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("Could not open "+page);return r.text();}).then(function(t){
     return new Promise(function(res,rej){
@@ -179,16 +210,17 @@ var SUITE_HOOK="";
 function go(){
   var btn=$("run");btn.disabled=true;$("sumHead").textContent="Checking the tools now…";$("summary").className="card sum";
   $("frames").innerHTML="";var pass=0,total=0,fail=0;
+  SUITES.forEach(function(s,i){var e=$("pt"+i);e.textContent="Waiting";e.className="res r-wait";});
   var chain=Promise.resolve();
   SUITES.forEach(function(s,i){chain=chain.then(function(){SUITE_HOOK=s.hook;return load(s.page).then(function(f){
-      var w=f.contentWindow;s.cases.forEach(function(c,j){total++;var g=$("g"+i+"_"+j),r=$("r"+i+"_"+j),out,ok=false;
+      var w=f.contentWindow,sp=0;s.cases.forEach(function(c,j){total++;var g=$("g"+i+"_"+j),r=$("r"+i+"_"+j),out,ok=false;
         try{out=c.run(w);ok=!!c.ok(out);g.textContent=c.show(out);}catch(e){g.textContent="Error: "+e.message;}
-        if(ok)pass++;else fail++;r.textContent=ok?"Pass":"Fail";r.className="res "+(ok?"r-pass":"r-fail");});
-      f.remove();
-    },function(e){s.cases.forEach(function(c,j){total++;fail++;$("g"+i+"_"+j).textContent=e.message;var r=$("r"+i+"_"+j);r.textContent="Fail";r.className="res r-fail";});});});});
+        if(ok){pass++;sp++;}else fail++;r.textContent=ok?"Pass":"Fail";r.className="res "+(ok?"r-pass":"r-fail");});
+      perTool(i,sp,s.cases.length);f.remove();
+    },function(e){s.cases.forEach(function(c,j){total++;fail++;$("g"+i+"_"+j).textContent=e.message;var r=$("r"+i+"_"+j);r.textContent="Fail";r.className="res r-fail";});perTool(i,0,s.cases.length);});});});
   chain.then(function(){
     var when=new Date();$("summary").className="card sum "+(fail?"fail":"pass");
-    $("sumHead").textContent=fail?(fail+" of "+total+" checks failed. Do not rely on the failed calculations until they are put right."):("All "+total+" checks pass.");
+    $("sumHead").textContent=fail?(fail+" of "+total+" checks failed. Do not rely on the failed calculations until they are put right."):("All "+total+" checks pass, across "+SUITES.length+" tools.");
     $("sumMeta").textContent="Run on "+when.toLocaleDateString("en-GB")+" at "+when.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})+" against the tools as they are published now. Your saved data was not used or changed.";
     btn.disabled=false;});
 }
