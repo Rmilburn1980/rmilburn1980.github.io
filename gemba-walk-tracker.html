@@ -152,6 +152,30 @@ svg .grid{stroke:var(--line);stroke-width:1}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 textarea.csv{font-family:var(--f-mono);font-size:12px;min-height:240px;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
 .toast{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--s-verified);color:#06220f;font-weight:600;border-radius:10px;padding:10px 14px;max-width:calc(100% - 32px)}
+.top{align-items:flex-start}
+.hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+@media (max-width:700px){.hdr-r{align-items:flex-start}}
+.hublinks{display:flex;flex-wrap:wrap;gap:8px}
+.hublinks .hub{margin:0;min-height:44px;border-radius:8px;border-color:var(--accent)}
+.btn{min-height:44px}
+.btn.small{min-height:44px;padding:8px 12px}
+.filemenu{position:relative}
+.filemenu>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-weight:600;cursor:pointer;list-style:none}
+.filemenu>summary::-webkit-details-marker{display:none}
+.filemenu>summary::after{content:"\25BE";font-size:12px}
+.filemenu[open]>summary::after{content:"\25B4"}
+.fm-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:15;width:min(380px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+@media (max-width:700px){.actions{position:relative}.filemenu{position:static}.fm-pop{left:0;right:auto}}
+.fm-pop .fh{margin:0;color:var(--muted);font-size:12px}
+.fm-pop .btn{text-align:left}
+#fMsg:empty{display:none}
+#fMsg p{margin:4px 0 8px}
+.kpi .go{color:var(--s-prog);font-size:13px;font-weight:600;margin-top:4px}
+#fChip:empty,#undoBar:empty{display:none}
+#fChip,#undoBar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 10px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.filters select,.filters input,.field input,.field select{min-height:44px}
+.x{width:44px;height:44px}
+#rmLogBox>summary{padding:12px 0;min-height:44px;box-sizing:border-box}
 @media (prefers-reduced-motion:no-preference){.row,.btn,.hub{transition:border-color .15s,box-shadow .15s,background .15s}}
 </style>
 
@@ -299,15 +323,27 @@ textarea.csv{font-family:var(--f-mono);font-size:12px;min-height:240px;width:100
 <main class="wrap">
   <header class="top">
     <div>
-      <div style="display:flex;flex-wrap:wrap;gap:0 8px"><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a></div>
       <p class="eyebrow">Go see. Ask why. Show respect.</p>
       <h1>Gemba Walk Tracker</h1>
       <p class="sub">Every observation is traced from the walk, to the action and its owner, to the evidence that closed it, to the re-walk that checked the fix.</p>
     </div>
-    <div class="actions">
-      <button class="btn primary" id="btnLog" type="button">Log observation</button>
-      <button class="btn sec" id="btnCsv" type="button">Export CSV</button>
-      <button class="btn sec" id="btnTrack" type="button">Send open actions to the tracker</button>
+    <div class="hdr-r">
+      <nav class="hublinks" aria-label="Portfolio"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></nav>
+      <div class="actions">
+        <button class="btn primary" id="btnLog" type="button">Log observation</button>
+        <details class="filemenu" id="fileMenu"><summary>File and data</summary>
+          <div class="fm-pop">
+            <p class="fh">Entries are saved only in this browser on this device. Download a backup to keep a copy or move it to another device.</p>
+            <button class="btn sec" id="btnBackup" type="button">Download backup (JSON)</button>
+            <button class="btn sec" id="btnRestore" type="button">Restore from a backup file</button>
+            <button class="btn sec" id="btnCsv" type="button">Export CSV</button>
+            <button class="btn sec" id="btnTrack" type="button">Send open actions to the tracker</button>
+            <button class="btn sec warn" id="btnReset" type="button">Start again with no entries</button>
+            <input type="file" id="fFile" accept="application/json,.json" hidden>
+            <div id="fMsg"></div>
+          </div>
+        </details>
+      </div>
     </div>
   </header>
 
@@ -347,6 +383,8 @@ textarea.csv{font-family:var(--f-mono);font-size:12px;min-height:240px;width:100
       <label>Category<select id="fCat"></select></label>
       <label>Search<input id="fQ" type="search" placeholder="ID, text, owner"></label>
     </div>
+    <div id="fChip"></div>
+    <div id="undoBar" role="status"></div>
     <div class="rowhead" aria-hidden="true"><span>ID</span><span>Observation</span><span>Area and walk</span><span>Action and owner</span><span>Due</span><span>Status</span></div>
     <div class="rows" id="rows"></div>
   </section>
@@ -432,7 +470,8 @@ function seed(){
 var S=null;
 try{var raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw);}catch(e){}
 if(!S||!S.walks||!S.obs)S=seed();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var lastDel=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}lastDel=null;var u=document.getElementById('undoBar');if(u)u.textContent='';}
 
 function walkOf(id){return S.walks.filter(function(w){return w.id===id;})[0];}
 function obsOf(id){return S.obs.filter(function(x){return x.id===id;})[0];}
@@ -472,12 +511,12 @@ function renderKpis(){
     {l:'Walks, last 30 days',n:walks30,d:S.walks.length+' walks logged in total'},
     {l:'Observations',n:total,d:'Each one has an action and an owner'},
     {l:'Open actions',n:open,d:cnt['In progress']+' in progress'},
-    {l:'Overdue',n:cnt.Overdue,d:cnt.Overdue?'Past due date, still open':'Nothing past due',bad:cnt.Overdue>0,f:'Overdue'},
+    {l:'Overdue',n:cnt.Overdue,d:cnt.Overdue?'Past due date, still open':'Nothing past due',bad:cnt.Overdue>0,f:'Overdue',go:cnt.Overdue?'Show overdue':''},
     {l:'Closure rate',n:rate+'%',d:med==null?'No closures yet':'Median '+med+' days from walk to close'},
-    {l:'Verified on re-walk',n:vrate+'%',d:cnt.Closed+' closed, waiting for a re-walk',good:vrate>=70,f:'Closed'}
+    {l:'Verified on re-walk',n:vrate+'%',d:cnt.Closed+' closed, waiting for a re-walk',good:vrate>=70,f:'Closed',go:cnt.Closed?'Show the '+cnt.Closed+' waiting':''}
   ];
   $('kpis').innerHTML=t.map(function(k){
-    var inner='<span class="l">'+esc(k.l)+'</span><span class="n'+(k.bad?' bad':'')+(k.good?' good':'')+'">'+esc(k.n)+'</span><span class="d">'+esc(k.d)+'</span>';
+    var inner='<span class="l">'+esc(k.l)+'</span><span class="n'+(k.bad?' bad':'')+(k.good?' good':'')+'">'+esc(k.n)+'</span><span class="d">'+esc(k.d)+'</span>'+(k.f&&k.go?'<span class="go">'+esc(k.go)+' &#8250;</span>':'');
     return k.f?'<button type="button" class="card kpi" data-f="'+esc(k.f)+'">'+inner+'</button>':'<div class="card kpi">'+inner+'</div>';
   }).join('');
 }
@@ -497,14 +536,14 @@ function chartCats(){
   S.obs.forEach(function(x){var r=m[x.cat]||(m[x.cat]={done:0,open:0});if(x.closedOn)r.done++;else r.open++;});
   var rows=Object.keys(m).map(function(k){return {k:k,done:m[k].done,open:m[k].open,t:m[k].done+m[k].open};}).sort(function(a,b){return b.t-a.t||a.k.localeCompare(b.k);});
   if(!rows.length){$('chCat').innerHTML='<p class="empty">No observations yet. Log your first walk to see this chart.</p>';return;}
-  var W=560,L=124,R=44,rh=30,H=rows.length*rh+8,max=Math.max.apply(null,rows.map(function(r){return r.t;})),sc=(W-L-R)/max;
+  var W=Math.max(300,Math.round($('chCat').clientWidth||560)),L=124,R=92,rh=30,H=rows.length*rh+8,max=Math.max.apply(null,rows.map(function(r){return r.t;})),sc=(W-L-R)/max;
   var g='';
   rows.forEach(function(r,i){
     var y=i*rh+4,by=y+(rh-16)/2,x=L;
     g+='<text class="lbl" x="'+(L-10)+'" y="'+(y+rh/2+4)+'" text-anchor="end">'+esc(r.k)+'</text>';
     if(r.done){g+='<rect class="b-done" x="'+x+'" y="'+by+'" width="'+(r.done*sc)+'" height="16" rx="3"/>';x+=r.done*sc;}
     if(r.open){g+='<rect class="b-open" x="'+x+'" y="'+by+'" width="'+(r.open*sc)+'" height="16" rx="3"/>';x+=r.open*sc;}
-    g+='<text class="val" x="'+(x+7)+'" y="'+(y+rh/2+4)+'">'+r.t+'</text>';
+    g+='<text class="val" x="'+(x+7)+'" y="'+(y+rh/2+4)+'">'+(r.open===0?r.t+' closed':r.done===0?r.t+' open':r.t+', '+r.open+' open')+'</text>';
   });
   $('chCat').innerHTML='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Observations by category, closed and still open">'+g+'</svg>';
 }
@@ -518,9 +557,9 @@ function chartWeek(){
   S.obs.forEach(function(x){var a=monday(walkOf(x.walk).date);rs[a]=(rs[a]||0)+1;if(x.closedOn){var c=monday(x.closedOn);cs[c]=(cs[c]||0)+1;}});
   var mx=1;wk.forEach(function(w){mx=Math.max(mx,rs[w]||0,cs[w]||0);});
   if(mx%2)mx++;
-  var W=560,H=230,pl=30,pr=8,pt=22,pb=30,pw=W-pl-pr,ph=H-pt-pb,gw=pw/wk.length,bw=Math.min(20,gw*.32),g='';
+  var W=Math.max(300,Math.round($('chWeek').clientWidth||560)),H=230,pl=30,pr=8,pt=22,pb=30,pw=W-pl-pr,ph=H-pt-pb,gw=pw/wk.length,bw=Math.min(20,gw*.32),g='';
   [0,mx/2,mx].forEach(function(v){var y=pt+ph-v/mx*ph;g+='<line class="grid" x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'"/><text class="lbl" x="'+(pl-6)+'" y="'+(y+4)+'" text-anchor="end">'+v+'</text>';});
-  var skip=wk.length>9?2:1;
+  var skip=Math.max(wk.length>9?2:1,Math.ceil(48/gw));
   wk.forEach(function(w,i){
     var cx=pl+gw*i+gw/2,r=rs[w]||0,c=cs[w]||0,rh=r/mx*ph,ch=c/mx*ph;
     g+='<rect class="b-raised" x="'+(cx-bw-1)+'" y="'+(pt+ph-rh)+'" width="'+bw+'" height="'+rh+'" rx="3"/>';
@@ -546,7 +585,9 @@ function filtered(){
   }).sort(function(a,b){var ra=rank[status(a)],rb=rank[status(b)];return ra-rb||a.due.localeCompare(b.due)||a.id.localeCompare(b.id);});
 }
 function renderRows(){
-  var list=filtered();
+  var list=filtered(),on=[];
+  if(F.status!=='All')on.push(F.status);if(F.area!=='All')on.push(F.area);if(F.cat!=='All')on.push(F.cat);if(F.q.trim())on.push('"'+F.q.trim()+'"');
+  $('fChip').innerHTML=on.length?'<span>Showing: '+esc(on.join(' \u00b7 '))+'</span><button class="btn sec small" type="button" data-act="show-all">Show all</button>':'';
   $('count').textContent=list.length+' of '+S.obs.length+' shown';
   if(!list.length){$('rows').innerHTML='<p class="empty">'+(S.obs.length?'Nothing matches these filters.':'No observations yet. Choose Log observation to record your first walk.')+'</p>';return;}
   $('rows').innerHTML=list.map(function(x){
@@ -606,6 +647,7 @@ function detailHtml(id){
   }else{
     h+='<div class="box"><button class="btn sec small" type="button" data-act="reopen">Reopen this action</button></div>';
   }
+  h+='<div class="box"><h3>Correct this record</h3><p class="hint">Change the wording, owner or due date, or delete an observation logged by mistake. Changes are added to the history.</p><div class="btns"><button class="btn sec small" type="button" data-act="edit">Edit details</button><button class="btn sec small warn" type="button" data-act="del">Delete observation</button></div></div>';
   h+='<div class="box"><h3>History</h3><ul class="hist">'+x.hist.map(function(e){return '<li><span class="mono">'+esc(fmt(e[0]))+'</span><span>'+esc(e[1])+'</span></li>';}).join('')+'</ul></div>';
   return h;
 }
@@ -613,19 +655,19 @@ function showDetail(id,trigger){openId=id;openSheet(detailHtml(id),trigger);}
 function refreshDetail(){if(openId){$('panel').innerHTML=detailHtml(openId);var f=$('panel').querySelector('.x');if(f)f.focus();}}
 function msg(t){var m=$('msg');if(m)m.textContent=t;}
 
-function logHtml(){
+function logHtml(sel){
   var walks=S.walks.slice().sort(function(a,b){return b.date.localeCompare(a.date)||b.id.localeCompare(a.id);});
   var areas=[];S.walks.forEach(function(w){if(areas.indexOf(w.area)<0)areas.push(w.area);});
   var h='<div class="ph"><h2 id="sheetTitle">Log observation</h2><button class="x" type="button" data-act="close" aria-label="Close">&times;</button></div>';
   h+='<form id="logForm" novalidate><div id="msg" class="err" role="alert"></div>';
-  h+='<label class="field">Walk<select id="lWalk">'+walks.map(function(w){return '<option value="'+w.id+'">'+esc(w.id+', '+fmt(w.date)+', '+w.area)+'</option>';}).join('')+'<option value="__new"'+(walks.length?'':' selected')+'>New walk</option></select></label>';
+  h+='<label class="field">Walk<select id="lWalk">'+walks.map(function(w){return '<option value="'+w.id+'"'+(w.id===sel?' selected':'')+'>'+esc(w.id+', '+fmt(w.date)+', '+w.area)+'</option>';}).join('')+'<option value="__new"'+(walks.length?'':' selected')+'>New walk</option></select></label>';
   h+='<div id="newWalk" class="box" '+(walks.length?'hidden':'')+'><h3>New walk</h3><div class="two"><label class="field">Date<input id="nDate" type="date" value="'+TODAY+'"></label><label class="field">Area<input id="nArea" list="areaList" type="text" placeholder="Cell, line or department"></label></div><div class="two"><label class="field">Walked by<input id="nLead" type="text"></label><label class="field">Focus<input id="nFocus" type="text" placeholder="What you went to see"></label></div><datalist id="areaList">'+areas.map(function(a){return '<option value="'+esc(a)+'">';}).join('')+'</datalist></div>';
   h+='<div class="two"><label class="field">Category<select id="lCat">'+CATS.map(function(c){return '<option>'+c+'</option>';}).join('')+'</select></label><label class="field">SQCDP measure<select id="lSq">'+Object.keys(SQ).map(function(k){return '<option value="'+k+'">'+k+' '+SQ[k]+'</option>';}).join('')+'</select></label></div>';
   h+='<label class="field">What you saw<textarea id="lText" placeholder="Describe what is really happening"></textarea></label>';
   h+='<div class="two"><label class="field">Severity<select id="lSev"><option value="1">Low</option><option value="2" selected>Medium</option><option value="3">High</option></select></label><label class="field">Owner<input id="lOwner" type="text" placeholder="Who will fix it"></label></div>';
   h+='<label class="field">Action<textarea id="lAct" placeholder="What will change"></textarea></label>';
   h+='<label class="field">Due date<input id="lDue" type="date" value="'+addDays(TODAY,14)+'"></label>';
-  h+='<div class="btns"><button class="btn primary" type="submit">Save observation</button><button class="btn sec" type="button" data-act="close">Cancel</button></div></form>';
+  h+='<div class="btns"><button class="btn primary" type="submit">Save observation</button><button class="btn sec" type="submit" data-more="1">Save and log another</button><button class="btn sec" type="button" data-act="close">Cancel</button></div></form>';
   return h;
 }
 function csvText(){
@@ -639,6 +681,37 @@ function csvHtml(){
   return '<div class="ph"><h2 id="sheetTitle">Export CSV</h2><button class="x" type="button" data-act="close" aria-label="Close">&times;</button></div><p class="hint">One row per observation with its walk, action, evidence and verification.</p><div id="msg" class="err" role="alert"></div><textarea class="csv" id="csvBox" readonly>'+esc(csvText())+'</textarea><div class="btns" style="margin-top:10px"><button class="btn primary" type="button" data-act="copy">Copy CSV</button><button class="btn sec" type="button" data-act="download">Download file</button></div>';
 }
 
+function editHtml(id){
+  var x=obsOf(id),w=walkOf(x.walk),cats=CATS.indexOf(x.cat)<0?CATS.concat([x.cat]):CATS;
+  var h='<div class="ph"><h2 id="sheetTitle">Edit '+esc(x.id)+'</h2><button class="x" type="button" data-act="close" aria-label="Close">&times;</button></div>';
+  h+='<form id="editForm" novalidate><div id="msg" class="err" role="alert"></div><p class="hint">'+esc(x.walk)+', '+esc(fmt(w.date))+', '+esc(w.area)+'. Changes are added to the history.</p>';
+  h+='<label class="field">What you saw<textarea id="eText">'+esc(x.text)+'</textarea></label>';
+  h+='<div class="two"><label class="field">Category<select id="eCat">'+cats.map(function(c){return '<option'+(c===x.cat?' selected':'')+'>'+esc(c)+'</option>';}).join('')+'</select></label><label class="field">SQCDP measure<select id="eSq">'+Object.keys(SQ).map(function(k){return '<option value="'+k+'"'+(k===x.sq?' selected':'')+'>'+k+' '+SQ[k]+'</option>';}).join('')+'</select></label></div>';
+  h+='<div class="two"><label class="field">Severity<select id="eSev">'+[[1,'Low'],[2,'Medium'],[3,'High']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===+x.sev?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label><label class="field">Owner<input id="eOwner" type="text" value="'+esc(x.owner)+'"></label></div>';
+  h+='<label class="field">Action<textarea id="eAct">'+esc(x.action)+'</textarea></label>';
+  h+='<label class="field">Due date<input id="eDue" type="date" value="'+esc(x.due)+'" min="'+esc(w.date)+'"></label>';
+  h+='<div class="btns"><button class="btn primary" type="submit">Save changes</button><button class="btn sec" type="button" data-act="edit-cancel">Cancel</button></div></form>';
+  return h;
+}
+function showUndo(t,id){var u=$('undoBar');u.innerHTML='<span>'+esc(t)+'</span><button class="btn sec small" type="button" data-act="undo-del">Undo</button>';u.querySelector('button').focus();}
+function dl(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);}
+function backup(){dl('gemba-walk-backup-'+TODAY+'.json',JSON.stringify(S,null,1),'application/json');}
+function isDate(v){return typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v);}
+function okData(d){
+  if(!d||typeof d!=='object'||!Array.isArray(d.walks)||!Array.isArray(d.obs))return false;
+  var ids={};
+  if(!d.walks.every(function(w){if(!w||typeof w.id!=='string'||!isDate(w.date)||typeof w.area!=='string')return false;ids[w.id]=1;return true;}))return false;
+  return d.obs.every(function(x){return x&&typeof x.id==='string'&&typeof x.text==='string'&&isDate(x.due)&&ids[x.walk];});
+}
+function askInMenu(text,okLabel,fn){
+  var m=$('fMsg');m.innerHTML='';var p=document.createElement('p');p.textContent=text;m.appendChild(p);
+  var row=document.createElement('div');row.className='btns';
+  var ok=document.createElement('button');ok.type='button';ok.className='btn primary small';ok.textContent=okLabel;
+  var no=document.createElement('button');no.type='button';no.className='btn sec small';no.textContent='Cancel';
+  ok.onclick=function(){m.textContent='';$('fileMenu').open=false;fn();};no.onclick=function(){m.textContent='';};
+  row.appendChild(ok);row.appendChild(no);m.appendChild(row);ok.focus();
+}
+
 /* ---------- events ---------- */
 document.addEventListener('click',function(e){
   var t=e.target.closest('button,a');if(!t)return;
@@ -646,7 +719,12 @@ document.addEventListener('click',function(e){
   if(t.classList.contains('kpi')){F.status=t.getAttribute('data-f');fillFilters();renderRows();$('rows').scrollIntoView({block:'start'});return;}
   var a=t.getAttribute('data-act');if(!a)return;
   var x=openId?obsOf(openId):null;
+  if(a==='show-all'){F={status:'All',area:'All',cat:'All',q:''};$('fQ').value='';fillFilters();renderRows();$('fStatus').focus();return;}
+  if(a==='undo-del'&&lastDel){var back=lastDel;S.obs.splice(Math.min(back.i,S.obs.length),0,back.x);save();renderAll();toast(back.x.id+' restored');var r=document.querySelector('.row[data-id="'+back.x.id+'"]');if(r)r.focus();return;}
   if(a==='close'){closeSheet();return;}
+  if(a==='edit'&&x){$('panel').innerHTML=editHtml(x.id);$('eText').focus();return;}
+  if(a==='edit-cancel'){refreshDetail();return;}
+  if(a==='del'&&x){var di=S.obs.indexOf(x);S.obs.splice(di,1);save();lastDel={x:x,i:di};closeSheet();renderAll();showUndo('Deleted '+x.id+'.');return;}
   if(a==='prog'&&x){x.prog=true;x.hist.push([TODAY,'Marked in progress']);save();renderAll();refreshDetail();return;}
   if(a==='close-act'&&x){
     var ev=$('cEv').value.trim(),dt=$('cDate').value,w=walkOf(x.walk);
@@ -687,7 +765,7 @@ $('btnTrack').addEventListener('click',function(){
   var TK='rmilburn-action-tracker-v1',BASE=7000000;
   var open=S.obs.filter(function(x){return !x.closedOn&&String(x.action||'').trim();});
   if(!open.length){toast('There are no open observations with an action to send.');return;}
-  if(!window.confirm('Send '+open.length+' open action'+(open.length===1?'':'s')+' to the corrective action tracker? Any already there are left as they are.'))return;
+  askInMenu('Send '+open.length+' open action'+(open.length===1?'':'s')+' to the corrective action tracker? Any already there are left as they are.','Send',function(){
   var cur={actions:[]};try{var d=JSON.parse(localStorage.getItem(TK));if(d&&Array.isArray(d.actions))cur=d;}catch(e){}
   var have={};cur.actions.forEach(function(a){if(a)have[a.id]=1;});var added=0,skip=0;
   open.forEach(function(x){var num=parseInt(String(x.id).replace(/\D/g,''),10);if(!(num>=0&&num<1000000))return;var id=BASE+num;if(have[id]){skip++;return;}
@@ -696,6 +774,7 @@ $('btnTrack').addEventListener('click',function(){
       owner:String(x.owner||'').slice(0,60),raised:w.date||TODAY,due:x.due||'',status:'open',doneDate:'',doneNote:'',verifier:'',verDate:'',verNote:'',result:'',cancel:'',log:[]});added++;});
   try{localStorage.setItem(TK,JSON.stringify(cur));toast('Sent '+added+' action'+(added===1?'':'s')+' to the tracker'+(skip?'. '+skip+' were already there and were left as they are':'')+'.');}
   catch(e){toast('This browser would not let the page write to the tracker. Nothing was sent.');}
+  });
 });
 var clearArmed=false;
 $('btnClear').addEventListener('click',function(){
@@ -710,6 +789,22 @@ $('panel').addEventListener('change',function(e){
   if(e.target.id==='lWalk'){$('newWalk').hidden=e.target.value!=='__new';}
 });
 $('panel').addEventListener('submit',function(e){
+  if(e.target.id==='editForm'){
+    e.preventDefault();
+    var ex=obsOf(openId),ew=walkOf(ex.walk);
+    var nv={text:$('eText').value.trim(),action:$('eAct').value.trim(),owner:$('eOwner').value.trim(),due:$('eDue').value,cat:$('eCat').value,sq:$('eSq').value,sev:+$('eSev').value};
+    if(!nv.text||!nv.action||!nv.owner||!nv.due){msg('What you saw, the action, the owner and the due date are all needed.');return;}
+    if(nv.due<ew.date){msg('The due date cannot be before the walk on '+fmt(ew.date)+'.');$('eDue').focus();return;}
+    var LB={text:'What you saw',action:'Action',owner:'Owner',due:'Due date',cat:'Category',sq:'SQCDP',sev:'Severity'},SV=['','low','medium','high'],ch=[];
+    Object.keys(nv).forEach(function(k){if(String(nv[k])===String(ex[k]))return;
+      if(k==='text'||k==='action')ch.push(LB[k]+' reworded');
+      else if(k==='due')ch.push('Due date '+fmt(ex.due)+' to '+fmt(nv.due));
+      else if(k==='sev')ch.push('Severity '+SV[ex.sev]+' to '+SV[nv.sev]);
+      else ch.push(LB[k]+' '+ex[k]+' to '+nv[k]);
+      ex[k]=nv[k];});
+    if(!ch.length){refreshDetail();return;}
+    ex.hist.push([TODAY,'Edited: '+ch.join('; ').slice(0,400)]);save();renderAll();refreshDetail();toast(ex.id+' updated');return;
+  }
   if(e.target.id!=='logForm')return;
   e.preventDefault();
   var wid=$('lWalk').value,text=$('lText').value.trim(),act=$('lAct').value.trim(),owner=$('lOwner').value.trim(),due=$('lDue').value,newW=null;
@@ -723,8 +818,34 @@ $('panel').addEventListener('submit',function(e){
   if(due<wd){msg('The due date cannot be before the walk date.');return;}
   if(newW){S.walks.push(newW);wid=newW.id;}
   var x={id:nextId(S.obs,'OBS'),walk:wid,cat:$('lCat').value,text:text,sq:$('lSq').value,sev:+$('lSev').value,action:act,owner:owner,due:due,prog:false,closedOn:null,evidence:'',verifiedBy:null,hist:[[wd,'Observed on '+wid+', action raised']]};
-  S.obs.push(x);save();closeSheet();renderAll();toast(x.id+' logged on '+wid);
+  S.obs.push(x);save();renderAll();
+  if(e.submitter&&e.submitter.getAttribute('data-more')){$('panel').innerHTML=logHtml(wid);toast(x.id+' logged on '+wid+'. Log the next one.');var lt=$('lText');if(lt)lt.focus();}
+  else{closeSheet();toast(x.id+' logged on '+wid);}
 });
+
+$('btnBackup').addEventListener('click',backup);
+$('btnRestore').addEventListener('click',function(){$('fFile').click();});
+$('fFile').addEventListener('change',function(){
+  var f=this.files[0],m=$('fMsg');m.textContent='';if(!f)return;var rd=new FileReader();
+  rd.onload=function(){$('fFile').value='';var d=null;try{d=JSON.parse(String(rd.result));}catch(err){}
+    if(!okData(d)){m.innerHTML='<p class="err" role="alert">That file is not a backup from this tracker. Nothing was changed.</p>';$('fileMenu').open=true;return;}
+    askInMenu('Replace what is here ('+S.obs.length+' observations) with this file ('+d.walks.length+' walks, '+d.obs.length+' observations)? A backup of what you have now downloads first.','Replace',function(){
+      backup();d.obs.forEach(function(x){if(!Array.isArray(x.hist))x.hist=[];});d.seed=d.seed===true;S=d;save();
+      F={status:'All',area:'All',cat:'All',q:''};$('fQ').value='';renderAll();toast('Backup restored');});
+    $('fileMenu').open=true;};
+  rd.readAsText(f);
+});
+var resetArm=null;
+$('btnReset').addEventListener('click',function(){
+  var b=this;
+  if(!resetArm){b.textContent='Tap again to remove every entry';resetArm=setTimeout(function(){resetArm=null;b.textContent='Start again with no entries';},5000);return;}
+  clearTimeout(resetArm);resetArm=null;b.textContent='Start again with no entries';
+  var had=S.obs.length||S.walks.length;if(had)backup();
+  S={seed:false,walks:[],obs:[]};save();F={status:'All',area:'All',cat:'All',q:''};$('fQ').value='';renderAll();$('fileMenu').open=false;
+  toast(had?'Everything removed. A backup was downloaded first.':'Nothing to remove.');
+});
+document.addEventListener('click',function(e){if(!e.isTrusted)return;var m=$('fileMenu');if(m.open&&!m.contains(e.target))m.open=false;});
+var rzT;window.addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(function(){chartCats();chartWeek();},150);});
 
 renderAll();
 })();
