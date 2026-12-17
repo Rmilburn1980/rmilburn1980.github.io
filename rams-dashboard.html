@@ -34,7 +34,7 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:'Special Gothic',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--text);line-height:1.5;font-size:16px;
   background:radial-gradient(900px 500px at 15% -10%,rgba(110,110,255,.28),transparent 60%),radial-gradient(800px 500px at 100% 0%,rgba(94,234,212,.12),transparent 60%),var(--bg);
-  background-attachment:fixed;padding:0 0 90px}
+  background-attachment:fixed;padding:0 0 40px}
 button,input,select,textarea{font-family:inherit;font-size:1rem;color:var(--text)}
 h1,h2,h3,h4{margin:0 0 .5rem;line-height:1.2}
 h1{font-size:1.9rem;font-weight:700}
@@ -50,20 +50,20 @@ a{color:var(--accent)}
 .bar .msg{flex:1 1 220px;font-size:.92rem;color:var(--muted)}
 .bar .msg.warn{color:var(--amber)}
 .bar .msg.ok{color:var(--green)}
-.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600;min-height:42px}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600;min-height:44px}
 .btn:hover{border-color:var(--accent)}
 .btn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .btn.primary{background:var(--accent-solid);border-color:#8484ff;color:#fff;box-shadow:0 0 18px rgba(110,110,255,.4)}
 .btn.danger{border-color:#c4556a;color:var(--red)}
-.btn.small{padding:4px 10px;min-height:34px;font-size:.9rem}
+.btn.small{padding:6px 12px;min-height:44px;font-size:.9rem}
 .btn[disabled]{opacity:.65;cursor:not-allowed;border-style:dashed}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
-.tab{background:transparent;border:1px solid transparent;border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;color:var(--muted);min-height:42px}
+.tab{background:transparent;border:1px solid transparent;border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;color:var(--muted);min-height:44px}
 .tab[aria-selected="true"]{background:var(--panel2);border-color:var(--accent);color:var(--text);box-shadow:0 0 16px rgba(110,110,255,.35)}
 .card{background:linear-gradient(180deg,rgba(27,27,76,.85),rgba(20,20,60,.9));border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 0 28px rgba(80,80,230,.12)}
 .grid{display:grid;gap:14px}
 .kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
 .kpi .n{font-size:2.2rem;font-weight:700;line-height:1.1}
 .kpi .l{color:var(--muted);font-size:.92rem}
 .kpi .h{font-size:.82rem;color:var(--muted);margin-top:4px}
@@ -95,7 +95,7 @@ th,td{padding:9px 10px;text-align:left;border-bottom:1px solid rgba(58,58,130,.6
 th{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;background:rgba(8,8,32,.5);font-weight:600}
 tr:last-child td{border-bottom:0}
 label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px;color:var(--muted)}
-input[type=text],input[type=date],input[type=number],select,textarea{width:100%;background:#0a0a2a;border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:42px}
+input[type=text],input[type=date],input[type=number],select,textarea{width:100%;background:#0a0a2a;border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px}
 textarea{min-height:84px;resize:vertical}
 input::placeholder,textarea::placeholder{color:#a3a9de;opacity:1}
 input[disabled],select[disabled],textarea[disabled]{opacity:.8;border-style:dashed;cursor:not-allowed}
@@ -107,7 +107,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:#7a7aff;vertical-align:
 .muted{color:var(--muted)}
 .small{font-size:.88rem}
 .steps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
-.steps button{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600;min-height:38px;color:var(--muted)}
+.steps button{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600;min-height:44px;color:var(--muted)}
 .steps button[aria-current="step"]{background:var(--accent-solid);border-color:#8484ff;color:#fff}
 .haz{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px;background:rgba(8,8,32,.45)}
 .haz .ctl{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:8px;align-items:center;margin-bottom:6px}
@@ -122,7 +122,44 @@ input[type=checkbox]{width:20px;height:20px;accent-color:#7a7aff;vertical-align:
 .sb .track{height:14px;border-radius:7px;background:#0a0a2a;border:1px solid var(--line);overflow:hidden}
 .sb .fill{height:100%;background:linear-gradient(90deg,#6a6aff,#5eead4)}
 .empty{text-align:center;padding:26px 12px;color:var(--muted)}
-.hubback{position:fixed;left:14px;bottom:14px;z-index:20;background:var(--accent-solid);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 16px;border:1px solid #8484ff;box-shadow:0 0 22px rgba(110,110,255,.55)}
+.hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px;position:relative}
+@media (max-width:700px){.hdr-r{align-items:flex-start}}
+nav.hublinks{display:flex;flex-wrap:wrap;gap:8px}
+.hub{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--accent);text-decoration:none;font-weight:600}
+.hub:hover{border-color:var(--accent)}
+.filemenu{position:relative;border:0;padding:0}
+.filemenu>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-weight:600;cursor:pointer;list-style:none}
+.filemenu>summary::-webkit-details-marker{display:none}
+.filemenu>summary::after{content:"\25BE";font-size:12px}
+.filemenu[open]>summary::after{content:"\25B4"}
+.filemenu>summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.fm-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:25;width:min(380px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.6);text-align:left}
+@media (max-width:700px){.filemenu{position:static}.fm-pop{right:auto;left:0}}
+.fm-pop .fh{margin:0;color:var(--muted);font-size:.82rem}
+.fm-pop .btn{text-align:left}
+.fm-pop hr{border:0;border-top:1px solid var(--line);margin:2px 0;width:100%}
+.fmsg{font-size:.9rem}.fmsg p{margin:4px 0 8px}.fmsg .err{color:var(--red);font-weight:600}.fmsg .btns{display:flex;gap:8px;flex-wrap:wrap}.fmsg:empty{display:none}
+#undoBar:empty{display:none}
+#undoBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);padding:8px 10px 8px 16px;border:1px solid var(--accent);border-radius:12px;background:var(--panel2);box-shadow:0 12px 32px rgba(0,0,0,.6);font-size:.92rem}
+#undoBar span{flex:1 1 220px;max-width:560px}
+@keyframes rflash{0%{box-shadow:0 0 0 3px var(--teal)}100%{box-shadow:0 0 0 0 transparent}}
+.flash{animation:rflash 1.4s ease-out}
+#rmLogBox>summary{padding:12px 0;min-height:44px}
+@media (max-width:700px){
+  .regtable{border:0;overflow:visible}
+  .regtable table{min-width:0}
+  .regtable thead{display:none}
+  .regtable tbody,.regtable tr,.regtable td{display:block}
+  .regtable tr{border:1px solid var(--line);border-radius:12px;background:rgba(8,8,32,.55);padding:8px 12px;margin:0 0 10px}
+  .regtable td{position:relative;padding:6px 0 6px 118px;border:0;min-height:30px;overflow-wrap:anywhere}
+  .regtable td::before{content:attr(data-l);position:absolute;left:0;top:8px;width:110px;color:var(--muted);font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;line-height:1.3}
+  .regtable td .tag{margin:0 4px 4px 0}
+  .regtable td.t{font-weight:700;font-size:1.02rem}
+  .regtable td.acts{display:block;padding:8px 0 4px}
+  .regtable td.acts::before{content:none}
+  .regtable td.acts .row{flex-wrap:nowrap}
+  .regtable td.acts .btn{flex:1 1 0}
+}
 .disclaimer{border-left:4px solid var(--amber);padding:8px 12px;background:var(--amber-bg);border-radius:0 10px 10px 0;color:#ffe3a6}
 .modal{position:fixed;inset:0;background:rgba(4,4,16,.75);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
 .modal .box{max-width:520px;width:100%}
@@ -149,6 +186,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:#7a7aff;vertical-align:
 @media print{
   body{background:#fff !important;color:#000;padding:0}
   body>*:not(#printRoot){display:none !important}
+  #undoBar{display:none !important}
   #printRoot{display:block !important}
   .paper{border-radius:0;padding:0;font-size:10.5pt}
   .paper h3{break-after:avoid}
@@ -296,7 +334,6 @@ input[type=checkbox]{width:20px;height:20px;accent-color:#7a7aff;vertical-align:
 </script>
 </head>
 <body>
-<nav aria-label="Portfolio" style="position:fixed;left:14px;bottom:14px;z-index:20;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100vw - 28px)"><a class="hubback" style="position:static" href="https://rmilburn1980.github.io/" aria-label="Back to portfolio hub">&larr; Portfolio hub</a><a class="hubback" style="position:static" href="sqcdp-dashboard/board.html">SQCDP production board</a></nav>
 <div class="wrap">
   <header class="top">
     <div>
@@ -304,21 +341,34 @@ input[type=checkbox]{width:20px;height:20px;accent-color:#7a7aff;vertical-align:
       <h1>RAMS Dashboard</h1>
       <p class="sub">Register, build and track Risk Assessments and Method Statements. It records and flags. It never decides that work is safe: a competent person does that.</p>
     </div>
+    <div class="hdr-r">
+      <nav class="hublinks" aria-label="Portfolio"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></nav>
+      <details class="filemenu" id="fileMenu"><summary>File and data</summary>
+        <div class="fm-pop">
+          <p class="fh">RAMS are saved only in this browser on this device. Export a copy to keep a backup, or to move them to another device.</p>
+          <button class="btn" id="btnExport" type="button">Export data (JSON)</button>
+          <button class="btn" id="btnImport" type="button">Import data</button>
+          <button class="btn" id="btnPrintReg" type="button">Print register</button>
+          <hr>
+          <button class="btn" id="btnExample" type="button">Load example data</button>
+          <button class="btn danger" id="btnClear" type="button">Clear all</button>
+          <input type="file" id="fileIn" accept="application/json,.json" hidden>
+          <div class="fmsg" id="fMsg" role="status"></div>
+        </div>
+      </details>
+    </div>
   </header>
 
   <div class="bar" id="saveBar" role="status" aria-live="polite">
     <span class="msg" id="saveMsg"></span>
-    <button class="btn small" id="btnExport" type="button">Export data</button>
-    <button class="btn small" id="btnImport" type="button">Import data</button>
-    <button class="btn small" id="btnExample" type="button">Load example data</button>
-    <button class="btn small danger" id="btnClear" type="button">Clear all</button>
-    <input type="file" id="fileIn" accept="application/json,.json" hidden>
+    <button class="btn small" id="btnExportBar" type="button">Export now</button>
   </div>
 
   <nav aria-label="Sections"><div class="tabs" role="tablist" aria-label="Sections" id="tabs"></div></nav>
   <main id="view" tabindex="-1"></main>
   <footer class="muted small" style="margin-top:22px">Demonstration project. Not approved or endorsed by the HSE or any accreditation scheme. Output needs competent review and checking on site.</footer>
 </div>
+<div id="undoBar" role="status"></div>
 <div id="printRoot" aria-hidden="true"></div>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="card box">
@@ -795,9 +845,9 @@ function regBody(){
     if(q&&(r.id+' '+r.title+' '+r.contractor+' '+r.site).toLowerCase().indexOf(q)<0)return false;return true;});
   if(!db.rams.length)return '<p class="empty">Nothing in the register yet.</p>';
   if(!L.length)return '<p class="empty">No records match those filters.</p>';
-  return '<div class="tablewrap"><table><thead><tr><th>ID</th><th>Title</th><th>Contractor</th><th>Rev</th><th>Status</th><th>Highest residual</th><th>Valid to</th><th>Review due</th><th>Flags</th><th>Actions</th></tr></thead><tbody>'+L.map(function(r){
+  return '<div class="tablewrap regtable"><table><thead><tr><th>ID</th><th>Title</th><th>Contractor</th><th>Rev</th><th>Status</th><th>Highest residual</th><th>Valid to</th><th>Review due</th><th>Flags</th><th>Actions</th></tr></thead><tbody>'+L.map(function(r){
     var a=countSev(r,'Action'),c=countSev(r,'Check');
-    return '<tr><td>'+esc(r.id)+'</td><td>'+esc(r.title||'Untitled')+(r.example?' <span class="tag t-note">Example</span>':'')+'</td><td>'+esc(r.contractor)+'</td><td>'+esc(r.revision)+'</td><td>'+statusTag(r.status)+'</td><td>'+scoreTag(maxRes(r))+'</td><td>'+fd(r.validTo)+'</td><td>'+fd(r.reviewDue)+'</td><td>'+(a?'<span class="tag t-action">'+a+' Action</span> ':'')+(c?'<span class="tag t-check">'+c+' Check</span>':'')+(!a&&!c?'<span class="tag t-ok">None</span>':'')+'</td><td><div class="row"><button class="btn small" type="button" data-act="open" data-id="'+esc(r.id)+'">Open</button><button class="btn small" type="button" data-act="dup" data-id="'+esc(r.id)+'">Copy</button><button class="btn small danger" type="button" data-act="del" data-id="'+esc(r.id)+'">Delete</button></div></td></tr>';}).join('')+'</tbody></table></div>';
+    return '<tr><td data-l="ID">'+esc(r.id)+'</td><td class="t" data-l="Title">'+esc(r.title||'Untitled')+(r.example?' <span class="tag t-note">Example</span>':'')+'</td><td data-l="Contractor">'+esc(r.contractor)+'</td><td data-l="Revision">'+esc(r.revision)+'</td><td data-l="Status">'+statusTag(r.status)+'</td><td data-l="Top residual">'+scoreTag(maxRes(r))+'</td><td data-l="Valid to">'+fd(r.validTo)+'</td><td data-l="Review due">'+fd(r.reviewDue)+'</td><td data-l="Flags">'+(a?'<span class="tag t-action">'+a+' Action</span> ':'')+(c?'<span class="tag t-check">'+c+' Check</span>':'')+(!a&&!c?'<span class="tag t-ok">None</span>':'')+'</td><td class="acts"><div class="row"><button class="btn small" type="button" data-act="open" data-id="'+esc(r.id)+'">Open</button><button class="btn small" type="button" data-act="dup" data-id="'+esc(r.id)+'">Copy</button><button class="btn small danger" type="button" data-act="del" data-id="'+esc(r.id)+'">Delete</button></div></td></tr>';}).join('')+'</tbody></table></div>';
 }
 
 /* ---------- builder ---------- */
@@ -959,6 +1009,47 @@ function rulesHTML(){
   '<div class="card" style="margin-top:14px"><h2>Guidance this tool is designed around</h2><p class="muted small">Reviewed against published guidance on 8 November 2026. Guidance changes, so check the live pages.</p><ul class="small">'+links.map(function(l){return '<li><a href="'+l[1]+'" target="_blank" rel="noopener noreferrer">'+esc(l[0])+'</a></li>';}).join('')+'</ul></div>';
 }
 
+/* ---------- file menu, undo bar ---------- */
+var barFn=null;
+function hideBar(){barFn=null;var u=$('#undoBar');if(u)u.innerHTML='';}
+function showBar(text,label,fn){var u=$('#undoBar');barFn=fn||null;u.innerHTML='';var sp=document.createElement('span');sp.textContent=text;u.appendChild(sp);var first=null;
+  if(label&&fn){var b=document.createElement('button');b.type='button';b.className='btn small';b.textContent=label;b.onclick=function(){var f=barFn;hideBar();if(f)f();};u.appendChild(b);first=b;}
+  var x=document.createElement('button');x.type='button';x.className='btn small';x.textContent='Dismiss';x.onclick=hideBar;u.appendChild(x);
+  (first||x).focus({preventScroll:true});}
+function focusAfter(sel){setTimeout(function(){var el=document.querySelector(sel);if(!el)return;el.scrollIntoView({block:'center'});el.focus({preventScroll:true});var c=el.closest('.haz,tr,.form,.row')||el;c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');},0);}
+function hasMine(){return db.rams.some(function(x){return !x.example;});}
+function exportData(){
+  db.exportedAt=new Date().toISOString();db.exportDigest=sha256(JSON.stringify(db.rams));var blob=new Blob([JSON.stringify(db,null,1)],{type:'application/json'});var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='rams-data-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+  db.dirty=false;db.lastExport=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(db));}catch(x){}renderBar();
+}
+function storeNow(){try{localStorage.setItem(KEY,JSON.stringify(db));ui.storeFail=false;}catch(x){ui.storeFail=true;}}
+function fsay(t,err){var m=$('#fMsg');m.innerHTML='';var pp=document.createElement('p');pp.textContent=t;if(err){pp.className='err';pp.setAttribute('role','alert');}m.appendChild(pp);$('#fileMenu').open=true;}
+function askInMenu(text,okLabel,fn,back){var m=$('#fMsg');m.innerHTML='';$('#fileMenu').open=true;
+  var pp=document.createElement('p');pp.textContent=text;var row=document.createElement('div');row.className='btns';
+  var ok=document.createElement('button');ok.type='button';ok.className='btn primary';ok.textContent=okLabel;ok.onclick=function(){m.innerHTML='';fn();};
+  var no=document.createElement('button');no.type='button';no.className='btn';no.textContent='Cancel';no.onclick=function(){m.innerHTML='';$(back||'#btnImport').focus();};
+  row.appendChild(ok);row.appendChild(no);m.appendChild(pp);m.appendChild(row);ok.focus();}
+function printReg(){
+  var rows=db.rams.map(function(x){return '<tr><td>'+esc(x.id)+'</td><td>'+esc(x.title)+'</td><td>'+esc(x.contractor)+'</td><td>'+esc(x.site)+'</td><td>'+esc(x.revision)+'</td><td>'+esc(x.status)+'</td><td>'+fd(x.validTo)+'</td><td>'+fd(x.reviewDue)+'</td><td>'+short(x.approvedDigest)+'</td></tr>';}).join('');
+  $('#printRoot').innerHTML='<div class="paper"><h1>RAMS register</h1><p>Printed '+new Date().toLocaleString('en-GB')+'</p><table><thead><tr><th>ID</th><th>Title</th><th>Contractor</th><th>Site</th><th>Rev</th><th>Status</th><th>Valid to</th><th>Review due</th><th>Approval fingerprint</th></tr></thead><tbody>'+rows+'</tbody></table><p class="note">Record-keeping aid. Not approved or endorsed by the HSE or any accreditation scheme.</p></div>';
+  window.print();
+}
+/* take an item out of a list, with Undo that puts it back in the same place */
+function removeWithUndo(r,arr,i,text,focusSel,placeholder,anyStatus){
+  var item=arr.splice(i,1)[0],filled=false;
+  if(placeholder&&!arr.length){arr.push(placeholder);filled=true;}
+  r.updated=today();save();render();
+  showBar(text,'Undo',function(){
+    if(!anyStatus&&isLocked(r)){showBar('This RAMS is now locked, so that cannot be put back. Use Revise to change it.');return;}
+    if(filled&&arr.length===1&&!arr[0].text)arr.splice(0,1);
+    arr.splice(Math.min(i,arr.length),0,item);r.updated=today();save();render();focusAfter(focusSel);
+  });
+}
+function q(t,n){t=String(t||'').trim();return t?' \u201c'+(t.length>n?t.slice(0,n-1)+'\u2026':t)+'\u201d':'';}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#fileMenu').open&&$('#modal').hidden){$('#fileMenu').open=false;$('#fileMenu summary').focus();}});
+document.addEventListener('click',function(e){if(!e.isTrusted||!e.target.isConnected)return;var m=$('#fileMenu');if(m.open&&!m.contains(e.target))m.open=false;},true);
+
 /* ---------- main render ---------- */
 function render(){
   renderBar();renderTabs();
@@ -1012,7 +1103,8 @@ viewEl.addEventListener('click',function(e){
   if(a==='openReview'){go('build',b.dataset.id,5);return;}
   if(a==='toReg'){ui.tab='reg';render();return;}
   if(a==='dup'){var c=duplicate(rec(b.dataset.id));go('build',c.id,1);return;}
-  if(a==='del'){var t=rec(b.dataset.id);ask('Delete '+t.id+'?','This removes the record and its history from this browser. Export first if you may need it.','Delete').then(function(ok){if(!ok)return;db.rams=db.rams.filter(function(x){return x.id!==t.id;});if(ui.id===t.id)ui.id=null;save();render();});return;}
+  if(a==='del'){var t=rec(b.dataset.id),ti=db.rams.indexOf(t),wasCur=ui.id===t.id;db.rams.splice(ti,1);if(wasCur)ui.id=null;save();render();
+    showBar('Deleted '+t.id+q(t.title,50)+'.','Undo',function(){if(!rec(t.id))db.rams.splice(Math.min(ti,db.rams.length),0,t);if(wasCur)ui.id=t.id;save();render();focusAfter('[data-act="del"][data-id="'+t.id+'"]');});return;}
   if(a==='step'){ui.step=Number(b.dataset.s);render();window.scrollTo(0,0);return;}
   if(a==='next'){ui.step=Math.min(STEPS.length,ui.step+1);render();window.scrollTo(0,0);return;}
   if(a==='prev'){ui.step=Math.max(1,ui.step-1);render();window.scrollTo(0,0);return;}
@@ -1045,12 +1137,8 @@ viewEl.addEventListener('click',function(e){
     if(!rb){box.querySelector('.rtErr').textContent='Enter who carried out the review.';return;}
     resolveTrigger(rec(ui.mid),ti,box.querySelector('.rtOut').value,rb,box.querySelector('.rtNote').value.trim(),box.querySelector('.rtDue').value);render();return;
   }
-  if(a==='printReg'){
-    var rows=db.rams.map(function(x){return '<tr><td>'+esc(x.id)+'</td><td>'+esc(x.title)+'</td><td>'+esc(x.contractor)+'</td><td>'+esc(x.site)+'</td><td>'+esc(x.revision)+'</td><td>'+esc(x.status)+'</td><td>'+fd(x.validTo)+'</td><td>'+fd(x.reviewDue)+'</td><td>'+short(x.approvedDigest)+'</td></tr>';}).join('');
-    $('#printRoot').innerHTML='<div class="paper"><h1>RAMS register</h1><p>Printed '+new Date().toLocaleString('en-GB')+'</p><table><thead><tr><th>ID</th><th>Title</th><th>Contractor</th><th>Site</th><th>Rev</th><th>Status</th><th>Valid to</th><th>Review due</th><th>Approval fingerprint</th></tr></thead><tbody>'+rows+'</tbody></table><p class="note">Record-keeping aid. Not approved or endorsed by the HSE or any accreditation scheme.</p></div>';
-    window.print();return;
-  }
-  if(a==='delBrief'){rec(ui.bid).briefings.splice(i,1);save();render();return;}
+  if(a==='printReg'){printReg();return;}
+  if(a==='delBrief'){var rb2=rec(ui.bid),bx=rb2.briefings[i];removeWithUndo(rb2,rb2.briefings,i,'Sign-on removed:'+q(bx.name,40)+' ('+rb2.id+').','[data-act="delBrief"][data-i="'+i+'"]',null,true);return;}
   if(!r)return;
   if(a==='verifyLog'){var v=verifyLog(r);$('#auditOut').innerHTML=v.ok?'<span class="tag t-ok">Intact: '+v.n+' entries, chain verified</span>':'<span class="tag t-action">Broken at entry '+v.at+': '+esc(v.why)+'</span>';return;}
   if(a==='status'){
@@ -1062,41 +1150,53 @@ viewEl.addEventListener('click',function(e){
     return;
   }
   if(isLocked(r))return;
+  if(a==='delStep'){removeWithUndo(r,r.steps,i,'Step '+(i+1)+' removed:'+q(r.steps[i].text,50)+'.','[data-act="delStep"][data-i="'+i+'"]',{text:''});return;}
+  if(a==='delHaz'){var hz=r.hazards[i],nc=hz.controls.filter(function(c){return c.text.trim();}).length;removeWithUndo(r,r.hazards,i,'Hazard '+(i+1)+' removed'+(nc?', with '+nc+' control'+(nc===1?'':'s'):'')+':'+q(hz.hazard,50)+'.','[data-act="delHaz"][data-i="'+i+'"]');return;}
+  if(a==='delCtl'){var ci=Number(b.dataset.c),ctls=r.hazards[i].controls;removeWithUndo(r,ctls,ci,'Control removed from hazard '+(i+1)+':'+q(ctls[ci].text,50)+'.','[data-act="delCtl"][data-i="'+i+'"][data-c="'+ci+'"]',{text:'',level:'Engineering'});return;}
+  if(a==='delCons'){removeWithUndo(r,r.consultation,i,'Consultation removed:'+q(r.consultation[i].who,40)+'.','[data-act="delCons"][data-i="'+i+'"]');return;}
+  if(a==='delComp'){removeWithUndo(r,r.competence,i,'Competence evidence removed:'+q(r.competence[i].person,40)+'.','[data-act="delComp"][data-i="'+i+'"]');return;}
   if(a==='addStep'){r.steps.push({text:''});}
-  else if(a==='delStep'){r.steps.splice(i,1);if(!r.steps.length)r.steps.push({text:''});}
   else if(a==='upStep'&&i>0){var s=r.steps.splice(i,1)[0];r.steps.splice(i-1,0,s);}
   else if(a==='dnStep'&&i<r.steps.length-1){var s2=r.steps.splice(i,1)[0];r.steps.splice(i+1,0,s2);}
   else if(a==='addHaz'){r.hazards.push(newHaz());}
-  else if(a==='delHaz'){r.hazards.splice(i,1);}
   else if(a==='addCtl'){r.hazards[i].controls.push({text:'',level:'Administrative'});}
-  else if(a==='delCtl'){r.hazards[i].controls.splice(Number(b.dataset.c),1);if(!r.hazards[i].controls.length)r.hazards[i].controls.push({text:'',level:'Engineering'});}
   else if(a==='addCons'){r.consultation.push({date:today(),who:'',notes:''});}
-  else if(a==='delCons'){r.consultation.splice(i,1);}
   else if(a==='addComp'){r.competence.push({person:'',evidence:'',expiry:''});}
-  else if(a==='delComp'){r.competence.splice(i,1);}
   else return;
   r.updated=today();save();render();
 });
-$('#tabs').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;ui.tab=b.dataset.t;render();window.scrollTo(0,0);});
-document.addEventListener('click',function(e){
-  var b=e.target.closest('#saveBar button');if(!b)return;
-  if(b.id==='btnExport'){
-    db.exportedAt=new Date().toISOString();db.exportDigest=sha256(JSON.stringify(db.rams));var blob=new Blob([JSON.stringify(db,null,1)],{type:'application/json'});var a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);a.download='rams-data-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
-    db.dirty=false;db.lastExport=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(db));}catch(x){}renderBar();
-  }
-  if(b.id==='btnImport'){$('#fileIn').click();}
-  if(b.id==='btnExample'){ask('Load example data?','Adds three clearly labelled example records so you can see the flags working. They are illustrative only.','Load').then(function(ok){if(ok){example();ui.tab='dash';render();}});}
-  if(b.id==='btnClear'){ask('Clear everything?','This deletes all RAMS, briefings and settings from this browser. Export first if you may need them.','Clear all').then(function(ok){if(ok){db=blank();ui.id=null;ui.bid=null;try{localStorage.setItem(KEY,JSON.stringify(db));}catch(x){}render();}});}
+$('#tabs').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;hideBar();ui.tab=b.dataset.t;render();window.scrollTo(0,0);});
+$('#btnExportBar').addEventListener('click',exportData);
+$('#btnExport').addEventListener('click',function(){exportData();fsay('Data exported. Keep the file somewhere your company approves.');});
+$('#btnPrintReg').addEventListener('click',function(){$('#fileMenu').open=false;printReg();});
+$('#btnImport').addEventListener('click',function(){$('#fMsg').innerHTML='';$('#fileIn').click();});
+$('#btnExample').addEventListener('click',function(){
+  var prev=JSON.stringify(db),pui=JSON.stringify(ui);example();ui.tab='dash';$('#fileMenu').open=false;$('#fMsg').innerHTML='';render();window.scrollTo(0,0);
+  showBar('Three example RAMS added. They are labelled Example.','Undo',function(){db=fix(JSON.parse(prev));ui=JSON.parse(pui);storeNow();render();$('#fileMenu summary').focus();});
+});
+$('#btnClear').addEventListener('click',function(){
+  if(!db.rams.length){fsay('There is nothing to clear.');return;}
+  var mine=hasMine();
+  askInMenu('Clear all '+db.rams.length+' RAMS, with their briefings, checks and settings, from this browser?'+(mine?' A copy of everything downloads first.':''),'Clear all',function(){
+    var prev=JSON.stringify(db),pui=JSON.stringify(ui);if(mine)exportData();
+    db=blank();ui.id=null;ui.bid=null;ui.mid=null;storeNow();$('#fileMenu').open=false;render();
+    showBar('Everything cleared.'+(mine?' A copy downloaded first.':''),'Undo',function(){db=fix(JSON.parse(prev));ui=JSON.parse(pui);storeNow();render();$('#fileMenu summary').focus();});
+  },'#btnClear');
 });
 $('#fileIn').addEventListener('change',function(e){
-  var f=e.target.files[0];if(!f)return;var rd=new FileReader();
+  var f=e.target.files[0];e.target.value='';if(!f)return;
+  if(f.size>10000000){fsay('That file is too large to be a RAMS data file. Nothing was changed.',true);return;}
+  var rd=new FileReader();
   rd.onload=function(){
-    var o;try{o=JSON.parse(rd.result);}catch(x){ask('Could not read that file','It is not valid JSON, so nothing was changed.','OK');return;}
-    if(!o||!Array.isArray(o.rams)){ask('Not a RAMS data file','The file has no RAMS list, so nothing was changed.','OK');return;}
-    var bad=o.exportDigest&&sha256(JSON.stringify(o.rams))!==o.exportDigest;
-    ask(bad?'This file does not match its fingerprint':'Replace current data?',(bad?'It was edited outside this tool or came from another version, so its contents cannot be trusted as exported. ':'')+'This replaces everything in the tool with the file contents ('+o.rams.length+' RAMS).',bad?'Import anyway':'Replace').then(function(ok){if(ok){db=fix(o);db.dirty=false;ui.id=null;ui.bid=null;try{localStorage.setItem(KEY,JSON.stringify(db));}catch(x){}render();}});
-  };rd.readAsText(f);e.target.value='';
+    var o=null;try{o=JSON.parse(rd.result);}catch(x){}
+    if(!o||typeof o!=='object'){fsay('That file could not be read. It is not valid JSON, so nothing was changed.',true);return;}
+    if(!Array.isArray(o.rams)){fsay('That is not a RAMS data file. It has no RAMS list, so nothing was changed.',true);return;}
+    var bad=o.exportDigest&&sha256(JSON.stringify(o.rams))!==o.exportDigest,mine=hasMine();
+    askInMenu((bad?'This file does not match its fingerprint. It was edited outside this tool or came from another version, so its contents cannot be trusted as exported. ':'')+'Replace everything here with the '+o.rams.length+' RAMS in this file?'+(mine?' A copy of your current data downloads first.':''),bad?'Import anyway':'Replace',function(){
+      if(mine)exportData();hideBar();db=fix(o);db.dirty=false;ui.id=null;ui.bid=null;ui.mid=null;storeNow();render();
+      fsay('Imported '+o.rams.length+' RAMS.'+(mine?' Your previous data downloaded first.':''));
+    });
+  };rd.onerror=function(){fsay('That file could not be read. Nothing was changed.',true);};rd.readAsText(f);
 });
 window.addEventListener('beforeunload',function(e){if(db.dirty&&db.rams.some(function(x){return !x.example;})){e.preventDefault();e.returnValue='';}});
 /* First visit, nothing stored yet: open with the labelled example records, as the other tools do. Never runs once anything is saved. */
