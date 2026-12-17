@@ -118,7 +118,63 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
   .dwrap{overflow:visible;border:0}.dwrap svg{width:100%!important;height:auto!important}
   .card,.status{break-inside:avoid}
   .tx{fill:#fff}.tx.col{fill:#000}
+  .dp,.filemenu,#undoBar,.hublinks,.jumps,.zoom{display:none!important}
 }
+/* hub header, file menu, undo bar, gaps, tap targets */
+.hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px;position:relative}
+@media (max-width:700px){.hdr-r{align-items:flex-start}}
+nav.hublinks{display:flex;flex-wrap:wrap;gap:8px;padding:0;border:0}
+.hublinks .hub{min-height:44px;display:inline-flex;align-items:center}
+nav button{min-height:44px}
+.btn,.rowbtn,.toggle button{min-height:44px}
+.btn.small,.rowbtn.small{padding:8px 12px;font-size:.84rem}
+.rowbtn{display:inline-flex;align-items:center;padding:8px 12px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+input:not([type=checkbox]):not([type=file]),select{min-height:44px}
+.bar summary{min-height:44px}
+.filemenu{position:relative;border:0;padding:0}
+.filemenu>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-weight:600;font-size:.88rem;cursor:pointer;list-style:none}
+.filemenu>summary::-webkit-details-marker{display:none}
+.filemenu>summary::after{content:"\25BE";font-size:12px}
+.filemenu[open]>summary::after{content:"\25B4"}
+.fm-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:25;width:min(380px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.6);text-align:left}
+@media (max-width:700px){.filemenu{position:static}.fm-pop{right:auto;left:0}}
+.fm-pop .fh{margin:0;color:var(--muted);font-size:.78rem}
+.fm-pop .btn{text-align:left}
+.msg:empty{display:none}
+.msg{font-size:.88rem}.msg p{margin:4px 0 8px}.msg .err{color:#ff8f8f;font-weight:600}
+.msg .btns{display:flex;flex-wrap:wrap;gap:8px}
+#undoBar:empty{display:none}
+#undoBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);padding:8px 10px 8px 16px;border:1px solid var(--accent);border-radius:12px;background:var(--panel2);box-shadow:0 12px 32px rgba(0,0,0,.6);font-size:.9rem}
+#undoBar span{flex:1 1 220px;max-width:560px}
+.dp{background:var(--panel);border:1px solid var(--med);border-radius:12px;margin:0 0 14px;color:var(--text)}
+.dp>summary{cursor:pointer;padding:11px 14px;min-height:44px;font-size:.88rem;list-style-position:inside}
+.dp>summary strong{margin-right:4px}
+.dp>div{padding:0 16px 12px;font-size:.84rem;color:var(--muted)}
+.jumps{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:10px 0 0}
+.jumps>.sm{flex:0 0 100%}
+.jump{min-height:44px;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;font-size:.84rem;text-align:left}
+.jump:hover{border-color:var(--accent)}.jump:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ptagrow{margin:0 0 8px}
+.ptag{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:.75rem;color:var(--ink)}
+.ptag.gap{background:var(--crit)}.ptag.one{background:var(--high)}.ptag.ok{background:var(--low)}
+.path.gap{border-color:var(--crit);border-left-width:5px}
+.path:focus{outline:none}
+@keyframes pflash{from{box-shadow:0 0 0 3px var(--accent)}to{box-shadow:0 0 0 3px transparent}}
+.path.flash{animation:pflash 1.8s ease-out}
+.stag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.03em;border:2px solid;white-space:nowrap}
+.st-v{background:#134e4a;border-color:#2dd4bf;color:#e8fffb}
+.st-i{border-color:#facc15;border-style:dashed;color:#fde68a}
+.st-p{border-color:#a9b8cf;border-style:dotted;color:#e8eef7}
+.st-x{background:#4c1d1d;border-color:#ef4444;border-style:dashed;color:#fecaca}
+.addrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.vtools .toggle{margin:0}
+.sw.g{background:transparent;border:3px dashed #ef4444}
+.gapbox{stroke:#ef4444!important;stroke-width:3!important;stroke-dasharray:7 4}
+.ln.lgap{stroke:#ef4444;stroke-dasharray:6 4}
+.tx.gapl{fill:#fca5a5}
+#rmLogBox>summary{padding:12px 0;min-height:44px;box-sizing:border-box}
 </style>
 <link rel="stylesheet" href="https://rmilburn1980.github.io/theme.css">
 <!-- rm-dialogs: in-page message and confirm boxes, so they still work where a browser blocks native pop-ups -->
@@ -357,7 +413,20 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
     <h1>Bow-tie Builder</h1>
     <p>Show a hazard as a bow-tie: the threats that could cause the top event on the left, the consequences on the right, and the barriers between them. A barrier only counts once it has been verified working, and the tool shows every path that has none.</p>
   </div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></div>
+  <div class="hdr-r">
+    <nav class="hublinks" aria-label="Portfolio"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></nav>
+    <details class="filemenu" id="fileMenu"><summary>File and data</summary>
+      <div class="fm-pop">
+        <p class="fh">Bow-ties are saved only in this browser on this device. Download a backup to keep a copy or to move them to another device.</p>
+        <button class="btn sec" id="json" type="button">Download backup (JSON)</button>
+        <button class="btn sec" id="load" type="button">Restore from a backup file</button>
+        <button class="btn sec" id="csv" type="button">Export CSV of all barriers</button>
+        <button class="btn sec" id="print" type="button">Print or save as PDF</button>
+        <input type="file" id="file" accept="application/json,.json" hidden>
+        <div class="msg" id="fMsg" role="status"></div>
+      </div>
+    </details>
+  </div>
 </header>
 <nav aria-label="Sections"><div class="tablist" role="tablist" aria-label="Sections">
   <button role="tab" aria-selected="true" data-tab="list">Bow-ties</button>
@@ -366,11 +435,11 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 </div></nav>
 <main>
 <p class="savebar" id="saveNote" role="status"></p>
+<details class="dp" id="dpNotice"><summary><strong>Data protection notice.</strong> Owner and reviewer names stay in this browser and your files. Use roles where you can, and only with your employer's approval.</summary><div>This tool records the names or roles of bow-tie owners and reviewers. It stays in this browser and in files you save. Nothing is sent to this website. If you enter names, your employer is responsible for that data. Only use the tool with your employer's approval, on a company device, and save files only to your company's approved location. Do not email files or store them on personal devices. Describe hazards, barriers and checks, not individual people's conduct or health. Clear data from this browser when you have finished.</div></details>
 <section id="list">
   <div class="banner" id="banner" hidden>Bow-ties tagged Example hold made up details so you can see how the rules work. Do not use them for real decisions. Edit or delete the examples and build your own.</div>
   <p class="disc">A bow-tie is a picture of how a hazard could cause harm and what stands in the way. It shows coverage, not how well each barrier works. A competent person must judge the result.</p>
-  <p><button class="btn" id="newBt">New bow-tie</button> <button class="btn sec" id="json">Save data file</button> <button class="btn sec" id="load">Load data file</button> <button class="btn sec" id="csv">Export CSV of all barriers</button>
-  <input type="file" id="file" accept="application/json,.json" style="position:absolute;left:-9999px" tabindex="-1" aria-label="Load data file"></p>
+  <p><button class="btn" id="newBt" type="button">New bow-tie</button></p>
   <div class="cards" id="cards"></div>
 </section>
 <section id="edit" hidden></section>
@@ -403,7 +472,8 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
   </div>
 </section>
 </main>
-<footer>Decision support only, not a substitute for a suitable and sufficient risk assessment by a competent person. Bow-tie Builder. Data stays in this browser unless you save a data file. Part of the portfolio hub.</footer>
+<div id="undoBar" role="status"></div>
+<footer>Decision support only, not a substitute for a suitable and sufficient risk assessment by a competent person. Bow-tie Builder. Data stays in this browser unless you download a backup. Part of the portfolio hub.</footer>
 
 <script>
 (function(){
@@ -414,7 +484,7 @@ var HOC=["Eliminate","Substitute","Engineering","Administrative","PPE"], ABBR={E
 var STATUS=[["proposed","Proposed"],["implemented","In place, not yet verified"],["verified","Verified working"]];
 var RANK={Low:0,Medium:1,High:2,Critical:3};
 var SEVL=["Not set","1 Minor","2 Moderate","3 Serious","4 Major","5 Fatal or life changing"];
-var bts=[], curId=null, view="diagram", risks=[], saveTimer=null;
+var bts=[], curId=null, view="diagram", zoom="fit", risks=[], saveTimer=null;
 
 function $(id){return document.getElementById(id);}
 function clone(o){return JSON.parse(JSON.stringify(o));}
@@ -446,10 +516,10 @@ function uiSet(k,v){try{var o=uiGet();o[k]=v;localStorage.setItem(UIK,JSON.strin
 function stampTxt(ms){var d=new Date(ms);return d.toLocaleDateString("en-GB")+" at "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});}
 function renderSave(){
   var el=$("saveNote"),o=uiGet(),fs=+o.fileSaved||0,ed=+o.edit||0,t,dirty=false;
-  if(!fs&&!ed){t="Your data stays only in this browser. Use Save data file to keep a copy you can move or restore.";}
-  else if(!fs){t="You have not saved a data file yet. Your entries live only in this browser and can be lost if its data is cleared. Press Save data file.";dirty=true;}
-  else if(ed>fs){t="Changes since your last data file save on "+stampTxt(fs)+". Press Save data file.";dirty=true;}
-  else{t="Data file last saved on "+stampTxt(fs)+". No changes since.";}
+  if(!fs&&!ed){t="Your data stays only in this browser. Use File and data, Download backup, to keep a copy you can move or restore.";}
+  else if(!fs){t="You have not saved a data file yet. Your entries live only in this browser and can be lost if its data is cleared. Open File and data and download a backup.";dirty=true;}
+  else if(ed>fs){t="Changes since your last backup on "+stampTxt(fs)+". Open File and data and download a backup.";dirty=true;}
+  else{t="Backup last downloaded on "+stampTxt(fs)+". No changes since.";}
   el.textContent=t;el.className="savebar"+(dirty?" dirty":"");
 }
 
@@ -588,13 +658,15 @@ function boxText(g,cls,lines,cx,cy,lh){
   var y0=cy-(lines.length-1)*lh/2;
   lines.forEach(function(t,i){g.appendChild(s("text",{x:cx,y:y0+i*lh,"text-anchor":"middle","dominant-baseline":"middle","class":cls},t));});
 }
-function diagram(bt){
+function pathOf(a,side,i){if(!a)return null;for(var k=0;k<a.paths.length;k++)if(a.paths[k].side===side&&a.paths[k].i===i)return a.paths[k];return null;}
+function diagram(bt,a){
   var BW=140,BH=68,GAP=24,TW=176,PAD=14,EW=214,EH=124,TOP=36,RH=BH+PAD*2;
   var T=bt.threats,C=bt.cons;
   var mL=1,mR=1;T.forEach(function(p){if(p.barriers.length>mL)mL=p.barriers.length;});C.forEach(function(p){if(p.barriers.length>mR)mR=p.barriers.length;});
   var rows=Math.max(T.length,C.length,1),H=TOP+rows*RH+14;
   var leftEnd=10+TW+GAP+mL*(BW+GAP),ex=leftEnd+16,rx0=ex+EW+16,W=rx0+mR*(BW+GAP)+TW+10,cy=TOP+rows*RH/2;
-  var svg=s("svg",{viewBox:"0 0 "+W+" "+H,width:W,height:H,role:"img","aria-label":"Bow-tie diagram for "+bt.name+". "+T.length+" threats on the left, the top event in the centre, "+C.length+" consequences on the right. The barrier list gives the same information as text."});
+  var gapNames=a?a.paths.filter(function(x){return x.gap;}).map(function(x){return x.name;}):[];
+  var svg=s("svg",{viewBox:"0 0 "+W+" "+H,width:W,height:H,role:"img","aria-label":"Bow-tie diagram for "+bt.name+". "+T.length+" threats on the left, the top event in the centre, "+C.length+" consequences on the right. "+(gapNames.length?plural(gapNames.length,"path")+" with no verified barrier: "+gapNames.join("; ")+". ":"")+"The barrier list gives the same information as text."});
   svg.appendChild(s("defs",null,s("marker",{id:"arr",viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"},s("path",{d:"M0,0 L10,5 L0,10 z",fill:"#a9b8cf"}))));
   svg.appendChild(s("text",{x:10,y:20,"class":"tx col"},"Threats"));
   svg.appendChild(s("text",{x:10+TW+GAP+(mL*(BW+GAP)-GAP)/2,y:20,"text-anchor":"middle","class":"tx col"},"Preventive barriers"));
@@ -613,15 +685,21 @@ function diagram(bt){
   }
   var lines=s("g"),boxes=s("g");
   T.forEach(function(p,i){
-    var y=TOP+offL+i*RH+RH/2,x1=10+TW;
-    lines.appendChild(s("polyline",{points:x1+","+y+" "+leftEnd+","+y+" "+(ex-2)+","+cy,"class":"ln","marker-end":"url(#arr)"}));
-    var g=s("g",null,s("title",null,"Threat: "+p.text));g.appendChild(s("rect",{x:10,y:y-30,width:TW,height:60,rx:8,"class":"t-box"}));boxText(g,"tx big",wrap(p.text,26,3),10+TW/2,y,14.5);boxes.appendChild(g);
+    var y=TOP+offL+i*RH+RH/2,x1=10+TW,pa=pathOf(a,"threat",i),gap=!!(pa&&pa.gap);
+    lines.appendChild(s("polyline",{points:x1+","+y+" "+leftEnd+","+y+" "+(ex-2)+","+cy,"class":"ln"+(gap?" lgap":""),"marker-end":"url(#arr)"}));
+    var g=s("g",null,s("title",null,"Threat: "+p.text+(gap?". No verified barrier.":"")));g.appendChild(s("rect",{x:10,y:y-30,width:TW,height:60,rx:8,"class":"t-box"+(gap?" gapbox":"")}));
+    if(gap){boxText(g,"tx big",wrap(p.text,26,2),10+TW/2,y-8,14.5);g.appendChild(s("text",{x:10+TW/2,y:y+19,"text-anchor":"middle","dominant-baseline":"middle","class":"tx lab gapl"},"NO VERIFIED BARRIER"));}
+    else boxText(g,"tx big",wrap(p.text,26,3),10+TW/2,y,14.5);
+    boxes.appendChild(g);
     p.barriers.forEach(function(b,j){barrier(boxes,b,10+TW+GAP+j*(BW+GAP),y);});
   });
   C.forEach(function(p,i){
-    var y=TOP+offR+i*RH+RH/2,xe=ex+EW,xc=rx0+mR*(BW+GAP);
-    lines.appendChild(s("polyline",{points:(xe+2)+","+cy+" "+(rx0-GAP/2)+","+y+" "+xc+","+y,"class":"ln","marker-end":"url(#arr)"}));
-    var g=s("g",null,s("title",null,"Consequence: "+p.text));g.appendChild(s("rect",{x:xc,y:y-30,width:TW,height:60,rx:8,"class":"c-box"}));boxText(g,"tx big",wrap(p.text,26,3),xc+TW/2,y,14.5);boxes.appendChild(g);
+    var y=TOP+offR+i*RH+RH/2,xe=ex+EW,xc=rx0+mR*(BW+GAP),pa=pathOf(a,"cons",i),gap=!!(pa&&pa.gap);
+    lines.appendChild(s("polyline",{points:(xe+2)+","+cy+" "+(rx0-GAP/2)+","+y+" "+xc+","+y,"class":"ln"+(gap?" lgap":""),"marker-end":"url(#arr)"}));
+    var g=s("g",null,s("title",null,"Consequence: "+p.text+(gap?". No verified barrier.":"")));g.appendChild(s("rect",{x:xc,y:y-30,width:TW,height:60,rx:8,"class":"c-box"+(gap?" gapbox":"")}));
+    if(gap){boxText(g,"tx big",wrap(p.text,26,2),xc+TW/2,y-8,14.5);g.appendChild(s("text",{x:xc+TW/2,y:y+19,"text-anchor":"middle","dominant-baseline":"middle","class":"tx lab gapl"},"NO VERIFIED BARRIER"));}
+    else boxText(g,"tx big",wrap(p.text,26,3),xc+TW/2,y,14.5);
+    boxes.appendChild(g);
     p.barriers.forEach(function(b,k){barrier(boxes,b,rx0+k*(BW+GAP),y);});
   });
   svg.appendChild(lines);
@@ -652,25 +730,44 @@ function drawList(){
   });
 }
 function dup(id){var b=null;bts.forEach(function(x){if(x.id===id)b=x;});if(!b)return;var c=clone(b);c.id=newId();c.example=false;c.name=("Copy of "+b.name).slice(0,80);bts.push(c);save();drawList();}
-function del(id){if(!confirm("Delete this example bow-tie? Real bow-ties are kept. Duplicate one first if you want a copy."))return;bts=bts.filter(function(b){return b.id!==id;});if(curId===id)curId=null;save();drawList();}
+function del(id){
+  var ix=-1,was=null;bts.forEach(function(b,k){if(b.id===id){ix=k;was=b;}});if(!was||!was.example)return;
+  bts.splice(ix,1);if(curId===id)curId=null;save();drawList();
+  showBar("Deleted the example bow-tie \u201c"+was.name.slice(0,60)+"\u201d.","Undo",function(){if(!bts.some(function(b){return b.id===id;}))bts.splice(Math.min(ix,bts.length),0,was);save();drawList();});
+}
+/* in-page message bar with one optional action (Undo), replacing native pop-ups */
+var barFn=null;
+function hideBar(){barFn=null;var u=$("undoBar");if(u)u.innerHTML="";}
+function showBar(text,label,fn){var u=$("undoBar");barFn=fn||null;u.innerHTML="";u.appendChild(h("span",{text:text}));var first=null;
+  if(label&&fn){first=h("button",{type:"button",class:"btn sec small",text:label,onclick:function(){var f=barFn;hideBar();if(f)f();}});u.appendChild(first);}
+  var x=h("button",{type:"button",class:"btn sec small",text:"Dismiss",onclick:hideBar});u.appendChild(x);(first||x).focus({preventScroll:true});}
+function focusPath(side,i){var el=$("path-"+side+"-"+i);if(!el)return;el.scrollIntoView({block:"center"});var f=el.querySelector("input");if(f)f.focus({preventScroll:true});else el.focus({preventScroll:true});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");}
 
 /* ---------- editor ---------- */
-function openBT(id){curId=id;showTab("edit");drawEdit();}
+function openBT(id){hideBar();curId=id;showTab("edit");drawEdit();}
 function newBT(){
   var b=cleanBT({id:newId(),name:"New bow-tie",threats:[],cons:[]});b.threats=[{text:"",barriers:[]}];b.cons=[{text:"",barriers:[]}];
-  bts.push(b);curId=b.id;save();showTab("edit");drawEdit();
+  hideBar();bts.push(b);curId=b.id;save();showTab("edit");drawEdit();
 }
 var live={};
 function drawEdit(){
   var bt=cur(),box=$("edit");clear(box);
   if(!bt){box.appendChild(h("p",null,"Choose a bow-tie on the Bow-ties tab, or ",h("button",{class:"btn small",onclick:newBT,text:"start a new one"}),"."));return;}
   risks=readRisks();
-  var stat=h("div",{class:"status st-empty",id:"bstat"}),out=h("div",{id:"bout"});
+  var stat=h("div",{class:"status st-empty",id:"bstat"}),out=h("div",{id:"bout"}),tags=[];
   function recalc(){
     var a=analyse(bt);
     stat.className="status st-"+(a.level==="inc"?"empty":a.level);
     clear(stat);stat.appendChild(h("strong",{text:a.head}));
     if(a.reasons.length)stat.appendChild(h("ul",{class:"rs"},a.reasons.map(function(r){return h("li",{text:r});})));
+    function jrow(label,list){return h("div",{class:"jumps"},h("span",{class:"sm",text:label}),list.map(function(x){return h("button",{class:"jump",type:"button",onclick:function(){focusPath(x.side,x.i);},text:(x.side==="threat"?"Threat ":"Consequence ")+(x.i+1)+": "+(x.name||"not named").slice(0,48)});}));}
+    var gp=a.paths.filter(function(x){return x.gap;}),one=a.paths.filter(function(x){return !x.gap&&x.indep===1;});
+    if(gp.length)stat.appendChild(jrow("Go to a path with no verified barrier:",gp));
+    if(one.length)stat.appendChild(jrow("Go to a path with only one independent verified barrier:",one));
+    tags.forEach(function(t){var pa=pathOf(a,t.side,t.i);if(!pa)return;
+      t.el.className="ptag "+(pa.gap?"gap":pa.indep===1?"one":"ok");
+      t.el.textContent=pa.gap?"No verified barrier":pa.indep===1?"One independent verified barrier":pa.indep+" independent verified barriers";
+      t.wrap.classList.toggle("gap",pa.gap);});
     drawOut(out,bt,a);
   }
   var timer=null;function changed(){save();clearTimeout(timer);timer=setTimeout(recalc,200);}
@@ -679,7 +776,7 @@ function drawEdit(){
   function sel(o,k,opts,num){var e=h("select");opts.forEach(function(x){var v=x[0],t=x[1];e.appendChild(h("option",{value:v,text:t,selected:String(o[k])===String(v)}));});e.addEventListener("change",function(){o[k]=num?parseInt(e.value,10):e.value;changed();});return e;}
   function lab(t,e,cls){return h("label",{class:cls||null},t,e);}
 
-  box.appendChild(h("p",null,h("button",{class:"btn sec small",onclick:function(){showTab("list");drawList();},text:"Back to the list"})," ",h("button",{class:"btn sec small",onclick:function(){window.print();},text:"Print"})));
+  box.appendChild(h("p",null,h("button",{class:"btn sec small",type:"button",onclick:function(){showTab("list");drawList();},text:"Back to the list"})));
   box.appendChild(stat);
   box.appendChild(h("p",{class:"disc",text:"This shows coverage of the paths, not how well each barrier works. A competent person must judge the result."}));
   var riskSel=h("select");riskSel.appendChild(h("option",{value:"",text:"Not linked"}));
@@ -700,17 +797,27 @@ function drawEdit(){
     lab("Next review date",inp(bt,"review",{type:"date"})),lab("Linked register risk",riskSel),links)));
 
   function pathBlock(list,kind,p,i){
-    var wrapEl=h("div",{class:"path"}),bars=h("div");
-    var delBtn=h("button",{class:"btn danger small",type:"button",onclick:function(){if(!confirm("Remove this "+kind+" and its barriers?"))return;list.splice(i,1);changed();drawEdit();},text:"Remove "+kind});
+    var side=kind==="threat"?"threat":"cons";
+    var wrapEl=h("div",{class:"path",id:"path-"+side+"-"+i,tabindex:"-1"}),bars=h("div"),tag=h("span",{class:"ptag"});
+    tags.push({el:tag,side:side,i:i,wrap:wrapEl});
+    var delBtn=h("button",{class:"btn danger small",type:"button",onclick:function(){
+      var gone=list.splice(i,1)[0];changed();drawEdit();
+      showBar("Removed "+kind+" "+(i+1)+(gone.text?" \u201c"+gone.text.slice(0,60)+"\u201d":"")+(gone.barriers.length?" and its "+plural(gone.barriers.length,"barrier"):"")+".","Undo",function(){list.splice(Math.min(i,list.length),0,gone);changed();drawEdit();focusPath(side,i);});
+    },text:"Remove "+kind});
+    wrapEl.appendChild(h("p",{class:"ptagrow"},tag));
     wrapEl.appendChild(h("div",{class:"head"},lab(kind==="threat"?"Threat "+(i+1)+" (how the top event could happen)":"Consequence "+(i+1)+" (what could follow)",inp(p,"text",{max:120})),delBtn));
-    p.barriers.forEach(function(b,j){bars.appendChild(barBlock(p,b,j,kind));});
+    p.barriers.forEach(function(b,j){bars.appendChild(barBlock(p,b,j,kind,side,i));});
     wrapEl.appendChild(bars);
-    wrapEl.appendChild(h("p",null,h("button",{class:"btn sec small",type:"button",onclick:function(){if(p.barriers.length>=6){alert("Six barriers is the limit for one path.");return;}p.barriers.push({text:"",type:"",status:"proposed",vdate:"",vnote:"",shared:"",fail:"",failCtl:""});changed();drawEdit();},text:"Add "+(kind==="threat"?"preventive":"mitigating")+" barrier"})));
+    var full=p.barriers.length>=6;
+    wrapEl.appendChild(h("p",{class:"addrow"},h("button",{class:"btn sec small",type:"button",disabled:full,onclick:function(){if(p.barriers.length>=6)return;p.barriers.push({text:"",type:"",status:"proposed",vdate:"",vnote:"",shared:"",fail:"",failCtl:""});changed();drawEdit();},text:"Add "+(kind==="threat"?"preventive":"mitigating")+" barrier"}),full?h("span",{class:"sm",text:"Six barriers is the limit for one path."}):null));
     return wrapEl;
   }
-  function barBlock(p,b,j,kind){
+  var STAG={current:["VERIFIED","st-v"],implemented:["NOT VERIFIED","st-i"],proposed:["PROPOSED","st-p"],stale:["CHECK OLD","st-x"],incomplete:["CHECK INCOMPLETE","st-x"]};
+  function barBlock(p,b,j,kind,side,pi){
     var d=h("details",{class:"bar"});if(!b.text)d.open=true;
-    var sum=h("summary",null,h("b",{text:b.text||"New barrier"})," ",h("span",{class:"sm",text:(b.type||"type not set")+", "+(STATUS.filter(function(x){return x[0]===b.status;})[0][1])}));
+    var sum=h("summary");
+    function sumFill(){clear(sum);var t=STAG[barrierState(b)]||STAG.proposed;sum.appendChild(h("span",{class:"stag "+t[1],text:t[0]}));sum.appendChild(h("b",{text:b.text||"New barrier"}));sum.appendChild(h("span",{class:"sm",text:b.type||"type not set"}));}
+    sumFill();d.addEventListener("input",sumFill);d.addEventListener("change",sumFill);
     var dateIn=inp(b,"vdate",{type:"date"}),noteIn=inp(b,"vnote",{max:200});
     var verWrap=h("div",{class:"bf full",style:"padding:0;grid-template-columns:1fr 1fr"},lab("Date verified",dateIn),lab("What was checked (required)",noteIn));
     function vis(){verWrap.hidden=b.status!=="verified";}
@@ -720,15 +827,21 @@ function drawEdit(){
     d.appendChild(h("div",{class:"bf"},lab("Barrier",inp(b,"text",{max:120}),"full"),lab("Type of control",sel(b,"type",[["","Choose"]].concat(HOC.map(function(x){return [x,x];})))),lab("Status",stSel),verWrap,
       lab("Shared cause (same words on barriers that fail together)",inp(b,"shared",{max:60})),lab("",h("span")),
       lab("What could make this barrier fail?",inp(b,"fail",{max:160})),lab("What protects the barrier from that?",inp(b,"failCtl",{max:160})),
-      h("div",{class:"full"},h("button",{class:"btn danger small",type:"button",onclick:function(){p.barriers.splice(j,1);changed();drawEdit();},text:"Remove barrier"}))));
+      h("div",{class:"full"},h("button",{class:"btn danger small",type:"button",onclick:function(){
+        var gone=p.barriers.splice(j,1)[0];changed();drawEdit();
+        showBar("Removed the barrier \u201c"+(gone.text||"New barrier").slice(0,60)+"\u201d.","Undo",function(){p.barriers.splice(Math.min(j,p.barriers.length),0,gone);changed();drawEdit();
+          var el=document.querySelectorAll("#path-"+side+"-"+pi+" details.bar")[j];if(el){el.open=true;el.querySelector("summary").focus();}});
+      },text:"Remove barrier"}))));
     return d;
   }
   var tc=h("div",{class:"card"},h("h2",{text:"Threats and preventive barriers"}),h("p",{class:"sm",text:"Left of the top event. Ask the people who do the job what could go wrong. Missing threats are the usual weakness."}));
   bt.threats.forEach(function(p,i){tc.appendChild(pathBlock(bt.threats,"threat",p,i));});
-  tc.appendChild(h("p",null,h("button",{class:"btn sec small",type:"button",onclick:function(){if(bt.threats.length>=12){alert("Twelve threats is the limit.");return;}bt.threats.push({text:"",barriers:[]});changed();drawEdit();},text:"Add threat"})));
+  var tFull=bt.threats.length>=12;
+  tc.appendChild(h("p",{class:"addrow"},h("button",{class:"btn sec small",type:"button",disabled:tFull,onclick:function(){if(bt.threats.length>=12)return;bt.threats.push({text:"",barriers:[]});changed();drawEdit();},text:"Add threat"}),tFull?h("span",{class:"sm",text:"Twelve threats is the limit."}):null));
   var cc=h("div",{class:"card"},h("h2",{text:"Consequences and mitigating barriers"}),h("p",{class:"sm",text:"Right of the top event. Mitigating barriers limit the harm once the top event has happened."}));
   bt.cons.forEach(function(p,i){cc.appendChild(pathBlock(bt.cons,"consequence",p,i));});
-  cc.appendChild(h("p",null,h("button",{class:"btn sec small",type:"button",onclick:function(){if(bt.cons.length>=10){alert("Ten consequences is the limit.");return;}bt.cons.push({text:"",barriers:[]});changed();drawEdit();},text:"Add consequence"})));
+  var cFull=bt.cons.length>=10;
+  cc.appendChild(h("p",{class:"addrow"},h("button",{class:"btn sec small",type:"button",disabled:cFull,onclick:function(){if(bt.cons.length>=10)return;bt.cons.push({text:"",barriers:[]});changed();drawEdit();},text:"Add consequence"}),cFull?h("span",{class:"sm",text:"Ten consequences is the limit."}):null));
   var tg=h("div",{class:"toggle",role:"group","aria-label":"View"});
   var b1=h("button",{type:"button","aria-pressed":view==="diagram"?"true":"false",text:"Diagram"}),b2=h("button",{type:"button","aria-pressed":view==="list"?"true":"false",text:"Barrier list"});
   b1.onclick=function(){view="diagram";uiSet("view",view);b1.setAttribute("aria-pressed","true");b2.setAttribute("aria-pressed","false");recalc();};
@@ -741,9 +854,13 @@ function drawEdit(){
 function drawOut(out,bt,a){
   clear(out);
   if(view==="diagram"){
-    var w=h("div",{class:"dwrap",tabindex:"0","aria-label":"Bow-tie diagram, scrolls sideways"});w.appendChild(diagram(bt));out.appendChild(w);
-    out.appendChild(h("div",{class:"legend"},h("span",null,h("i",{class:"sw v"}),"Verified working"),h("span",null,h("i",{class:"sw i"}),"In place, not verified"),h("span",null,h("i",{class:"sw p"}),"Proposed"),h("span",null,h("i",{class:"sw x"}),"Check out of date or incomplete")));
-    out.appendChild(h("p",{class:"sm",text:"Scroll sideways if the picture is wider than your screen. Long text is shortened in the picture. The Barrier list shows everything in full."}));
+    var svg=diagram(bt,a),vw=+svg.getAttribute("width"),fit=zoom==="fit";
+    if(fit){svg.setAttribute("width","100%");svg.removeAttribute("height");svg.style.maxWidth=vw+"px";svg.style.height="auto";svg.style.margin="0 auto";}
+    var zb=h("button",{class:"btn sec small zoom",type:"button","aria-pressed":fit?"false":"true",text:"Actual size",onclick:function(){zoom=zoom==="fit"?"actual":"fit";uiSet("zoom",zoom);drawOut(out,bt,analyse(bt));var z=out.querySelector(".zoom");if(z)z.focus();}});
+    out.appendChild(h("p",{class:"vtools"},h("span",{class:"sm",text:fit?"The picture is scaled to fit the frame.":"The picture is at actual size. Scroll sideways to see all of it."}),zb));
+    var w=h("div",{class:"dwrap",tabindex:"0","aria-label":fit?"Bow-tie diagram":"Bow-tie diagram, scrolls sideways"});w.appendChild(svg);out.appendChild(w);
+    out.appendChild(h("div",{class:"legend"},h("span",null,h("i",{class:"sw v"}),"Verified working"),h("span",null,h("i",{class:"sw i"}),"In place, not verified"),h("span",null,h("i",{class:"sw p"}),"Proposed"),h("span",null,h("i",{class:"sw x"}),"Check out of date or incomplete"),h("span",null,h("i",{class:"sw g"}),"Path with no verified barrier")));
+    out.appendChild(h("p",{class:"sm",text:"Long text is shortened in the picture. The Barrier list shows everything in full."}));
     return;
   }
   var rows=[];
@@ -770,19 +887,36 @@ function showTab(t){
   ["list","edit","guide"].forEach(function(id){$(id).hidden=id!==t;});
   uiSet("tab",t);
 }
-document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){showTab(b.dataset.tab);if(b.dataset.tab==="list")drawList();if(b.dataset.tab==="edit")drawEdit();};});
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){hideBar();showTab(b.dataset.tab);if(b.dataset.tab==="list")drawList();if(b.dataset.tab==="edit")drawEdit();};});
 $("newBt").onclick=newBT;
 function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();}
-$("json").onclick=function(){download("bowties.json",JSON.stringify({app:"bowtie-builder",version:1,saved:new Date().toISOString(),bowties:bts},null,2),"application/json");uiSet("fileSaved",Date.now());renderSave();};
-$("load").onclick=function(){$("file").click();};
+function backup(){download("bowties-backup-"+todayStr()+".json",JSON.stringify({app:"bowtie-builder",version:1,saved:new Date().toISOString(),bowties:bts},null,2),"application/json");uiSet("fileSaved",Date.now());renderSave();}
+function fsay(t,err){var m=$("fMsg");m.innerHTML="";var pp=document.createElement("p");pp.textContent=t;if(err){pp.className="err";pp.setAttribute("role","alert");}m.appendChild(pp);$("fileMenu").open=true;}
+function askInMenu(text,okLabel,fn){var m=$("fMsg");m.innerHTML="";$("fileMenu").open=true;
+  var pp=document.createElement("p");pp.textContent=text;var row=document.createElement("div");row.className="btns";
+  var ok=document.createElement("button");ok.type="button";ok.className="btn small";ok.textContent=okLabel;ok.onclick=function(){m.innerHTML="";fn();};
+  var no=document.createElement("button");no.type="button";no.className="btn sec small";no.textContent="Cancel";no.onclick=function(){m.innerHTML="";$("load").focus();};
+  row.appendChild(ok);row.appendChild(no);m.appendChild(pp);m.appendChild(row);ok.focus();}
+$("json").onclick=function(){backup();fsay("Backup downloaded. Keep it somewhere your company approves.");};
+$("print").onclick=function(){$("fileMenu").open=false;window.print();};
+$("load").onclick=function(){$("fMsg").innerHTML="";$("file").click();};
 $("file").onchange=function(){
-  var f=this.files[0];if(!f)return;var rd=new FileReader();
-  rd.onload=function(){try{var d=JSON.parse(rd.result),l=cleanAll(d&&d.bowties);
-    if(!l.length){alert("No bow-ties were found in that file.");return;}
-    if(!confirm("Replace the "+bts.length+" bow-ties here with "+l.length+" from the file?"))return;
-    bts=l;curId=null;save();drawList();showTab("list");}catch(e){alert("That file could not be read.");}};
-  rd.readAsText(f);this.value="";
+  var f=this.files[0];if(!f)return;this.value="";
+  if(f.size>5000000){fsay("That file is too large to be a backup from this builder. Nothing was changed.",true);return;}
+  var rd=new FileReader();
+  rd.onload=function(){
+    var d=null,l=[];try{d=JSON.parse(rd.result);l=cleanAll(d&&d.bowties);}catch(e){}
+    if(!d||typeof d!=="object"){fsay("That file could not be read as a backup from this builder. Nothing was changed.",true);return;}
+    if(!l.length){fsay("No bow-ties were found in that file. Nothing was changed.",true);return;}
+    var n=bts.length,mine=bts.some(function(b){return !b.example;});
+    askInMenu("Replace the "+plural(n,"bow-tie")+" here with "+plural(l.length,"bow-tie")+" from this file?"+(mine?" A backup of what you have now downloads first.":""),"Replace",function(){
+      if(mine)backup();hideBar();bts=l;curId=null;save();uiSet("fileSaved",Date.now());renderSave();drawList();showTab("list");
+      fsay("Backup restored: "+plural(l.length,"bow-tie")+".");});
+  };rd.onerror=function(){fsay("That file could not be read. Nothing was changed.",true);};rd.readAsText(f);
 };
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("fileMenu").open){$("fileMenu").open=false;$("fileMenu").querySelector("summary").focus();}});
+document.addEventListener("click",function(e){if(!e.isTrusted||!e.target.isConnected)return;var m=$("fileMenu");if(m.open&&!m.contains(e.target))m.open=false;});
+(function(){var dp=$("dpNotice");dp.open=uiGet().dpOpen===true;dp.addEventListener("toggle",function(){uiSet("dpOpen",dp.open);});})();
 $("csv").onclick=function(){
   var head=["Bow-tie","Hazard","Top event","Severity","Side","Path","Barrier","Control type","Status","Counted as verified","Date verified","What was checked","Shared cause","Could fail because","Protected by","Example data"];
   var rows=[];
@@ -801,7 +935,7 @@ window.addEventListener("storage",function(e){if(e.key===RKEY){risks=readRisks()
   /* The example links to the register risk of the same name. If the register was not there when the example was first saved, link it now. */
   var linked=false;bts.forEach(function(b){if(b.example&&!b.riskId)risks.forEach(function(r){if(!b.riskId&&norm(r.hazard)===norm(b.name)){b.riskId=r.id;linked=true;}});});
   if(linked)saveNow();
-  var o=uiGet();if(o.view==="list"||o.view==="diagram")view=o.view;
+  var o=uiGet();if(o.view==="list"||o.view==="diagram")view=o.view;if(o.zoom==="actual")zoom="actual";
   if(window.matchMedia&&window.matchMedia("(max-width:760px)").matches&&!o.view)view="list";
   renderSave();drawList();
   var m=/^#open=(\d+)$/.exec(location.hash||"");
