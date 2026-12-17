@@ -37,6 +37,7 @@
   }
   .wrap{max-width:1200px;margin:0 auto;}
   header{
+    position:relative;
     display:flex;
     flex-wrap:wrap;
     justify-content:space-between;
@@ -66,6 +67,28 @@
     white-space:nowrap;
   }
   .hub-link:hover{border-color:var(--teal);}
+  .hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+  nav.hublinks{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+  .hublinks .hub-link{min-height:44px}
+  @media (max-width:700px){.hdr-r{align-items:flex-start}nav.hublinks{justify-content:flex-start}}
+  .filemenu{position:relative}
+  .filemenu>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--border);border-radius:8px;background:var(--card);font-weight:600;font-size:.88rem;cursor:pointer;list-style:none}
+  .filemenu>summary::-webkit-details-marker{display:none}
+  .filemenu>summary::after{content:"\25BE";font-size:12px}
+  .filemenu[open]>summary::after{content:"\25B4"}
+  .fm-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:25;width:min(380px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.6);text-align:left}
+  @media (max-width:700px){.filemenu{position:static}.fm-pop{right:auto;left:0}}
+  .fm-pop .fh{margin:0;color:var(--muted);font-size:.8rem;line-height:1.45}
+  .fm-pop button{text-align:left;width:100%}
+  .fm-pop hr{border:0;border-top:1px solid var(--border);margin:2px 0;width:100%}
+  .msg{font-size:.86rem;line-height:1.45}.msg p{margin:4px 0 8px}.msg .err{color:#ff8f8f;font-weight:600}.msg .btns{display:flex;gap:8px;flex-wrap:wrap}.msg .btns button{width:auto}
+  .msg:empty{display:none}
+  #undoBar:empty{display:none}
+  #undoBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);padding:8px 10px 8px 16px;border:1px solid var(--teal);border-radius:12px;background:var(--card);box-shadow:0 12px 32px rgba(0,0,0,.6);font-size:.9rem}
+  #undoBar span{flex:1 1 220px;max-width:560px}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+  #rmLogBox summary{min-height:44px;display:flex;align-items:center}
+  #rmLogBox button,#rmLogBox input,[id^=rmGuard] button{min-height:44px!important}
 
   /* Reference / help */
   details.help{
@@ -84,6 +107,7 @@
     display:flex;
     align-items:center;
     gap:8px;
+    min-height:44px;
   }
   details.help summary::-webkit-details-marker{display:none;}
   details.help summary::before{
@@ -151,11 +175,11 @@
     color:var(--text);
     border-radius:6px;
     padding:8px 10px;
+    min-height:44px;
     font-size:.9rem;
     font-family:inherit;
   }
   input:focus, select:focus{
-    outline:none;
     border-color:var(--teal);
   }
   input.key{border-color:var(--gold);}
@@ -220,7 +244,8 @@
     font-weight:600;
     text-align:center;
   }
-  td.num{width:64px;}
+  td.num{width:74px;padding:6px 4px;}
+  td.num input{text-align:right;padding:6px 8px;font-variant-numeric:tabular-nums;}
   tr.va td.avg{color:var(--green);}
   td.avg small.few{display:block;font-size:.72rem;font-weight:400;color:var(--muted, #8B9CB5)}
   .waste-note{margin:10px 0 0;font-size:.85rem;color:var(--muted, #8B9CB5)}
@@ -239,11 +264,13 @@
     border:1px solid var(--border);
     color:var(--dim);
     border-radius:6px;
-    width:28px;
-    height:28px;
+    width:44px;
+    height:44px;
+    padding:0;
     cursor:pointer;
-    font-size:.9rem;
+    font-size:1.4rem;
     line-height:1;
+    font-family:Arial,Helvetica,sans-serif;
   }
   .del-btn:hover{border-color:var(--red);color:var(--red);}
 
@@ -271,6 +298,7 @@
     font-size:.85rem;
     border-radius:8px;
     padding:9px 16px;
+    min-height:44px;
     cursor:pointer;
     border:1px solid var(--border);
     background:transparent;
@@ -378,82 +406,56 @@
     border-top:1px solid var(--border);
   }
 
-  /* Confirm overlay (replaces native confirm(), which some viewers block) */
-  .confirm-overlay{
-    position:fixed;
-    inset:0;
-    background:rgba(4,8,16,.65);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    z-index:100;
-    padding:16px;
-  }
-  .confirm-overlay[hidden]{display:none;}
-  .confirm-box{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:22px 24px;
-    max-width:360px;
-    width:100%;
-  }
-  .confirm-box p{
-    margin:0 0 18px 0;
-    font-size:.9rem;
-    color:var(--text);
-    line-height:1.4;
-  }
-  .confirm-box .confirm-actions{
-    display:flex;
-    justify-content:flex-end;
-    gap:10px;
-  }
-
   @media (max-width:640px){
     body{padding:14px;}
     h1{font-size:1.3rem;}
   }
 
-  /* Stacked "card" table below 760px, instead of a horizontal-scroll table */
+  /* Stacked card per step below 760px: the five timings sit on one row */
   @media (max-width:760px){
+    .card{padding:16px 14px;}
     .table-scroll{overflow-x:visible;}
     table{min-width:0;}
-    thead{
-      position:absolute;
-      width:1px;height:1px;
-      overflow:hidden;
-      clip:rect(0 0 0 0);
-      white-space:nowrap;
-    }
-    table, tbody, tr, td{display:block;width:100%;}
+    thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+    table, tbody{display:block;width:100%;}
     tr{
+      display:grid;
+      grid-template-columns:repeat(10,minmax(0,1fr));
+      gap:8px 6px;
       border:1px solid var(--border);
       border-radius:10px;
-      padding:10px 12px;
+      padding:10px 10px;
       margin-bottom:12px;
       background:#0E1728;
     }
-    td{
-      border:none;
-      padding:6px 0;
-      display:flex;
-      align-items:center;
-      gap:10px;
-    }
-    td::before{
-      content:attr(data-label);
-      flex:0 0 100px;
-      font-size:.68rem;
-      text-transform:uppercase;
-      letter-spacing:.4px;
-      color:var(--muted);
-    }
-    td.num{width:auto;}
-    td input, td select{flex:1;}
-    .empty-row{border:none;background:none;}
+    td{border:none;padding:0;display:flex;align-items:center;gap:8px;grid-column:1 / -1;min-width:0;}
+    td::before{content:attr(data-label);flex:0 0 84px;font-size:.68rem;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);}
+    td input, td select{flex:1;min-width:0;}
+    td.c-step{grid-row:1;grid-column:1 / 4;font-weight:600;}
+    td.c-step::before{flex:0 0 auto;}
+    td.avg{grid-row:1;grid-column:4 / 8;justify-content:flex-start;text-align:left;flex-wrap:wrap;gap:0 6px;}
+    td.avg::before{flex:0 0 auto;}
+    td.avg small.few{display:inline;}
+    td.c-del{grid-row:1;grid-column:8 / -1;justify-content:flex-end;}
+    td.c-del::before{content:none;}
+    td.c-desc{grid-row:2;}
+    td.num{grid-row:3;grid-column:auto / span 2;width:auto;padding:0;flex-direction:column;align-items:stretch;gap:2px;}
+    td.num::before{content:attr(data-s);flex:none;text-align:center;}
+    td.num input{text-align:center;padding:6px 2px;}
+    td.c-va, td.c-waste{grid-row:4;flex-direction:column;align-items:stretch;gap:2px;}
+    td.c-va::before, td.c-waste::before{flex:none;}
+    td.c-va{grid-column:1 / 6;}
+    td.c-waste{grid-column:6 / -1;}
+    td.c-notes{grid-row:5;}
+    .empty-row{display:block;border:none;background:none;padding:0;}
     .empty-row td{display:block;padding:24px 4px;}
     .empty-row td::before{content:none;}
+  }
+  @media (max-width:369px){
+    td.c-va, td.c-waste{grid-column:1 / -1;flex-direction:row;align-items:center;gap:8px;}
+    td.c-va::before, td.c-waste::before{flex:0 0 84px;}
+    td.c-waste{grid-row:5;}
+    td.c-notes{grid-row:6;}
   }
 </style>
 <link rel="stylesheet" href="https://rmilburn1980.github.io/theme.css">
@@ -604,7 +606,22 @@
       <h1>Cycle Time &amp; Waste Analysis Tool</h1>
       <p class="subtitle">Time observation, VA/NVA split and TIMWOODS waste breakdown</p>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="hub-link" href="../index.html">&larr; Portfolio Hub</a><a class="hub-link" href="sqcdp-dashboard/board.html">SQCDP production board</a></div>
+    <div class="hdr-r">
+      <nav class="hublinks" aria-label="Portfolio"><a class="hub-link" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub-link" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></nav>
+      <details class="filemenu" id="fileMenu"><summary>File and data</summary>
+        <div class="fm-pop">
+          <p class="fh">This study is saved only in this browser on this device. Save a backup file to keep a copy, or to move it to another device.</p>
+          <button type="button" id="exportJsonBtn">Save a backup file (JSON)</button>
+          <button type="button" id="importJsonBtn">Load a backup file</button>
+          <button type="button" id="exportCsvBtn">Export CSV for a spreadsheet</button>
+          <hr>
+          <button type="button" id="loadExampleBtn">Load the example study</button>
+          <button type="button" class="danger" id="clearBtn">Start a new study</button>
+          <input type="file" id="importJsonInput" accept="application/json,.json" hidden>
+          <div class="msg" id="fMsg" role="status"></div>
+        </div>
+      </details>
+    </div>
   </header>
 
   <details class="help">
@@ -719,13 +736,7 @@
       </table>
     </div>
     <div class="toolbar">
-      <button class="primary" id="addRowBtn">+ Add Step</button>
-      <button id="loadExampleBtn">Load Example Data</button>
-      <button id="exportCsvBtn">Export CSV</button>
-      <button id="exportJsonBtn">Export Backup</button>
-      <button id="importJsonBtn">Import Backup</button>
-      <input type="file" id="importJsonInput" accept="application/json" hidden>
-      <button class="danger" id="clearBtn">Clear All</button>
+      <button type="button" class="primary" id="addRowBtn">+ Add Step</button>
     </div>
   </div>
 
@@ -743,19 +754,11 @@
 
   <footer role="none">
     Cycle Time &amp; Waste Analysis Tool &middot; Continuous Improvement toolkit<br>
-    Data saves automatically in this browser only &mdash; it will not appear on another device or browser. Use Export Backup / Import Backup to move a study between them.
+    Data saves automatically in this browser only &mdash; it will not appear on another device or browser. Use Save a backup file and Load a backup file, under File and data at the top, to move a study between them.
   <br>Decision support only. It does not replace a competent person's judgement, a formal assessment or your own legal duties, and nothing here is a certification, audit result or proof of compliance. Provided free and as is, without warranty. If you enter names, your employer is responsible for that data. Use initials or roles, and follow your company's data rules.</footer>
 </div>
 
-<div class="confirm-overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmMessage" hidden>
-  <div class="confirm-box">
-    <p id="confirmMessage">Are you sure?</p>
-    <div class="confirm-actions">
-      <button id="confirmCancelBtn">Cancel</button>
-      <button class="primary" id="confirmOkBtn">Confirm</button>
-    </div>
-  </div>
-</div>
+<div id="undoBar" role="status"></div>
 
 <script>
 (function(){
@@ -784,26 +787,50 @@
     importJsonBtn: document.getElementById('importJsonBtn'),
     importJsonInput: document.getElementById('importJsonInput'),
     clearBtn: document.getElementById('clearBtn'),
-    confirmOverlay: document.getElementById('confirmOverlay'),
-    confirmMessage: document.getElementById('confirmMessage'),
-    confirmOkBtn: document.getElementById('confirmOkBtn'),
-    confirmCancelBtn: document.getElementById('confirmCancelBtn'),
     setupHint: document.getElementById('setupHint'),
   };
 
-  function askConfirm(message, onConfirm){
-    els.confirmMessage.textContent = message;
-    els.confirmOverlay.hidden = false;
-    function cleanup(){
-      els.confirmOverlay.hidden = true;
-      els.confirmOkBtn.removeEventListener('click', onOk);
-      els.confirmCancelBtn.removeEventListener('click', onCancel);
+  const $ = id=>document.getElementById(id);
+  // In-page bar with one optional action (Undo), in place of "are you sure?" boxes
+  let barFn = null;
+  function hideBar(){ barFn = null; $('undoBar').innerHTML = ''; }
+  function showBar(text, label, fn){
+    const u = $('undoBar'); barFn = fn || null; u.innerHTML = '';
+    const sp = document.createElement('span'); sp.textContent = text; u.appendChild(sp);
+    let first = null;
+    if(label && fn){
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+      b.onclick = ()=>{ const f = barFn; hideBar(); if(f) f(); };
+      u.appendChild(b); first = b;
     }
-    function onOk(){ cleanup(); onConfirm(); }
-    function onCancel(){ cleanup(); }
-    els.confirmOkBtn.addEventListener('click', onOk);
-    els.confirmCancelBtn.addEventListener('click', onCancel);
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = 'Dismiss'; x.onclick = hideBar; u.appendChild(x);
+    (first || x).focus({preventScroll:true});
   }
+  // Messages and questions inside the File and data menu
+  function fsay(t, err){
+    const m = $('fMsg'); m.innerHTML = '';
+    const p = document.createElement('p'); p.textContent = t;
+    if(err){ p.className = 'err'; p.setAttribute('role','alert'); }
+    m.appendChild(p); $('fileMenu').open = true;
+  }
+  function askInMenu(text, okLabel, fn, back){
+    const m = $('fMsg'); m.innerHTML = ''; $('fileMenu').open = true;
+    const p = document.createElement('p'); p.textContent = text;
+    const row = document.createElement('div'); row.className = 'btns';
+    const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'primary'; ok.textContent = okLabel;
+    ok.onclick = ()=>{ m.innerHTML = ''; fn(); };
+    const no = document.createElement('button'); no.type = 'button'; no.textContent = 'Cancel';
+    no.onclick = ()=>{ m.innerHTML = ''; if(back) back.focus(); };
+    row.appendChild(ok); row.appendChild(no); m.appendChild(p); m.appendChild(row); ok.focus();
+  }
+  document.addEventListener('keydown', e=>{
+    if(e.key === 'Escape' && $('fileMenu').open){ $('fileMenu').open = false; $('fileMenu').querySelector('summary').focus(); }
+  });
+  document.addEventListener('click', e=>{
+    if(!e.isTrusted || !e.target.isConnected) return;
+    const m = $('fileMenu'); if(m.open && !m.contains(e.target)) m.open = false;
+  }, true);
+  $('fileMenu').addEventListener('toggle', ()=>{ if(!$('fileMenu').open) $('fMsg').innerHTML = ''; });
 
   let rowId = 0;
   function newRow(data){
@@ -823,6 +850,59 @@
     meta: { processName:"", studyDate:"", observer:"", shiftLength:460, breaks:40, demand:6 },
     rows: []
   };
+
+  const EXAMPLE_ROWS = [
+    {desc:"Collect trim panel from rack", cycles:[22,25,21,23,24], va:"NVA", waste:"Motion", notes:"Rack too far from station; relocate 3m closer"},
+    {desc:"Position panel on bench", cycles:[14,13,15,14,13], va:"VA", waste:"", notes:""},
+    {desc:"Wait for adhesive to cure", cycles:[60,65,58,61,62], va:"NVA", waste:"Waiting", notes:"Investigate faster-curing adhesive"},
+    {desc:"Fit trim to body", cycles:[40,42,39,41,40], va:"VA", waste:"", notes:""},
+    {desc:"Rework misaligned trim", cycles:[30,0,28,0,26], va:"NVA", waste:"Defects", notes:"Root cause: jig wear - link to DMAIC action"},
+    {desc:"Walk to next station", cycles:[18,17,19,18,17], va:"NVA", waste:"Transport", notes:"Consider re-sequencing layout"}
+  ];
+  const sig = r=>JSON.stringify([r.desc, r.cycles.map(String), r.va, r.waste, r.notes]);
+  // True when the steps here are the person's own, not empty and not the untouched example
+  function hasOwnWork(){
+    if(!state.rows.length) return false;
+    if(state.rows.length !== EXAMPLE_ROWS.length) return true;
+    return state.rows.some((r,i)=>sig(r) !== sig(EXAMPLE_ROWS[i]));
+  }
+  function snapshot(){ save(); return JSON.parse(JSON.stringify(state)); }
+  function applyState(next){
+    state = next;
+    rowId = 0;
+    state.rows.forEach(r=>{ if(r.id > rowId) rowId = r.id; });
+    els.processName.value = state.meta.processName || "";
+    els.studyDate.value = state.meta.studyDate || "";
+    els.observer.value = state.meta.observer || "";
+    els.shiftLength.value = state.meta.shiftLength || 460;
+    els.breaks.value = state.meta.breaks === 0 || state.meta.breaks === '0' ? 0 : (state.meta.breaks || 40);
+    els.demand.value = state.meta.demand || 6;
+    save(); renderTable(); renderSummary();
+  }
+  // Replace the whole study, with Undo when there was something to lose
+  function replaceStudy(next, doneText){
+    const prev = state.rows.length || els.processName.value.trim() ? snapshot() : null;
+    hideBar();
+    applyState(next);
+    if(prev) showBar(doneText, 'Undo', ()=>{ applyState(prev); fsayClear(); els.addRowBtn.focus(); });
+  }
+  function fsayClear(){ $('fMsg').innerHTML = ''; }
+  function stamp(){ return new Date().toISOString().slice(0,10); }
+  function fileBase(){ return (els.processName.value || 'cycle-time-study').replace(/[^a-z0-9]+/gi,'-').toLowerCase(); }
+  function download(name, text, type){
+    const blob = new Blob([text], {type});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  }
+  function backup(){
+    save();
+    download(fileBase() + '-backup-' + stamp() + '.json',
+      JSON.stringify({app:'cycle-time-waste-tool', version:1, saved:new Date().toISOString(), meta:state.meta, rows:state.rows}, null, 2),
+      'application/json');
+  }
 
   function readingsOf(cycles){
     // Blank means not timed. 0 is a real reading: the step did not happen on that cycle (for example rework).
@@ -869,11 +949,13 @@
 
       const tdNum = document.createElement('td');
       tdNum.dataset.label = 'Step';
+      tdNum.className = 'c-step';
       tdNum.textContent = idx+1;
       tr.appendChild(tdNum);
 
       const tdDesc = document.createElement('td');
       tdDesc.dataset.label = 'Process Step';
+      tdDesc.className = 'c-desc';
       const descInput = document.createElement('input');
       descInput.type='text';
       descInput.value = row.desc;
@@ -882,40 +964,49 @@
       tdDesc.appendChild(descInput);
       tr.appendChild(tdDesc);
 
+      const tdAvg = document.createElement('td');
       row.cycles.forEach((c, ci)=>{
         const td = document.createElement('td');
         td.className='num';
         td.dataset.label = cycleLabels[ci];
+        td.dataset.s = 'C' + (ci+1);
         const inp = document.createElement('input');
-        inp.type='number';
-        inp.min='0';
+        inp.type='text';
+        inp.inputMode='decimal';
+        inp.autocomplete='off';
+        inp.spellcheck=false;
         inp.value = c;
+        // Seconds only: digits and one decimal point. Blank = not timed, 0 = did not happen.
         inp.addEventListener('input', e=>{
-          let v = e.target.value;
-          if(v !== '' && parseFloat(v) < 0){ v = '0'; e.target.value = '0'; }
+          const raw = e.target.value;
+          let v = raw.replace(/,/g,'.').replace(/[^0-9.]/g,'');
+          const dot = v.indexOf('.');
+          if(dot > -1) v = v.slice(0,dot+1) + v.slice(dot+1).replace(/\./g,'');
+          if(v !== raw){
+            const pos = Math.max(0, (e.target.selectionStart||v.length) - (raw.length - v.length));
+            e.target.value = v;
+            try{ e.target.setSelectionRange(pos,pos); }catch(err){}
+          }
           row.cycles[ci] = v;
           save();
-          renderTable();
+          fillAvg(tdAvg, row);
+          renderSummary();
+        });
+        inp.addEventListener('change', e=>{
+          if(e.target.value !== '' && isNaN(parseFloat(e.target.value))){ e.target.value = ''; row.cycles[ci] = ''; save(); fillAvg(tdAvg, row); renderSummary(); }
         });
         td.appendChild(inp);
         tr.appendChild(td);
       });
 
-      const tdAvg = document.createElement('td');
       tdAvg.className='avg';
       tdAvg.dataset.label = 'Avg (s)';
-      tdAvg.textContent = avg.toFixed(1);
-      const nRead = readingsOf(row.cycles).length;
-      if(nRead>0 && nRead<3){
-        const small = document.createElement('small');
-        small.className = 'few';
-        small.textContent = ' from ' + nRead + (nRead===1?' timing':' timings');
-        tdAvg.appendChild(small);
-      }
+      fillAvg(tdAvg, row);
       tr.appendChild(tdAvg);
 
       const tdVa = document.createElement('td');
       tdVa.dataset.label = 'VA / NVA';
+      tdVa.className = 'c-va';
       const vaSelect = document.createElement('select');
       vaSelect.title = 'VA = customer would pay for this step. Necessary = needed now but adds no value. NVA = waste - tag the type on the right.';
       [['VA','VA'],['NNVA','Necessary'],['NVA','NVA (waste)']].forEach(([v,label])=>{
@@ -924,12 +1015,13 @@
         if(v===row.va) o.selected=true;
         vaSelect.appendChild(o);
       });
-      vaSelect.addEventListener('change', e=>{ row.va = e.target.value; save(); renderTable(); renderSummary(); });
+      vaSelect.addEventListener('change', e=>{ row.va = e.target.value; tr.className = row.va === 'VA' ? 'va' : 'nva'; save(); renderSummary(); });
       tdVa.appendChild(vaSelect);
       tr.appendChild(tdVa);
 
       const tdWaste = document.createElement('td');
       tdWaste.dataset.label = 'Waste Type';
+      tdWaste.className = 'c-waste';
       const wasteSelect = document.createElement('select');
       wasteSelect.title = 'TIMWOODS: Transport, Inventory, Motion, Waiting, Over-production, Over-processing, Defects, Skills';
       renderWasteOptions(wasteSelect, row.waste);
@@ -939,6 +1031,7 @@
 
       const tdNotes = document.createElement('td');
       tdNotes.dataset.label = 'Notes / Action';
+      tdNotes.className = 'c-notes';
       const notesInput = document.createElement('input');
       notesInput.type='text';
       notesInput.value = row.notes;
@@ -949,15 +1042,24 @@
 
       const tdDel = document.createElement('td');
       tdDel.dataset.label = 'Remove';
+      tdDel.className = 'c-del';
       const delBtn = document.createElement('button');
       delBtn.className='del-btn';
       delBtn.textContent='×';
       delBtn.title='Remove step';
+      delBtn.type='button';
       delBtn.addEventListener('click', ()=>{
-        const label = row.desc ? '"' + row.desc + '"' : 'this step';
-        askConfirm('Remove ' + label + '? This cannot be undone.', ()=>{
-          state.rows = state.rows.filter(r=>r.id!==row.id);
+        const at = state.rows.indexOf(row);
+        if(at < 0) return;
+        state.rows.splice(at, 1);
+        save(); renderTable(); renderSummary();
+        const name = row.desc ? '\u201c' + (row.desc.length > 50 ? row.desc.slice(0,49) + '\u2026' : row.desc) + '\u201d' : 'with no name';
+        showBar('Step ' + (at+1) + ' removed: ' + name + '.', 'Undo', ()=>{
+          if(state.rows.indexOf(row) < 0) state.rows.splice(Math.min(at, state.rows.length), 0, row);
           save(); renderTable(); renderSummary();
+          const tr2 = els.stepsBody.rows[state.rows.indexOf(row)];
+          const f = tr2 && tr2.querySelector('input');
+          if(f) f.focus();
         });
       });
       tdDel.appendChild(delBtn);
@@ -965,6 +1067,17 @@
 
       els.stepsBody.appendChild(tr);
     });
+  }
+
+  function fillAvg(td, row){
+    td.textContent = avgOf(row.cycles).toFixed(1);
+    const nRead = readingsOf(row.cycles).length;
+    if(nRead>0 && nRead<3){
+      const small = document.createElement('small');
+      small.className = 'few';
+      small.textContent = ' from ' + nRead + (nRead===1?' timing':' timings');
+      td.appendChild(small);
+    }
   }
 
   function renderSummary(){
@@ -1168,41 +1281,65 @@
       if(raw) saved = JSON.parse(raw);
     }catch(e){ saved = null; }
 
-    if(saved){
-      state = saved;
-      els.processName.value = state.meta.processName || "";
-      els.studyDate.value = state.meta.studyDate || "";
-      els.observer.value = state.meta.observer || "";
-      els.shiftLength.value = state.meta.shiftLength || 460;
-      els.breaks.value = state.meta.breaks || 40;
-      els.demand.value = state.meta.demand || 6;
-      state.rows.forEach(r=>{ if(r.id >= rowId) rowId = r.id + 1; });
+    const clean = saved ? cleanStudy(saved) : null;
+    if(clean){
+      applyState(clean.study);
     } else {
-      loadExample();
-      return;
+      applyState(exampleStudy());
     }
-    renderTable();
-    renderSummary();
   }
 
-  function loadExample(){
-    els.processName.value = "Caravan Final Trim Line";
-    els.studyDate.value = new Date().toISOString().slice(0,10);
-    els.observer.value = "";
-    els.shiftLength.value = 460;
-    els.breaks.value = 40;
-    els.demand.value = 6;
-    state.rows = [
-      newRow({desc:"Collect trim panel from rack", cycles:[22,25,21,23,24], va:"NVA", waste:"Motion", notes:"Rack too far from station; relocate 3m closer"}),
-      newRow({desc:"Position panel on bench", cycles:[14,13,15,14,13], va:"VA", waste:"", notes:""}),
-      newRow({desc:"Wait for adhesive to cure", cycles:[60,65,58,61,62], va:"NVA", waste:"Waiting", notes:"Investigate faster-curing adhesive"}),
-      newRow({desc:"Fit trim to body", cycles:[40,42,39,41,40], va:"VA", waste:"", notes:""}),
-      newRow({desc:"Rework misaligned trim", cycles:[30,0,28,0,26], va:"NVA", waste:"Defects", notes:"Root cause: jig wear - link to DMAIC action"}),
-      newRow({desc:"Walk to next station", cycles:[18,17,19,18,17], va:"NVA", waste:"Transport", notes:"Consider re-sequencing layout"})
-    ];
-    save();
-    renderTable();
-    renderSummary();
+  function exampleStudy(){
+    rowId = 0;
+    return {
+      meta: { processName:"Caravan Final Trim Line", studyDate:stamp(), observer:"", shiftLength:460, breaks:40, demand:6 },
+      rows: EXAMPLE_ROWS.map(r=>newRow({desc:r.desc, cycles:r.cycles.slice(), va:r.va, waste:r.waste, notes:r.notes}))
+    };
+  }
+
+  // Check a saved or imported study and keep only what this tool can use
+  function cleanStudy(d){
+    if(!d || typeof d !== 'object' || Array.isArray(d)) return null;
+    if(d.app !== undefined && d.app !== 'cycle-time-waste-tool') return null;
+    if(!Array.isArray(d.rows) || d.rows.length > 500) return null;
+    const m = (d.meta && typeof d.meta === 'object') ? d.meta : {};
+    const str = (v,n)=>typeof v === 'string' ? v.slice(0,n) : (typeof v === 'number' ? String(v) : '');
+    const pos = (v,def,min)=>{ const n = parseFloat(v); return isNaN(n) || n < min ? def : n; };
+    let dropped = 0, blanked = 0;
+    const rows = [];
+    d.rows.forEach(r=>{
+      if(!r || typeof r !== 'object' || Array.isArray(r)){ dropped++; return; }
+      const cyc = Array.isArray(r.cycles) ? r.cycles.slice(0,5) : [];
+      while(cyc.length < 5) cyc.push('');
+      const cycles = cyc.map(v=>{
+        if(v === '' || v === null || v === undefined) return '';
+        const t = String(v).trim();
+        if(/^\d+(\.\d+)?$/.test(t) || /^\d+\.$/.test(t) || /^\.\d+$/.test(t)) return t;
+        blanked++; return '';
+      });
+      rows.push({
+        id: rows.length + 1,
+        desc: str(r.desc, 200),
+        cycles,
+        va: ['VA','NNVA','NVA'].includes(r.va) ? r.va : 'VA',
+        waste: TIMWOODS.includes(r.waste) ? r.waste : '',
+        notes: str(r.notes, 500)
+      });
+    });
+    return {
+      study: {
+        meta: {
+          processName: str(m.processName, 120),
+          studyDate: /^\d{4}-\d{2}-\d{2}$/.test(m.studyDate||'') ? m.studyDate : '',
+          observer: str(m.observer, 120),
+          shiftLength: pos(m.shiftLength, 460, 1),
+          breaks: pos(m.breaks, 40, 0),
+          demand: pos(m.demand, 6, 1)
+        },
+        rows
+      },
+      dropped, blanked
+    };
   }
 
   els.addRowBtn.addEventListener('click', ()=>{
@@ -1210,58 +1347,50 @@
     save();
     renderTable();
     renderSummary();
+    const last = els.stepsBody.rows[els.stepsBody.rows.length-1];
+    const f = last && last.querySelector('input');
+    if(f) f.focus();
   });
 
   els.loadExampleBtn.addEventListener('click', ()=>{
-    if(state.rows.length){
-      askConfirm('This will replace your current data with example data. Continue?', loadExample);
-    } else {
-      loadExample();
-    }
+    const go = mine=>{
+      if(mine) backup();
+      $('fileMenu').open = false;
+      replaceStudy(exampleStudy(), 'Example study loaded.' + (mine ? ' Your own study downloaded as a backup file first.' : ''));
+    };
+    if(hasOwnWork()){
+      askInMenu('Replace your study with the example? Your study downloads as a backup file first, and you can undo straight after.', 'Replace', ()=>go(true), els.loadExampleBtn);
+    } else go(false);
   });
 
   els.clearBtn.addEventListener('click', ()=>{
-    askConfirm('Clear all steps and start a new study?', ()=>{
-      state.rows = [];
-      save();
-      renderTable();
-      renderSummary();
-    });
+    if(!state.rows.length && !els.processName.value.trim() && !els.observer.value.trim()){
+      fsay('There is nothing to clear. The study is already empty.');
+      return;
+    }
+    const keep = snapshot().meta;
+    $('fileMenu').open = false;
+    replaceStudy({ meta:{ processName:'', studyDate:'', observer:'', shiftLength:keep.shiftLength, breaks:keep.breaks, demand:keep.demand }, rows:[] },
+      'New study started. The steps, name, date and observer are cleared; shift length, breaks and demand are kept.');
   });
 
   els.exportCsvBtn.addEventListener('click', ()=>{
+    if(!state.rows.length){ fsay('There are no steps to export yet.'); return; }
     const header = ["Step","Description","Cycle1","Cycle2","Cycle3","Cycle4","Cycle5","Avg","VA/NVA","WasteType","Notes"];
     const lines = [header.join(",")];
     state.rows.forEach((row,idx)=>{
       const avg = avgOf(row.cycles).toFixed(1);
       const fields = [idx+1, row.desc, ...row.cycles, avg, row.va, row.waste, row.notes]
-        .map(f => '"' + String(f).replace(/"/g,'""') + '"');
+        .map(f => { let t = String(f); if(/^[=+\-@]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g,'""') + '"'; });
       lines.push(fields.join(","));
     });
-    const blob = new Blob([lines.join("\n")], {type:'text/csv'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    const name = (els.processName.value || 'cycle-time-study').replace(/[^a-z0-9]+/gi,'-').toLowerCase();
-    a.download = name + '.csv';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    download(fileBase() + '-' + stamp() + '.csv', lines.join("\n"), 'text/csv');
+    fsay('CSV downloaded with ' + state.rows.length + (state.rows.length===1?' step.':' steps.'));
   });
 
   els.exportJsonBtn.addEventListener('click', ()=>{
-    save();
-    const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    const name = (els.processName.value || 'cycle-time-study').replace(/[^a-z0-9]+/gi,'-').toLowerCase();
-    a.download = name + '-backup.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    backup();
+    fsay('Backup file downloaded. Keep it somewhere your company approves.');
   });
 
   els.importJsonBtn.addEventListener('click', ()=>{
@@ -1272,41 +1401,31 @@
   els.importJsonInput.addEventListener('change', ()=>{
     const file = els.importJsonInput.files[0];
     if(!file) return;
+    if(file.size > 2000000){ fsay('That file is too large to be a backup from this tool. Nothing was changed.', true); return; }
     const reader = new FileReader();
     reader.onload = ()=>{
-      let parsed;
-      try{
-        parsed = JSON.parse(reader.result);
-        if(!parsed || !Array.isArray(parsed.rows) || typeof parsed.meta !== 'object'){
-          throw new Error('bad shape');
-        }
-      }catch(e){
-        els.setupHint.textContent = 'That file is not a valid backup for this tool.';
-        els.setupHint.hidden = false;
-        return;
+      let parsed = null;
+      try{ parsed = JSON.parse(reader.result); }catch(e){ parsed = null; }
+      const res = cleanStudy(parsed);
+      if(!res || (parsed && parsed.meta !== undefined && (typeof parsed.meta !== 'object' || parsed.meta === null)) || (parsed && parsed.app === undefined && typeof parsed.meta !== 'object')){
+        fsay('That file is not a backup from this tool. Nothing was changed.', true); return;
       }
-      const doImport = ()=>{
-        state = parsed;
-        state.rows.forEach(r=>{
-          if(typeof r.id !== 'number') r.id = ++rowId;
-          if(r.id >= rowId) rowId = r.id + 1;
-        });
-        els.processName.value = state.meta.processName || "";
-        els.studyDate.value = state.meta.studyDate || "";
-        els.observer.value = state.meta.observer || "";
-        els.shiftLength.value = state.meta.shiftLength || 460;
-        els.breaks.value = state.meta.breaks || 40;
-        els.demand.value = state.meta.demand || 6;
-        save();
-        renderTable();
-        renderSummary();
+      if(!res.study.rows.length){ fsay('That backup has no steps in it. Nothing was changed.', true); return; }
+      const n = res.study.rows.length;
+      let what = 'the backup (' + n + (n===1?' step':' steps') + (res.study.meta.processName ? ', ' + res.study.meta.processName : '') + ')';
+      let notes = '';
+      if(res.dropped) notes += ' ' + res.dropped + (res.dropped===1?' entry was':' entries were') + ' not a step and ' + (res.dropped===1?'was':'were') + ' left out.';
+      if(res.blanked) notes += ' ' + res.blanked + (res.blanked===1?' timing was':' timings were') + ' not a number of seconds and ' + (res.blanked===1?'was':'were') + ' left blank.';
+      const mine = hasOwnWork();
+      const go = ()=>{
+        if(mine) backup();
+        replaceStudy(res.study, 'Loaded ' + what + '.');
+        fsay('Loaded ' + what + '.' + notes + (mine ? ' Your previous study downloaded as a backup file first.' : ''));
       };
-      if(state.rows.length){
-        askConfirm('This will replace your current data with the imported backup. Continue?', doImport);
-      } else {
-        doImport();
-      }
+      if(mine) askInMenu('Replace your study with ' + what + '? Your current study downloads as a backup file first, and you can undo straight after.' + notes, 'Replace', go, els.importJsonBtn);
+      else go();
     };
+    reader.onerror = ()=>fsay('That file could not be read. Nothing was changed.', true);
     reader.readAsText(file);
   });
 
