@@ -46,8 +46,10 @@
   a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
   header { margin-bottom: 24px; }
-  .backlink { display: inline-block; font-size: 14px; margin-bottom: 14px; }
-  .toplinks { display: flex; flex-wrap: wrap; gap: 0 20px; }
+  nav.hublinks { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .hub { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); text-decoration: none; font-size: 15px; }
+  .hub:focus-visible, a.go:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  a.go { display: inline-flex; align-items: center; min-height: 44px; }
   header h1 {
     font-family: var(--font-head);
     font-size: clamp(32px, 5vw, 46px);
@@ -167,6 +169,33 @@
   .small { color: var(--muted); font-size: 13px; }
 
   footer { margin-top: 30px; font-size: 14px; color: var(--muted); }
+
+  .evidence { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 0 0 16px; }
+  .evidence h2 { font-family: var(--font-head); font-size: 22px; margin: 0 0 4px; }
+  .evidence .small { margin: 0 0 8px; max-width: 110ch; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 8px; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+  .key li { display: flex; align-items: center; gap: 6px; }
+  .sw { width: 12px; height: 12px; border-radius: 2px; flex: none; }
+  .sw.avg { height: 0; border-top: 2px dashed #FFB800; width: 18px; border-radius: 0; }
+  .evidence .chart-box { height: 280px; }
+  @media (max-width: 640px) { .evidence .chart-box { height: 240px; } }
+  .evidence details summary { cursor: pointer; color: var(--teal); min-height: 44px; display: flex; align-items: center; font-size: 15px; }
+  .tw { overflow-x: auto; }
+  .evidence table { border-collapse: collapse; font-size: 14px; min-width: 100%; }
+  .evidence th, .evidence td { text-align: left; padding: 6px 14px 6px 0; border-bottom: 1px solid var(--border); }
+  .evidence th { color: var(--muted); font-weight: 600; }
+  .evidence td.n { font-variant-numeric: tabular-nums; text-align: right; }
+  .evidence th.n { text-align: right; }
+
+  .periods { margin: 2px 0 8px; display: grid; gap: 8px; }
+  .period { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: baseline; }
+  .period .pl { font-size: 13.5px; color: var(--muted); }
+  .period .pv { font-family: var(--font-head); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .period .bar { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+  .period .bar i { display: block; height: 100%; background: #00D9C0; }
+  .period .pn { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+  .pv.bad { color: var(--red); } .pv.good { color: var(--green); }
+  .bar i.bad { background: #f87171; } .bar i.good { background: #34d399; }
 </style>
 <link rel="stylesheet" href="https://rmilburn1980.github.io/theme.css">
 </head>
@@ -174,12 +203,26 @@
 <div class="wrap" role="main">
 
   <header role="none">
-    <div class="toplinks"><a class="backlink" href="index.html">Back to portfolio hub</a><a class="backlink" href="sqcdp-dashboard/board.html">SQCDP production board</a></div>
+    <nav class="hublinks" aria-label="Portfolio"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="index.html">Back to portfolio hub</a></nav>
     <h1>DMAIC Project Board</h1>
     <div class="sub">Lean Six Sigma Green Belt project: First Pass Yield at Stage 8, caravan assembly line</div>
     <div class="sub">Richard Milburn, Erwin Hymer Group UK (Elddis), Cell Leader</div>
     <div class="obj">Objective: raise first pass yield at the end of the line (Stage 8 PDI)</div>
   </header>
+
+  <section class="evidence" aria-labelledby="h-data">
+    <h2 id="h-data">The data behind the project: first pass yield by month</h2>
+    <p class="small">Real monthly figures from the Caravan Combined Performance Tracker, August 2023 to 15 July 2025. Months with fewer recorded days or vans are less reliable: Aug 2024 has 7 days, Jul 2025 has 12. One day in Aug 2024 was left out because it recorded more A vans than vans out.</p>
+    <ul class="key" aria-label="Chart key">
+      <li><span class="sw" style="background:#d1fae5"></span>90% or more</li>
+      <li><span class="sw" style="background:#00D9C0"></span>60% to 89.9%</li>
+      <li><span class="sw" style="background:#f87171"></span>Below 60%</li>
+      <li><span class="sw avg"></span>Average for each period</li>
+    </ul>
+    <div class="chart-box"><canvas id="fpyChart" role="img" aria-label="Monthly first pass yield, August 2023 to July 2025, with period averages: 71.8% from August 2023 to August 2024, 57.7% from September 2024 to March 2025 with a low of 43.2% in September 2024, 68.6% from April to June 2025, and 92.4% in the first 12 days of July 2025. The figures are in the table below."></canvas></div>
+    <p class="small" id="noChart" hidden>The chart could not be drawn in this browser. The figures are in the table below.</p>
+    <details><summary>Show the figures as a table</summary><div class="tw" role="region" aria-label="Monthly first pass yield figures, scrolls sideways" tabindex="0"><table id="fpyTable"></table></div></details>
+  </section>
 
   <div class="board">
 
@@ -257,11 +300,6 @@
           <p>All faults logged on Avante, including on-the-spot corrections. Vans cannot receive final sign-off until every fault clears, which gives an auditable, gap-free measure of first-time pass performance.</p>
         </div>
 
-        <div class="card">
-          <h3>Monthly first pass yield (tracker data)</h3>
-          <p class="small" style="margin-bottom:6px;">Real monthly figures from the performance tracker. Months with fewer recorded days or vans are less reliable: Aug 2024 has 7 days, Jul 2025 has 12. One day in Aug 2024 was left out because it recorded more A vans than vans out.</p>
-          <div class="chart-box"><canvas id="fpyChart" role="img" aria-label="Monthly first pass yield, August 2023 to July 2025. Most months fall between 43% and 84%, with a low of 43% in September 2024 and 92% in July 2025."></canvas></div>
-        </div>
 
       </div>
     </section>
@@ -294,7 +332,7 @@
           <div class="rca-branch i1">Why? No continuous torque reading recorded</div>
           <div class="rca-branch i2">Why? Wrench calibration tracked as pass/fail only</div>
           <div class="rca-branch i3">Why? No formal continuous calibration log existed</div>
-          <p class="small" style="margin-top:8px;">Run your own analysis with the <a href="5-whys-tool.html">5 Whys root cause tool</a>.</p>
+          <p class="small" style="margin-top:4px;"><a class="go" href="5-whys-tool.html">Run your own analysis in the 5 Whys root cause tool</a></p>
         </div>
 
         <div class="card">
@@ -321,12 +359,13 @@
 
         <div class="card">
           <h3>Result</h3>
-          <div class="arrow-flow">
-            <span class="bignum bad">57.7%</span>
-            <span class="to">to</span>
-            <span class="bignum good">92.4%</span>
+          <div class="periods">
+            <div class="period"><span class="pl">Aug 2023 to Aug 2024</span><span class="pv">71.8%</span><span class="bar" aria-hidden="true"><i style="width:71.8%"></i></span><span class="pn">3,150 vans, 245 days</span></div>
+            <div class="period"><span class="pl">Sep 2024 to Mar 2025</span><span class="pv bad">57.7%</span><span class="bar" aria-hidden="true"><i class="bad" style="width:57.7%"></i></span><span class="pn">995 vans, 116 days</span></div>
+            <div class="period"><span class="pl">Apr to Jun 2025</span><span class="pv">68.6%</span><span class="bar" aria-hidden="true"><i style="width:68.6%"></i></span><span class="pn">239 vans, 49 days</span></div>
+            <div class="period"><span class="pl">Jul 2025, to the 15th</span><span class="pv good">92.4%</span><span class="bar" aria-hidden="true"><i class="good" style="width:92.4%"></i></span><span class="pn">66 vans, 12 days</span></div>
           </div>
-          <p style="margin-top:4px;">Average Sep 2024 to Mar 2025, then July 2025 to the 15th (12 days, 66 vans). The recovery was not steady: April to June 2025 averaged 68.6%, close to the earlier 71.8%, before July reached 92.4%. Individual weeks reached 100%. The tracker ends on 15 Jul 2025, so it does not show whether this held.</p>
+          <p style="margin-top:4px;">July is an early sign, not proof: 12 days and 66 vans, at under half the daily volume of 2023 to 2024 (5.5 vans a day against 12.9). The recovery was not steady: April to June 2025, 68.6%, was close to the earlier 71.8%. Individual weeks reached 100%. The tracker ends on 15 Jul 2025, so it does not show whether this held.</p>
         </div>
 
         <div class="card">
@@ -352,7 +391,7 @@
             <li>Root-cause escalation via DCR remains standing process</li>
             <li>Cross-functional 3x3 training, from September 2025, to hold the gain: three or more trained operators on 85 of 86 critical-to-quality SOPs (98.8%), up from 70%</li>
           </ul>
-          <p class="small" style="margin:10px 0 0">For an example of a daily SQCDP board, see the <a href="sqcdp-dashboard/board.html">SQCDP Production Board</a>. It is a separate page with illustrative example data, not this project's figures.</p>
+          <p class="small" style="margin:10px 0 0"><a class="go" href="sqcdp-dashboard/board.html">See an example daily SQCDP board</a><br>It is a separate page with illustrative example data, not this project's figures.</p>
         </div>
 
         <div class="card">
@@ -389,24 +428,38 @@
 <script src="https://rmilburn1980.github.io/vendor/chart-4.4.0.umd.js"></script>
 <script>
 (function () {
-  if (typeof Chart === 'undefined') return;
-  const cs = getComputedStyle(document.body);
-  Chart.defaults.font.family = cs.fontFamily;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mLabels=["2023-08", "2023-09", "2023-10", "2023-11", "2023-12", "2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07"];
   const mVals=[59.5, 69.7, 75.5, 71.0, 84.4, 71.1, 74.2, 72.7, 79.0, 64.1, 75.2, 63.3, 77.8, 43.2, 73.1, 51.6, 53.0, 55.3, 60.0, 67.9, 78.5, 58.7, 68.2, 92.4];
   const mVans=[242, 360, 424, 411, 180, 242, 252, 227, 186, 167, 226, 188, 45, 176, 227, 190, 132, 94, 95, 81, 79, 75, 85, 66];
   const mDays=[14, 21, 23, 22, 14, 21, 21, 20, 21, 21, 21, 19, 7, 18, 19, 17, 13, 16, 16, 17, 17, 15, 17, 12];
+  /* Period averages, as stated on the board: [first month, last month, average] */
+  const PERIODS=[[0, 12, 71.8], [13, 19, 57.7], [20, 22, 68.6], [23, 23, 92.4]];
+  const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const nice=k=>{const p=k.split("-");return MON[+p[1]-1]+" "+p[0];};
+  const short=k=>{const p=k.split("-");return MON[+p[1]-1]+" "+p[0].slice(2);};
+  const band=v=>v>=90?"90% or more":(v<60?"Below 60%":"60% to 89.9%");
+  /* The table is built first, so the figures are there even if the chart cannot be drawn. */
+  const t=document.getElementById('fpyTable');
+  if(t){
+    const head='<thead><tr><th scope="col">Month</th><th scope="col" class="n">First pass yield</th><th scope="col">Band</th><th scope="col" class="n">Vans out</th><th scope="col" class="n">Days recorded</th></tr></thead>';
+    t.innerHTML=head+'<tbody>'+mLabels.map((k,i)=>'<tr><th scope="row">'+nice(k)+(k==="2025-07"?" (to the 15th)":"")+'</th><td class="n">'+mVals[i].toFixed(1)+'%</td><td>'+band(mVals[i])+'</td><td class="n">'+mVans[i]+'</td><td class="n">'+mDays[i]+'</td></tr>').join('')+'</tbody>';
+  }
+  if (typeof Chart === 'undefined') { const n=document.getElementById('noChart'); if(n) n.hidden=false; return; }
+  const cs = getComputedStyle(document.body);
+  Chart.defaults.font.family = cs.fontFamily;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const avgSets=PERIODS.map(([a,b,v],j)=>({type:'line',label:'Period average',data:mLabels.map((_,i)=>i>=a&&i<=b?v:null),borderColor:'#FFB800',borderWidth:2,borderDash:[6,4],
+    pointRadius:a===b?9:0,pointHoverRadius:a===b?9:0,pointStyle:'line',pointBorderColor:'#FFB800',pointBorderWidth:2,spanGaps:false,order:0}));
   new Chart(document.getElementById('fpyChart').getContext('2d'), {
-    type: 'bar',
-    data: { labels: mLabels, datasets: [{ label: 'First pass yield %', data: mVals, backgroundColor: mVals.map(v => v >= 90 ? '#34d399' : (v < 60 ? '#f87171' : '#00D9C0')), borderRadius: 3 }] },
+    data: { labels: mLabels.map(short), datasets: [{ type:'bar', label: 'First pass yield %', data: mVals, backgroundColor: mVals.map(v => v >= 90 ? '#d1fae5' : (v < 60 ? '#f87171' : '#00D9C0')), borderRadius: 3, order:1 }].concat(avgSets) },
     options: {
       responsive: true, maintainAspectRatio: false,
       animation: reduce ? false : undefined,
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.parsed.y + '% from ' + mVans[c.dataIndex] + ' vans over ' + mDays[c.dataIndex] + ' days' } } },
+      plugins: { legend: { display: false }, tooltip: { filter: c => c.dataset.type==='bar' || c.dataIndex===PERIODS.find(p=>c.dataIndex>=p[0]&&c.dataIndex<=p[1])[0],
+        callbacks: { title: c => nice(mLabels[c[0].dataIndex]), label: c => c.dataset.type==='bar' ? c.parsed.y + '% from ' + mVans[c.dataIndex] + ' vans over ' + mDays[c.dataIndex] + ' days' : 'Period average ' + c.parsed.y + '%' } } },
       scales: {
-        x: { ticks: { color: '#8B9CB5', font: { size: 10 }, maxRotation: 60, minRotation: 60, autoSkip: true, maxTicksLimit: 12 }, grid: { color: '#2A3A52' } },
-        y: { min: 0, max: 100, ticks: { color: '#8B9CB5', font: { size: 11 }, callback: v => v + '%' }, grid: { color: '#2A3A52' } }
+        x: { ticks: { color: '#8B9CB5', font: { size: 12 }, maxRotation: 0, autoSkip: true, autoSkipPadding: 10 }, grid: { color: '#2A3A52' } },
+        y: { min: 0, max: 100, ticks: { color: '#8B9CB5', font: { size: 12 }, callback: v => v + '%' }, grid: { color: '#2A3A52' } }
       }
     }
   });
