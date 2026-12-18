@@ -76,6 +76,60 @@ details.t .body{padding:0 14px 14px}
 .guide p,.guide li{font-size:.9rem}
 footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
 @media (max-width:560px){main{padding:14px}.bar{width:70px}}
+/* 44px targets and the hub's amber focus ring */
+.btn,.btn.small{min-height:44px}.btn.small{padding:8px 12px;font-size:.84rem}
+.hub{min-height:44px;display:inline-flex;align-items:center}
+nav button{min-height:44px}
+input,select{min-height:44px}
+input:focus,select:focus,.btn:focus-visible,nav button:focus-visible,summary:focus-visible,.linkbtn:focus-visible,a:focus-visible,.tablewrap:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+#rmLogBox summary{min-height:44px;display:flex;align-items:center}
+#rmLogBox button,#rmLogBox input,[id^=rmGuard] button,#rmDlg button{min-height:44px!important}
+/* header: hub links and the File and data menu */
+header{position:relative}
+.hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+nav.hublinks{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:0;border:0}
+.filemenu{position:relative}
+.filemenu>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-weight:700;font-size:.88rem;cursor:pointer;list-style:none}
+.filemenu>summary::-webkit-details-marker{display:none}
+.filemenu>summary::after{content:"\25BE";font-size:12px}
+.filemenu[open]>summary::after{content:"\25B4"}
+.fm-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:25;width:min(380px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.6);text-align:left}
+.fm-pop p{max-width:none}
+.fm-pop .fh{margin:0;color:var(--muted);font-size:.8rem}
+.fm-pop>.btn{text-align:left;width:100%}
+.fm-pop hr{border:0;border-top:1px solid var(--line);margin:2px 0;width:100%}
+.fm-pop #fdBar p{margin:0 0 6px}.fm-pop #fdBar .toolbar{margin:0}
+.msg{font-size:.86rem}.msg p{margin:4px 0 8px;color:var(--text)}.msg .err{color:#ff8f8f;font-weight:600}.msg .btns{display:flex;gap:8px;flex-wrap:wrap}
+.msg:empty{display:none}
+#undoBar:empty{display:none}
+#undoBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);padding:8px 10px 8px 16px;border:1px solid var(--accent);border-radius:12px;background:var(--panel2);box-shadow:0 12px 32px rgba(0,0,0,.6);font-size:.9rem}
+#undoBar span{flex:1 1 220px;max-width:560px}
+/* data protection notice: open on a first visit, remembers when closed */
+.dp{background:var(--panel);border:1px solid var(--med);border-radius:12px;margin:0 0 14px}
+.dp>summary{cursor:pointer;padding:12px 14px;min-height:44px;display:block;font-size:.86rem;line-height:1.45;list-style:none}
+.dp>summary::before{content:"\25B8";margin-right:8px}.dp[open]>summary::before{content:"\25BE"}
+.dp>summary::-webkit-details-marker{display:none}
+.dp>div{padding:0 16px 12px}
+/* the eight figures in two even rows */
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:700px){
+  .hdr-r{align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:8px}nav.hublinks{justify-content:flex-start}.filemenu{position:static}.fm-pop{right:auto;left:20px}
+  nav>.tablist{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}nav>.tablist button{flex:0 0 auto}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  /* tables become one card per row, with every figure labelled */
+  table.cards,table.cards tbody{display:block}
+  table.cards thead{display:none}
+  table.cards tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  table.cards tr:last-child{border-bottom:0}
+  table.cards td{display:block;padding:0;border:0;text-align:left}
+  table.cards td::before{content:attr(data-l);display:block;color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
+  table.cards td.full{grid-column:1/-1}
+  table.cards td.full:first-child::before{display:none}
+  table.cards td.full:first-child strong{font-size:.95rem}
+}
+@media (max-width:560px){.hub{font-size:.82rem;padding:8px 11px}header{padding:14px}}
+@media (max-width:360px){.hub .lg{display:none}}
+@media print{.filemenu,#undoBar,.dp{display:none!important}}
 #report{display:none}
 @media print{
   :root{--bg:#fff;--panel:#fff;--panel2:#f2f2f2;--line:#888;--text:#000;--muted:#333;--accent:#000}
@@ -233,7 +287,24 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
     <h1>Company Skills Dashboard</h1>
     <p>One management view across every team's skills matrix. Load each team's data file from the Skills Matrix Builder. A skill only counts as covered when someone other than the operator has signed it off and the sign-off is in date, so this shows where the paper and the checks disagree.</p>
   </div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></div>
+  <div class="hdr-r">
+    <nav class="hublinks" aria-label="Portfolio"><a class="hub" href="sqcdp-dashboard/board.html"><span>SQCDP <span class="lg">production </span>board</span></a><a class="hub" href="https://rmilburn1980.github.io/"><span>Back to <span class="lg">portfolio </span>hub</span></a></nav>
+    <details class="filemenu" id="fileMenu"><summary>File and data</summary>
+      <div class="fm-pop">
+        <p class="fh">Teams from the Skills Matrix Builder on this browser appear by themselves. Add other teams here, or link a shared folder. What is shown is kept only in this browser: Save all teams keeps one file with all of it. Rules and guide explains how teams are combined.</p>
+        <button class="btn" id="btnAdd" type="button">Add team files</button>
+        <div id="fdBar"></div>
+        <button class="btn sec" id="btnSaveAll" type="button">Save all teams (JSON)</button>
+        <button class="btn sec" id="btnCsv" type="button">Download CSV</button>
+        <button class="btn sec" id="btnPrint" type="button">Print report</button>
+        <hr>
+        <button class="btn sec" id="btnExample" type="button">Load the example</button>
+        <button class="btn danger" id="btnClear" type="button">Clear all teams</button>
+        <input type="file" id="file" accept="application/json,.json" multiple hidden>
+        <div class="msg" id="fMsg" role="status"></div>
+      </div>
+    </details>
+  </div>
 </header>
 <nav aria-label="Sections"><div class="tablist" role="tablist" aria-label="Sections">
   <button role="tab" aria-selected="true" data-tab="over">Overview</button>
@@ -243,31 +314,21 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
 </div></nav>
 <main>
 <p class="savebar" id="saveNote" role="status"></p>
-<div class="banner" id="banner" hidden>Some teams here are example data, tagged Example. They are made up so you can see how the dashboard works. They are not a real company. Remove them with Clear all, or from Team detail.</div>
-<div class="card" id="dpNotice" role="note" style="border-color:var(--med)"><h2>Data protection notice</h2>
-  <p class="sm" style="margin:0 0 6px">This dashboard shows personal information about named employees, read from team files and the shared folder you choose. Nothing is sent to this website. Your employer is responsible for this data. Only use it with your employer's approval, on a company device, and keep the files in your company's approved, access-controlled SharePoint location. Do not email files or store them on personal devices. Clear data from this browser when you have finished.</p></div>
+<div class="banner" id="banner" hidden>Teams tagged Example are made up so you can see how the dashboard works. They are not a real company. Remove them with Clear all teams in the File and data menu, or from Team detail.</div>
+<details class="dp" id="dpNotice"><summary><strong>Data protection notice.</strong>&nbsp;This dashboard shows personal information about named employees.</summary><div>
+  <p class="sm" style="margin:0 0 6px">It is read from team files and the shared folder you choose. Nothing is sent to this website. Your employer is responsible for this data. Only use it with your employer's approval, on a company device, and keep the files in your company's approved, access-controlled SharePoint location. Do not email files or store them on personal devices. Clear data from this browser when you have finished.</p></div></details>
 <div class="status st-empty" id="status" role="status" aria-live="polite"></div>
-<div class="toolbar">
-  <button class="btn" id="btnAdd">Add team files</button>
-  <button class="btn sec" id="btnExample">Load example</button>
-  <button class="btn sec" id="btnCsv">Download CSV</button>
-  <button class="btn sec" id="btnPrint">Print report</button>
-  <button class="btn danger" id="btnClear">Clear all</button>
-  <input type="file" id="file" accept="application/json,.json" multiple style="position:absolute;left:-9999px" tabindex="-1" aria-label="Add team data files">
-</div>
-<div id="fdBar"></div>
-<p class="sm" id="loadNote" role="status"></p>
-<p class="disc">A matrix you build or edit in the <a href="skills-matrix-builder.html">Skills Matrix Builder</a> on this browser appears here by itself, and updates as you type. For other teams on other computers, link the shared folder below, or use Save data file in the builder and add those files here. If a team appears both ways, the newest one is used. Adding a file for a team that is already here replaces the old one. Names stay in this browser. Keep only what you have a reason to hold, and follow your own data protection rules.</p>
+<div id="undoBar" role="status"></div>
 
 <section id="tab-over">
-  <div class="kpis" id="kpis"></div>
-  <div class="card"><h2>Teams</h2><div class="tablewrap" tabindex="0" role="region" aria-label="Teams table"><table id="teamTable"></table></div></div>
   <div class="card"><h2>What needs attention first</h2><div id="priority"></div></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="card"><h2>Teams</h2><div class="tablewrap" tabindex="0" role="region" aria-label="Teams table"><table id="teamTable" class="cards"></table></div></div>
 </section>
 
 <section id="tab-skills" hidden>
   <p class="disc">Skills with the same name in different teams are grouped. The coverage is the number of people signed off in date, against the number each team said it needs.</p>
-  <div class="card"><div class="tablewrap" tabindex="0" role="region" aria-label="Skills table"><table id="skillTable"></table></div></div>
+  <div class="card"><div class="tablewrap" tabindex="0" role="region" aria-label="Skills table"><table id="skillTable" class="cards"></table></div></div>
 </section>
 
 <section id="tab-teams" hidden><div id="teamDetail"></div></section>
@@ -275,6 +336,10 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
 <section id="tab-guide" class="guide" hidden>
   <div class="card"><h2>What it does</h2>
     <p>It reads the matrices that teams have built and applies the same rules to each one. It does not take anyone's word for a level: a level 3 or 4 counts only when a named assessor other than the operator has signed it off and the date is inside the valid period set in that team's matrix.</p>
+  </div>
+  <div class="card"><h2>Where the teams come from</h2>
+    <p>A matrix you build or edit in the <a href="skills-matrix-builder.html">Skills Matrix Builder</a> on this browser appears here by itself, and updates as you type. For other teams on other computers, link the shared folder below, or use Save data file in the builder and add those files here. If a team appears both ways, the newest one is used. Adding a file for a team that is already here replaces the old one. Names stay in this browser. Keep only what you have a reason to hold, and follow your own data protection rules.</p>
+    <p>Save all teams, in the File and data menu, downloads one file with every team shown here apart from shared-folder teams. Add it back with Add team files. A backup like this also downloads by itself before Load the example or Clear all teams replaces your own teams.</p>
   </div>
   <div class="card"><h2>The measures</h2>
     <ul>
@@ -419,27 +484,66 @@ function upsert(name,m,saved,ex){
 $("btnAdd").onclick=function(){$("file").click();};
 $("file").addEventListener("change",function(ev){
   var files=[].slice.call(ev.target.files||[]).slice(0,MAXT),res=[],left=files.length;if(!left)return;
+  var before=snap(),reps=0;
   if(example){T=[];example=false;}
   files.forEach(function(f){
     if(f.size>2000000){res.push(f.name+": too large to be a skills matrix file.");if(!--left)done();return;}
     var rd=new FileReader();
     rd.onload=function(){
-      try{var d=JSON.parse(rd.result);if(!d||d.app!=="skills-matrix-builder"||!d.data)throw 0;
+      try{var d=JSON.parse(rd.result);
+        if(d&&d.app==="company-skills-dashboard"&&Array.isArray(d.teams)){
+          var ts=cleanTeams(d.teams),a=0,full=0;ts.forEach(function(t){var r=upsert(t.name,t.m,t.saved,t.ex);if(r==="full")full++;else{a++;if(r==="replaced")reps++;}});
+          res.push(f.name+": "+plural(a,"team")+" added from a saved file"+(full?", "+full+" not added because the limit of "+MAXT+" teams is reached":"")+".");
+        }else{
+        if(!d||d.app!=="skills-matrix-builder"||!d.data)throw 0;
         var m=cleanM(d.data),nm=m.team.trim()||f.name.replace(/\.json$/i,"").slice(0,80);
         var sv=typeof d.saved==="string"?dOk(d.saved.slice(0,10)):"";
-        var r=upsert(nm,m,sv,d.data.example===true);
-        res.push(nm+": "+(r==="added"?"added":r==="replaced"?"replaced the earlier copy":"not added, the limit of "+MAXT+" teams is reached")+".");
+        var r=upsert(nm,m,sv,d.data.example===true);if(r==="replaced")reps++;
+        res.push(nm+": "+(r==="added"?"added":r==="replaced"?"replaced the earlier copy":"not added, the limit of "+MAXT+" teams is reached")+".");}
       }catch(e){res.push(f.name+": not a skills matrix data file, so it was skipped.");}
       if(!--left)done();};
     rd.onerror=function(){res.push(f.name+": could not be read.");if(!--left)done();};
     rd.readAsText(f);});
-  function done(){$("loadNote").textContent=res.join(" ");touch();renderAll();ev.target.value="";}
+  function done(){touch();renderAll();ev.target.value="";fsay(res.join(" "));
+    if(reps)showBar(plural(reps,"earlier team copy")+" replaced by the new files.","Undo",function(){restore(before,true);});}
 });
-$("btnClear").onclick=function(){var b=$("btnClear");
-  if(armed==="clear"){T=[];example=false;try{localStorage.setItem(SHK,JSON.stringify({teams:[]}));}catch(e){}armed=null;touch();renderAll();b.textContent="Clear all";b.classList.remove("armed");return;}
-  if(!merged().length)return;armed="clear";b.textContent="Confirm: remove all teams";b.classList.add("armed");
-  clearTimeout(armT);armT=setTimeout(function(){armed=null;b.textContent="Clear all";b.classList.remove("armed");},5000);};
-$("btnExample").onclick=function(){T=exampleTeams();example=true;touch();renderAll();$("loadNote").textContent="";};
+/* protecting the teams: ask, back up, and undo */
+function shGet(){try{var d=JSON.parse(localStorage.getItem(SHK));if(d&&Array.isArray(d.teams))return d;}catch(e){}return {teams:[]};}
+function shPut(d){try{localStorage.setItem(SHK,JSON.stringify(d));}catch(e){}}
+function snap(){return {T:JSON.parse(JSON.stringify(T)),ex:example,sh:JSON.parse(JSON.stringify(shGet().teams))};}
+function restore(x,whole){T=cleanTeams(x.T);example=x.ex;var d=shGet(),have={};
+  d.teams.forEach(function(t){have[norm(t&&t.name)]=1;});x.sh.forEach(function(t){if(t&&!have[norm(t.name)])d.teams.push(t);});shPut(d);touch();renderAll();}
+function ownFiles(){return T.some(function(t){return !t.ex;});}
+function ownAny(){return ownFiles()||shGet().teams.some(function(t){return t&&t.ex!==true;});}
+function savable(){return merged().filter(function(t){return !t.folder;});}
+function backup(){var ts=savable().map(function(t){return {name:t.name,saved:t.saved,at:t.at,ex:!!t.ex,m:t.m};});
+  download("company-skills-"+today()+".json",JSON.stringify({app:"company-skills-dashboard",version:1,saved:new Date().toISOString(),teams:ts},null,2),"application/json");return ts.length;}
+var barFn=null;
+function hideBar(){barFn=null;$("undoBar").innerHTML="";}
+function showBar(text,label,fn){var u=$("undoBar");barFn=fn||null;u.innerHTML="";u.appendChild(h("span",{text:text}));var first=null;
+  if(label&&fn){first=h("button",{class:"btn sec small",type:"button",text:label,onclick:function(){var g=barFn;hideBar();if(g)g();}});u.appendChild(first);}
+  var x=h("button",{class:"btn sec small",type:"button",text:"Dismiss",onclick:hideBar});u.appendChild(x);(first||x).focus({preventScroll:true});}
+function fsay(t,err){var m=$("fMsg");m.innerHTML="";var p=h("p",{text:t});if(err){p.className="err";p.setAttribute("role","alert");}m.appendChild(p);$("fileMenu").open=true;}
+function askInMenu(text,okLabel,fn,back){var m=$("fMsg");m.innerHTML="";$("fileMenu").open=true;
+  var ok=h("button",{class:"btn small",type:"button",text:okLabel,onclick:function(){m.innerHTML="";fn();}});
+  var no=h("button",{class:"btn sec small",type:"button",text:"Cancel",onclick:function(){m.innerHTML="";if(back)back.focus();}});
+  m.appendChild(h("p",{text:text}));m.appendChild(h("div",{class:"btns"},ok,no));ok.focus();}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("fileMenu").open){$("fileMenu").open=false;$("fileMenu").querySelector("summary").focus();}});
+document.addEventListener("click",function(e){if(!e.isTrusted||!e.target.isConnected)return;var m=$("fileMenu");if(m.open&&!m.contains(e.target))m.open=false;},true);
+$("fileMenu").addEventListener("toggle",function(){if(!$("fileMenu").open)$("fMsg").innerHTML="";});
+(function(){var dp=$("dpNotice");dp.open=uiGet().dpOpen!==false;dp.addEventListener("toggle",function(){uiSet("dpOpen",dp.open);});})();
+$("btnSaveAll").onclick=function(){
+  if(!savable().length){fsay(FD.teams.length?"Only shared-folder teams are shown, and they are already saved in the folder.":"There are no teams to save yet.");return;}
+  var n=backup();fsay("Saved "+plural(n,"team")+" to one data file. Add it back here with Add team files.");};
+$("btnClear").onclick=function(){
+  if(!T.length&&!shGet().teams.length){fsay(FD.teams.length?"Only shared-folder teams are shown. To remove them, unlink the folder or remove their files from it.":"There are no teams to clear.");return;}
+  function go(mine){if(mine)backup();$("fileMenu").open=false;var x=snap();T=[];example=false;shPut({teams:[]});touch();renderAll();
+    showBar("All teams cleared from this browser."+(mine?" A backup of your teams downloaded first.":""),"Undo",function(){restore(x);});}
+  if(ownAny())askInMenu("Clear all teams from this browser? A backup file of your teams downloads first, and you can undo this.","Clear all teams",function(){go(true);},$("btnClear"));else go(false);};
+$("btnExample").onclick=function(){
+  function go(mine){if(mine)backup();$("fileMenu").open=false;var x=snap();T=exampleTeams();example=true;touch();renderAll();showTab("over");
+    var t="Example teams loaded."+(mine?" A backup of your teams downloaded first.":"");if(x.T.length)showBar(t,"Undo",function(){restore(x);});else showBar(t);}
+  if(ownFiles())askInMenu("Load the example? It replaces the team files added here. A backup downloads first, and you can undo this. Teams from the Skills Matrix Builder stay.","Load the example",function(){go(true);},$("btnExample"));else go(false);};
 
 
 /* ---------- shared folder (Chrome and Edge on a computer) ---------- */
@@ -487,6 +591,7 @@ function renderFD(){
   else add(b,h("button",{class:"btn sec small",type:"button",text:"Refresh now",onclick:readFolder}),h("button",{class:"btn sec small",type:"button",text:"Unlink",onclick:unlink}));
   c.appendChild(b);
   if(FD.bad.length){var u=h("ul",{class:"fl"});FD.bad.forEach(function(x){u.appendChild(h("li",{class:"g",text:x}));});c.appendChild(u);}
+  renderStatus(all());
 }
 function fdInit(){
   renderFD();if(!HAS_FS)return;
@@ -512,11 +617,13 @@ function all(){return merged().map(function(t){return {t:t,x:metrics(t)};});}
 function renderAll(){var A=all();renderStatus(A);renderOver(A);renderSkills();renderDetail(A);$("banner").hidden=!A.some(function(a){return a.t.ex;});}
 function renderStatus(A){
   var el=$("status");el.innerHTML="";
-  if(!A.length){el.className="status st-empty";add(el,h("strong",{text:"No teams added yet."}),h("div",{class:"sm",text:"Add team data files from the Skills Matrix Builder, or load the example."}));return;}
+  if(!A.length){el.className="status st-empty";add(el,h("strong",{text:"No teams added yet."}),h("div",{class:"sm",text:"Add team data files from the Skills Matrix Builder, or load the example, from the File and data menu."}));fdNote(el);return;}
   var g=0,n=0;A.forEach(function(a){g+=a.x.gaps.length;n+=a.x.notes.length;});
   if(g){el.className="status st-over";add(el,h("strong",{text:"Gaps found. Do not rely on this picture for cover decisions yet."}),h("div",{class:"sm",text:plural(g,"gap")+" and "+plural(n,"note")+" across "+plural(A.length,"team")+"."}));}
   else{el.className="status st-ok";add(el,h("strong",{text:"No gaps found by these checks."}),h("div",{class:"sm",text:"This does not mean the company is competent. A competent person must still judge the sign-offs. "+plural(n,"note")+" to look at."}));}
+  fdNote(el);
 }
+function fdNote(el){if(HAS_FS&&FD.h&&!FD.on)add(el,h("div",{class:"sm",style:"margin-top:4px",text:"A shared folder was linked before. To read it again, open File and data and press Reconnect."}));}
 function kpi(n,l,c){return h("div",{class:"kpi "+(c||"")},h("div",{class:"n",text:String(n)}),h("div",{class:"l",text:l}));}
 function sum(A,f){var s=0;A.forEach(function(a){s+=f(a.x);});return s;}
 function renderOver(A){
@@ -541,7 +648,7 @@ function renderOver(A){
       h("td",{class:"num"},h("span",{class:x.gaps.length?"bad":"okc",text:String(x.gaps.length)})),
       h("td",{text:fileTxt}),
       h("td",{},x.empty?h("span",{class:"chip",text:"Empty"}):x.gaps.length?h("span",{class:"chip g",text:"Gaps"}):h("span",{class:"chip ok",text:"No gaps found"}))));});
-  t.appendChild(tb);
+  t.appendChild(tb);cardify(t,[0]);
   var items=[];
   A.forEach(function(a){a.x.gaps.forEach(function(g){items.push({team:a.t.name,msg:g,crit:/^Critical skill/.test(g)});});});
   items.sort(function(a,b){return (b.crit?1:0)-(a.crit?1:0);});
@@ -564,28 +671,31 @@ function renderSkills(){
   rows.forEach(function(r){tb.appendChild(h("tr",{},h("td",{},r.name," ",r.crit?h("span",{class:"chip crit",text:"Critical"}):null),h("td",{class:"num",text:String(r.teams)}),
     h("td",{class:"num"},h("span",{class:r.ok>=r.need?"okc":r.crit?"bad":"mid",text:r.ok+" / "+r.need})),h("td",{class:"num",text:String(r.tr)}),
     h("td",{text:r.zero.length?r.zero.join(", "):"None"}),h("td",{text:r.short.length?r.short.join(", "):"None"})));});
-  t.appendChild(tb);
+  t.appendChild(tb);cardify(t,[0,4,5]);
 }
+function cardify(t,full){var hs=[].map.call(t.querySelectorAll("thead th"),function(x){return x.textContent;});
+  [].forEach.call(t.querySelectorAll("tbody tr"),function(r){[].forEach.call(r.cells,function(c,i){c.setAttribute("data-l",hs[i]||"");if(full.indexOf(i)>=0)c.classList.add("full");});});}
 function renderDetail(A){
   var box=$("teamDetail");box.innerHTML="";
   if(!A.length){box.appendChild(h("p",{class:"sm",text:"No teams yet."}));return;}
   A.forEach(function(a){var id=a.t.id;
     var d=h("details",{class:"t"});
-    var rm=armed==="t"+id;
+    var rm=false;
     d.appendChild(h("summary",{},h("strong",{text:a.t.name}),h("span",{class:"chip "+(a.x.gaps.length?"g":"ok"),text:plural(a.x.gaps.length,"gap")}),h("span",{class:"sm",text:plural(a.x.notes.length,"note")+". Cover "+a.x.pct+"%. "+(a.t.folder?"From the shared folder.":a.t.live?"Live from the Skills Matrix Builder.":a.t.saved?"File saved "+fmt(a.t.saved)+".":"File date unknown.")})));
     var b=h("div",{class:"body"});
     if(a.x.gaps.length){b.appendChild(h("h3",{text:"Gaps"}));var u=h("ul",{class:"fl"});a.x.gaps.forEach(function(g){u.appendChild(h("li",{class:"g",text:g}));});b.appendChild(u);}
     if(a.x.notes.length){b.appendChild(h("h3",{text:"Notes"}));var u2=h("ul",{class:"fl"});a.x.notes.forEach(function(g){u2.appendChild(h("li",{class:"o",text:g}));});b.appendChild(u2);}
     if(!a.x.gaps.length&&!a.x.notes.length)b.appendChild(h("p",{class:"sm",text:"No gaps or notes."}));
     if(a.t.folder)b.appendChild(h("p",{class:"sm",text:"This team comes from the shared folder. To remove it here, remove its file from the folder."}));
-    else b.appendChild(h("div",{style:"margin-top:12px"},h("button",{class:"btn danger small"+(rm?" armed":""),type:"button",text:rm?"Confirm: remove this team":(a.t.live?"Remove from this view":"Remove this team"),onclick:function(){
-      if(rm){if(a.t.folder){}else if(a.t.live){try{var dd=JSON.parse(localStorage.getItem(SHK)),k=norm(a.t.name);dd.teams=dd.teams.filter(function(t){return norm(t&&t.name)!==k;});localStorage.setItem(SHK,JSON.stringify(dd));}catch(e){}}else{T=T.filter(function(t){return t.id!==id;});}armed=null;touch();renderAll();}else{armed="t"+id;clearTimeout(armT);armT=setTimeout(function(){armed=null;renderAll();},5000);renderAll();var dd=document.querySelectorAll("details.t");}}})));
+    else b.appendChild(h("div",{style:"margin-top:12px"},h("button",{class:"btn danger small",type:"button",text:a.t.live?"Remove from this view":"Remove this team",onclick:function(){
+      var x=snap();if(a.t.live){var dd=shGet(),k=norm(a.t.name);dd.teams=dd.teams.filter(function(t){return norm(t&&t.name)!==k;});shPut(dd);}else{T=T.filter(function(t){return t.id!==id;});}
+      touch();renderAll();showBar("Removed "+a.t.name+".","Undo",function(){restore(x);});}})));
     d.appendChild(b);if(rm)d.open=true;box.appendChild(d);});
 }
 
 /* csv and print */
 function csvq(c){var v=String(c==null?"":c);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';}
-$("btnCsv").onclick=function(){
+$("btnCsv").onclick=function(){if(!merged().length){fsay("There are no teams to put in a CSV yet.");return;}
   var head=["Team","People","Skills","Cover against target %","Critical skills","Critical covered","Skills short","Claimed competent","Counted","Claimed not counted","Expiring in 90 days","Key person risks","Gaps","Notes","File saved","Example data"];
   var rows=all().map(function(a){var x=a.x;return [a.t.name,x.people,x.skills,x.pct,x.critN,x.critOk,x.short,x.claimed,x.counted,x.notCounted,x.expSoon,x.keyp,x.gaps.length,x.notes.length,a.t.saved,a.t.ex?"Yes":"No"];});
   download("company-skills.csv",[head].concat(rows).map(function(r){return r.map(csvq).join(",");}).join("\r\n"),"text/csv");};
@@ -601,7 +711,7 @@ function buildReport(){var r=$("report"),A=all();r.innerHTML="";
   A.forEach(function(a){add(r,h("h2",{text:a.t.name}));var l=a.x.gaps.map(function(x){return "GAP: "+x;}).concat(a.x.notes.map(function(x){return "Note: "+x;}));
     if(!l.length)add(r,h("p",{text:"None."}));else{var u=h("ul",{});l.forEach(function(x){u.appendChild(h("li",{text:x}));});add(r,u);}});
   add(r,h("p",{text:"Decision support only. A competent person must judge the result."}));}
-$("btnPrint").onclick=function(){buildReport();window.print();};
+$("btnPrint").onclick=function(){$("fileMenu").open=false;buildReport();window.print();};
 window.addEventListener("beforeprint",buildReport);
 
 function showTab(t){uiSet("tab",t);["over","skills","teams","guide"].forEach(function(x){$("tab-"+x).hidden=(x!==t);});
