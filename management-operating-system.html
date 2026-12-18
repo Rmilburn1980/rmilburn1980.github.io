@@ -34,12 +34,13 @@
 html, body { margin: 0; }
 body { background-color: var(--page); background-image: radial-gradient(900px 520px at 88% -6%, rgba(124,58,237,.34), transparent 70%), radial-gradient(800px 500px at -10% 8%, rgba(34,211,238,.14), transparent 70%); background-repeat: no-repeat; color: var(--ink); font: 15px/1.55 "Special Gothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 a { color: var(--brand); text-underline-offset: 3px; }
-:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 8px; background: var(--surface); padding: 8px 12px; z-index: 10; }
-.topbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 20px; background: #11192B; border-bottom: 1px solid #2A3A52; font-size: 14px; font-weight: 600; }
-.topbar a { color: #00D9C0; text-decoration: none; }
-.topbar a:hover { text-decoration: underline; }
+.topbar { padding: 10px 20px; background: #11192B; border-bottom: 1px solid #2A3A52; }
+nav.hublinks { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; max-width: 1180px; margin: 0 auto; }
+.hub { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid #2A3A52; border-radius: 8px; background: var(--surface-2); color: #00D9C0; text-decoration: none; font-size: 14px; font-weight: 600; }
+.hub:hover { border-color: #00D9C0; background: color-mix(in srgb, #00D9C0 12%, transparent); }
 .stripe { height: 4px; background: linear-gradient(90deg, var(--s) 0 20%, var(--q) 20% 40%, var(--c) 40% 60%, var(--d) 60% 80%, var(--p) 80% 100%); }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 40px; }
 .kicker { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); margin: 0 0 6px; }
@@ -51,14 +52,24 @@ h3 { font-size: 16px; margin: 0 0 6px; }
 .note b { color: var(--ink); }
 section { margin-top: 40px; }
 .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+.sec-head h2 { scroll-margin-top: 16px; }
+.sec-head .up { margin: -8px 0 -8px auto; align-self: center; flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 4px; font-size: 13px; font-weight: 600; color: var(--label); text-decoration: none; }
+.sec-head .up:hover { text-decoration: underline; }
+/* Contents */
+nav.toc { margin: 22px 0 0; scroll-margin-top: 16px; }
+nav.toc .toc-h { display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--label); margin: 0 0 8px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+nav.toc a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap; }
+nav.toc a:hover { border-color: var(--brand); }
+nav.toc a .n { font-size: 12px; font-weight: 700; color: var(--label); }
 .sec-head .n { font-size: 13px; font-weight: 700; color: var(--label); letter-spacing: .08em; }
 .sub { color: var(--ink-2); margin: 0 0 16px; max-width: 860px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); min-width: 0; }
 .grid { display: grid; gap: 14px; }
 .g2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
 .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.chip { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid color-mix(in srgb, var(--pc) 45%, transparent); color: var(--pc); background: color-mix(in srgb, var(--pc) 10%, transparent); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid color-mix(in srgb, var(--pc) 45%, transparent); color: var(--pc); background: color-mix(in srgb, var(--pc) 10%, transparent); }
 .chip:hover { background: color-mix(in srgb, var(--pc) 22%, transparent); }
 .p-s { --pc: var(--s); } .p-q { --pc: var(--q); } .p-c { --pc: var(--c); } .p-d { --pc: var(--d); } .p-p { --pc: var(--p); }
 .t1 { --pc: var(--t1); } .t2 { --pc: var(--t2); } .t3 { --pc: var(--t3); }
@@ -100,7 +111,7 @@ ol.path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-
 ol.path li { counter-increment: step; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; position: relative; box-shadow: var(--shadow); }
 ol.path li::before { content: counter(step); display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: color-mix(in srgb, var(--brand) 18%, transparent); color: var(--brand); font-weight: 800; font-size: 13px; margin-bottom: 6px; }
 ol.path li h3 { font-size: 15px; }
-ol.path li p { margin: 0; font-size: 13px; color: var(--ink-2); }
+ol.path li p { margin: 0; font-size: 13px; line-height: 1.8; color: var(--ink-2); }
 ol.path li:not(:last-child)::after { content: "→"; position: absolute; right: -10px; top: 14px; color: var(--brand); font-weight: 800; }
 
 footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 13px; }
@@ -121,24 +132,41 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
   .tablewrap tbody th { white-space: normal; border-bottom: 1px solid var(--line); }
   .tablewrap td { border-bottom: 0; padding: 6px 12px; }
   .tablewrap td:last-child { padding-bottom: 12px; }
-  .tablewrap td[data-label]::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--label); margin-bottom: 2px; }
+  .tablewrap td[data-label]::before { content: attr(data-label); display: inline; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--label); margin-right: 6px; }
+  .tablewrap td:last-child::before { display: none; }
+  .tablewrap td:last-child .chips { margin-top: 2px; }
+  .tablewrap tbody th .muted { display: inline; margin-left: 6px; }
+  .esc tr { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+  .esc tbody th, .esc td { width: auto; }
+  .esc tbody th { grid-column: 1; grid-row: 1; }
+  .esc td.to { grid-column: 2; grid-row: 1; display: flex; align-items: center; background: var(--surface-2); border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: right; }
+  .esc td.to::before { font-size: 10px; }
+  .esc td:not(.to) { grid-column: 1 / -1; }
+  .esc td[data-label="Trigger"]::before { display: none; }
+  .esc td[data-label="Trigger"] { padding-top: 10px; }
+  .sec-head { flex-wrap: wrap; }
+  nav.toc ol { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+  nav.toc ol::-webkit-scrollbar { display: none; }
+  nav.toc li { flex: none; }
+  nav.hublinks { justify-content: flex-start; }
   .g2, .g3 { grid-template-columns: 1fr; }
   ol.path { grid-template-columns: 1fr; }
   .flow { grid-template-columns: 1fr; }
   .flow .down { justify-content: flex-start; }
   th, td { padding: 8px 10px; }
 }
+@media (max-width: 430px) { .hub .lg { display: none; } .topbar { padding: 10px 16px; } }
 @media print {
   :root { color-scheme: light; --page:#fff; --surface:#fff; --surface-2:#f4f4f4; --ink:#111; --ink-2:#444; --line:#bbb; --label:#1f4f8a; --brand:#0e7490; --shadow:none; --s:#008a4e; --q:#00897b; --c:#a86f00; --d:#7a3fd1; --p:#c2185b; --t1:#00897b; --t2:#7a3fd1; --t3:#c2185b; }
   body { background-image: none; }
-  .topbar, .stripe { display: none; }
+  .topbar, .stripe, nav.toc, .sec-head .up { display: none; }
   .card, .tier, ol.path li, .tablewrap { break-inside: avoid; }
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<nav class="topbar" aria-label="Portfolio"><a href="https://rmilburn1980.github.io/">&larr; Back to portfolio hub</a><a href="sqcdp-dashboard/board.html">SQCDP production board &rarr;</a></nav>
+<header class="topbar"><nav class="hublinks" aria-label="Portfolio"><a class="hub" href="sqcdp-dashboard/board.html"><span>SQCDP <span class="lg">production </span>board</span></a><a class="hub" href="https://rmilburn1980.github.io/"><span>Back to <span class="lg">portfolio </span>hub</span></a></nav></header>
 <div class="stripe" aria-hidden="true"></div>
 
 <main class="wrap" id="main">
@@ -146,10 +174,11 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
   <h1>Management Operating System</h1>
   <p class="lede">How I would run a manufacturing site day to day with the tools in this portfolio: who meets when, what they look at, what makes a problem go up a level, and how a problem is worked to a fix that holds.</p>
   <p class="note"><b>What this is.</b> A design for running a site, built from my experience as a cell leader and from standard lean practice. It is not a record of a site I ran. The times, attendees and triggers are starting points to agree with a site's own team, not fixed rules. The tools are separate pages and do not share data; this page shows where each one fits.</p>
+  <nav class="toc" id="toc" aria-label="On this page"><span class="toc-h">On this page</span><ol><li><a href="#h-map"><span class="n">01</span>System on one page</a></li><li><a href="#h-rhythm"><span class="n">02</span>Daily rhythm</a></li><li><a href="#h-esc"><span class="n">03</span>Escalation rules</a></li><li><a href="#h-ps"><span class="n">04</span>Red mark to a fix</a></li><li><a href="#h-lsw"><span class="n">05</span>Leader routines</a></li><li><a href="#h-ps2"><span class="n">06</span>People and safety</a></li><li><a href="#h-imp"><span class="n">07</span>Improvement projects</a></li><li><a href="#h-lim"><span class="n">08</span>On a real site</a></li></ol></nav>
 
   <!-- 1. Map -->
   <section aria-labelledby="h-map">
-    <div class="sec-head"><span class="n">01</span><h2 id="h-map">The system on one page</h2></div>
+    <div class="sec-head"><span class="n">01</span><h2 id="h-map">The system on one page</h2><a class="up" href="#toc">Contents <span aria-hidden="true">&uarr;</span></a></div>
     <p class="sub">Three meeting tiers, each held every day. Problems go up a tier when they cannot be fixed with that tier's people and authority. Decisions and support come back down, ideally the same day.</p>
     <div class="map">
       <div class="tiers">
@@ -211,7 +240,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 
   <!-- 2. Daily rhythm -->
   <section aria-labelledby="h-rhythm">
-    <div class="sec-head"><span class="n">02</span><h2 id="h-rhythm">The daily rhythm</h2></div>
+    <div class="sec-head"><span class="n">02</span><h2 id="h-rhythm">The daily rhythm</h2><a class="up" href="#toc">Contents <span aria-hidden="true">&uarr;</span></a></div>
     <p class="sub">The tiers run in order, so a problem raised at the line at the start of the shift can reach the site meeting the same morning. Every meeting is stand-up, at a board, to a fixed agenda and a fixed time limit.</p>
     <div class="tablewrap">
       <table>
@@ -229,9 +258,9 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 
   <!-- 3. Escalation -->
   <section aria-labelledby="h-esc">
-    <div class="sec-head"><span class="n">03</span><h2 id="h-esc">Escalation rules</h2></div>
+    <div class="sec-head"><span class="n">03</span><h2 id="h-esc">Escalation rules</h2><a class="up" href="#toc">Contents <span aria-hidden="true">&uarr;</span></a></div>
     <p class="sub">Written down so nobody has to decide on the day whether something is serious enough. The general rule: if a tier cannot fix it with its own people and authority by the agreed date, it goes up one tier. Safety skips the queue.</p>
-    <div class="tablewrap">
+    <div class="tablewrap esc">
       <table>
         <thead><tr><th scope="col">Measure</th><th scope="col">Trigger</th><th scope="col">Goes to</th><th scope="col">Where it is recorded</th></tr></thead>
         <tbody>
@@ -251,7 +280,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 
   <!-- 4. Problem solving -->
   <section aria-labelledby="h-ps">
-    <div class="sec-head"><span class="n">04</span><h2 id="h-ps">From a red mark to a fix that holds</h2></div>
+    <div class="sec-head"><span class="n">04</span><h2 id="h-ps">From a red mark to a fix that holds</h2><a class="up" href="#toc">Contents <span aria-hidden="true">&uarr;</span></a></div>
     <p class="sub">Every miss on a board follows the same path. The steps most often skipped are proving the fix worked and changing the standard so it stays fixed.</p>
     <ol class="path">
       <li><h3>Signal</h3><p>A miss shows red on the <a href="sqcdp-dashboard/board.html">board</a> or the <a href="daily-management-board.html">daily management board</a>.</p></li>
@@ -266,7 +295,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 
   <!-- 5. Leader routines -->
   <section aria-labelledby="h-lsw">
-    <div class="sec-head"><span class="n">05</span><h2 id="h-lsw">Leader routines</h2></div>
+    <div class="sec-head"><span class="n">05</span><h2 id="h-lsw">Leader routines</h2><a class="up" href="#toc">Contents <span aria-hidden="true">&uarr;</span></a></div>
     <p class="sub">The meetings only work if leaders see the work for themselves. Each level has a written routine in <a href="leader-standard-work.html">leader standard work</a>, and a missed check is a signal, not a failure.</p>
     <div class="grid g3">
       <div class="card"><h3>Team leader · daily</h3>
@@ -302,7 +331,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 
   <!-- 6. People and safety -->
   <section aria-labelledby="h-ps2">
-    <div class="sec-head"><span class="n">06</span><h2 id="h-ps2">People and safety</h2></div>
+    <div class="sec-head"><span class="n">06</span><h2 id="h-ps2">People and safety</h2><a class="up" href="#toc">Contents <span aria-hidden="true">&uarr;</span></a></div>
     <p class="sub">The two measures that sit under all the others. Both have their own tools, and both feed the daily boards.</p>
     <div class="grid g2">
       <div class="card p-p" style="border-color:color-mix(in srgb, var(--p) 40%, var(--line))"><h3 style="color:var(--p)">People and capability</h3>
@@ -317,7 +346,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 
   <!-- 7. Improvement projects -->
   <section aria-labelledby="h-imp">
-    <div class="sec-head"><span class="n">07</span><h2 id="h-imp">Improvement projects</h2></div>
+    <div class="sec-head"><span class="n">07</span><h2 id="h-imp">Improvement projects</h2><a class="up" href="#toc">Contents <span aria-hidden="true">&uarr;</span></a></div>
     <p class="sub">Daily problem solving fixes what went wrong. Projects change how the line works. These tools are used when a loss is too big or too spread out for a 5 Whys, and they are chosen at the monthly loss review.</p>
     <div class="grid g3">
       <div class="card"><h3>See the whole flow</h3><p class="muted" style="margin:0">Scope it with a SIPOC, then map where time is lost.</p><div class="chips"><a class="chip" href="sipoc-vsm-tool.html">SIPOC and VSM</a></div></div>
@@ -329,7 +358,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
 
   <!-- 8. Limits -->
   <section aria-labelledby="h-lim">
-    <div class="sec-head"><span class="n">08</span><h2 id="h-lim">What it would take on a real site</h2></div>
+    <div class="sec-head"><span class="n">08</span><h2 id="h-lim">What it would take on a real site</h2><a class="up" href="#toc">Contents <span aria-hidden="true">&uarr;</span></a></div>
     <div class="grid g2">
       <div class="card"><h3>What the tools do now</h3><p class="muted" style="margin:0">Each tool works on its own in a browser, with its own data. That is enough to run one team or to try the system out. It is not enough for a whole site, where every screen needs to show the same figures.</p></div>
       <div class="card"><h3>What a site rollout would add</h3><p class="muted" style="margin:0">Shared storage so the boards and trackers agree; feeds from MES, ERP and the incident system so nobody retypes figures; sign-in and a change history; and the site's own times, triggers and targets in place of the examples here. The route is set out on the <a href="sqcdp-dashboard/board.html#about">SQCDP production board</a>.</p></div>
