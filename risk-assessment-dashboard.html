@@ -127,7 +127,59 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
   .card,.kpi,.status,tr{break-inside:avoid}
   .tablewrap{overflow:visible}
   .cell .pill{background:#000!important;color:#fff!important}
+  .filemenu,#undoBar,#cellNote{display:none!important}
 }
+/* 44px targets and the hub's amber focus ring */
+.btn,.btn.small{min-height:44px}
+.hub{min-height:44px;display:inline-flex;align-items:center}
+nav button,.toggle button{min-height:44px}
+input,select{min-height:44px}
+.rowbtn{min-height:44px;display:inline-flex;align-items:center}
+th[data-k]{height:44px}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,nav button:focus-visible,th:focus-visible,.toggle button:focus-visible,.rowbtn:focus-visible,summary:focus-visible,a:focus-visible,button.cell:focus-visible,.topbtn:focus-visible,.tablewrap:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+#rmLogBox summary{min-height:44px;display:flex;align-items:center}
+#rmLogBox button,#rmLogBox input,[id^=rmGuard] button,#rmDlg button{min-height:44px!important}
+/* header: hub links and the File and data menu */
+header{position:relative}
+.hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+nav.hublinks{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:0;border:0}
+.filemenu{position:relative}
+.filemenu>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-weight:700;font-size:.88rem;cursor:pointer;list-style:none}
+.filemenu>summary::-webkit-details-marker{display:none}
+.filemenu>summary::after{content:"\25BE";font-size:12px}
+.filemenu[open]>summary::after{content:"\25B4"}
+.fm-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:25;width:min(380px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.6);text-align:left}
+.fm-pop p{max-width:none}
+.fm-pop .fh{margin:0;color:var(--muted);font-size:.8rem}
+.fm-pop>.btn{text-align:left;width:100%}
+.fm-pop hr{border:0;border-top:1px solid var(--line);margin:2px 0;width:100%}
+.btn.danger{background:transparent;color:#ff8f8f;border:1px solid #ff8f8f}
+.msg{font-size:.86rem}.msg p{margin:4px 0 8px;color:var(--text)}.msg .err{color:#ff8f8f;font-weight:600}.msg .btns,.dask .btns{display:flex;gap:8px;flex-wrap:wrap}
+.msg:empty{display:none}
+#undoBar:empty{display:none}
+#undoBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);padding:8px 10px 8px 16px;border:1px solid var(--accent);border-radius:12px;background:var(--panel2);box-shadow:0 12px 32px rgba(0,0,0,.6);font-size:.9rem}
+#undoBar span{flex:1 1 220px;max-width:560px}
+.dask{grid-column:1/-1;border:1px solid var(--med);border-radius:10px;padding:8px 12px;background:var(--panel2);font-size:.88rem}
+.dask p{margin:0 0 8px}
+/* the overview leads somewhere: attention items open the risk, matrix cells filter the register */
+.list li.tb{padding:0;display:block}
+.topbtn{display:flex;width:100%;justify-content:space-between;align-items:flex-start;gap:10px;text-align:left;background:transparent;border:0;border-radius:8px;color:var(--text);font:inherit;font-size:.88rem;padding:10px 6px;margin:0 -6px;width:calc(100% + 12px);cursor:pointer;min-height:44px}
+.topbtn:hover{background:var(--panel2)}
+.topbtn .rt{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto}.topbtn .go{color:var(--accent);font-size:.78rem;font-weight:700;white-space:nowrap}
+button.cell{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:.8rem}
+button.cell:hover{filter:brightness(1.1);box-shadow:inset 0 0 0 2px var(--ink)}
+#cellNote{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border:1px solid var(--accent);border-radius:10px;padding:6px 8px 6px 14px;background:var(--panel2);margin:0 0 12px;font-size:.88rem}
+#cellNote[hidden]{display:none}
+#cellNote span{flex:1 1 260px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2 .side{display:contents!important}.grid2 .attn{order:-1}}
+@media (max-width:700px){
+  .hdr-r{align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:8px}nav.hublinks{justify-content:flex-start}.filemenu{position:static}.fm-pop{right:auto;left:20px}
+  nav>.tablist{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}nav>.tablist button{flex:0 0 auto}
+  .toggle{display:flex}.toggle button{flex:1 1 0}
+}
+@media (max-width:560px){.hub{font-size:.82rem;padding:8px 11px}header{padding:14px}}
+@media (max-width:360px){.hub .lg{display:none}.grid2 .card{padding:12px}.matrix{grid-template-columns:24px repeat(5,minmax(0,1fr));gap:3px}}
 .savebar{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;font-size:.85rem;color:var(--muted);margin:0 0 12px}
 .savebar.dirty{border-color:var(--med);color:var(--text)}
 .disc{margin:8px 0 0;color:var(--muted);font-size:.82rem}
@@ -371,7 +423,23 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
     <h1>Risk Assessment Dashboard</h1>
     <p>A 5 x 5 risk register built for safety critical use. Every score needs a basis and evidence, a control only reduces risk once it has been verified, and severity 4 and 5 risks are escalated whatever the likelihood. Example data is labelled, replace it with your own.</p>
   </div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></div>
+  <div class="hdr-r">
+    <nav class="hublinks" aria-label="Portfolio"><a class="hub" href="sqcdp-dashboard/board.html"><span>SQCDP <span class="lg">production </span>board</span></a><a class="hub" href="https://rmilburn1980.github.io/"><span>Back to <span class="lg">portfolio </span>hub</span></a></nav>
+    <details class="filemenu" id="fileMenu"><summary>File and data</summary>
+      <div class="fm-pop">
+        <p class="fh">This register is saved only in this browser on this device. Save a data file to keep a copy you can move or restore.</p>
+        <button class="btn sec" id="json" type="button">Save data file (JSON)</button>
+        <button class="btn sec" id="load" type="button">Load a data file</button>
+        <button class="btn sec" id="csv" type="button">Download CSV</button>
+        <button class="btn sec" id="print" type="button">Print or save as PDF</button>
+        <hr>
+        <button class="btn sec" id="reset" type="button">Load the example</button>
+        <button class="btn danger" id="btnEmpty" type="button">Start an empty register</button>
+        <input type="file" id="file" accept="application/json,.json" hidden>
+        <div class="msg" id="fMsg" role="status"></div>
+      </div>
+    </details>
+  </div>
 </header>
 <nav aria-label="Dashboard sections"><div class="tablist" role="tablist" aria-label="Dashboard sections">
   <button role="tab" aria-selected="true" data-tab="overview">Overview</button>
@@ -380,8 +448,9 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
 </div></nav>
 <main>
 <p class="savebar" id="saveNote" role="status"></p>
+<div id="undoBar" role="status"></div>
 <section id="overview">
-  <div class="banner" id="banner" hidden>Risks tagged Example hold made up numbers so you can see how the rules work. Do not use them for real decisions. Add your own risks, edit or delete the examples.</div>
+  <div class="banner" id="banner" hidden>Risks tagged Example hold made up numbers so you can see how the rules work. Do not use them for real decisions. Add your own risks, edit or delete the examples, or choose Start an empty register in the File and data menu.</div>
   <div id="status" class="status st-empty"></div>
   <p class="disc">This register shows how strong or weak the assurance is. It is not a compliance check or a sign-off, and a score is not a probability of harm. A competent person must judge the result.</p>
   <div class="kpis" id="kpis"></div>
@@ -396,8 +465,8 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
       <div class="axis-note"><span>Vertical: Likelihood (1 rare, 5 almost certain)</span><span>Horizontal: Severity (1 minor, 5 fatal)</span></div>
       <p class="note">Colours include the severity rules: severity 5 is never rated below High and severity 4 never below Medium, so a rare but deadly event cannot hide in the green. Residual view counts a control only if it was verified working in the last 12 months.</p>
     </div>
-    <div style="display:grid;gap:16px;align-content:start">
-      <div class="card"><h2>Needs attention first</h2><ul class="list" id="top"></ul></div>
+    <div class="side" style="display:grid;gap:16px;align-content:start">
+      <div class="card attn"><h2>Needs attention first</h2><ul class="list" id="top"></ul></div>
       <div class="card"><h2>Rating after verified controls</h2><div class="bars" id="bars"></div></div>
     </div>
   </div>
@@ -417,14 +486,9 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
     </select>
   </div>
   <div class="tools">
-    <button class="btn" id="add">Add risk</button>
-    <button class="btn sec" id="csv">Export CSV</button>
-    <button class="btn sec" id="json">Save data file</button>
-    <button class="btn sec" id="load">Load data file</button>
-    <button class="btn sec" id="print">Print or save as PDF</button>
-    <button class="btn sec" id="reset">Reset to example data</button>
-    <input type="file" id="file" accept="application/json,.json" class="sr" tabindex="-1" aria-label="Load data file">
+    <button class="btn" id="add" type="button">Add risk</button>
   </div>
+  <div id="cellNote" role="status" hidden></div>
   <div class="tablewrap"><table>
     <thead><tr>
       <th data-k="hazard" tabindex="0">Hazard</th><th data-k="area" tabindex="0">Area</th><th data-k="inh" tabindex="0">Inherent</th>
@@ -432,7 +496,7 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
     </tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
-  <p class="note">Click a column heading to sort. Entries save in this browser only, so use Save data file to keep a copy and to move work between devices. Anything on a public GitHub Pages site is visible to everyone, so keep names, photos and employer documents out of it.</p>
+  <p class="note">Click a column heading to sort. Entries stay in this browser and in data files you save, and nothing is sent to this website. Use Save data file in the File and data menu to keep a copy and to move work between devices. Use initials or roles rather than full names, and keep photos and employer documents out of it.</p>
 </section>
 
 <section id="guide" hidden>
@@ -515,6 +579,7 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:.8rem}
     <div class="actions" style="justify-content:flex-start"><button type="button" class="btn sec small" id="addLog">Add log entry</button></div>
     <p class="help">Entries can be added but not edited or removed here. Record why you changed scores, evidence or controls.</p>
     <p class="err" id="dErr" role="alert"></p>
+    <div class="dask" id="dAsk" role="alert" hidden></div>
     <div class="actions">
       <button type="button" class="btn sec" id="cancel">Cancel</button>
       <button type="submit" class="btn" id="save">Save risk</button>
@@ -547,8 +612,8 @@ function renderSave(){
   var el=document.getElementById("saveNote");if(!el)return;
   var o=uiGet(),fs=+o.fileSaved||0,ed=+o.edit||0,t,dirty=false;
   if(!fs&&!ed){t="Your data stays only in this browser. Use Save data file to keep a copy you can move or restore.";}
-  else if(!fs){t="You have not saved a data file yet. Your entries live only in this browser and can be lost if its data is cleared. Press Save data file.";dirty=true;}
-  else if(ed>fs){t="Changes since your last data file save on "+stampTxt(fs)+". Press Save data file.";dirty=true;}
+  else if(!fs){t="You have not saved a data file yet. Your entries live only in this browser and can be lost if its data is cleared. Choose Save data file in the File and data menu.";dirty=true;}
+  else if(ed>fs){t="Changes since your last data file save on "+stampTxt(fs)+". Choose Save data file in the File and data menu.";dirty=true;}
   else{t="Data file last saved on "+stampTxt(fs)+". No changes since.";}
   el.textContent=t;el.className="savebar"+(dirty?" dirty":"");
 }
@@ -761,7 +826,9 @@ function renderMatrix(){
     for(var s=1;s<=5;s++){
       var n=risks.filter(function(r){var a=A[r.id];return view==="inh"?(r.l===l&&r.s===s):(a.el===l&&a.es===s);}).length;
       var rt=rating(l,s);
-      h+='<div class="cell" style="background:'+colv(rt)+'" title="Likelihood '+l+', Severity '+s+', score '+(l*s)+', rating '+rt+'"><span class="sc">'+(l*s)+'</span>'+(n?'<span class="pill">'+n+'</span>':'')+'</div>';
+      var tt="Likelihood "+l+", severity "+s+", score "+(l*s)+", rating "+rt;
+      h+=n?'<button type="button" class="cell" data-ml="'+l+'" data-ms="'+s+'" style="background:'+colv(rt)+'" title="'+tt+'" aria-label="'+tt+': '+n+' risk'+(n>1?'s':'')+'. Show in the register"><span class="sc">'+(l*s)+'</span><span class="pill">'+n+'</span></button>'
+        :'<div class="cell" style="background:'+colv(rt)+'" title="'+tt+'"><span class="sc">'+(l*s)+'</span></div>';
     }
   }
   h+='<div></div>';for(var s2=1;s2<=5;s2++)h+='<div class="ax">'+s2+'</div>';
@@ -777,7 +844,7 @@ function prio(r){var a=A[r.id];return (a.hi&&a.level!=="assured"?1000:0)+RANK[a.
 function renderTop(){
   var t=risks.slice().sort(function(a,b){return prio(b)-prio(a);}).slice(0,6);
   $("top").innerHTML=t.map(function(r){var a=A[r.id];
-    return '<li><span><strong>'+esc(r.hazard)+'</strong>'+(r.example?'<span class="tag">Example</span>':'')+'<br><span class="sm">'+esc(r.area)+(a.flags.length?' | '+esc(a.flags[0]):'')+'</span></span>'+rbadge(a.el,a.es)+'</li>';}).join("")||'<li>No risks yet.</li>';
+    return '<li class="tb"><button type="button" class="topbtn" data-open="'+r.id+'"><span><strong>'+esc(r.hazard)+'</strong>'+(r.example?'<span class="tag">Example</span>':'')+'<br><span class="sm">'+esc(r.area)+(a.flags.length?' | '+esc(a.flags[0]):'')+'</span></span><span class="rt">'+rbadge(a.el,a.es)+'<span class="go">Open</span></span></button></li>';}).join("")||'<li>No risks yet.</li>';
 }
 
 /* ---------- register ---------- */
@@ -785,7 +852,7 @@ function renderRows(){
   var q=$("q").value.toLowerCase(),fb=$("fBand").value,fa=$("fAs").value,fs=$("fSev").value;
   var data=risks.filter(function(r){var a=A[r.id];
     var txt=(r.hazard+" "+r.area+" "+r.owner+" "+r.controls.map(function(c){return c.text;}).join(" ")).toLowerCase();
-    return (!q||txt.indexOf(q)>-1)&&(!fb||a.eff===fb)&&(!fa||a.level===fa)&&(!fs||a.hi);
+    return (!q||txt.indexOf(q)>-1)&&(!fb||a.eff===fb)&&(!fa||a.level===fa)&&(!fs||a.hi)&&(!cellF||(cellF.v==="inh"?(r.l===cellF.l&&r.s===cellF.s):(a.el===cellF.l&&a.es===cellF.s)));
   });
   var val={hazard:function(r){return r.hazard.toLowerCase();},area:function(r){return r.area.toLowerCase();},
     inh:function(r){return RANK[A[r.id].inh]*100+sc(r.l,r.s);},res:function(r){var a=A[r.id];return RANK[a.eff]*100+sc(a.el,a.es);},
@@ -805,7 +872,17 @@ function renderRows(){
      '<td data-l="Actions"><div class="v"><button class="rowbtn" data-e="'+r.id+'">Open or edit</button><a class="rowbtn" data-layer="'+r.id+'" href="'+esc(SWPAGE+"?risk="+r.id+"&hazard="+encodeURIComponent(r.hazard.slice(0,140))+"&sev="+r.s)+'">'+(SW[r.id]?"Open layer analysis":"Create layer analysis")+'</a><a class="rowbtn" href="'+ACTPAGE+'#new='+r.id+'">Add action</a><button class="rowbtn" data-d="'+r.id+'">Delete</button>'+(AC[r.id]?'<div class="sm"><a href="'+ACTPAGE+'">'+AC[r.id].open+(AC[r.id].open===1?' open action':' open actions')+'</a>'+(AC[r.id].overdue?' <span class="over">('+AC[r.id].overdue+' overdue)</span>':'')+'</div>':'')+'</div></td></tr>';
   }).join("")||'<tr><td colspan="8">No risks match.</td></tr>';
 }
-function renderAll(){SW=readSwiss();AC=readActions();recompute();$("banner").hidden=!risks.some(function(r){return r.example;});renderStatus();renderKpis();renderMatrix();renderBars();renderTop();renderRows();}
+var cellF=null;
+function renderCellNote(){var el=$("cellNote");el.innerHTML="";el.hidden=!cellF;if(!cellF)return;
+  var t=document.createElement("span");t.textContent="Showing risks at likelihood "+cellF.l+", severity "+cellF.s+" "+(cellF.v==="inh"?"before controls":"after verified controls")+", from the risk matrix.";
+  var b=document.createElement("button");b.type="button";b.className="btn sec small";b.textContent="Show all risks";b.onclick=function(){cellF=null;renderCellNote();renderRows();$("q").focus();};
+  el.appendChild(t);el.appendChild(b);}
+function showTab(t){var b=document.querySelector("nav button[data-tab="+t+"]");if(b)b.click();}
+function riskById(id){return risks.filter(function(x){return x.id==id;})[0];}
+$("matrix").addEventListener("click",function(e){var c=e.target.closest("button.cell");if(!c)return;
+  cellF={v:view,l:+c.dataset.ml,s:+c.dataset.ms};renderCellNote();showTab("register");renderRows();var n=$("cellNote").querySelector("button");if(n)n.focus({preventScroll:true});window.scrollTo(0,0);});
+$("top").addEventListener("click",function(e){var b=e.target.closest(".topbtn");if(!b)return;var r=riskById(b.dataset.open);if(r){showTab("register");openDlg(r);}});
+function renderAll(){SW=readSwiss();AC=readActions();recompute();$("banner").hidden=!risks.some(function(r){return r.example;});renderStatus();renderKpis();renderMatrix();renderBars();renderTop();renderRows();renderCellNote();}
 
 /* ---------- tabs and controls ---------- */
 document.querySelectorAll("nav button").forEach(function(b){
@@ -875,10 +952,27 @@ function openDlg(r){
   draft={log:(d.log||[]).map(function(e){return {date:e.date,note:e.note};}),evidence:d.evidence.map(function(e){return {type:e.type,date:e.date,note:e.note,link:e.link};}),controls:d.controls.map(function(c){return {text:c.text,type:c.type,status:c.status,vdate:c.vdate};})};
   ["hazard","area","who","harm","basis","l","s","rl","rs","owner","review","signName","signDate","reviewer","second"].forEach(function(k){$(k).value=d[k]||"";});
   $("logNote").value="";
-  $("dErr").textContent="";renderLists();renderLog();renderLayerBox();liveFlags();$("dlg").showModal();
+  $("dErr").textContent="";renderLists();renderLog();renderLayerBox();liveFlags();hideAsk();$("dlg").showModal();dOrig=snapD();
 }
+var dOrig="",closing=false;
+function snapD(){try{return JSON.stringify([readForm(),$("logNote").value]);}catch(e){return "";}}
+function changedD(){return $("dlg").open&&snapD()!==dOrig;}
+function hideAsk(){var a=$("dAsk");a.hidden=true;a.innerHTML="";}
+function closeD(){hideAsk();lastSnap="";if(!$("dlg").open)return;closing=true;$("dlg").close();}
+function askDiscard(){var a=$("dAsk");a.innerHTML="";a.hidden=false;
+  var p=document.createElement("p");p.textContent=editId?"Throw away your changes to this risk? They have not been saved.":"Throw away this new risk? It has not been saved.";a.appendChild(p);
+  var w=document.createElement("div");w.className="btns";
+  var k=document.createElement("button");k.type="button";k.className="btn small";k.textContent="Keep editing";k.onclick=function(){hideAsk();$("save").focus();};
+  var x=document.createElement("button");x.type="button";x.className="btn danger small";x.textContent=editId?"Throw away changes":"Throw it away";x.onclick=closeD;
+  w.appendChild(k);w.appendChild(x);a.appendChild(w);k.focus();}
 $("add").onclick=function(){openDlg(null);};
-$("cancel").onclick=function(){$("dlg").close();};
+$("cancel").onclick=function(){if(changedD())askDiscard();else closeD();};
+$("dlg").addEventListener("cancel",function(e){if(changedD()){e.preventDefault();askDiscard();}});
+/* if the browser closes the form anyway (a second Escape), bring it back with the question */
+var lastSnap="";
+/* the close event comes after a short delay, so a close made here clears its own flag */
+$("dlg").addEventListener("close",function(){var ls=lastSnap;lastSnap="";if(closing){closing=false;return;}if(ls&&ls!==dOrig){$("dlg").showModal();askDiscard();}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("dlg").open)lastSnap=snapD();},true);
 $("addLog").onclick=function(){var n=$("logNote").value.trim();if(!n){$("logNote").focus();return;}draft.log.push({date:todayStr(),note:n.slice(0,300)});$("logNote").value="";renderLog();};
 $("addEv").onclick=function(){draft.evidence.push({type:"Audit",date:todayStr(),note:"",link:""});renderLists();liveFlags();};
 $("addCt").onclick=function(){draft.controls.push({text:"",type:"",status:"proposed",vdate:""});renderLists();liveFlags();};
@@ -918,36 +1012,67 @@ $("form").addEventListener("submit",function(e){
   var o=cleanRisk(raw);if(!o){$("dErr").textContent="Could not save. Check the entries.";return;}
   o.id=editId||newId();o.example=false;
   if(editId){risks=risks.map(function(r){return r.id===editId?o:r;});}else{risks.push(o);}
-  save();$("dlg").close();renderAll();
+  save();closeD();renderAll();
 });
 $("rows").addEventListener("click",function(e){
   var t=e.target;
   if(t.dataset.layer){var lr=risks.filter(function(x){return x.id==t.dataset.layer;})[0];if(lr&&!lr.layered){lr.layered=true;save();}}
   if(t.dataset.e){openDlg(risks.filter(function(r){return r.id==t.dataset.e;})[0]);}
-  if(t.dataset.d&&confirm("Delete this risk and its evidence?")){goneR[t.dataset.d]=1;risks=risks.filter(function(r){return r.id!=t.dataset.d;});save();renderAll();}
+  if(t.dataset.d){var idx=-1,gone=null;risks.forEach(function(r,i){if(r.id==t.dataset.d){idx=i;gone=r;}});if(!gone)return;
+    goneR[gone.id]=1;risks.splice(idx,1);save();renderAll();
+    showBar("Deleted "+gone.hazard+" and its evidence.","Undo",function(){if(riskById(gone.id))return;delete goneR[gone.id];risks.splice(Math.min(idx,risks.length),0,gone);save();renderAll();});}
 });
 
 /* ---------- data in and out ---------- */
 function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();}
-$("reset").onclick=function(){if(confirm("Replace the whole register with the example data? Your own entries will be lost unless you saved a data file, and any layer analyses linked to your risks will no longer match.")){risks=cleanAll(seed());goneR={};save(true);renderAll();}};
-$("print").onclick=function(){window.print();};
-$("json").onclick=function(){download("risk-register.json",JSON.stringify({version:2,risks:risks},null,1),"application/json");markFile();};
+/* protecting the register: ask, back up, and undo */
+function hasOwnWork(){return risks.some(function(r){return !r.example;});}
+function dataText(){return JSON.stringify({version:2,risks:risks},null,1);}
+function backup(){download("risk-register-"+todayStr()+".json",dataText(),"application/json");}
+var barFn=null;
+function hideBar(){barFn=null;$("undoBar").innerHTML="";}
+function showBar(text,label,fn){var u=$("undoBar");barFn=fn||null;u.innerHTML="";var sp=document.createElement("span");sp.textContent=text;u.appendChild(sp);var first=null;
+  if(label&&fn){first=document.createElement("button");first.type="button";first.className="btn sec small";first.textContent=label;first.onclick=function(){var g=barFn;hideBar();if(g)g();};u.appendChild(first);}
+  var x=document.createElement("button");x.type="button";x.className="btn sec small";x.textContent="Dismiss";x.onclick=hideBar;u.appendChild(x);(first||x).focus({preventScroll:true});}
+function replaceR(next,doneText){var prev=risks.length?JSON.parse(JSON.stringify(risks)):null,prevGone=JSON.parse(JSON.stringify(goneR));
+  hideBar();risks=next;goneR={};cellF=null;renderCellNote();save(true);renderAll();
+  if(prev)showBar(doneText,"Undo",function(){risks=cleanAll(prev);goneR=prevGone;save(true);renderAll();});else showBar(doneText);}
+function fsay(t,err){var m=$("fMsg");m.innerHTML="";var p=document.createElement("p");p.textContent=t;if(err){p.className="err";p.setAttribute("role","alert");}m.appendChild(p);$("fileMenu").open=true;}
+function askInMenu(text,okLabel,fn,back){var m=$("fMsg");m.innerHTML="";$("fileMenu").open=true;
+  var p=document.createElement("p");p.textContent=text;var w=document.createElement("div");w.className="btns";
+  var ok=document.createElement("button");ok.type="button";ok.className="btn small";ok.textContent=okLabel;ok.onclick=function(){m.innerHTML="";fn();};
+  var no=document.createElement("button");no.type="button";no.className="btn sec small";no.textContent="Cancel";no.onclick=function(){m.innerHTML="";if(back)back.focus();};
+  w.appendChild(ok);w.appendChild(no);m.appendChild(p);m.appendChild(w);ok.focus();}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("fileMenu").open&&!$("dlg").open){$("fileMenu").open=false;$("fileMenu").querySelector("summary").focus();}});
+document.addEventListener("click",function(e){if(!e.isTrusted||!e.target.isConnected)return;var m=$("fileMenu");if(m.open&&!m.contains(e.target))m.open=false;},true);
+$("fileMenu").addEventListener("toggle",function(){if(!$("fileMenu").open)$("fMsg").innerHTML="";});
+$("reset").onclick=function(){
+  function go(mine){if(mine)backup();$("fileMenu").open=false;showTab("overview");replaceR(cleanAll(seed()),"Example loaded."+(mine?" Your own register downloaded as a data file first.":""));}
+  if(hasOwnWork())askInMenu("Load the example? It replaces your register. Your register downloads as a data file first, and you can undo this. Layer analyses linked to your risks will not match the example.","Load the example",function(){go(true);},$("reset"));else go(false);};
+$("btnEmpty").onclick=function(){
+  if(!risks.length){fsay("The register is already empty.");return;}
+  function go(mine){if(mine)backup();$("fileMenu").open=false;showTab("register");replaceR([],"Empty register started."+(mine?" Your previous register downloaded as a data file first.":""));}
+  if(hasOwnWork())askInMenu("Start an empty register? Your register downloads as a data file first, and you can undo this.","Start an empty register",function(){go(true);},$("btnEmpty"));else go(false);};
+$("print").onclick=function(){$("fileMenu").open=false;window.print();};
+$("json").onclick=function(){download("risk-register.json",dataText(),"application/json");markFile();fsay("Data file downloaded. Keep it in your company's approved location.");};
 $("load").onclick=function(){$("file").click();};
 $("file").onchange=function(){
-  var f=$("file").files[0];if(!f)return;
+  var f=$("file").files[0];$("file").value="";if(!f)return;
+  if(f.size>5000000){fsay("That file is too large to be a risk register data file. Nothing was changed.",true);return;}
   var r=new FileReader();
-  r.onload=function(){
-    try{var d=JSON.parse(r.result);var c=cleanAll(Array.isArray(d)?d:d.risks);if(!c.length)throw 0;
-      if(confirm("Replace the current register with "+c.length+" risk"+(c.length>1?"s":"")+" from this file?")){risks=c;goneR={};save(true);renderAll();markFile();}}
-    catch(e){alert("That file is not a valid data file from this dashboard.");}
-    $("file").value="";
-  };
+  r.onload=function(){var c;
+    try{var d=JSON.parse(r.result);c=cleanAll(Array.isArray(d)?d:d&&d.risks);if(!c.length)throw 0;}catch(e){fsay("That file is not a valid data file from this dashboard. Nothing was changed.",true);return;}
+    var nm=f.name.slice(0,80);
+    function go(mine){if(mine)backup();$("fileMenu").open=false;showTab("register");replaceR(c,"Loaded "+nm+": "+c.length+" risk"+(c.length>1?"s":"")+"."+(mine?" Your previous register downloaded as a data file first.":""));markFile();}
+    if(hasOwnWork())askInMenu("Load "+nm+"? It replaces your register of "+risks.length+" risk"+(risks.length>1?"s":"")+" with "+c.length+". Your register downloads as a data file first, and you can undo this.","Load the file",function(){go(true);},$("load"));else go(false);};
+  r.onerror=function(){fsay("That file could not be read. Nothing was changed.",true);};
   r.readAsText(f);
 };
 $("csv").onclick=function(){
   var head=["Hazard","Area","Who at risk","Credible worst outcome","Likelihood","Severity","Inherent score","Inherent rating","Basis for scores","Evidence items","Latest evidence date","Controls","Residual likelihood claimed","Residual severity claimed","Residual used","Rating after verified controls","Verified control in last 12 months","Assurance","Assurance flags","Owner","Review due","Senior sign-off","Sign-off date","Competent reviewer","Second reviewer","Example data","Layer analysis linked","Layer cautious per exposure","Layer cautious events per year","Layer status"];
   var rows=risks.map(function(r){var a=A[r.id],last="";r.evidence.forEach(function(e){if(e.date>last)last=e.date;});
     return [r.hazard,r.area,r.who,r.harm,r.l,r.s,r.l*r.s,a.inh,r.basis,r.evidence.length,last,r.controls.map(function(c){return c.text+" ("+c.type+", "+c.status+(c.vdate?" "+c.vdate:"")+")";}).join("; "),r.rl,r.rs,a.el*a.es,a.eff,a.demo?"Yes":"No",a.level==="none"?"Not assured":a.level==="weak"?"Weak":"Assured",a.flags.join(" "),r.owner,r.review,r.signName,r.signDate,r.reviewer,r.second,r.example?"Yes":"No",SW[r.id]?"Yes":"No",(SW[r.id]&&SW[r.id].summary)?(SW[r.id].summary.cautious*100).toFixed(4)+"%":"",(SW[r.id]&&SW[r.id].summary&&SW[r.id].summary.evCaut!==null)?SW[r.id].summary.evCaut:"",(SW[r.id]&&SW[r.id].summary)?SW[r.id].summary.level:""];});
+  if(!risks.length){fsay("There are no risks to put in a CSV yet.");return;}
   var csv=[head].concat(rows).map(function(row){return row.map(function(c){var v=String(c==null?"":c);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';}).join(",");}).join("\r\n");
   download("risk-register.csv",csv,"text/csv");
 };
