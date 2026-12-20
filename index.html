@@ -128,6 +128,7 @@ h1 .hi{background:linear-gradient(90deg,#a78bfa,#22d3ee);-webkit-background-clip
 .board-title h2{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:700}
 .board-title span{font-size:.8rem;color:var(--muted)}
 .board{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+@media (max-width:359px){.board{grid-template-columns:repeat(6,minmax(0,1fr))}.board .cell{grid-column:span 2}.board .cell:nth-child(n+4){grid-column:span 3}}
 .cell{
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
   background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 4px;min-height:112px;
