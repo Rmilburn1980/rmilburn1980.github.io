@@ -69,7 +69,7 @@ h1 {
   margin: 24px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -272,7 +272,6 @@ footer { margin: 36px 0 40px; color: var(--muted); font-size: 14px; }
   .facts { grid-template-columns: repeat(2, 1fr); }
   .facts li:nth-child(3) { border-left: 0; }
   .facts li:nth-child(n+3) { border-top: 1px solid var(--border); }
-  .facts li:nth-child(5) { grid-column: 1 / -1; border-left: 0; }
 }
 @media (max-width: 560px) {
   .wrap { padding: 0 14px; }
@@ -296,11 +295,10 @@ footer { margin: 36px 0 40px; color: var(--muted); font-size: 14px; }
     <h1>Skills matrix and cross-training</h1>
     <p class="lede">How my team of 29 grew process coverage on a caravan production line, how I fully developed 11 people before I took over the whole line, and how cross-training put three or more trained operators on almost every critical SOP.</p>
     <ul class="facts">
-      <li><span class="fact-val">36% to 86.6%</span><span class="fact-lbl">skills coverage over two years, team of 29</span></li>
-      <li><span class="fact-val">348 of 401</span><span class="fact-lbl">processes at Operating status, team of 29</span></li>
+      <li><span class="fact-val">36% to 86.6%</span><span class="fact-lbl">skills coverage of 260 critical processes over two years, team of 29</span></li>
       <li><span class="fact-val">11 people</span><span class="fact-lbl">fully developed before I took over the whole line</span></li>
-      <li><span class="fact-val">70% to 97.7%</span><span class="fact-lbl">critical SOPs with three or more trained, September to December 2025</span></li>
-      <li><span class="fact-val">260</span><span class="fact-lbl">processes mapped from scratch, 86 of them critical</span></li>
+      <li><span class="fact-val">70% to 97.7%</span><span class="fact-lbl">critical-to-quality SOPs with three or more trained, September to December 2025</span></li>
+      <li><span class="fact-val">260</span><span class="fact-lbl">critical processes mapped from scratch, 86 of them critical to quality</span></li>
     </ul>
   </div>
 </header>
@@ -349,7 +347,7 @@ footer { margin: 36px 0 40px; color: var(--muted); font-size: 14px; }
     <div class="charts">
       <figure class="panel" style="margin:0">
         <h3>Skills coverage over two years</h3>
-        <p class="note">Share of assigned processes at Operating status at the first measurement and two years later, from the competency matrix. Only these two points are measured, so they are shown as two bars, not as a trend line.</p>
+        <p class="note">Share of the 260 critical processes at Operating status at the first measurement and two years later, from the competency matrix. Only these two points are measured, so they are shown as two bars, not as a trend line.</p>
         <div class="chart-host" id="chart-coverage"></div>
       </figure>
       <figure class="panel" style="margin:0">
@@ -378,9 +376,9 @@ footer { margin: 36px 0 40px; color: var(--muted); font-size: 14px; }
     <div class="panel">
       <h2 id="evidence-h">Evidence behind the numbers</h2>
       <ul class="evidence">
-        <li><span class="ev-head">Built from scratch</span><span class="ev-body">Built the skills matrix covering 260 processes, 86 of them critical, and led a team of 29.</span></li>
+        <li><span class="ev-head">Built from scratch</span><span class="ev-body">Built the skills matrix covering 260 critical processes, 86 of them critical to quality, and led a team of 29.</span></li>
         <li><span class="ev-head">Cross-training that landed</span><span class="ev-body">The 3x3 programme took critical-to-quality SOPs with three or more trained operators from 70% (60 of 86) in September 2025 to 97.7% (84 of 86) by December, and 98.8% (85 of 86) in the latest status. All 36 in Bays 5 to 8 are covered.</span></li>
-        <li><span class="ev-head">Coverage from the matrix</span><span class="ev-body">Skills coverage across my team of 29 rose from 36% to 86.6% over two years. Before I took over the whole line, I fully developed 11 people.</span></li>
+        <li><span class="ev-head">Coverage from the matrix</span><span class="ev-body">Skills coverage of the 260 critical processes across my team of 29 rose from 36% to 86.6% over two years. Before I took over the whole line, I fully developed 11 people.</span></li>
       </ul>
       <p class="see-also">To see skill cover alongside safety, quality, cost and delivery for a line's week, open the <a href="sqcdp-dashboard/board.html">SQCDP Production Board</a>. It is a separate page with illustrative example data and does not use the figures here.</p>
     </div>
