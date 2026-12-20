@@ -119,6 +119,18 @@ The tools are provided free and as they are, without warranty. They are decision
 
 Download the repository and open any `.html` file in a browser. Pages load a shared stylesheet from https://rmilburn1980.github.io/theme.css, so a local copy needs that file (or a copy of `theme.css`) to match the look. Each tool works without it.
 
+## Tests
+
+The pages need no build step, but the repository has browser tests that run on every pull request. They open every page in headless Chromium and check that it loads without errors, has one visible main heading, fits a 390px and a 320px phone screen without scrolling sideways, and that its links point at pages and sections that exist. Outside requests are blocked, so the tests do not depend on the network.
+
+To run them locally (Node.js 18 or later):
+
+```
+npm ci
+npx playwright install chromium
+npm test
+```
+
 ## Contact
 
 Richard Milburn, Consett, County Durham. LinkedIn: https://www.linkedin.com/in/richard-milburn-manufacturing

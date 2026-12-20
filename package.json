@@ -1,0 +1,11 @@
+{
+  "name": "rmilburn1980-portfolio",
+  "private": true,
+  "description": "Browser tests for the portfolio pages. The pages themselves need no build step.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
