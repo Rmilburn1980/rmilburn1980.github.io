@@ -108,6 +108,20 @@ tr.active td{background:rgba(34,211,238,.14)}
 .bars .seg.run{background-color:#4ADE80;background-image:repeating-linear-gradient(135deg,#4ADE80 0 6px,#34c46f 6px 12px)}
 .bars .tg{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--yellow)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:12px;margin-top:8px}
+.view3{display:none;position:relative;height:clamp(270px,28vw,350px);margin-top:6px;border-radius:10px;overflow:hidden;background:#12213a;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.view3:active{cursor:grabbing}
+.view3 canvas{display:block}
+.tags3{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.tags3 span{position:absolute;left:0;top:0;padding:1px 7px;border-radius:6px;background:rgba(11,22,38,.82);color:var(--text);font-size:12px;font-weight:600;white-space:nowrap}
+.viewbar{display:none;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.viewbar .tip{color:var(--muted);font-size:12.5px}
+.viewbar .only3{display:none}
+#vIn,#vOut{font-size:20px;line-height:1;min-width:44px}
+.has3d .viewbar{display:flex}
+.is3d .viewbar .only3{display:inline-block}
+.is3d .view3{display:block}
+.is3d .lane .scroll,.is3d .hint{display:none}
+@media(min-width:980px){.is3d .lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.is3d .lanes .now{min-height:20px}}
 .note{color:var(--muted);font-size:12.5px;margin:14px 2px 0}
 .ideas td.c{width:34px}
 .tag{display:inline-block;min-width:22px;text-align:center;padding:1px 6px;border-radius:6px;background:#1c3050;color:var(--text);font-weight:700;font-size:12px}
@@ -264,7 +278,7 @@ tr.active td{background:rgba(34,211,238,.14)}
   <div>
     <div class="eyebrow">Continuous improvement</div>
     <h1>SMED changeover simulator</h1>
-    <p class="sub">Step through the same die change before and after a kaizen. See which tasks move out of the machine stop, and what it is worth.</p>
+    <p class="sub">Step through the same die change before and after a kaizen, in 3D. See which tasks move out of the machine stop, and what it is worth.</p>
     <span class="badge">ILLUSTRATIVE DATA ONLY</span>
   </div>
   <nav class="hublinks" aria-label="Portfolio"><a class="hub" href="sqcdp-dashboard/board.html">SQCDP production board</a><a class="hub" href="https://rmilburn1980.github.io/">Back to portfolio hub</a></nav>
@@ -274,7 +288,7 @@ tr.active td{background:rgba(34,211,238,.14)}
 <div class="acts"><button class="btn" id="fBackup" type="button">Download backup (JSON)</button><button class="btn" id="fCsv" type="button">Download the sheet (CSV)</button><button class="btn" id="fRestore" type="button">Restore from a backup file</button><button class="btn danger" id="fReset" type="button">Reset to example data</button>
 <input type="file" id="fFile" accept="application/json,.json" hidden></div><div id="fMsg"></div></div></details>
 
-<section class="card" aria-label="Playback controls">
+<section class="card" id="sim" aria-label="Playback controls">
   <div class="controls">
     <button class="btn play" id="play" aria-label="Play or pause">Play</button>
     <button class="btn" id="reset">Reset</button>
@@ -288,17 +302,30 @@ tr.active td{background:rgba(34,211,238,.14)}
     <div class="clock" id="clock" aria-live="off">0:00<small>from last OK part</small></div>
   </div>
 
+  <div class="viewbar" role="group" aria-label="View">
+    <button class="btn" id="v3d" type="button" aria-pressed="false">3D view</button>
+    <button class="btn only3" id="vL" type="button" aria-label="Turn the view left">&#8630; Turn</button>
+    <button class="btn only3" id="vR" type="button" aria-label="Turn the view right">Turn &#8631;</button>
+    <button class="btn only3" id="vIn" type="button" aria-label="Zoom in">+</button>
+    <button class="btn only3" id="vOut" type="button" aria-label="Zoom out">&minus;</button>
+    <button class="btn only3" id="vReset" type="button">Reset view</button>
+    <span class="tip only3">Drag a scene to turn it. Both scenes move together.</span>
+  </div>
   <p class="hint">The scenes follow the operator. Scroll sideways to see the rest.</p>
+  <div class="lanes">
     <div class="lane">
       <div class="laneHead"><b>BEFORE: current method</b><span class="chip run" id="stB">Running</span><span id="coB"></span><span class="meta" id="ptB"></span></div>
       <div class="now" id="nowB"></div>
       <div class="scroll" id="scB" tabindex="0" role="region" aria-label="Before scene, scrolls sideways"><div class="inner"><div id="sceneB"></div></div></div>
+      <div class="view3" id="v3B"></div>
     </div>
     <div class="lane">
       <div class="laneHead"><b>AFTER: SMED applied</b><span class="chip run" id="stA">Running</span><span id="coA"></span><span class="meta" id="ptA"></span></div>
       <div class="now" id="nowA"></div>
       <div class="scroll" id="scA" tabindex="0" role="region" aria-label="After scene, scrolls sideways"><div class="inner"><div id="sceneA"></div></div></div>
+      <div class="view3" id="v3A"></div>
     </div>
+  </div>
 </section>
 
 <section class="card" style="margin-top:14px" aria-label="Changeover timeline">
@@ -383,7 +410,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
 var data=load();
 
 var $=function(id){return document.getElementById(id);};
-var follow={},T=0,playing=false,speed=60,last=0,tmin=-300,tmax=1800,tab='b',edit=false,SB,SA;
+var view3=null,follow={},T=0,playing=false,speed=60,last=0,tmin=-300,tmax=1800,tab='b',edit=false,SB,SA;
 
 function fmt(s){var neg=s<0;s=Math.abs(Math.round(s));var m=Math.floor(s/60),r=s%60;return (neg?'-':'')+m+':'+(r<10?'0':'')+r;}
 function mins(s){return (Math.round(s/6)/10).toFixed(1).replace(/\.0$/,'');}
@@ -618,6 +645,7 @@ function frame(){
   var h=$('head');if(h){h.setAttribute('x1',x);h.setAttribute('x2',x);}
   $('scrub').value=T;
   $('clock').firstChild.nodeValue=(T<0?'-':'')+fmt(Math.abs(T)).replace('-','');
+  if(view3)view3.update(T,SB,SA,Math.max(1,+data.takt||112));
   // highlight sheet row
   var act=tab==='b'?aB:aA;
   $('sheet').querySelectorAll('tr[data-row]').forEach(function(r){r.classList.toggle('active',!!act&&+r.dataset.row===act.i);});
@@ -663,6 +691,30 @@ $('fFile').addEventListener('change',function(){var f=this.files[0],m=$('fMsg');
   var no=document.createElement('button');no.type='button';no.className='btn';no.textContent='Cancel';no.onclick=function(){m.textContent='';};
   row.appendChild(ok);row.appendChild(no);m.appendChild(q);m.appendChild(row);};rd.readAsText(f);});
 armReset($('fReset'));
+/* ---------- 3D view: loaded after the page, and the flat drawings stay if it cannot run ---------- */
+var VKEY='smed-sim-view',FILES3=['vendor/three-0.188.0.custom.min.js','smed-3d.js'];
+function flat3(){if(view3){view3.dispose();view3=null;}$('sim').classList.remove('is3d');$('v3d').textContent='Show in 3D';$('v3d').setAttribute('aria-pressed','false');follow={};frame();}
+function no3(){flat3();$('sim').classList.remove('has3d');}
+function show3(){
+  var c=$('sim').classList;c.add('has3d','is3d');
+  try{view3=Smed3D.create({before:$('v3B'),after:$('v3A'),reduceMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,onLost:function(){view3=null;flat3();}});}catch(e){console.warn('3D view could not start',e);view3=null;no3();return;}
+  $('v3d').textContent='Show flat drawing';$('v3d').setAttribute('aria-pressed','true');frame();
+}
+function load3(i){
+  if(i===FILES3.length){show3();return;}
+  var s=document.createElement('script');s.src=FILES3[i];s.onload=function(){load3(i+1);};s.onerror=no3;document.head.appendChild(s);
+}
+function start3(){
+  var c=document.createElement('canvas'),flat=false;if(!window.WebGL2RenderingContext||!c.getContext('webgl2'))return;
+  try{flat=localStorage.getItem(VKEY)==='flat';}catch(e){}
+  if(flat){$('sim').classList.add('has3d');$('v3d').textContent='Show in 3D';}else load3(0);
+}
+$('v3d').addEventListener('click',function(){
+  var to3=!view3;try{localStorage.setItem(VKEY,to3?'3d':'flat');}catch(e){}
+  if(!to3)flat3();else if(window.Smed3D)show3();else load3(0);
+});
+[['vL',function(){view3.turn(-0.35,0);}],['vR',function(){view3.turn(0.35,0);}],['vIn',function(){view3.zoom(1.25);}],['vOut',function(){view3.zoom(0.8);}],['vReset',function(){view3.resetView();}]].forEach(function(b){$(b[0]).addEventListener('click',function(){if(view3)b[1]();});});
+if(document.readyState==='complete')start3();else window.addEventListener('load',start3);
 /* ---------- wiring ---------- */
 buildScenes();
 $('target').value=data.target;$('takt').value=data.takt;

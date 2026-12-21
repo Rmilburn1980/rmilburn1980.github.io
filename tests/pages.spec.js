@@ -74,3 +74,57 @@ test('the skills figures say 260 critical processes', async ({ page }) => {
   expect(text).toContain('260 critical processes');
   expect(text).not.toContain('348 of 401');
 });
+
+test.describe('SMED simulator in 3D', () => {
+  const file = 'smed-simulator.html';
+  const seek = (page, t) => page.$eval('#scrub', (e, v) => { e.value = v; e.dispatchEvent(new Event('input')); }, t);
+
+  test('shows both cells in 3D, and they change as the clock moves', async ({ page }) => {
+    const errors = await open(page, file, 1280);
+    await expect(page.locator('#v3B canvas')).toBeVisible();
+    await expect(page.locator('#v3A canvas')).toBeVisible();
+    await expect(page.locator('#sceneB')).toBeHidden();
+    await page.waitForTimeout(500);
+    const start = await page.locator('#v3B').screenshot();
+    // Every task in both sheets, including the moments between them.
+    for (let t = -360; t <= 1860; t += 60) await seek(page, t);
+    await seek(page, 520);
+    await page.waitForTimeout(500);
+    expect((await page.locator('#v3B').screenshot()).equals(start)).toBe(false);
+    await expect(page.locator('#nowB')).toContainText('4. Remove old die');
+    expect(errors).toEqual([]);
+  });
+
+  test('copes with a zero time and with internal and external work swapped', async ({ page }) => {
+    const errors = await open(page, file, 1280);
+    await expect(page.locator('#v3A canvas')).toBeVisible();
+    await page.click('#tabA');
+    await page.click('#editBtn');
+    await page.fill('input[data-i="3"][data-f="dur"]', '0');
+    await page.selectOption('select[data-i="4"][data-f="type"]', 'I');
+    await page.selectOption('select[data-i="5"][data-f="type"]', 'E');
+    for (let t = -360; t <= 1860; t += 60) await seek(page, t);
+    await page.waitForTimeout(300);
+    expect(errors).toEqual([]);
+  });
+
+  test('switches to the flat drawing, remembers it, and switches back', async ({ page }) => {
+    await open(page, file, 1280);
+    await expect(page.locator('#v3B canvas')).toBeVisible();
+    await page.click('#v3d');
+    await expect(page.locator('#sceneB')).toBeVisible();
+    await page.reload();
+    await expect(page.locator('#v3d')).toHaveText('Show in 3D');
+    await expect(page.locator('#sceneB')).toBeVisible();
+    await page.click('#v3d');
+    await expect(page.locator('#v3B canvas')).toBeVisible();
+  });
+
+  test('keeps the flat drawing when the browser has no 3D', async ({ page }) => {
+    await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
+    const errors = await open(page, file, 390);
+    await expect(page.locator('#sceneB')).toBeVisible();
+    await expect(page.locator('#v3d')).toBeHidden();
+    expect(errors).toEqual([]);
+  });
+});
