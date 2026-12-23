@@ -160,3 +160,26 @@ test('the skills figures say 260 critical processes', async ({ page }) => {
   expect(text).toContain('260 critical processes');
   expect(text).not.toContain('348 of 401');
 });
+
+test('the full tool list is folded, and links to a role open it', async ({ page }) => {
+  await open(page, 'index.html', 390);
+  const list = page.locator('#tools');
+  await expect(list).not.toHaveAttribute('open', /.*/);
+  // The figure in the fold's heading is counted from the tool cards.
+  const cards = await page.locator('#tools .tile').count();
+  await expect(page.locator('#tools > summary h2')).toContainText(`All ${cards} tools`);
+  await page.locator('.role[href="#ci"]').click();
+  await expect(list).toHaveAttribute('open', /.*/);
+  await expect(page.locator('#ci')).toBeVisible();
+  await expect(page.locator('#ehs')).toBeHidden();
+});
+
+for (const hash of ['tools', 'ehs']) {
+  test(`arriving at #${hash} opens the full tool list`, async ({ page }) => {
+    await open(page, 'index.html', 390);
+    await page.evaluate((h) => { location.hash = h; }, hash);
+    await expect(page.locator('#tools')).toHaveAttribute('open', /.*/);
+    await page.reload();
+    await expect(page.locator('#tools')).toHaveAttribute('open', /.*/);
+  });
+}

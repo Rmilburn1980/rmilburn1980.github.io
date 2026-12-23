@@ -72,11 +72,11 @@ a{color:inherit;text-decoration:none}
 @media (max-width:760px){.nav a.cv .cvfull{display:none}.nav a.cv .cvshort{display:inline}.nav a.link{padding:12px 5px;font-size:.8rem}.nav a.cv{margin-left:2px;padding:7px 12px}.nav .brand{padding-right:6px}}
 @media (max-width:430px){.nav a.link[href="#ai"]{display:none}.nav a.link{padding:12px 4px;font-size:.78rem}}
 @media (max-width:350px){.nav .brand{display:none}}
-.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:0 0 28px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin:24px 0 0}
 .result{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;background:var(--panel)}
 .result .tag{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--c);font-weight:700}
 .result .fig{font-family:var(--display);font-size:2.1rem;line-height:1.05;color:var(--text);font-weight:800}
-.result .fig small{font-size:.9rem;color:var(--muted);font-weight:600}
+.result .fig small{display:block;margin-top:2px;font-size:.9rem;color:var(--muted);font-weight:600}
 .result p{margin:0;color:var(--muted);font-size:.92rem}
 .result a{color:var(--cyan);font-weight:700;font-size:.9rem;margin-top:auto;padding-top:6px}
 .cases{margin-top:50px}
@@ -191,8 +191,16 @@ section.group{padding:46px 0 4px}
 .group h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.05;margin:0}
 .group .sub{color:var(--muted);margin:2px 0 18px;max-width:60ch}
 /* Role tabs: built by the script, so without JavaScript every tool section shows */
-.tabs{padding-top:46px}
-.tabs h2{font-size:1.1rem;margin:0 0 12px}
+.tabs{padding-top:14px}
+.alltools{margin-top:34px}
+.alltools>summary{cursor:pointer;list-style:none;display:block}
+.alltools>summary::-webkit-details-marker{display:none}
+.alltools>summary h2{font-family:var(--display);font-size:1.5rem;line-height:1.2;margin:0}
+.alltools>summary>span{display:inline-flex;align-items:center;min-height:46px;margin-top:10px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:.95rem}
+.alltools[open]>summary>span{display:none}
+.alltools>summary:hover>span{border-color:var(--cyan)}
+.alltools>summary:focus-visible{outline:none}
+.alltools>summary:focus-visible h2,.alltools>summary:focus-visible>span{outline:2px solid var(--cyan);outline-offset:3px}
 .tablist{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tab{font:inherit;font-family:var(--display);font-weight:600;font-size:.86rem;line-height:1.25;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 8px;min-height:48px;cursor:pointer;text-align:center;box-shadow:inset 0 -3px 0 transparent}
 .tab em{display:block;font-style:normal;font-weight:700;font-size:.8rem;color:var(--c);margin-top:2px}
@@ -331,27 +339,42 @@ footer a{color:var(--cyan)}
     <p class="eyebrow">Manufacturing leader · Operations, Lean and EHS</p>
     <h1>I get results by <span class="hi">developing people.</span></h1>
     <p class="tagline">Helping you build a better tomorrow.</p>
-    <p class="kick">My Operations, Lean and EHS evidence portfolio: <span data-tool-count="all">38</span> working tools and dashboards, with a <a href="validation.html">validation record</a> for their calculations, plus the quality, skills and safety results I led.</p>
-    <p class="lede">Former Cell Leader of 29 people across 260 critical processes at Erwin Hymer Group UK, after 21 years in caravan manufacturing. I lifted line first pass yield from 58% to 92%, grew team skills cover from 36% to 86.6%, and was the top safety reporter on site, raising 108 of the 324 reports in our new EHS system's first year. The tools below show how I work.</p>
+    <p class="kick">Production leader with 21 years in caravan manufacturing. I led 29 people and improved quality, skills and safety reporting.</p>
+    <p class="lede">As a Cell Leader at Erwin Hymer Group UK, I led the recovery of line first pass yield from a low of 43% to 92%, grew team skills cover from 36% to 86.6%, and was the top safety reporter on site, raising 108 of the 324 reports in our new EHS system's first year.</p>
     <p class="open glass"><span class="pulse" aria-hidden="true"></span><span><strong>Open to work, available now, North East England:</strong> Operations Manager, Continuous Improvement, and EHS or Production Supervisor roles.</span></p>
     <div class="actions">
       <a class="btn primary" href="Richard-Milburn-CV.pdf" download>Download my CV (PDF)</a>
       <a class="btn" href="mailto:richardm1980@hotmail.co.uk?subject=Enquiry%20from%20your%20portfolio">Email me</a>
       <a class="btn" href="https://linkedin.com/in/richard-milburn-manufacturing">LinkedIn</a>
-      <a class="btn" href="#proof">See the results</a>
+      <a class="btn" href="#results">See the results</a>
     </div>
     <p class="sub-actions">Prefer to read it first? <a href="Richard-Milburn-CV.pdf" target="_blank" rel="noopener">Open the CV in a new tab</a>.</p>
 
-    <figure class="about glass" id="about" style="margin-left:0;margin-right:0">
-      <img src="richard-milburn.jpg" width="440" height="440" alt="Richard Milburn" loading="lazy" decoding="async">
-      <figcaption>
-        <blockquote>&ldquo;My biggest asset isn&rsquo;t the machinery or the best tools. It&rsquo;s the people on the floor.&rdquo;</blockquote>
-        <p>Richard Milburn. I started as a caravan production operative in 2004 and spent 21 years at Erwin Hymer Group UK, until production transferred from the Consett site in June 2026, moving up through Production Key Operative to Team Leader and Cell Leader of 29 people across 260 critical processes. I learned the job from the floor up.</p>
-      </figcaption>
+    <div class="results" id="results" role="group" aria-label="Four headline results">
+      <div class="result" style="--c:var(--green)"><span class="tag">Quality</span><div class="figrow"><div class="fig">43% to 92% <small>first pass yield</small></div><svg class="rg" viewBox="0 0 88 44" aria-hidden="true" focusable="false"><polyline points="4.0,38.0 11.6,19.5 19.2,32.8 26.8,32.0 34.4,30.5 42.0,27.6 49.6,22.8 57.2,16.2 64.8,28.4 72.4,22.6 80.0,7.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80.0" cy="7.6" r="3.6" fill="currentColor"/></svg></div><p>The line fell to 43% in September 2024. I led the recovery to 92% in early July 2025, by giving teams direct ownership of quality and investigating scrap daily. It averaged 71.8% before the dip.</p><a href="#case-quality">Read the case study</a></div>
+      <div class="result" style="--c:var(--amber)"><span class="tag">Cost</span><div class="figrow"><div class="fig">17.7% <small>under scrap budget</small></div><svg class="rg" viewBox="0 0 88 44" aria-hidden="true" focusable="false"><rect x="18" y="7.4" width="20" height="34.6" rx="3" fill="currentColor" fill-opacity=".35"/><rect x="50" y="13.5" width="20" height="28.5" rx="3" fill="currentColor"/></svg></div><p>Line 240 scrap cost £60,244 against a £73,200 budget from October 2024 to March 2025. October was over budget, then five months in a row were under.</p><a href="sqcdp-dashboard/">See the cost evidence</a></div>
+      <div class="result" style="--c:var(--cyan)"><span class="tag">People</span><div class="figrow"><div class="fig">36% to 86.6% <small>skills cover</small></div><svg class="rg" viewBox="0 0 88 44" aria-hidden="true" focusable="false"><rect x="18" y="27.6" width="20" height="14.4" rx="3" fill="currentColor" fill-opacity=".35"/><rect x="50" y="7.4" width="20" height="34.6" rx="3" fill="currentColor"/></svg></div><p>In two years, across 260 critical processes. The 3x3 programme put three or more trained operators on 85 of 86 critical-to-quality SOPs (98.8%), up from 70% in September 2025, and on all 36 in Bays 5 to 8.</p><a href="#case-people">Read the case study</a></div>
+      <div class="result" style="--c:var(--pink)"><span class="tag">Safety</span><div class="figrow"><div class="fig">33% <small>of site reports</small></div><svg class="rg" viewBox="0 0 88 44" aria-hidden="true" focusable="false"><circle cx="44" cy="22" r="17" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="7"/><circle cx="44" cy="22" r="17" fill="none" stroke="currentColor" stroke-width="7" stroke-dasharray="35.6 106.8" transform="rotate(-90 44 22)"/></svg></div><p>In its first year, SafetyQube, an EHS management system, logged 324 reports. I co-implemented it and raised 108 of them, twice as many as the next highest reporter.</p><a href="#case-safety">Read the case study</a></div>
+    </div>
+
+    <figure class="refs glass" id="reference-2" aria-label="What a colleague says">
+      <h2>What colleagues say</h2>
+      <blockquote>
+        <p>&ldquo;He leads by example, maintains high standards, and was highly respected by all members of the wider team.</p>
+        <p>Richie will be an asset to any business, and I would have no hesitation in recommending Richie for future opportunities&hellip;&rdquo;</p>
+        <details class="ref-more"><summary>Read the full reference</summary>
+        <p>&ldquo;I had the pleasure of having Richie Milburn as part of my team for two years in his role as Cell Leader. Richie was a key member of our team and its development.</p>
+        <p>During this time, Richie consistently demonstrated strong leadership, commitment, and a genuine dedication to developing his team through engaging with all his team members.</p>
+        <p>Through clear direction, effective communication, and excellent engagement with his team members, Richie played a key role in driving improvements across the business. His leadership contributed significantly to enhancements in health and safety performance (LTI from &gt; 5 to &lt;1), first pass yield from 45% to &gt;95%, and overall productivity within his area of responsibility 33% to &gt; 65%.</p>
+        <p>Richie has a natural ability to bring people together, create accountability, and provide the support and guidance needed to achieve results. He leads by example, maintains high standards, and was highly respected by all members of the wider team.</p>
+        <p>Richie will be an asset to any business, and I would have no hesitation in recommending Richie for future opportunities and wish him every success in his career.&rdquo;</p>
+        <p class="refnote">Nigel&rsquo;s figures cover a different time period from the first pass yield figures elsewhere on this site, which come from my line performance tracker (43% in September 2024, 92% in early July 2025).</p>
+        </details>
+      </blockquote>
+      <figcaption>Nigel Freeman, Head of Manufacturing</figcaption>
     </figure>
 
-    <figure class="refs glass" id="reference" aria-label="What a colleague says">
-      <h2>What colleagues say</h2>
+    <figure class="refs glass" id="reference" aria-label="What another colleague says">
       <blockquote>
         <p>&ldquo;Richy managed a section of the main caravan line working as a key part of my supervisory team.</p>
         <p>Richy was a strong, effective and highly motivated team leader. He possessed good people management, engagement skills with an understanding of the importance of developing the team and process. His drive to improve played a key part in significant improvements to efficiency, safety, quality and people skills.&rdquo;</p>
@@ -359,18 +382,12 @@ footer a{color:var(--cyan)}
       <figcaption>Ian Thompson, Head of Manufacturing</figcaption>
     </figure>
 
-    <figure class="refs glass" id="reference-2" aria-label="What another colleague says">
-      <blockquote>
-        <p>&ldquo;I had the pleasure of having Richie Milburn as part of my team for two years in his role as Cell Leader. Richie was a key member of our team and its development.</p>
-        <details class="ref-more"><summary>Read the full reference</summary>
-        <p>During this time, Richie consistently demonstrated strong leadership, commitment, and a genuine dedication to developing his team through engaging with all his team members.</p>
-        <p>Through clear direction, effective communication, and excellent engagement with his team members, Richie played a key role in driving improvements across the business. His leadership contributed significantly to enhancements in health and safety performance (LTI from &gt; 5 to &lt;1), first pass yield from 45% to &gt;95%, and overall productivity within his area of responsibility 33% to &gt; 65%.</p>
-        <p>Richie has a natural ability to bring people together, create accountability, and provide the support and guidance needed to achieve results. He leads by example, maintains high standards, and was highly respected by all members of the wider team.</p>
-        <p>Richie will be an asset to any business, and I would have no hesitation in recommending Richie for future opportunities and wish him every success in his career.&rdquo;</p>
-        <p class="refnote">Nigel&rsquo;s figures cover a different time period from the first pass yield figures elsewhere on this site, which come from my line performance tracker (September 2024 to March 2025 average of 58%, 92% in July 2025).</p>
-        </details>
-      </blockquote>
-      <figcaption>Nigel Freeman, Head of Manufacturing</figcaption>
+    <figure class="about glass" id="about" style="margin-left:0;margin-right:0">
+      <img src="richard-milburn.jpg" width="440" height="440" alt="Richard Milburn" loading="lazy" decoding="async">
+      <figcaption>
+        <blockquote>&ldquo;My biggest asset isn&rsquo;t the machinery or the best tools. It&rsquo;s the people on the floor.&rdquo;</blockquote>
+        <p>Richard Milburn. I started as a caravan production operative in 2004 and spent 21 years at Erwin Hymer Group UK, until production transferred from the Consett site in June 2026, moving up through Production Key Operative to Team Leader and Cell Leader of 29 people across 260 critical processes. I learned the job from the floor up.</p>
+      </figcaption>
     </figure>
 
     <div class="board-wrap">
@@ -388,11 +405,11 @@ footer a{color:var(--cyan)}
       <div class="kpis">
         <div class="kpi" style="--c:var(--green);--p:.924">
           <div class="ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="42"/><circle class="val" cx="50" cy="50" r="42"/></svg><b>92%</b></div>
-          <div><h3>Line first pass yield</h3><div class="big">92% <small>July 2025</small></div><p>Average 58% from September 2024 to March 2025. Individual weeks reached 100%. From my performance tracker.</p></div>
+          <div><h3>Line first pass yield</h3><div class="big">92% <small>early July 2025</small></div><p>Recovered from 43% in September 2024. The average was 71.8% from August 2023 to August 2024. From my performance tracker.</p></div>
         </div>
         <div class="kpi" style="--c:var(--cyan);--p:.866">
           <div class="ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="42"/><circle class="val" cx="50" cy="50" r="42"/></svg><b class="sm">86.6%</b></div>
-          <div><h3>Cross-training coverage</h3><div class="big">86.6% <small>in two years</small></div><p>Up from 36%. As stated on my CV.</p></div>
+          <div><h3>Team skills cover</h3><div class="big">86.6% <small>in two years</small></div><p>Up from 36%. As stated on my CV. 116 of the 260 critical processes (44.6%) had three or more trained operators.</p></div>
         </div>
         <div class="kpi" style="--c:var(--pink);--p:.988">
           <div class="ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="42"/><circle class="val" cx="50" cy="50" r="42"/></svg><b class="sm">98.8%</b></div>
@@ -425,13 +442,6 @@ footer a{color:var(--cyan)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="tg0" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="18" width="9" height="22" rx="2" fill="currentColor"/><rect x="15" y="10" width="9" height="30" rx="2" fill="currentColor" fill-opacity=".28"/><rect x="27" y="22" width="9" height="18" rx="2" fill="currentColor"/><rect x="39" y="6" width="9" height="34" rx="2" fill="currentColor" fill-opacity=".28"/><rect x="51" y="14" width="9" height="26" rx="2" fill="currentColor"/></symbol><symbol id="tg1" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="32,3 52,16 45,39 19,39 12,16" /><polygon points="32,11 44,19 40,33 22,35 19,19" fill="currentColor" fill-opacity=".28"/><path d="M32 3v36M12 16l33 23M52 16L19 39" stroke-opacity=".35"/></symbol><symbol id="tg2" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="10" height="9" rx="2" fill="currentColor"/><rect x="20" y="4" width="10" height="9" rx="2" fill="currentColor"/><rect x="34" y="4" width="10" height="9" rx="2" fill="currentColor"/><rect x="48" y="4" width="10" height="9" rx="2" fill="currentColor" fill-opacity=".28"/><rect x="6" y="17" width="10" height="9" rx="2" fill="currentColor"/><rect x="20" y="17" width="10" height="9" rx="2" fill="currentColor"/><rect x="34" y="17" width="10" height="9" rx="2" fill="currentColor" fill-opacity=".28"/><rect x="48" y="17" width="10" height="9" rx="2" fill="currentColor" fill-opacity=".28"/><rect x="6" y="30" width="10" height="9" rx="2" fill="currentColor"/><rect x="20" y="30" width="10" height="9" rx="2" fill="currentColor"/><rect x="34" y="30" width="10" height="9" rx="2" fill="currentColor"/><rect x="48" y="30" width="10" height="9" rx="2" fill="currentColor"/></symbol><symbol id="tg3" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="25" y="3" width="14" height="9" rx="2" fill="currentColor"/><path d="M32 12v8M12 26v-6h40v6M32 20v6"/><rect x="5" y="26" width="14" height="14" rx="2" fill="currentColor" fill-opacity=".28"/><rect x="25" y="26" width="14" height="14" rx="2" fill="currentColor" fill-opacity=".28"/><rect x="45" y="26" width="14" height="14" rx="2" fill="currentColor" fill-opacity=".28"/></symbol><symbol id="tg4" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 38a24 24 0 0 1 48 0" stroke-opacity=".35"/><path d="M8 38a24 24 0 0 1 36-20.8"/><path d="M32 38l13-17"/><circle cx="32" cy="38" r="3" fill="currentColor"/></symbol><symbol id="tg5" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="58" height="36" rx="3"/><path d="M14.6 4v36M26.2 4v36M37.8 4v36M49.4 4v36" stroke-opacity=".4"/><circle cx="8.8" cy="14" r="3" fill="currentColor"/><circle cx="20.4" cy="26" r="3" fill="currentColor"/><circle cx="32.0" cy="18" r="3" fill="currentColor"/><circle cx="43.599999999999994" cy="30" r="3" fill="currentColor"/><circle cx="55.2" cy="22" r="3" fill="currentColor"/></symbol><symbol id="tg6" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 4a12 12 0 0 0-7 21.7V30h14v-4.3A12 12 0 0 0 32 4z" fill="currentColor" fill-opacity=".28"/><path d="M26 35h12M28 40h8M32 14v9M28 18l4-4 4 4"/></symbol><symbol id="tg7" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="20" width="8" height="20" rx="1.5" fill="currentColor" fill-opacity=".28"/><rect x="17" y="14" width="8" height="26" rx="1.5" fill="currentColor" fill-opacity=".28"/><rect x="29" y="26" width="8" height="14" rx="1.5" fill="currentColor" fill-opacity=".28"/><rect x="41" y="10" width="8" height="30" rx="1.5" fill="currentColor" fill-opacity=".28"/><rect x="53" y="16" width="8" height="24" rx="1.5" fill="currentColor" fill-opacity=".28"/><path d="M3 16h58" stroke-dasharray="4 3"/><path d="M9 22l12-6 12 12 12-16 12 6"/></symbol><symbol id="tg8" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h56" stroke-dasharray="4 3" stroke-opacity=".6"/><path d="M4 30l8-6 8 4 8-10 8 8 8-4 8-6 8-14"/><circle cx="60" cy="8" r="3" fill="currentColor"/><path d="M4 40h56" stroke-opacity=".35"/></symbol><symbol id="tg9" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5" fill="currentColor" fill-opacity=".28"/><circle cx="20" cy="15" r="5" fill="currentColor" fill-opacity=".28"/><circle cx="32" cy="22" r="5" fill="currentColor" fill-opacity=".28"/><circle cx="44" cy="29" r="5" fill="currentColor" fill-opacity=".28"/><circle cx="56" cy="36" r="5" fill="currentColor"/><path d="M12 11l4 2M24 18l4 2M36 25l4 2M48 32l4 2"/></symbol><symbol id="tg10" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="18" width="8" height="22" rx="1.5" fill="currentColor" fill-opacity=".28"/><rect x="17" y="8" width="8" height="32" rx="1.5" fill="currentColor"/><rect x="29" y="22" width="8" height="18" rx="1.5" fill="currentColor" fill-opacity=".28"/><rect x="41" y="14" width="8" height="26" rx="1.5" fill="currentColor" fill-opacity=".28"/><rect x="53" y="16" width="8" height="24" rx="1.5" fill="currentColor" fill-opacity=".28"/><path d="M2 14h60" stroke-dasharray="4 3"/></symbol><symbol id="tg11" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v36h56" stroke-opacity=".4"/><rect x="8" y="7" width="16" height="5" rx="2" fill="currentColor"/><path d="M24 12c4 0 2 6 6 6"/><rect x="30" y="16" width="12" height="5" rx="2" fill="currentColor"/><path d="M42 18h12" stroke-dasharray="3 3"/><path d="M42 21c4 0 0 6 4 6"/><rect x="46" y="25" width="10" height="5" rx="2" fill="currentColor"/><path d="M50 4v36" stroke-dasharray="4 3" stroke-opacity=".6"/></symbol><symbol id="tg12" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="25" r="15"/><path d="M28 4h8M32 4v6M44 12l3-3"/><path d="M32 25V15" /><path d="M32 25A0 0 0 0 1 32 25L32 10A15 15 0 0 1 45 32.5z" fill="currentColor" fill-opacity=".28" stroke="none"/></symbol><symbol id="tg13" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="24" r="13"/><path d="M18 24v-8M18 24l6 4M14 6h8"/><rect x="38" y="10" width="22" height="5" rx="2" fill="currentColor"/><rect x="38" y="20" width="16" height="5" rx="2" fill="currentColor" fill-opacity=".28"/><rect x="38" y="30" width="20" height="5" rx="2" fill="currentColor" fill-opacity=".28"/></symbol><symbol id="tg14" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32.0" cy="5.0" r="4" fill="currentColor"/><circle cx="45.3" cy="11.4" r="4" fill="currentColor"/><circle cx="48.6" cy="25.8" r="4" fill="currentColor"/><circle cx="39.4" cy="37.3" r="4" fill="currentColor"/><circle cx="24.6" cy="37.3" r="4" fill="currentColor"/><circle cx="15.4" cy="25.8" r="4" fill="currentColor" fill-opacity=".28"/><circle cx="18.7" cy="11.4" r="4" fill="currentColor" fill-opacity=".28"/><path d="M26 22l4 4 8-9"/></symbol><symbol id="tg15" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.0" y="6" width="9" height="12" rx="2" fill="currentColor" fill-opacity=".28"/><rect x="14.6" y="6" width="9" height="12" rx="2" fill="currentColor" fill-opacity=".28"/><rect x="27.2" y="6" width="9" height="12" rx="2" fill="currentColor" fill-opacity=".28"/><rect x="39.8" y="6" width="9" height="12" rx="2" fill="currentColor" fill-opacity=".28"/><rect x="52.4" y="6" width="9" height="12" rx="2" fill="currentColor" fill-opacity=".28"/><path d="M6 30h10l4 6h8l4-6h10l4 6h12" /><path d="M11 21v5M36.5 21v5M58 21v5" stroke-opacity=".5"/></symbol><symbol id="tg16" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h58M3 37h58" stroke-dasharray="4 3" stroke-opacity=".6"/><path d="M3 22h58" stroke-opacity=".35"/><path d="M4 24l7-6 7 9 7-12 7 8 7-4 7 10 7-25 7 14"/><circle cx="53" cy="4" r="3" fill="currentColor"/></symbol><symbol id="tg17" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 36c8 0 6-12 16-12s8 10 16 10 6-22 16-22" stroke-dasharray="4 3"/><circle cx="8" cy="36" r="4" fill="currentColor"/><circle cx="24" cy="24" r="4" fill="currentColor" fill-opacity=".28"/><circle cx="40" cy="34" r="4" fill="currentColor" fill-opacity=".28"/><path d="M56 3a6 6 0 0 0-6 6c0 4 6 9 6 9s6-5 6-9a6 6 0 0 0-6-6z" fill="currentColor"/></symbol><symbol id="tg18" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="56" height="36" rx="3"/><path d="M32 4v36M4 16h28M4 28h28M32 22h28"/><rect x="8" y="8" width="12" height="4" rx="1" fill="currentColor" stroke="none"/><rect x="36" y="8" width="18" height="4" rx="1" fill="currentColor" fill-opacity=".28" stroke="none"/><path d="M37 34l5-5 4 3 8-6"/></symbol><symbol id="tg19" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 3l20 7v12c0 10-8 17-20 20C20 39 12 32 12 22V10z" fill="currentColor" fill-opacity=".28"/><path d="M23 22l6 6 12-13"/></symbol><symbol id="tg20" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.0" y="3" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.60" stroke="none"/><rect x="16.6" y="3" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.71" stroke="none"/><rect x="27.2" y="3" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.82" stroke="none"/><rect x="37.8" y="3" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.93" stroke="none"/><rect x="48.4" y="3" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="1.00" stroke="none"/><rect x="6.0" y="11" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.49" stroke="none"/><rect x="16.6" y="11" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.60" stroke="none"/><rect x="27.2" y="11" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.71" stroke="none"/><rect x="37.8" y="11" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.82" stroke="none"/><rect x="48.4" y="11" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.93" stroke="none"/><rect x="6.0" y="19" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.38" stroke="none"/><rect x="16.6" y="19" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.49" stroke="none"/><rect x="27.2" y="19" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.60" stroke="none"/><rect x="37.8" y="19" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.71" stroke="none"/><rect x="48.4" y="19" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.82" stroke="none"/><rect x="6.0" y="27" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.27" stroke="none"/><rect x="16.6" y="27" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.38" stroke="none"/><rect x="27.2" y="27" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.49" stroke="none"/><rect x="37.8" y="27" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.60" stroke="none"/><rect x="48.4" y="27" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.71" stroke="none"/><rect x="6.0" y="35" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.16" stroke="none"/><rect x="16.6" y="35" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.27" stroke="none"/><rect x="27.2" y="35" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.38" stroke="none"/><rect x="37.8" y="35" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.49" stroke="none"/><rect x="48.4" y="35" width="8.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.60" stroke="none"/></symbol><symbol id="tg21" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="10" height="36" rx="3" fill="currentColor" fill-opacity=".28"/><rect x="25" y="4" width="10" height="36" rx="3" fill="currentColor" fill-opacity=".28"/><rect x="42" y="4" width="10" height="36" rx="3" fill="currentColor" fill-opacity=".28"/><circle cx="13" cy="14" r="3" fill="currentColor"/><circle cx="13" cy="30" r="2.5" fill="currentColor"/><circle cx="30" cy="22" r="3" fill="currentColor"/><circle cx="47" cy="12" r="2.5" fill="currentColor"/><circle cx="47" cy="32" r="3" fill="currentColor"/><path d="M1 22h40M37 18l4 4-4 4"/></symbol><symbol id="tg22" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="8" height="8" rx="2" fill="currentColor"/><rect x="4" y="18" width="8" height="8" rx="2" fill="currentColor"/><rect x="4" y="31" width="8" height="8" rx="2"/><path d="M18 9h24M18 22h30M18 35h20"/><circle cx="52" cy="33" r="8" fill="currentColor" fill-opacity=".28"/><path d="M48 33l3 3 5-6"/></symbol><symbol id="tg23" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 22L4 6v32zM38 22L60 6v32z" fill="currentColor" fill-opacity=".28"/><circle cx="32" cy="22" r="6" fill="currentColor"/><path d="M14 13v18M50 13v18" stroke-opacity=".6"/></symbol><symbol id="tg24" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="7" r="4" fill="currentColor"/><path d="M24 12l4 12-8 6-2 10M28 24l8 4 2 12M26 15l10 4 8-4"/><path d="M46 4a14 14 0 0 1 6 12" stroke-dasharray="3 3"/><path d="M4 40h56" stroke-opacity=".35"/></symbol><symbol id="tg25" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="3" width="16" height="8" rx="2" fill="currentColor"/><path d="M32 11v6M14 23v-6h36v6M32 17v6M8 35v-4M20 35v-4"/><rect x="6" y="23" width="16" height="8" rx="2" fill="currentColor" fill-opacity=".28"/><rect x="24" y="23" width="16" height="8" rx="2" fill="currentColor" fill-opacity=".28"/><rect x="42" y="23" width="16" height="8" rx="2" fill="currentColor" fill-opacity=".28"/><circle cx="8" cy="38" r="3" fill="currentColor" fill-opacity=".28"/><circle cx="20" cy="38" r="3" fill="currentColor" fill-opacity=".28"/></symbol><symbol id="tg26" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5l15 27H3z" fill="currentColor" fill-opacity=".28"/><path d="M18 14v9M18 27v.5"/><path d="M40 10h20M40 20h20M40 30h14"/><circle cx="36" cy="10" r="1.5" fill="currentColor"/><circle cx="36" cy="20" r="1.5" fill="currentColor"/><circle cx="36" cy="30" r="1.5" fill="currentColor"/></symbol><symbol id="tg27" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.0" y="34" width="9.6" height="6" rx="1.5" fill="currentColor" fill-opacity="0.25" stroke="none"/><rect x="15.6" y="27" width="9.6" height="13" rx="1.5" fill="currentColor" fill-opacity="0.43" stroke="none"/><rect x="27.2" y="20" width="9.6" height="20" rx="1.5" fill="currentColor" fill-opacity="0.61" stroke="none"/><rect x="38.8" y="13" width="9.6" height="27" rx="1.5" fill="currentColor" fill-opacity="0.79" stroke="none"/><rect x="50.4" y="6" width="9.6" height="34" rx="1.5" fill="currentColor" fill-opacity="0.97" stroke="none"/><path d="M6 28l46-27M46 1h6v6"/></symbol><symbol id="tg28" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h24l8 8v30H8z" fill="currentColor" fill-opacity=".28"/><path d="M32 3v8h8M14 18h18M14 25h18M14 32h10"/><path d="M50 16l9 3v6c0 5-4 8-9 10-5-2-9-5-9-10v-6z" fill="var(--bg)" /><path d="M46 25l3 3 6-6"/></symbol><symbol id="tg29" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h19l8 12h4l8-12h19M3 38h19l8-12h4l8 12h19"/><circle cx="9" cy="16" r="3" fill="currentColor" fill-opacity=".28"/><circle cx="17" cy="22" r="3" fill="currentColor" fill-opacity=".28"/><circle cx="9" cy="28" r="3" fill="currentColor" fill-opacity=".28"/><circle cx="32" cy="22" r="3" fill="currentColor"/><circle cx="50" cy="22" r="3" fill="currentColor" fill-opacity=".28"/></symbol><symbol id="tg30" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="30" height="36" rx="3" fill="currentColor" fill-opacity=".28"/><rect x="14" y="2" width="14" height="6" rx="2" fill="currentColor"/><path d="M12 16h18M12 23h18M12 30h11"/><path d="M42 22h17M53 16l6 6-6 6"/><circle cx="46" cy="36" r="4" fill="currentColor"/></symbol><symbol id="tg31" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="22" r="15" fill="currentColor" fill-opacity=".28"/><path d="M18 13v9l6 4"/><path d="M40 10h20M40 22h20M40 34h14"/><path d="M34 8l2 2 3-4M34 20l2 2 3-4" /><circle cx="36" cy="34" r="2" fill="currentColor"/></symbol><symbol id="tg32" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="10" r="6" fill="currentColor"/><path d="M4 40v-6a10 10 0 0 1 20 0v6"/><circle cx="42" cy="14" r="5" fill="currentColor" fill-opacity=".28"/><path d="M34 40v-5a8 8 0 0 1 16 0v5" /><path d="M24 22h10M30 18l4 4-4 4"/><path d="M54 6l2 2 4-5"/></symbol></defs></svg>
 
   <div class="wrap">
-    <div class="results" aria-label="Three headline results">
-      <div class="result" style="--c:var(--green)"><span class="tag">Quality</span><div class="figrow"><div class="fig">92% <small>July 2025</small></div><svg class="rg" viewBox="0 0 88 44" aria-hidden="true" focusable="false"><polyline points="4.0,38.0 11.6,19.5 19.2,32.8 26.8,32.0 34.4,30.5 42.0,27.6 49.6,22.8 57.2,16.2 64.8,28.4 72.4,22.6 80.0,7.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80.0" cy="7.6" r="3.6" fill="currentColor"/></svg></div><p>Line first pass yield averaged 58% from September 2024 to March 2025, with individual weeks at 100%. Teams were given direct ownership of quality, and scrap was investigated daily.</p><a href="#case-quality">Read the case study</a></div>
-      <div class="result" style="--c:var(--cyan)"><span class="tag">People</span><div class="figrow"><div class="fig">36% to 86.6% <small>skills cover</small></div><svg class="rg" viewBox="0 0 88 44" aria-hidden="true" focusable="false"><rect x="18" y="27.6" width="20" height="14.4" rx="3" fill="currentColor" fill-opacity=".35"/><rect x="50" y="7.4" width="20" height="34.6" rx="3" fill="currentColor"/></svg></div><p>In two years, across 260 critical processes. The 3x3 programme put three or more trained operators on 85 of 86 critical-to-quality SOPs (98.8%), up from 70% in September 2025, and on all 36 in Bays 5 to 8.</p><a href="#case-people">Read the case study</a></div>
-      <div class="result" style="--c:var(--pink)"><span class="tag">Safety</span><div class="figrow"><div class="fig">33% <small>of site reports</small></div><svg class="rg" viewBox="0 0 88 44" aria-hidden="true" focusable="false"><circle cx="44" cy="22" r="17" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="7"/><circle cx="44" cy="22" r="17" fill="none" stroke="currentColor" stroke-width="7" stroke-dasharray="35.6 106.8" transform="rotate(-90 44 22)"/></svg></div><p>In its first year, SafetyQube, an EHS management system, logged 324 reports. I co-implemented it and raised 108 of them, twice as many as the next highest reporter.</p><a href="#case-safety">Read the case study</a></div>
-    </div>
-  </div>
-  <div class="wrap">
     <div class="chooser">
       <h2>Hiring for a particular role? Start here.</h2>
       <div class="roles">
@@ -444,7 +454,7 @@ footer a{color:var(--cyan)}
         <p class="hint">One for each way I could help. The other tools are below.</p>
         <div class="startgrid">
           <a style="--c:var(--green)" href="sqcdp-dashboard/"><em>Operations Manager</em><b>SQCDP dashboard</b><span>How I run a line to five measures.</span></a>
-          <a style="--c:var(--pink)" href="dmaic-fpy-dashboard.html"><em>Continuous Improvement</em><b>DMAIC and FPY board</b><span>First pass yield from 58% to 92%.</span></a>
+          <a style="--c:var(--pink)" href="dmaic-fpy-dashboard.html"><em>Continuous Improvement</em><b>DMAIC and FPY board</b><span>First pass yield recovered from 43% to 92%.</span></a>
           <a style="--c:var(--cyan)" href="skills-matrix-dashboard.html"><em>People development</em><b>Skills matrix</b><span>Cross-training and the 3x3 programme.</span></a>
           <a style="--c:var(--rose)" href="ehs-dashboard/"><em>EHS and Supervisor</em><b>EHS readiness dashboard</b><span>Safety reporting and ISO 14001:2026 gaps.</span></a>
           <a style="--c:var(--amber)" href="line-balancing.html"><em>Production</em><b>Line balancing tool</b><span>Station times, takt and balance efficiency.</span></a>
@@ -457,11 +467,11 @@ footer a{color:var(--cyan)}
     <h2 id="cs-h">Three case studies</h2>
     <p class="lead">Each one says what the problem was, what I did, what changed, and where the evidence is. Figures are as stated on my CV and the linked dashboards.</p>
     <details class="case" id="case-quality" style="--c:var(--green)">
-      <summary>Quality: line first pass yield from an average of 58% to 92%<span>Caravan production line</span></summary>
+      <summary>Quality: line first pass yield recovered from 43% to 92%<span>Caravan production line</span></summary>
       <div class="body">
-        <div><h3>The problem</h3><p>Line first pass yield averaged 58% from September 2024 to March 2025, and fell to 43% in September 2024.</p></div>
+        <div><h3>The problem</h3><p>Line first pass yield averaged 71.8% from August 2023 to August 2024, then fell to 43% in September 2024. It averaged 58% from September 2024 to March 2025.</p></div>
         <div><h3>What I did</h3><ul><li>Gave shop-floor teams direct ownership of quality.</li><li>Ran daily reporting and root-cause investigation on production scrap, and turned the findings into corrective actions.</li><li>Audited SOPs and QVAs to 97.7% critical process coverage.</li></ul></div>
-        <div><h3>What changed</h3><ul><li>Line first pass yield reached 92% in July 2025 (to the 15th), with individual weeks at 100%. The tracker ends on 15 July 2025, so it does not show whether this held.</li><li>Vehicle defects down 40%.</li><li>Damaged-in-Production scrap costs 17.7% under the annual budget.</li></ul></div>
+        <div><h3>What changed</h3><ul><li>Line first pass yield reached 92% in July 2025. That is 12 recorded days, to the 15th, when the tracker ends, so it does not show whether this held.</li><li>The line was building fewer vans by then, 66 to 95 a month in 2025 against 360 to 424 in autumn 2023, which may have helped.</li><li>Vehicle defects down 40%.</li><li>Line 240 scrap cost 17.7% under budget from October 2024 to March 2025.</li></ul></div>
         <figure class="chart"><h3>First pass yield by month</h3><svg viewBox="0 0 290 170" role="img" aria-label="Line chart of monthly first pass yield from August 2023 to July 2025. It falls to 43% in September 2024, averages 58% from September 2024 to March 2025 and reaches 92% in July 2025."><line class="gl" x1="32" x2="282" y1="120.9" y2="120.9"/><text class="ax" x="27" y="124.4" text-anchor="end">40%</text><line class="gl" x1="32" x2="282" y1="86.6" y2="86.6"/><text class="ax" x="27" y="90.1" text-anchor="end">60%</text><line class="gl" x1="32" x2="282" y1="52.3" y2="52.3"/><text class="ax" x="27" y="55.8" text-anchor="end">80%</text><line class="gl" x1="32" x2="282" y1="18.0" y2="18.0"/><text class="ax" x="27" y="21.5" text-anchor="end">100%</text><rect class="band" x="169.3" y="18" width="73.2" height="120"/><polyline class="ln" points="32.0,87.4 42.9,69.9 53.7,60.0 64.6,67.7 75.5,44.7 86.3,67.5 97.2,62.2 108.1,64.8 119.0,54.0 129.8,79.5 140.7,60.5 151.6,80.9 162.4,56.1 173.3,115.4 184.2,64.1 195.0,101.0 205.9,98.6 216.8,94.6 227.7,86.6 238.5,73.0 249.4,54.9 260.3,88.8 271.1,72.5 282.0,31.0"/><circle class="dot" cx="173.3" cy="115.4" r="4"/><circle class="dot" cx="282.0" cy="31.0" r="4"/><text class="lb" x="180.3" y="127.4">43%</text><text class="lb" x="275.0" y="35.0" text-anchor="end">92%</text><text class="ax" x="32.0" y="154">Aug 2023</text><text class="ax" x="173.3" y="154" text-anchor="middle">Sep 2024</text><text class="ax" x="282.0" y="154" text-anchor="end">Jul 2025</text></svg><figcaption>Monthly line first pass yield, August 2023 to July 2025, from my line performance tracker. The shaded months, September 2024 to March 2025, averaged 58%. July 2025 runs to the 15th.</figcaption></figure><div><h3>The evidence</h3><ul><li><a href="dmaic-fpy-dashboard.html">DMAIC and first pass yield board</a></li><li><a href="5-whys-tool.html">5 Whys root cause tool</a></li><li><a href="spc-control-chart.html">SPC control chart tool</a></li></ul></div>
       </div>
     </details>
@@ -470,7 +480,7 @@ footer a{color:var(--cyan)}
       <div class="body">
         <div><h3>The problem</h3><p>Skills cover was 36%, with single points of failure across the 260 critical processes the team ran.</p></div>
         <div><h3>What I did</h3><ul><li>Built and kept a bay-level competency matrix covering all 260 critical processes.</li><li>Designed and led a cross-functional 3x3 training programme.</li></ul></div>
-        <div><h3>What changed</h3><ul><li>Team skills cover from 36% to 86.6% in two years, with 44.6% cross-coverage (116 of the 260 critical processes with three or more trained operators) and single points of failure removed.</li><li>11 of the 29 team members fully skilled on the matrix.</li><li>3x3 cross-training: 85 of 86 critical-to-quality SOPs have three or more trained operators (98.8%), up from 70% in September 2025. This includes all 36 in Bays 5 to 8.</li></ul></div>
+        <div><h3>What changed</h3><ul><li>Team skills cover from 36% to 86.6% in two years, with 44.6% cross-coverage (116 of the 260 critical processes with three or more trained operators) and single points of failure removed.</li><li>11 of the 29 team members fully skilled on the matrix.</li><li>3x3 cross-training: 85 of 86 critical-to-quality SOPs reached three or more trained operators (98.8%), up from 70% in September 2025. This includes all 36 in Bays 5 to 8.</li></ul></div>
         <figure class="chart"><h3>Before and after</h3><svg viewBox="0 0 290 150" role="img" aria-label="Bar chart. Team skills cover rose from 36% to 86.6%. Critical SOPs with three or more trained operators rose from 70% in September 2025 to 98.8%."><text class="hd" x="8" y="14">Team skills cover</text><text class="ax" x="8" y="33">Start</text><rect class="b0" x="86" y="22" width="54.0" height="15" rx="3"/><text class="lb" x="146.0" y="34">36%</text><text class="ax" x="8" y="53">Two years on</text><rect class="b1" x="86" y="42" width="129.9" height="15" rx="3"/><text class="lb" x="221.9" y="54">86.6%</text><text class="hd" x="8" y="88">Critical SOPs with 3 or more trained</text><text class="ax" x="8" y="107">Sep 2025</text><rect class="b0" x="86" y="96" width="105.0" height="15" rx="3"/><text class="lb" x="197.0" y="108">70%</text><text class="ax" x="8" y="127">Latest</text><rect class="b1" x="86" y="116" width="148.2" height="15" rx="3"/><text class="lb" x="240.2" y="128">98.8%</text></svg><figcaption>Skills cover across all 260 critical processes, and three-deep cover on the 86 critical-to-quality SOPs. From my competency matrix.</figcaption></figure><div><h3>The evidence</h3><ul><li><a href="skills-matrix-dashboard.html">Skills matrix and cross-training dashboard</a></li><li><a href="skills-matrix-builder.html">Skills matrix builder</a>, with sign-offs that expire</li><li><a href="company-skills-dashboard.html">Company skills dashboard</a></li></ul></div>
       </div>
     </details>
@@ -485,6 +495,8 @@ footer a{color:var(--cyan)}
     </details>
   </section>
 
+  <details class="alltools" id="tools">
+  <summary class="wrap"><h2>All <span data-tool-count="all">38</span> tools, by the role you are hiring for</h2><span>Open the full list</span></summary>
   <section class="group" id="operations" style="--c:var(--green)">
     <div class="wrap">
       <div class="group-head"><span class="num">01</span><h2>Operations leadership evidence</h2></div>
@@ -518,7 +530,7 @@ footer a{color:var(--cyan)}
           <span class="kind">Dashboard</span>
           <h3>Skills matrix and cross-training impact</h3>
           <p>Skills by operator as radars or a matrix, the 3x3 cross-training programme, and how I developed people.</p>
-          <div class="result">Coverage from 36% to 86.6% in two years. 85 of 86 critical SOPs now have three or more trained operators (98.8%), up from 70% in September 2025.</div>
+          <div class="result">Coverage from 36% to 86.6% in two years. 85 of 86 critical SOPs reached three or more trained operators (98.8%), up from 70% in September 2025.</div>
           <span class="note">Team totals are as stated on my CV. Person-level detail is illustrative and names are anonymised.</span>
           <span class="open-link">Open dashboard</span>
         </a>
@@ -613,7 +625,7 @@ footer a{color:var(--cyan)}
           <span class="kind">Flagship project</span>
           <h3>DMAIC improvement board</h3>
           <p>Lean Six Sigma Green Belt project on First Pass Yield at Stage 8 of the caravan line, from Define to Control.</p>
-          <div class="result">Average 58% (September 2024 to March 2025) to 92% in July 2025, with individual weeks at 100%.</div>
+          <div class="result">Recovered from 43% in September 2024 to 92% in early July 2025.</div>
           <span class="note">First pass yield figures are from my performance tracker (daily records to 15 July 2025). The C&amp;E matrix and PFMEA scoring are the Green Belt project workup.</span>
           <span class="open-link">Open project board</span>
         </a>
@@ -784,6 +796,8 @@ footer a{color:var(--cyan)}
     </div>
   </section>
 
+  </details>
+
   <section class="wrap cases" id="problems" aria-labelledby="pr-h">
     <h2 id="pr-h">Start from the problem</h2>
     <p class="lead">Pick the problem you are facing. Each path lists the tools in the order I would use them and the question each one answers. Steps marked <b class="passes">passes it on</b> can send their details on to a later tool in the path, in your browser. You always confirm before anything is sent or used.</p>
@@ -906,7 +920,8 @@ footer a{color:var(--cyan)}
       <li><b>Gaps are shown, not hidden.</b> A tool says "Gaps found. Do not rely on this" when its checks fail, and "No gaps found by these checks" only when they pass. It never says something is safe or compliant.</li>
       <li><b>Example data is labelled.</b> Anything that is not a real figure says so on the page.</li>
       <li><b>Figures say where they come from.</b> Each result names its source, such as my tracker, my CV or my scrap document, and notes what has not been checked against company records.</li>
-      <li><b>Where the headline figures come from.</b> First pass yield is from my line performance tracker (August 2023 to 15 July 2025; the September 2024 to March 2025 average was 58%, with individual weeks at 100% by July). Skills cover is as stated on my CV and in my competency matrix. Safety reports are from the SafetyQube export, April 2025 to March 2026.</li>
+      <li><b>Where the headline figures come from.</b> First pass yield is from my line performance tracker (August 2023 to 15 July 2025). It averaged 71.8% to August 2024, fell to 43% in September 2024, and reached 92% over the 12 recorded days of July 2025. Scrap cost is from my scrap cost document, and has not been checked against finance records. Skills cover is as stated on my CV and in my competency matrix. Safety reports are from the SafetyQube export, April 2025 to March 2026.</li>
+      <li><b>Calculations are checked.</b> A <a href="validation.html">validation record</a> tests six of the tools against worked answers.</li>
       <li><b>Your data stays with you.</b> Every tool runs in your browser with no sign-in. Nothing is sent to me.</li>
     </ul>
   </section>
@@ -921,7 +936,6 @@ footer a{color:var(--cyan)}
       <a class="main" href="Richard-Milburn-CV.pdf" download><b>Download my CV</b><span>PDF, two pages</span></a>
       <a href="mailto:richardm1980@hotmail.co.uk?subject=Enquiry%20from%20your%20portfolio"><b>Email</b><span>richardm1980@hotmail.co.uk</span></a>
       <a href="https://linkedin.com/in/richard-milburn-manufacturing"><b>LinkedIn</b><span>linkedin.com/in/richard-milburn-manufacturing</span></a>
-      <a href="https://rmilburn1980.github.io/sqcdp-dashboard/work-with-me.html"><b>Work with me</b><span>Fixed-price SQCDP and problem-solving support for manufacturers</span></a>
     </div>
     <span>Richard Milburn, Consett, County Durham. Certificates can be checked on <a href="https://www.linkedin.com/in/richard-milburn-manufacturing/details/certifications/" rel="noopener">LinkedIn</a>.</span>
     <span>Dashboards are working portfolio pieces and open in the same tab.</span>
@@ -949,13 +963,13 @@ footer a{color:var(--cyan)}
   if(panels.some(function(p){return !p;}))return;
 
   var box=document.createElement("div");
-  box.className="wrap tabs";box.id="tools";
+  box.className="wrap tabs";
   /* Every tool count on the page is the number of tool cards, so the figures cannot drift apart. */
   var counts={},total=0;
   panels.forEach(function(p,i){var n=p.querySelectorAll(".tile").length;counts[roles[i].id]=n;total+=n;});
   counts.all=total;
   Array.prototype.forEach.call(document.querySelectorAll("[data-tool-count]"),function(el){var n=counts[el.getAttribute("data-tool-count")];if(n!==undefined)el.textContent=n;});
-  box.innerHTML='<h2 id="tabs-h">All '+total+' tools, by the role you are hiring for</h2><div class="tablist" role="tablist" aria-labelledby="tabs-h"></div>';
+  box.innerHTML='<div class="tablist" role="tablist" aria-label="Tools by role"></div>';
   var list=box.querySelector(".tablist");
   var tabs=roles.map(function(r,i){
     var p=panels[i],n=counts[r.id];
@@ -970,6 +984,9 @@ footer a{color:var(--cyan)}
   panels[0].parentNode.insertBefore(box,panels[0]);
   document.body.classList.add("tabbed");
 
+  var all=document.getElementById("tools"),wasOpen;
+  window.addEventListener("beforeprint",function(){wasOpen=all.open;all.open=true;});
+  window.addEventListener("afterprint",function(){all.open=wasOpen;});
   function select(i,focus){
     tabs.forEach(function(t,j){
       var on=i===j;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;panels[j].hidden=!on;
@@ -979,7 +996,7 @@ footer a{color:var(--cyan)}
   function fromHash(){
     var id=(location.hash||"").slice(1);
     for(var i=0;i<roles.length;i++){
-      if(roles[i].id===id){select(i);box.scrollIntoView({behavior:"instant"});return true;}
+      if(roles[i].id===id){all.open=true;select(i);box.scrollIntoView({behavior:"instant"});return true;}
     }
     return false;
   }
@@ -997,7 +1014,7 @@ footer a{color:var(--cyan)}
     var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
     var id=a.getAttribute("href").slice(1);
     for(var i=0;i<roles.length;i++){
-      if(roles[i].id===id){e.preventDefault();select(i);box.scrollIntoView({behavior:"smooth"});history.replaceState(null,"","#"+id);return;}
+      if(roles[i].id===id){e.preventDefault();all.open=true;select(i);box.scrollIntoView({behavior:"smooth"});history.replaceState(null,"","#"+id);return;}
     }
   });
   window.addEventListener("hashchange",fromHash);
