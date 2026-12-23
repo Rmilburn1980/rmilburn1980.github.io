@@ -21,6 +21,26 @@ async function open(page, file, width) {
   return errors;
 }
 
+// Everything on show that you can tap and that is less than 44px high.
+const small = (page) => page.evaluate(() => [...document.querySelectorAll('button, a[href], select, input:not([type=hidden]), textarea, summary')].filter((e) => e.checkVisibility()).map((e) => {
+  // A link inside a sentence takes the height of its line.
+  if (e.tagName === 'A' && getComputedStyle(e).display === 'inline' && e.parentElement.textContent.trim().length > e.textContent.trim().length + 12) return '';
+  // A tick box or file button is tapped through its label.
+  const box = (/checkbox|radio|file/.test(e.type) && (e.closest('label') || e.labels[0])) || e;
+  const b = box.getBoundingClientRect();
+  // Skip links and file buttons kept off the screen.
+  if (b.width < 2 || b.height < 2 || b.right < 0 || b.bottom + scrollY < 0) return '';
+  return b.height < 43.5 ? `${e.tagName} "${(e.textContent || e.getAttribute('aria-label') || e.id).trim().slice(0, 40)}" ${Math.round(b.height)}px` : '';
+}).filter(Boolean));
+
+// Pages that keep an unreadable copy of their saved data, and where they keep the data.
+const GUARDED = PAGES.map((file) => {
+  const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  if (!html.includes('-damaged-')) return null;
+  const key = html.match(/var KEYS=\["([^"]+)"/) || html.match(/\bKEY="([^"]+)"/);
+  return { file, key: key && key[1] };
+}).filter(Boolean);
+
 test('every page is tested', () => {
   expect(PAGES.length).toBeGreaterThanOrEqual(37);
 });
@@ -45,26 +65,16 @@ for (const file of PAGES) {
 
     test('everything you tap is at least 44px high on a phone', async ({ page }) => {
       await open(page, file, 390);
-      const small = () => page.evaluate(() => [...document.querySelectorAll('button, a[href], select, input:not([type=hidden]), textarea, summary')].filter((e) => e.checkVisibility()).map((e) => {
-        // A link inside a sentence takes the height of its line.
-        if (e.tagName === 'A' && getComputedStyle(e).display === 'inline' && e.parentElement.textContent.trim().length > e.textContent.trim().length + 12) return '';
-        // A tick box or file button is tapped through its label.
-        const box = (/checkbox|radio|file/.test(e.type) && (e.closest('label') || e.labels[0])) || e;
-        const b = box.getBoundingClientRect();
-        // Skip links and file buttons kept off the screen.
-        if (b.width < 2 || b.height < 2 || b.right < 0 || b.bottom + scrollY < 0) return '';
-        return b.height < 43.5 ? `${e.tagName} "${(e.textContent || e.getAttribute('aria-label') || e.id).trim().slice(0, 40)}" ${Math.round(b.height)}px` : '';
-      }).filter(Boolean));
       await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
       await page.waitForTimeout(50);
-      expect(await small()).toEqual([]);
+      expect(await small(page)).toEqual([]);
       // Each tab in turn, where the page has them.
       const tabs = page.locator('[role=tab]:visible, nav.tabs button:visible, .tabs .btn:visible');
       for (let i = 0; i < await tabs.count(); i++) {
         await tabs.nth(i).evaluate((b) => b.click());
         await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
         await page.waitForTimeout(50);
-        expect(await small(), `tab ${i + 1}`).toEqual([]);
+        expect(await small(page), `tab ${i + 1}`).toEqual([]);
       }
     });
 
@@ -90,6 +100,28 @@ for (const file of PAGES) {
         }
       }
     });
+  });
+}
+
+test('every page that guards its saved data is tested', () => {
+  expect(GUARDED.length).toBeGreaterThanOrEqual(30);
+  expect(GUARDED.filter((g) => !g.key)).toEqual([]);
+});
+
+for (const { file, key } of GUARDED) {
+  test(`${file}: saved data that cannot be read is kept, and the warning fits a phone`, async ({ page }) => {
+    await page.addInitScript((k) => {
+      if (sessionStorage.getItem('seeded')) return;
+      sessionStorage.setItem('seeded', '1');
+      localStorage.setItem(k, '{"broken');
+    }, key);
+    const errors = await open(page, file, 390);
+    await expect(page.getByText(/could not be read|cannot be read|can't be read|unreadable/i).filter({ visible: true }).first()).toBeVisible();
+    const kept = await page.evaluate((k) => Object.entries(localStorage).filter(([n]) => n.startsWith(`${k}-damaged-`)).map(([, v]) => v), key);
+    expect(kept).toEqual(['{"broken']);
+    expect(await small(page)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    expect(errors).toEqual([]);
   });
 }
 
