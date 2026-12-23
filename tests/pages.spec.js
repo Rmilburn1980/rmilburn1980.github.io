@@ -1,21 +1,28 @@
 // Smoke tests for every page: it loads without errors, has one visible main
 // heading, fits a phone screen without scrolling sideways, and its links point
-// at pages and sections that exist. Pages are opened from disk and outside
-// requests are blocked, so the tests do not depend on the network.
+// at pages and sections that exist. Pages are served from this folder and
+// outside requests are blocked, so the tests do not depend on the network.
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
-const { pathToFileURL } = require('url');
 
 const ROOT = path.resolve(__dirname, '..');
+const SITE = 'https://portfolio.test';
 const PAGES = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort();
 
 async function open(page, file, width) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width, height: 800 });
-  await page.route('**/*', (r) => (r.request().url().startsWith('file:') ? r.continue() : r.abort()));
-  await page.goto(pathToFileURL(path.join(ROOT, file)).href);
+  // Serve this folder as a website would, so a page can read the others. WebKit does not allow that from disk.
+  await page.route('**/*', (r) => {
+    const at = new URL(r.request().url());
+    if (!/^https?:$/.test(at.protocol)) return r.continue();
+    const local = path.join(ROOT, decodeURIComponent(at.pathname));
+    if (at.origin !== SITE || !fs.existsSync(local)) return r.abort();
+    return r.fulfill({ path: local });
+  });
+  await page.goto(`${SITE}/${file}`);
   await page.waitForLoadState('load');
   await page.waitForTimeout(300);
   return errors;
@@ -124,6 +131,28 @@ for (const { file, key } of GUARDED) {
     expect(errors).toEqual([]);
   });
 }
+
+// Without this, WebKit can draw a menu's pale text on its own white background.
+for (const file of PAGES) {
+  if (!/<select/.test(fs.readFileSync(path.join(ROOT, file), 'utf8'))) continue;
+  test(`${file}: menus are drawn to match the page, light or dark`, async ({ page }) => {
+    await open(page, file, 390);
+    const [scheme, text] = await page.evaluate(() => {
+      const shown = document.querySelector('select');
+      const meta = document.querySelector('meta[name=color-scheme]');
+      const root = getComputedStyle(document.documentElement).colorScheme;
+      return [root === 'normal' && meta ? meta.content : root, getComputedStyle(shown || document.body).color.match(/[\d.]+/g).slice(0, 3).map(Number)];
+    });
+    const pale = (text[0] + text[1] + text[2]) / 3 > 128;
+    expect(scheme.includes('dark'), `text ${text}, color-scheme ${scheme}`).toBe(pale);
+  });
+}
+
+test('the validation page checks the tools and every check passes', async ({ page }) => {
+  const errors = await open(page, 'validation.html', 1280);
+  await expect(page.locator('#summary')).toContainText(/All \d+ checks pass, across 6 tools/, { timeout: 20000 });
+  expect(errors).toEqual([]);
+});
 
 test('the skills figures say 260 critical processes', async ({ page }) => {
   await open(page, 'skills-matrix-dashboard.html', 1280);

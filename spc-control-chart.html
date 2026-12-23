@@ -64,6 +64,8 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible,nav button:focus-visi
 .f label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted)}
 .f label input,.f label select,.f label textarea{width:100%}
 .f .full{grid-column:1/-1}
+/* Safari counts the hidden end of a long menu choice as page width. */
+#dataCard{overflow-x:clip}
 @media (max-width:700px){.f{grid-template-columns:1fr}}
 .chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:700;color:var(--ink);background:#a9b8cf;white-space:nowrap}
 .chip.g{background:var(--high)}.chip.ok{background:var(--low)}.chip.r{background:#ff8f8f}.chip.y{background:var(--med)}.chip.c{background:var(--b1)}.chip.v{background:var(--b2)}
@@ -368,6 +370,8 @@ nav.hublinks{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;paddin
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
 })();
 </script>
+<style>/* Tells the browser the page is dark, so menus and date boxes it draws itself stay readable. */
+@media screen{:root{color-scheme:dark}}</style>
 </head>
 <body>
 <header>
