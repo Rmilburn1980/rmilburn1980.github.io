@@ -493,6 +493,7 @@ summary{min-height:44px}
 <style>
 /* Everything you tap is at least 44px high. This comes last, so it wins over the smaller sizes set above. */
 @media screen{
+  button,select,summary,input:not([type=checkbox],[type=radio],[type=file],[type=hidden]){min-height:44px!important}
   p>a:only-child[href$="github.io/"]{display:inline-flex;align-items:center;min-height:44px}
 }
 </style>
