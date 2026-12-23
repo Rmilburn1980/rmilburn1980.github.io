@@ -302,6 +302,15 @@ footer a{color:var(--cyan)}
 .chart .b0{fill:var(--c);opacity:.38}
 .chart .b1{fill:var(--c)}
 </style>
+<style>
+/* Everything you tap is at least 44px high. This comes last, so it wins over the smaller sizes set above. */
+@media screen{
+  .nav a.link{min-height:44px;box-sizing:border-box}
+  .nav a.cv{padding-top:12px;padding-bottom:12px;line-height:20px}
+  .result a,.case li>a:only-child{display:inline-flex;align-items:center;min-height:44px}
+  .refs .ref-more summary{padding-top:12px;padding-bottom:12px}
+}
+</style>
 </head>
 <body>
 
