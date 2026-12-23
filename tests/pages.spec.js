@@ -43,6 +43,31 @@ for (const file of PAGES) {
       expect(over).toBeLessThanOrEqual(0);
     });
 
+    test('everything you tap is at least 44px high on a phone', async ({ page }) => {
+      await open(page, file, 390);
+      const small = () => page.evaluate(() => [...document.querySelectorAll('button, a[href], select, input:not([type=hidden]), textarea, summary')].filter((e) => e.checkVisibility()).map((e) => {
+        // A link inside a sentence takes the height of its line.
+        if (e.tagName === 'A' && getComputedStyle(e).display === 'inline' && e.parentElement.textContent.trim().length > e.textContent.trim().length + 12) return '';
+        // A tick box or file button is tapped through its label.
+        const box = (/checkbox|radio|file/.test(e.type) && (e.closest('label') || e.labels[0])) || e;
+        const b = box.getBoundingClientRect();
+        // Skip links and file buttons kept off the screen.
+        if (b.width < 2 || b.height < 2 || b.right < 0 || b.bottom + scrollY < 0) return '';
+        return b.height < 43.5 ? `${e.tagName} "${(e.textContent || e.getAttribute('aria-label') || e.id).trim().slice(0, 40)}" ${Math.round(b.height)}px` : '';
+      }).filter(Boolean));
+      await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+      await page.waitForTimeout(50);
+      expect(await small()).toEqual([]);
+      // Each tab in turn, where the page has them.
+      const tabs = page.locator('[role=tab]:visible, nav.tabs button:visible, .tabs .btn:visible');
+      for (let i = 0; i < await tabs.count(); i++) {
+        await tabs.nth(i).evaluate((b) => b.click());
+        await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+        await page.waitForTimeout(50);
+        expect(await small(), `tab ${i + 1}`).toEqual([]);
+      }
+    });
+
     test('local links point at pages and sections that exist', async ({ page }) => {
       await open(page, file, 1280);
       const ids = new Set(await page.$$eval('[id]', (els) => els.map((e) => e.id)));

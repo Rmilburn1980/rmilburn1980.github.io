@@ -277,6 +277,13 @@ nav.hublinks{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;paddin
   var st=document.createElement("style");st.textContent="@media print{[id^=rmGuard]{display:none!important}}";document.head.appendChild(st);
 })();
 </script>
+<style>
+/* Everything you tap is at least 44px high. */
+@media screen{
+  label:has(>input[type=checkbox]){min-height:44px}
+  #skillList input[type=checkbox]{width:22px;height:22px}
+}
+</style>
 </head>
 <body>
 <header>
