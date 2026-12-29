@@ -27,7 +27,7 @@ For a two-minute worked example, read [A week on Line 1](https://rmilburn1980.gi
 
 ## What is in it
 
-38 tools. Every link opens the working page. How the calculations are checked: [calculation validation record](https://rmilburn1980.github.io/validation.html).
+48 tools. Every link opens the working page. How the calculations are checked: [calculation validation record](https://rmilburn1980.github.io/validation.html).
 
 ### Operations
 | Tool | What it does |
@@ -47,6 +47,9 @@ For a two-minute worked example, read [A week on Line 1](https://rmilburn1980.gi
 | [TWI Job Instruction Builder](https://rmilburn1980.github.io/twi-job-instruction.html) | Important steps, key points and reasons, taught with the four-step Training Within Industry method, then followed up and signed off. A breakdown is only used once someone else has done the job from it, and nobody signs themselves off. Opens with demo data. |
 | [Nonconforming Output Register](https://rmilburn1980.github.io/ncr-register.html) | Contain product that fails its requirement, decide on it with the right authority, and re-inspect rework before it closes. ISO 9001 clause 8.7. |
 | [Gauge Calibration Register](https://rmilburn1980.github.io/calibration-register.html) | Gauges kept in date, and the product measured with one found out of tolerance reviewed before it goes back into use. ISO 9001 clause 7.1.5. |
+| [Shift handover](https://rmilburn1980.github.io/sqcdp-dashboard/handover.html) | Pass problems, dangers and next steps to the next shift with a code they scan, read in their own language, then read back. No account and no server. The translations are drafts. |
+| [Can we meet demand?](https://rmilburn1980.github.io/sqcdp-dashboard/demand.html) | Takt, cycle and lead time compared on one page: whether a line can keep up, which station holds it back, how long the customer waits and what would help most. Opens with example data. |
+| [Watermelon check](https://rmilburn1980.github.io/sqcdp-dashboard/watermelon.html) | Green outside, red inside? Tests whether a green measure can be trusted, by looking for rounded, copied, nudged or missing daily figures. In ten languages. |
 
 ### Continuous improvement
 | Tool | What it does |
@@ -64,6 +67,9 @@ For a two-minute worked example, read [A week on Line 1](https://rmilburn1980.gi
 | [Standard Minute Value Tool](https://rmilburn1980.github.io/SMV-TOOL/) | Time study, SMV, line efficiency and production targets, with MOST sequence models. |
 | [Gemba Walk Tracker](https://rmilburn1980.github.io/gemba-walk-tracker.html) | Log what you see on a walk and trace each observation to its owner, the evidence that closed it and the re-walk that checked the fix. Opens with example data. |
 | [7S Audit Dashboard](https://rmilburn1980.github.io/7s-audit-dashboard/) | Workplace organisation audit covering Sort, Set, Shine, Standardize, Sustain, Safety and Spirit. |
+| [DMAIC project tracker](https://rmilburn1980.github.io/sqcdp-dashboard/dmaic.html) | Run your own improvement project through its five phases, with a charter, tollgates, capability, a before-and-after check and a control plan. Opens with example data. |
+| [Red X search](https://rmilburn1980.github.io/sqcdp-dashboard/red-x.html) | Find the main cause of a quality problem by comparing good and bad parts, then check the fix with a B vs C test. Opens with example data. |
+| [5S audit](https://rmilburn1980.github.io/sqcdp-dashboard/5s.html) | Score each work area on Sort, Set in order, Shine, Standardise and Sustain, see the trend, and turn low scores into actions. Opens with example data. |
 
 ### EHS
 | Tool | What it does |
@@ -78,6 +84,10 @@ For a two-minute worked example, read [A week on Line 1](https://rmilburn1980.gi
 | [Incident and Near-Miss Log](https://rmilburn1980.github.io/incident-log.html) | Logs incidents and near misses, checks each against the RIDDOR 2013 reporting rules, and shows overdue reports and actions closed without an independent check. |
 | [Regulatory Intelligence Maturity](https://rmilburn1980.github.io/regulatory-intelligence-tool.html) | Five levels of how a workplace tracks and acts on changing EHS law, a 10 question scorer and a printable one-page interview summary. A conversation tool, not an audit. |
 | [RAMS Dashboard](https://rmilburn1980.github.io/rams-dashboard.html) | A register and builder for risk assessments and method statements, with briefings, site checks and reviews. Data stays in your browser. |
+| [Management of Change register](https://rmilburn1980.github.io/sqcdp-dashboard/moc.html) | Raise a change to a process, machine, material or the organisation, assess its risk, collect approvals, track the checks before it goes live and review it afterwards. Opens with example data. |
+| [Process FMEA](https://rmilburn1980.github.io/sqcdp-dashboard/fmea.html) | Rate how each process step could fail for severity, occurrence and detection, see which risks need action first, and re-rate them afterwards. Opens with example data. |
+| [Fault tree analysis](https://rmilburn1980.github.io/sqcdp-dashboard/fta.html) | Work out which combinations of failures could cause one serious outcome, and how likely it is. Can send its causes on to the bowtie. Opens with example data. |
+| [Bowtie with escalation factors](https://rmilburn1980.github.io/sqcdp-dashboard/bowtie.html) | The barriers before and after one serious event, what could weaken each one, and which are weak now. Can send weak barriers to the production board as actions. Opens with example data. |
 
 ## About the figures
 
